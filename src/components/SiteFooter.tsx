@@ -67,6 +67,12 @@ export function SiteFooter() {
             Classes
           </Link>
           <Link
+            href="/countries"
+            className="hover:text-white hover:underline transition-colors"
+          >
+            Countries
+          </Link>
+          <Link
             href="/news"
             className="hover:text-white hover:underline transition-colors"
           >

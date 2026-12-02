@@ -1,4 +1,5 @@
-import { CalendarDays, ChevronRight, ExternalLink, MapPin } from "lucide-react";
+import { Bell, CalendarDays, ChevronRight, ExternalLink, MapPin } from "lucide-react";
+import Link from "next/link";
 import { RegattasBackLink } from "@/components/RegattasBackLink";
 import { EventCalendarDownload } from "@/components/calendar/EventCalendarDownload";
 import { classDisplayLabels } from "@/lib/classPresentation";
@@ -106,6 +107,15 @@ export function RegattaOverview(props: RegattaOverviewProps) {
                   {props.websiteUrl && props.websiteUrl !== props.registrationUrl && <OfficialLink href={props.websiteUrl} label="Official event website" />}
                   {props.registrationUrl && <OfficialLink href={props.registrationUrl} label="Entry information" />}
                   {props.calendarEvent && <EventCalendarDownload event={props.calendarEvent} />}
+        {(props.status === "Upcoming" || props.status === "Dates TBC" || props.status === "Event underway") && (
+          <Link
+            href={`/support?subject=${encodeURIComponent(`Result alert: ${props.name}`)}`}
+            className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--sp-harbour-teal)]/40 bg-[var(--sp-aqua-mist)]/60 px-4 py-3 text-sm font-semibold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-aqua-mist)] transition-colors"
+          >
+            Notify me when results publish
+            <Bell className="h-4 w-4 shrink-0 text-[var(--sp-harbour-teal)]" aria-hidden />
+          </Link>
+        )}
                 </div>
               ) : null}
             </div>
@@ -138,6 +148,15 @@ export function RegattaOverview(props: RegattaOverviewProps) {
         {props.noticeOfRaceUrl && props.noticeOfRaceUrl !== props.noticeBoardUrl && <OfficialLink href={props.noticeOfRaceUrl} label="Notice of Race" />}
         {props.websiteUrl && props.websiteUrl !== props.registrationUrl && <OfficialLink href={props.websiteUrl} label="Official event website" primary={!props.registrationUrl} />}
         {props.calendarEvent && <EventCalendarDownload event={props.calendarEvent} />}
+        {(props.status === "Upcoming" || props.status === "Dates TBC" || props.status === "Event underway") && (
+          <Link
+            href={`/support?subject=${encodeURIComponent(`Result alert: ${props.name}`)}`}
+            className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--sp-harbour-teal)]/40 bg-[var(--sp-aqua-mist)]/60 px-4 py-3 text-sm font-semibold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-aqua-mist)] transition-colors"
+          >
+            Notify me when results publish
+            <Bell className="h-4 w-4 shrink-0 text-[var(--sp-harbour-teal)]" aria-hidden />
+          </Link>
+        )}
         <div className="border-t border-[var(--sp-cool-veil)] pt-3 text-xs leading-relaxed text-[var(--sp-charcoal-slate)]"><h3 className="mb-1 font-bold text-[var(--sp-charcoal)]">{props.keyDeadlines ? "Key dates and deadlines" : "Entry deadline"}</h3><p className="whitespace-pre-line">{props.keyDeadlines || "Check the organiser’s entry information."}</p></div>
       </aside>}
     </div>

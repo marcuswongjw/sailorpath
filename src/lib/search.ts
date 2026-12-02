@@ -7,7 +7,7 @@ import {
   CACHE_TAG_FLEET_RANKINGS,
   PUBLIC_DATA_REVALIDATE_SECONDS,
 } from "@/lib/cacheTags";
-import { sailors } from "@/db/schema";
+import { sailors, sailorAliases } from "@/db/schema";
 import { getCachedPublicRegattas } from "@/lib/queries";
 import { currentPeriodFromSgToday } from "@/lib/datesSg";
 import { resolveSailorFleet, type SailorRecord } from "@/lib/ranking";
@@ -48,7 +48,8 @@ export type ParsedSearchQuery = {
  */
 export function parseSearchQuery(query: string): ParsedSearchQuery {
   const raw = String(query || "").trim();
-  const cleaned = raw.replace(/[^\w\s-]/g, " ").replace(/\s+/g, " ").trim();
+  // Preserve Unicode letters/numbers so CJK/Thai/Korean sailor and venue names search cleanly.
+  const cleaned = raw.replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
   const tokens = cleaned.split(/\s+/).filter(Boolean);
 
   let extractedSailNumber: string | null = null;
@@ -172,6 +173,7 @@ export type PublicSearchDirectoryRow = {
   silverEntryDate: string | null;
   dropDate: string | null;
   currentFleet: string | null;
+  aliases?: string[];
 };
 
 /**
@@ -180,11 +182,32 @@ export type PublicSearchDirectoryRow = {
  * on each search request.
  */
 const getCachedSearchSailorDirectory = unstable_cache(
-  async (): Promise<PublicSearchDirectoryRow[]> =>
-    withDatabaseRetry(() =>
-      db.select(searchSailorColumns).from(sailors).orderBy(asc(sailors.name))
-    ),
-  ["public-sailor-search-directory-v2"],
+  async (): Promise<PublicSearchDirectoryRow[]> => {
+    const [sailorRows, aliasRows] = await withDatabaseRetry(
+      () =>
+        Promise.all([
+          db.select(searchSailorColumns).from(sailors).orderBy(asc(sailors.name)),
+          db
+            .select({
+              sailorId: sailorAliases.sailorId,
+              aliasName: sailorAliases.aliasName,
+            })
+            .from(sailorAliases),
+        ]),
+      { label: "search.directory" }
+    );
+    const aliasesBySailor = new Map<string, string[]>();
+    for (const a of aliasRows) {
+      const list = aliasesBySailor.get(a.sailorId) || [];
+      list.push(a.aliasName);
+      aliasesBySailor.set(a.sailorId, list);
+    }
+    return sailorRows.map((row) => ({
+      ...row,
+      aliases: aliasesBySailor.get(row.id),
+    }));
+  },
+  ["public-sailor-search-directory-v3"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_FLEET_RANKINGS],
@@ -207,7 +230,8 @@ function tokenMatchesPublicSearch(row: PublicSearchDirectoryRow, token: string):
     includesFolded(row.sailNumberIlca4, token) ||
     includesFolded(row.boardNumber, token) ||
     includesFolded(row.club, token) ||
-    includesFolded(row.nationality, token)
+    includesFolded(row.nationality, token) ||
+    Boolean(row.aliases?.some((alias) => includesFolded(alias, token)))
   ) {
     return true;
   }

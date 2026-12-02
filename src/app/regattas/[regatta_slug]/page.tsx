@@ -74,7 +74,21 @@ export async function generateMetadata({
     const event =
       savedEventHubForSlug(regatta_slug, published)?.event ||
       groupedHubForSlug(regatta_slug, published)?.event;
-    if (event) return shareMetadata(eventHubShare(event));
+    if (event) {
+      const share = eventHubShare(event);
+      const nativeNames = Array.from(
+        new Set(
+          published
+            .filter((r) => r.slug === regatta_slug || r.slug.startsWith(event.slug))
+            .map((r) => r.officialResultsSourceName?.trim())
+            .filter((name): name is string => Boolean(name && /[^\x00-\x7F]/.test(name)))
+        )
+      );
+      if (nativeNames.length > 0) {
+        share.description = `${share.description} (${nativeNames.slice(0, 2).join(" / ")})`;
+      }
+      return shareMetadata(share);
+    }
     const calendarEntry = SINGAPORE_REGATTAS_2026.find((entry) => entry.slug === regatta_slug);
     if (calendarEntry) {
       return shareMetadata({

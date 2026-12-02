@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Check, Share2 } from "lucide-react";
 import { ResultScoringGuide } from "@/components/ResultScoringGuide";
 import { describeRaceScore } from "@/lib/raceScorePresentation";
 import Link from "next/link";
@@ -212,10 +212,45 @@ export function PublicRegattaResults({
     ? Array.from({ length: importedRaceCount }, (_, index) => index + 1)
     : [];
 
-  // ── Search & sort state ──────────────────────────────────────────────
+  // ── Search, country filter & sort state ──────────────────────────────
   const [searchQuery, setSearchQuery] = useState("");
+  const [countryFilter, setCountryFilter] = useState<string>("all");
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [copiedRowKey, setCopiedRowKey] = useState<string | null>(null);
+
+  const distinctCountries = Array.from(
+    new Set(
+      results
+        .map((r) => (r.nationality || "").trim().toUpperCase())
+        .filter(Boolean)
+    )
+  ).sort();
+
+  const handleShareRow = async (r: PublicRegattaResult) => {
+    if (typeof window === "undefined") return;
+    const url = `${window.location.origin}/sailors/${r.handle}`;
+    const rankLabel = r.rank != null ? `#${r.rank} of ${totalFleetSize}` : "Finished";
+    const text = `${r.sailorName} (${rankLabel}) on SailorPath`;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: r.sailorName, text, url });
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to clipboard.
+      }
+    }
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        const rowKey = `${r.sailorId}-${r.regattaId}`;
+        setCopiedRowKey(rowKey);
+        window.setTimeout(() => setCopiedRowKey((k) => (k === rowKey ? null : k)), 2000);
+      } catch {
+        // Ignore clipboard errors.
+      }
+    }
+  };
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -239,17 +274,22 @@ export function PublicRegattaResults({
   }
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filtered = normalizedQuery
-    ? results.filter((r) => {
-        if (r.sailorName?.toLowerCase().includes(normalizedQuery)) return true;
-        if (r.entryLabel?.toLowerCase().includes(normalizedQuery)) return true;
-        if (r.sailNumber?.toLowerCase().includes(normalizedQuery)) return true;
-        if (r.nationality?.toLowerCase().includes(normalizedQuery)) return true;
-        return (r.participants || []).some((p) =>
-          (p.sailorName || p.sourceName || "").toLowerCase().includes(normalizedQuery)
-        );
-      })
-    : results;
+  const filtered = results.filter((r) => {
+    if (
+      countryFilter !== "all" &&
+      (r.nationality || "").trim().toUpperCase() !== countryFilter
+    ) {
+      return false;
+    }
+    if (!normalizedQuery) return true;
+    if (r.sailorName?.toLowerCase().includes(normalizedQuery)) return true;
+    if (r.entryLabel?.toLowerCase().includes(normalizedQuery)) return true;
+    if (r.sailNumber?.toLowerCase().includes(normalizedQuery)) return true;
+    if (r.nationality?.toLowerCase().includes(normalizedQuery)) return true;
+    return (r.participants || []).some((p) =>
+      (p.sailorName || p.sourceName || "").toLowerCase().includes(normalizedQuery)
+    );
+  });
 
   const sorted = [...filtered].sort((a, b) => {
     const va = sortValue(a, sortKey);
@@ -458,6 +498,19 @@ export function PublicRegattaResults({
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badge.className}`}>
                       {badge.label}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => void handleShareRow(result)}
+                      aria-label={`Share ${result.sailorName}'s result`}
+                      title="Share result"
+                      className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-cool-veil bg-warm-white px-2 py-0.5 text-[10px] font-semibold text-harbour hover:bg-aqua-mist transition-colors cursor-pointer touch-manipulation"
+                    >
+                      {copiedRowKey === `${result.sailorId}-${result.regattaId}` ? (
+                        <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                      ) : (
+                        <Share2 className="h-3 w-3" aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -520,6 +573,35 @@ export function PublicRegattaResults({
             </div>
           </div>
           <ResultScoringGuide codes={results.flatMap((result) => result.raceResults.map((race) => race.scoringCode || ""))} hasDnsEntries={results.some((result) => result.isDns && !result.isOverseasCommitment)} hasOverseasEntries={results.some((result) => result.isOverseasCommitment)} />
+          {distinctCountries.length > 1 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filter by country">
+              <button
+                type="button"
+                onClick={() => setCountryFilter("all")}
+                className={`min-h-9 shrink-0 rounded-full border px-3 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                  countryFilter === "all"
+                    ? "border-harbour bg-harbour text-white"
+                    : "border-cool-veil bg-warm-white text-harbour-shadow hover:bg-aqua-mist"
+                }`}
+              >
+                All ({results.length})
+              </button>
+              {distinctCountries.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setCountryFilter((prev) => (prev === code ? "all" : code))}
+                  className={`min-h-9 shrink-0 rounded-full border px-3 text-xs font-semibold transition-colors cursor-pointer touch-manipulation ${
+                    countryFilter === code
+                      ? "border-harbour bg-harbour text-white"
+                      : "border-cool-veil bg-warm-white text-harbour-shadow hover:bg-aqua-mist"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+          )}
           <p role="status" className="sr-only">Sorted by {sortKey}, {sortDir === "asc" ? "ascending" : "descending"}.</p>
           <p id={viewId + "-scroll-help"} className="hidden sm:block text-xs leading-5 text-slate-soft">
             Scroll across to compare {hasRaceResults ? "race scores and totals" : "totals"}. Rank and sailor names stay in view. Missing scores are shown as —.

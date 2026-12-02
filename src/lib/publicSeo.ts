@@ -21,6 +21,7 @@ export const HUB_SITEMAP_PATHS = [
   "/rankings",
   "/calendar",
   "/sailors",
+  "/countries",
   "/news",
   "/classes",
   "/classes/x15",

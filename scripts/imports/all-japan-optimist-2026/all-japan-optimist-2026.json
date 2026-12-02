@@ -1,0 +1,5324 @@
+{
+  "officialSource": {
+    "url": "https://www.racingrulesofsailing.org/documents/217030",
+    "jodaUrl": "https://drive.google.com/file/d/1dOiwxMcHGSjcfcsQU6WcC5D7qBXjnCF6/view?usp=sharing",
+    "title": "2026全日本OP 最終成績 (58th All Japan Optimist Sailing Championship 2026)",
+    "type": "pdf",
+    "publicationStatus": "Final",
+    "visuallyReviewed": true,
+    "sha256": "a12617d6d962849740124834a96bd12f77e4522236c15ccb4c3744a905ff2f52"
+  },
+  "event": {
+    "slug": "58th-all-japan-optimist-sailing-championship-2026",
+    "name": "58th All Japan Optimist Sailing Championship 2026",
+    "startDate": "2026-11-20",
+    "endDate": "2026-11-23",
+    "venue": "Hayama Port, Kanagawa, Japan",
+    "organizer": "Japan Optimist Dinghy Association (JODA)",
+    "norUrl": "https://www.racingrulesofsailing.org/documents/210428",
+    "noticeBoardUrl": "https://www.racingrulesofsailing.org/documents/13749/event",
+    "classes": [
+      "Optimist"
+    ],
+    "geography": "JPN",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "58th-all-japan-optimist-sailing-championship-2026",
+    "name": "58th All Japan Optimist Sailing Championship 2026",
+    "boatClass": "Optimist",
+    "division": "Open",
+    "raceCount": 4,
+    "totalFleetSize": 90,
+    "countsForRanking": false,
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "松永 虎汰郎",
+      "sailOrBoardNumber": "3351",
+      "club": "中央区JYC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 35.0,
+      "nettScore": 5.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1",
+          "sourceRaceDetail": "1 1 1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1",
+          "sourceRaceDetail": "1 1 1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3",
+          "sourceRaceDetail": "3 3 3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 30.0,
+          "code": null,
+          "discarded": true,
+          "raw": "30",
+          "sourceRaceDetail": "30 30 30"
+        }
+      ],
+      "participants": [
+        {
+          "name": "松永 虎汰郎",
+          "role": "solo",
+          "sailorId": "2780f0eb-ea28-44e6-ba67-22a35fb9913d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "2780f0eb-ea28-44e6-ba67-22a35fb9913d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 2,
+      "name": "中村 海翔",
+      "sailOrBoardNumber": "3444",
+      "club": "夢の島YC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 16.0,
+      "nettScore": 6.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2",
+          "sourceRaceDetail": "2 2 2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2",
+          "sourceRaceDetail": "2 2 2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2",
+          "sourceRaceDetail": "2 2 2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 10.0,
+          "code": null,
+          "discarded": true,
+          "raw": "10",
+          "sourceRaceDetail": "10 10 10"
+        }
+      ],
+      "participants": [
+        {
+          "name": "中村 海翔",
+          "role": "solo",
+          "sailorId": "89eed0ba-4c8d-49dc-a03e-6624a364f93c",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "89eed0ba-4c8d-49dc-a03e-6624a364f93c",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 3,
+      "name": "樋口 颯希",
+      "sailOrBoardNumber": "3443",
+      "club": "湘南JYC",
+      "school": null,
+      "sourceSchoolYear": "9*",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 37.0,
+      "nettScore": 11.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7",
+          "sourceRaceDetail": "8 7 7"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3",
+          "sourceRaceDetail": "3 3 3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1",
+          "sourceRaceDetail": "1 1 1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 26.0,
+          "code": null,
+          "discarded": true,
+          "raw": "26",
+          "sourceRaceDetail": "26 26 26"
+        }
+      ],
+      "participants": [
+        {
+          "name": "樋口 颯希",
+          "role": "solo",
+          "sailorId": "eba0deb0-10e4-4d3e-a5e5-5e3fa6287288",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "eba0deb0-10e4-4d3e-a5e5-5e3fa6287288",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 4,
+      "name": "亀田 留衣",
+      "sailOrBoardNumber": "3550",
+      "club": "湘南JYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 29.0,
+      "nettScore": 12.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6",
+          "sourceRaceDetail": "6 6 6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5",
+          "sourceRaceDetail": "5 5 5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 17.0,
+          "code": null,
+          "discarded": true,
+          "raw": "17",
+          "sourceRaceDetail": "17 17 17"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1",
+          "sourceRaceDetail": "1 1 1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "亀田 留衣",
+          "role": "solo",
+          "sailorId": "b24f2640-1c36-50ea-8fa3-243a3a48f08a",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b24f2640-1c36-50ea-8fa3-243a3a48f08a",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 5,
+      "name": "笠木 蓮斗",
+      "sailOrBoardNumber": "3430",
+      "club": "B&G別府海洋C",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 32.0,
+      "nettScore": 13.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3",
+          "sourceRaceDetail": "3 3 3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4",
+          "sourceRaceDetail": "4 4 4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6",
+          "sourceRaceDetail": "6 6 6"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": null,
+          "discarded": true,
+          "raw": "19",
+          "sourceRaceDetail": "19 19 19"
+        }
+      ],
+      "participants": [
+        {
+          "name": "笠木 蓮斗",
+          "role": "solo",
+          "sailorId": "f0bd203e-94f4-5484-8ddf-cbdd19aab450",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "f0bd203e-94f4-5484-8ddf-cbdd19aab450",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 6,
+      "name": "石川 凛乃",
+      "sailOrBoardNumber": "3488",
+      "club": "YJYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 48.0,
+      "nettScore": 23.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 25.0,
+          "code": null,
+          "discarded": true,
+          "raw": "25",
+          "sourceRaceDetail": "26 25 25"
+        },
+        {
+          "raceNumber": 2,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10",
+          "sourceRaceDetail": "10 10 10"
+        },
+        {
+          "raceNumber": 3,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7",
+          "sourceRaceDetail": "7 7 7"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6",
+          "sourceRaceDetail": "6 6 6"
+        }
+      ],
+      "participants": [
+        {
+          "name": "石川 凛乃",
+          "role": "solo",
+          "sailorId": "b0a725c6-026d-511e-8333-9adde320a379",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b0a725c6-026d-511e-8333-9adde320a379",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 7,
+      "name": "阪間 俊仁",
+      "sailOrBoardNumber": "3154",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 54.0,
+      "nettScore": 26.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8",
+          "sourceRaceDetail": "9 8 8"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15",
+          "sourceRaceDetail": "15 15 15"
+        },
+        {
+          "raceNumber": 3,
+          "score": 28.0,
+          "code": null,
+          "discarded": true,
+          "raw": "28",
+          "sourceRaceDetail": "28 28 28"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3",
+          "sourceRaceDetail": "3 3 3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "阪間 俊仁",
+          "role": "solo",
+          "sailorId": "c3777043-8cd8-525e-8a1e-be9d476a4ccc",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "c3777043-8cd8-525e-8a1e-be9d476a4ccc",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 8,
+      "name": "今井 創也",
+      "sailOrBoardNumber": "3400",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 120.0,
+      "nettScore": 29.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11",
+          "sourceRaceDetail": "12 11 11"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11",
+          "sourceRaceDetail": "11 11 11"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7",
+          "sourceRaceDetail": "7 7 7"
+        }
+      ],
+      "participants": [
+        {
+          "name": "今井 創也",
+          "role": "solo",
+          "sailorId": "1af41791-9ec0-59c0-89d9-36d65f21dc4e",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "1af41791-9ec0-59c0-89d9-36d65f21dc4e",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 9,
+      "name": "角森 帆朱",
+      "sailOrBoardNumber": "3355",
+      "club": "海陽海洋C",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 98.0,
+      "nettScore": 36.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15",
+          "sourceRaceDetail": "16 15 15"
+        },
+        {
+          "raceNumber": 2,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11",
+          "sourceRaceDetail": "11 11 11"
+        },
+        {
+          "raceNumber": 3,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10",
+          "sourceRaceDetail": "10 10 10"
+        },
+        {
+          "raceNumber": 4,
+          "score": 62.0,
+          "code": null,
+          "discarded": true,
+          "raw": "62",
+          "sourceRaceDetail": "62 62 62"
+        }
+      ],
+      "participants": [
+        {
+          "name": "角森 帆朱",
+          "role": "solo",
+          "sailorId": "6471b3cc-1310-54f1-945c-c06115d54996",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "6471b3cc-1310-54f1-945c-c06115d54996",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 10,
+      "name": "山田 晟",
+      "sailOrBoardNumber": "3394",
+      "club": "海陽海洋C",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 60.0,
+      "nettScore": 37.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4",
+          "sourceRaceDetail": "4 4 4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19",
+          "sourceRaceDetail": "19 19 19"
+        },
+        {
+          "raceNumber": 3,
+          "score": 23.0,
+          "code": null,
+          "discarded": true,
+          "raw": "23",
+          "sourceRaceDetail": "23 23 23"
+        },
+        {
+          "raceNumber": 4,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14",
+          "sourceRaceDetail": "14 14 14"
+        }
+      ],
+      "participants": [
+        {
+          "name": "山田 晟",
+          "role": "solo",
+          "sailorId": "1ac9dc89-783e-56c9-8c8d-785a5e10cccc",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "1ac9dc89-783e-56c9-8c8d-785a5e10cccc",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 11,
+      "name": "井上 はる",
+      "sailOrBoardNumber": "3489",
+      "club": "移籍期間",
+      "school": null,
+      "sourceSchoolYear": "9*",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 69.0,
+      "nettScore": 40.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12",
+          "sourceRaceDetail": "13 12 12"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6",
+          "sourceRaceDetail": "6 6 6"
+        },
+        {
+          "raceNumber": 3,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22",
+          "sourceRaceDetail": "22 22 22"
+        },
+        {
+          "raceNumber": 4,
+          "score": 29.0,
+          "code": null,
+          "discarded": true,
+          "raw": "29",
+          "sourceRaceDetail": "29 29 29"
+        }
+      ],
+      "participants": [
+        {
+          "name": "井上 はる",
+          "role": "solo",
+          "sailorId": "e36afcc6-d8af-589b-88a8-fa608d94a470",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "e36afcc6-d8af-589b-88a8-fa608d94a470",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 12,
+      "name": "久保田 夏実",
+      "sailOrBoardNumber": "3375",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 102.0,
+      "nettScore": 48.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5",
+          "sourceRaceDetail": "5 5 5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7",
+          "sourceRaceDetail": "7 7 7"
+        },
+        {
+          "raceNumber": 3,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36",
+          "sourceRaceDetail": "36 36 36"
+        },
+        {
+          "raceNumber": 4,
+          "score": 54.0,
+          "code": null,
+          "discarded": true,
+          "raw": "54",
+          "sourceRaceDetail": "54 54 54"
+        }
+      ],
+      "participants": [
+        {
+          "name": "久保田 夏実",
+          "role": "solo",
+          "sailorId": "0c3ea04a-905c-45f1-abb7-a4a917e7da14",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "0c3ea04a-905c-45f1-abb7-a4a917e7da14",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 13,
+      "name": "Rohan Maliah",
+      "sailOrBoardNumber": "173",
+      "club": "RHKYC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "HKG",
+      "officialNationality": null,
+      "grossScore": 81.0,
+      "nettScore": 50.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13",
+          "sourceRaceDetail": "14 13 13"
+        },
+        {
+          "raceNumber": 2,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22",
+          "sourceRaceDetail": "22 22 22"
+        },
+        {
+          "raceNumber": 3,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15",
+          "sourceRaceDetail": "15 15 15"
+        },
+        {
+          "raceNumber": 4,
+          "score": 31.0,
+          "code": null,
+          "discarded": true,
+          "raw": "31",
+          "sourceRaceDetail": "31 31 31"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Rohan Maliah",
+          "role": "solo",
+          "sailorId": "21fee251-d07b-4f4b-be01-efead0178e57",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "21fee251-d07b-4f4b-be01-efead0178e57",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 14,
+      "name": "安藤 果帆",
+      "sailOrBoardNumber": "3455",
+      "club": "B&GFJYC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 119.0,
+      "nettScore": 53.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9",
+          "sourceRaceDetail": "10 9 9"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13",
+          "sourceRaceDetail": "13 13 13"
+        },
+        {
+          "raceNumber": 3,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31",
+          "sourceRaceDetail": "31 31 31"
+        },
+        {
+          "raceNumber": 4,
+          "score": 66.0,
+          "code": null,
+          "discarded": true,
+          "raw": "66",
+          "sourceRaceDetail": "66 66 66"
+        }
+      ],
+      "participants": [
+        {
+          "name": "安藤 果帆",
+          "role": "solo",
+          "sailorId": "5fd47d5e-bc45-545d-8daa-0cc63bc1c84e",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5fd47d5e-bc45-545d-8daa-0cc63bc1c84e",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 15,
+      "name": "西村 都央子",
+      "sailOrBoardNumber": "3365",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 99.0,
+      "nettScore": 56.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10",
+          "sourceRaceDetail": "11 10 10"
+        },
+        {
+          "raceNumber": 2,
+          "score": 42.0,
+          "code": null,
+          "discarded": false,
+          "raw": "42",
+          "sourceRaceDetail": "42 42 42"
+        },
+        {
+          "raceNumber": 3,
+          "score": 43.0,
+          "code": null,
+          "discarded": true,
+          "raw": "43",
+          "sourceRaceDetail": "43 43 43"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4",
+          "sourceRaceDetail": "4 4 4"
+        }
+      ],
+      "participants": [
+        {
+          "name": "西村 都央子",
+          "role": "solo",
+          "sailorId": "6581432e-6145-5bfc-800a-7c7cd7a5619d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "6581432e-6145-5bfc-800a-7c7cd7a5619d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 16,
+      "name": "今村 颯人",
+      "sailOrBoardNumber": "3404",
+      "club": "福岡SC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 124.0,
+      "nettScore": 57.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19",
+          "sourceRaceDetail": "20 19 19"
+        },
+        {
+          "raceNumber": 2,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33",
+          "sourceRaceDetail": "33 33 33"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5",
+          "sourceRaceDetail": "5 5 5"
+        },
+        {
+          "raceNumber": 4,
+          "score": 67.0,
+          "code": null,
+          "discarded": true,
+          "raw": "67",
+          "sourceRaceDetail": "67 67 67"
+        }
+      ],
+      "participants": [
+        {
+          "name": "今村 颯人",
+          "role": "solo",
+          "sailorId": "2e9a2d64-59c9-58e5-93c7-060df21e4417",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "2e9a2d64-59c9-58e5-93c7-060df21e4417",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 17,
+      "name": "丹波 翔叡",
+      "sailOrBoardNumber": "3487",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 112.0,
+      "nettScore": 60.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32",
+          "sourceRaceDetail": "33 32 32"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8",
+          "sourceRaceDetail": "8 8 8"
+        },
+        {
+          "raceNumber": 3,
+          "score": 52.0,
+          "code": null,
+          "discarded": true,
+          "raw": "52",
+          "sourceRaceDetail": "52 52 52"
+        },
+        {
+          "raceNumber": 4,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20",
+          "sourceRaceDetail": "20 20 20"
+        }
+      ],
+      "participants": [
+        {
+          "name": "丹波 翔叡",
+          "role": "solo",
+          "sailorId": "b6d30022-7628-522d-92fe-d63d1199a66b",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b6d30022-7628-522d-92fe-d63d1199a66b",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 18,
+      "name": "登田直",
+      "sailOrBoardNumber": "3423",
+      "club": "HSS",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 134.6,
+      "nettScore": 61.6,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28",
+          "sourceRaceDetail": "29 28 28"
+        },
+        {
+          "raceNumber": 2,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9",
+          "sourceRaceDetail": "9 9 9"
+        },
+        {
+          "raceNumber": 3,
+          "score": 24.6,
+          "code": "STP",
+          "discarded": false,
+          "raw": "24.6 STP",
+          "sourceRaceDetail": "20 STP 24.6"
+        },
+        {
+          "raceNumber": 4,
+          "score": 73.0,
+          "code": null,
+          "discarded": true,
+          "raw": "73",
+          "sourceRaceDetail": "73 73 73"
+        }
+      ],
+      "participants": [
+        {
+          "name": "登田直",
+          "role": "solo",
+          "sailorId": "18e73ee3-3792-59f9-aa32-649ca6ca325d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "18e73ee3-3792-59f9-aa32-649ca6ca325d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 19,
+      "name": "山本 健瑚",
+      "sailOrBoardNumber": "3441",
+      "club": "博多ﾊｲｸｱｳﾂJYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 153.0,
+      "nettScore": 62.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "BFD",
+          "discarded": true,
+          "raw": "91 BFD",
+          "sourceRaceDetail": "7 BFD 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14",
+          "sourceRaceDetail": "14 14 14"
+        },
+        {
+          "raceNumber": 3,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40",
+          "sourceRaceDetail": "40 40 40"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8",
+          "sourceRaceDetail": "8 8 8"
+        }
+      ],
+      "participants": [
+        {
+          "name": "山本 健瑚",
+          "role": "solo",
+          "sailorId": "5630e6fd-a5f6-537f-8754-461b642feccd",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5630e6fd-a5f6-537f-8754-461b642feccd",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 20,
+      "name": "Ni Yijia",
+      "sailOrBoardNumber": "5018",
+      "club": "XFSC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "CHN",
+      "officialNationality": null,
+      "grossScore": 111.0,
+      "nettScore": 63.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26",
+          "sourceRaceDetail": "27 26 26"
+        },
+        {
+          "raceNumber": 2,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24",
+          "sourceRaceDetail": "24 24 24"
+        },
+        {
+          "raceNumber": 3,
+          "score": 48.0,
+          "code": null,
+          "discarded": true,
+          "raw": "48",
+          "sourceRaceDetail": "48 48 48"
+        },
+        {
+          "raceNumber": 4,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13",
+          "sourceRaceDetail": "13 13 13"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ni Yijia",
+          "role": "solo",
+          "sailorId": "dcd2c433-7acf-49a1-9c10-d94b52213f04",
+          "matchReason": "verified name-order/transliteration + sail number match"
+        }
+      ],
+      "sailorId": "dcd2c433-7acf-49a1-9c10-d94b52213f04",
+      "matchReason": "verified name-order/transliteration + sail number match"
+    },
+    {
+      "rank": 21,
+      "name": "内田 海音",
+      "sailOrBoardNumber": "3511",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 117.0,
+      "nettScore": 65.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 50.0,
+          "code": null,
+          "discarded": false,
+          "raw": "50",
+          "sourceRaceDetail": "51 50 50"
+        },
+        {
+          "raceNumber": 2,
+          "score": 52.0,
+          "code": null,
+          "discarded": true,
+          "raw": "52",
+          "sourceRaceDetail": "52 52 52"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13",
+          "sourceRaceDetail": "13 13 13"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2",
+          "sourceRaceDetail": "2 2 2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "内田 海音",
+          "role": "solo",
+          "sailorId": "5f728a1a-6dc6-5da1-a806-0beeb4f3010c",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5f728a1a-6dc6-5da1-a806-0beeb4f3010c",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 22,
+      "name": "井上 豊海",
+      "sailOrBoardNumber": "3470",
+      "club": "博多ﾊｲｸｱｳﾂJYC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 156.0,
+      "nettScore": 65.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 49.0,
+          "code": null,
+          "discarded": false,
+          "raw": "49",
+          "sourceRaceDetail": "50 49 49"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4",
+          "sourceRaceDetail": "4 4 4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12",
+          "sourceRaceDetail": "12 12 12"
+        }
+      ],
+      "participants": [
+        {
+          "name": "井上 豊海",
+          "role": "solo",
+          "sailorId": "136afe66-3153-513f-b61e-20a2225c0bfb",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "136afe66-3153-513f-b61e-20a2225c0bfb",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 23,
+      "name": "清水 優太",
+      "sailOrBoardNumber": "3479",
+      "club": "湘南JYC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 100.0,
+      "nettScore": 72.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21",
+          "sourceRaceDetail": "22 21 21"
+        },
+        {
+          "raceNumber": 2,
+          "score": 28.0,
+          "code": null,
+          "discarded": true,
+          "raw": "28",
+          "sourceRaceDetail": "28 28 28"
+        },
+        {
+          "raceNumber": 3,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24",
+          "sourceRaceDetail": "24 24 24"
+        },
+        {
+          "raceNumber": 4,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27",
+          "sourceRaceDetail": "27 27 27"
+        }
+      ],
+      "participants": [
+        {
+          "name": "清水 優太",
+          "role": "solo",
+          "sailorId": "187c0d31-a090-5d29-bcce-7e6d5e120279",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "187c0d31-a090-5d29-bcce-7e6d5e120279",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 24,
+      "name": "坂口 美結",
+      "sailOrBoardNumber": "3415",
+      "club": "福岡SC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 127.0,
+      "nettScore": 75.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 52.0,
+          "code": null,
+          "discarded": true,
+          "raw": "52",
+          "sourceRaceDetail": "53 52 52"
+        },
+        {
+          "raceNumber": 2,
+          "score": 51.0,
+          "code": null,
+          "discarded": false,
+          "raw": "51",
+          "sourceRaceDetail": "51 51 51"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19",
+          "sourceRaceDetail": "19 19 19"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5",
+          "sourceRaceDetail": "5 5 5"
+        }
+      ],
+      "participants": [
+        {
+          "name": "坂口 美結",
+          "role": "solo",
+          "sailorId": "823c8645-7014-5734-8a89-0aa2a1739d46",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "823c8645-7014-5734-8a89-0aa2a1739d46",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 25,
+      "name": "Zhang Qingyi",
+      "sailOrBoardNumber": "7317",
+      "club": "XFSC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "CHN",
+      "officialNationality": null,
+      "grossScore": 160.0,
+      "nettScore": 76.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24",
+          "sourceRaceDetail": "25 24 24"
+        },
+        {
+          "raceNumber": 2,
+          "score": 44.0,
+          "code": null,
+          "discarded": false,
+          "raw": "44",
+          "sourceRaceDetail": "44 44 44"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8",
+          "sourceRaceDetail": "8 8 8"
+        },
+        {
+          "raceNumber": 4,
+          "score": 84.0,
+          "code": null,
+          "discarded": true,
+          "raw": "84",
+          "sourceRaceDetail": "84 84 84"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zhang Qingyi",
+          "role": "solo",
+          "sailorId": "4006f4a2-7989-51e0-9551-826c9d27381b",
+          "matchReason": "new profile; no exact official-name or registered-alias match",
+          "newProfile": {
+            "id": "4006f4a2-7989-51e0-9551-826c9d27381b",
+            "name": "Zhang Qingyi",
+            "handle": "chn-aj26-e3ef37fcfca6",
+            "sailNumber": "7317",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "XFSC",
+            "nationality": "CHN",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "4006f4a2-7989-51e0-9551-826c9d27381b",
+      "matchReason": "new profile; no exact official-name or registered-alias match",
+      "newProfile": {
+        "id": "4006f4a2-7989-51e0-9551-826c9d27381b",
+        "name": "Zhang Qingyi",
+        "handle": "chn-aj26-e3ef37fcfca6",
+        "sailNumber": "7317",
+        "sailNumberIlca4": null,
+        "boardNumber": null,
+        "club": "XFSC",
+        "nationality": "CHN",
+        "gender": "F"
+      }
+    },
+    {
+      "rank": 26,
+      "name": "樋口 楓斗",
+      "sailOrBoardNumber": "3478",
+      "club": "湘南JYC",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 173.0,
+      "nettScore": 82.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18",
+          "sourceRaceDetail": "19 18 18"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 41.0,
+          "code": null,
+          "discarded": false,
+          "raw": "41",
+          "sourceRaceDetail": "41 41 41"
+        },
+        {
+          "raceNumber": 4,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23",
+          "sourceRaceDetail": "23 23 23"
+        }
+      ],
+      "participants": [
+        {
+          "name": "樋口 楓斗",
+          "role": "solo",
+          "sailorId": "0eeae64f-3b7c-5d25-b09c-0ae3e5eaa483",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "0eeae64f-3b7c-5d25-b09c-0ae3e5eaa483",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 27,
+      "name": "栗本 悠里",
+      "sailOrBoardNumber": "3458",
+      "club": "和歌山JYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 140.0,
+      "nettScore": 86.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 54.0,
+          "code": null,
+          "discarded": true,
+          "raw": "54",
+          "sourceRaceDetail": "55 54 54"
+        },
+        {
+          "raceNumber": 2,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25",
+          "sourceRaceDetail": "25 25 25"
+        },
+        {
+          "raceNumber": 3,
+          "score": 45.0,
+          "code": null,
+          "discarded": false,
+          "raw": "45",
+          "sourceRaceDetail": "45 45 45"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16",
+          "sourceRaceDetail": "16 16 16"
+        }
+      ],
+      "participants": [
+        {
+          "name": "栗本 悠里",
+          "role": "solo",
+          "sailorId": "c0a8cdf2-00af-5908-bb52-6f52f8d26e21",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "c0a8cdf2-00af-5908-bb52-6f52f8d26e21",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 28,
+      "name": "枝 大耀",
+      "sailOrBoardNumber": "3449",
+      "club": "宮津JYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 135.0,
+      "nettScore": 86.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22",
+          "sourceRaceDetail": "23 22 22"
+        },
+        {
+          "raceNumber": 2,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21",
+          "sourceRaceDetail": "21 21 21"
+        },
+        {
+          "raceNumber": 3,
+          "score": 49.0,
+          "code": null,
+          "discarded": true,
+          "raw": "49",
+          "sourceRaceDetail": "49 49 49"
+        },
+        {
+          "raceNumber": 4,
+          "score": 43.0,
+          "code": null,
+          "discarded": false,
+          "raw": "43",
+          "sourceRaceDetail": "43 43 43"
+        }
+      ],
+      "participants": [
+        {
+          "name": "枝 大耀",
+          "role": "solo",
+          "sailorId": "1ebfc70d-f150-581f-92fd-df32debbae3e",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "1ebfc70d-f150-581f-92fd-df32debbae3e",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 29,
+      "name": "村中 菜々",
+      "sailOrBoardNumber": "3356",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 145.0,
+      "nettScore": 87.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14",
+          "sourceRaceDetail": "15 14 14"
+        },
+        {
+          "raceNumber": 2,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37",
+          "sourceRaceDetail": "37 37 37"
+        },
+        {
+          "raceNumber": 3,
+          "score": 58.0,
+          "code": null,
+          "discarded": true,
+          "raw": "58",
+          "sourceRaceDetail": "58 58 58"
+        },
+        {
+          "raceNumber": 4,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36",
+          "sourceRaceDetail": "36 36 36"
+        }
+      ],
+      "participants": [
+        {
+          "name": "村中 菜々",
+          "role": "solo",
+          "sailorId": "5f6d71a5-1dc3-599c-b9be-377150d4dd3a",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5f6d71a5-1dc3-599c-b9be-377150d4dd3a",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 30,
+      "name": "伊藤 照真",
+      "sailOrBoardNumber": "3440",
+      "club": "チーム江東",
+      "school": null,
+      "sourceSchoolYear": "9*",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 162.0,
+      "nettScore": 87.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16",
+          "sourceRaceDetail": "17 16 16"
+        },
+        {
+          "raceNumber": 2,
+          "score": 43.0,
+          "code": null,
+          "discarded": false,
+          "raw": "43",
+          "sourceRaceDetail": "43 43 43"
+        },
+        {
+          "raceNumber": 3,
+          "score": 75.0,
+          "code": null,
+          "discarded": true,
+          "raw": "75",
+          "sourceRaceDetail": "75 75 75"
+        },
+        {
+          "raceNumber": 4,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28",
+          "sourceRaceDetail": "28 28 28"
+        }
+      ],
+      "participants": [
+        {
+          "name": "伊藤 照真",
+          "role": "solo",
+          "sailorId": "ad4668e3-78b5-5402-a9a4-7641af07c063",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "ad4668e3-78b5-5402-a9a4-7641af07c063",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 31,
+      "name": "中田 琴海",
+      "sailOrBoardNumber": "3446",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 144.0,
+      "nettScore": 89.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 46.0,
+          "code": null,
+          "discarded": false,
+          "raw": "46",
+          "sourceRaceDetail": "47 46 46"
+        },
+        {
+          "raceNumber": 2,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34",
+          "sourceRaceDetail": "34 34 34"
+        },
+        {
+          "raceNumber": 3,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9",
+          "sourceRaceDetail": "9 9 9"
+        },
+        {
+          "raceNumber": 4,
+          "score": 55.0,
+          "code": null,
+          "discarded": true,
+          "raw": "55",
+          "sourceRaceDetail": "55 55 55"
+        }
+      ],
+      "participants": [
+        {
+          "name": "中田 琴海",
+          "role": "solo",
+          "sailorId": "d5866bfe-8e21-585d-b8e7-2b76cb8feba7",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "d5866bfe-8e21-585d-b8e7-2b76cb8feba7",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 32,
+      "name": "青山 大志",
+      "sailOrBoardNumber": "3463",
+      "club": "B&G別府海洋C",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 178.0,
+      "nettScore": 89.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17",
+          "sourceRaceDetail": "18 17 17"
+        },
+        {
+          "raceNumber": 2,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18",
+          "sourceRaceDetail": "18 18 18"
+        },
+        {
+          "raceNumber": 3,
+          "score": 54.0,
+          "code": null,
+          "discarded": false,
+          "raw": "54",
+          "sourceRaceDetail": "54 54 54"
+        },
+        {
+          "raceNumber": 4,
+          "score": 89.0,
+          "code": null,
+          "discarded": true,
+          "raw": "89",
+          "sourceRaceDetail": "89 89 89"
+        }
+      ],
+      "participants": [
+        {
+          "name": "青山 大志",
+          "role": "solo",
+          "sailorId": "dcc54f4d-b617-5465-a02a-e9374cf448c8",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "dcc54f4d-b617-5465-a02a-e9374cf448c8",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 33,
+      "name": "田淵 勇帆",
+      "sailOrBoardNumber": "3486",
+      "club": "CYBCJr",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 129.0,
+      "nettScore": 90.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31",
+          "sourceRaceDetail": "32 31 31"
+        },
+        {
+          "raceNumber": 2,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26",
+          "sourceRaceDetail": "26 26 26"
+        },
+        {
+          "raceNumber": 3,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33",
+          "sourceRaceDetail": "33 33 33"
+        },
+        {
+          "raceNumber": 4,
+          "score": 39.0,
+          "code": null,
+          "discarded": true,
+          "raw": "39",
+          "sourceRaceDetail": "39 39 39"
+        }
+      ],
+      "participants": [
+        {
+          "name": "田淵 勇帆",
+          "role": "solo",
+          "sailorId": "eaad9ca1-6091-594b-bc28-317b17adff58",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "eaad9ca1-6091-594b-bc28-317b17adff58",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 34,
+      "name": "宮武一心",
+      "sailOrBoardNumber": "3224",
+      "club": "HSS",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 163.0,
+      "nettScore": 96.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 67.0,
+          "code": null,
+          "discarded": true,
+          "raw": "67",
+          "sourceRaceDetail": "68 67 67"
+        },
+        {
+          "raceNumber": 2,
+          "score": 49.0,
+          "code": null,
+          "discarded": false,
+          "raw": "49",
+          "sourceRaceDetail": "49 49 49"
+        },
+        {
+          "raceNumber": 3,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32",
+          "sourceRaceDetail": "32 32 32"
+        },
+        {
+          "raceNumber": 4,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15",
+          "sourceRaceDetail": "15 15 15"
+        }
+      ],
+      "participants": [
+        {
+          "name": "宮武一心",
+          "role": "solo",
+          "sailorId": "a0d33c75-883c-55a1-91ad-8159b07b5b0d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "a0d33c75-883c-55a1-91ad-8159b07b5b0d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 35,
+      "name": "木下 純希",
+      "sailOrBoardNumber": "3270",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 157.0,
+      "nettScore": 97.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20",
+          "sourceRaceDetail": "21 20 20"
+        },
+        {
+          "raceNumber": 2,
+          "score": 60.0,
+          "code": null,
+          "discarded": true,
+          "raw": "60",
+          "sourceRaceDetail": "60 60 60"
+        },
+        {
+          "raceNumber": 3,
+          "score": 60.0,
+          "code": null,
+          "discarded": false,
+          "raw": "60",
+          "sourceRaceDetail": "60 60 60"
+        },
+        {
+          "raceNumber": 4,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17",
+          "sourceRaceDetail": "17 17 17"
+        }
+      ],
+      "participants": [
+        {
+          "name": "木下 純希",
+          "role": "solo",
+          "sailorId": "95ea388f-2aa4-5d67-97ba-2ad363d82c94",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "95ea388f-2aa4-5d67-97ba-2ad363d82c94",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 36,
+      "name": "永見 波奈",
+      "sailOrBoardNumber": "3417",
+      "club": "福岡SC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 168.0,
+      "nettScore": 99.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23",
+          "sourceRaceDetail": "24 23 23"
+        },
+        {
+          "raceNumber": 2,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39",
+          "sourceRaceDetail": "39 39 39"
+        },
+        {
+          "raceNumber": 3,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37",
+          "sourceRaceDetail": "37 37 37"
+        },
+        {
+          "raceNumber": 4,
+          "score": 69.0,
+          "code": null,
+          "discarded": true,
+          "raw": "69",
+          "sourceRaceDetail": "69 69 69"
+        }
+      ],
+      "participants": [
+        {
+          "name": "永見 波奈",
+          "role": "solo",
+          "sailorId": "ed754d7e-169a-587a-9cd6-d8ca4eb79027",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "ed754d7e-169a-587a-9cd6-d8ca4eb79027",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 37,
+      "name": "岩﨑 楓太",
+      "sailOrBoardNumber": "3232",
+      "club": "B&G高松海洋C",
+      "school": null,
+      "sourceSchoolYear": "9*",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 151.0,
+      "nettScore": 102.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 48.0,
+          "code": null,
+          "discarded": false,
+          "raw": "48",
+          "sourceRaceDetail": "49 48 48"
+        },
+        {
+          "raceNumber": 2,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20",
+          "sourceRaceDetail": "20 20 20"
+        },
+        {
+          "raceNumber": 3,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34",
+          "sourceRaceDetail": "34 34 34"
+        },
+        {
+          "raceNumber": 4,
+          "score": 49.0,
+          "code": null,
+          "discarded": true,
+          "raw": "49",
+          "sourceRaceDetail": "49 49 49"
+        }
+      ],
+      "participants": [
+        {
+          "name": "岩﨑 楓太",
+          "role": "solo",
+          "sailorId": "ff62d4d8-c48a-587d-ab98-b19b551126cb",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "ff62d4d8-c48a-587d-ab98-b19b551126cb",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 38,
+      "name": "松永 啓汰",
+      "sailOrBoardNumber": "3095",
+      "club": "中央区JYC",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 193.0,
+      "nettScore": 102.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 53.0,
+          "code": null,
+          "discarded": false,
+          "raw": "53",
+          "sourceRaceDetail": "54 53 53"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27",
+          "sourceRaceDetail": "27 27 27"
+        },
+        {
+          "raceNumber": 4,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22",
+          "sourceRaceDetail": "22 22 22"
+        }
+      ],
+      "participants": [
+        {
+          "name": "松永 啓汰",
+          "role": "solo",
+          "sailorId": "cf720117-fc78-5233-94cb-d39bd57a1433",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "cf720117-fc78-5233-94cb-d39bd57a1433",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 39,
+      "name": "竹内海聖",
+      "sailOrBoardNumber": "3344",
+      "club": "HSS",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 147.0,
+      "nettScore": 102.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27",
+          "sourceRaceDetail": "28 27 27"
+        },
+        {
+          "raceNumber": 2,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40",
+          "sourceRaceDetail": "40 40 40"
+        },
+        {
+          "raceNumber": 3,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35",
+          "sourceRaceDetail": "35 35 35"
+        },
+        {
+          "raceNumber": 4,
+          "score": 45.0,
+          "code": null,
+          "discarded": true,
+          "raw": "45",
+          "sourceRaceDetail": "45 45 45"
+        }
+      ],
+      "participants": [
+        {
+          "name": "竹内海聖",
+          "role": "solo",
+          "sailorId": "2b82f965-5e0d-5063-bb05-b3f1cf099740",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "2b82f965-5e0d-5063-bb05-b3f1cf099740",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 40,
+      "name": "松浦 悠真",
+      "sailOrBoardNumber": "3473",
+      "club": "三重JYYC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 190.0,
+      "nettScore": 106.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 42.0,
+          "code": null,
+          "discarded": false,
+          "raw": "42",
+          "sourceRaceDetail": "43 42 42"
+        },
+        {
+          "raceNumber": 2,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23",
+          "sourceRaceDetail": "23 23 23"
+        },
+        {
+          "raceNumber": 3,
+          "score": 84.0,
+          "code": null,
+          "discarded": true,
+          "raw": "84",
+          "sourceRaceDetail": "84 84 84"
+        },
+        {
+          "raceNumber": 4,
+          "score": 41.0,
+          "code": null,
+          "discarded": false,
+          "raw": "41",
+          "sourceRaceDetail": "41 41 41"
+        }
+      ],
+      "participants": [
+        {
+          "name": "松浦 悠真",
+          "role": "solo",
+          "sailorId": "cdb4723d-4a2c-543f-8d54-4abb9d7080aa",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "cdb4723d-4a2c-543f-8d54-4abb9d7080aa",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 41,
+      "name": "宇多 泰誠",
+      "sailOrBoardNumber": "3467",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 198.0,
+      "nettScore": 107.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36",
+          "sourceRaceDetail": "37 36 36"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14",
+          "sourceRaceDetail": "14 14 14"
+        },
+        {
+          "raceNumber": 4,
+          "score": 57.0,
+          "code": null,
+          "discarded": false,
+          "raw": "57",
+          "sourceRaceDetail": "57 57 57"
+        }
+      ],
+      "participants": [
+        {
+          "name": "宇多 泰誠",
+          "role": "solo",
+          "sailorId": "69a4292e-5d7e-5d91-bd42-df20e0db1a79",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "69a4292e-5d7e-5d91-bd42-df20e0db1a79",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 42,
+      "name": "朴 智勛",
+      "sailOrBoardNumber": "3325",
+      "club": "博多ﾊｲｸｱｳﾂJYC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 165.0,
+      "nettScore": 108.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40",
+          "sourceRaceDetail": "41 40 40"
+        },
+        {
+          "raceNumber": 2,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12",
+          "sourceRaceDetail": "12 12 12"
+        },
+        {
+          "raceNumber": 3,
+          "score": 57.0,
+          "code": null,
+          "discarded": true,
+          "raw": "57",
+          "sourceRaceDetail": "57 57 57"
+        },
+        {
+          "raceNumber": 4,
+          "score": 56.0,
+          "code": null,
+          "discarded": false,
+          "raw": "56",
+          "sourceRaceDetail": "56 56 56"
+        }
+      ],
+      "participants": [
+        {
+          "name": "朴 智勛",
+          "role": "solo",
+          "sailorId": "f75f35c4-9c00-5652-ad25-3d420f1a624c",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "f75f35c4-9c00-5652-ad25-3d420f1a624c",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 43,
+      "name": "水谷 智子",
+      "sailOrBoardNumber": "3041",
+      "club": "夢の島YC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 186.0,
+      "nettScore": 109.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34",
+          "sourceRaceDetail": "35 34 34"
+        },
+        {
+          "raceNumber": 2,
+          "score": 57.0,
+          "code": null,
+          "discarded": false,
+          "raw": "57",
+          "sourceRaceDetail": "57 57 57"
+        },
+        {
+          "raceNumber": 3,
+          "score": 77.0,
+          "code": null,
+          "discarded": true,
+          "raw": "77",
+          "sourceRaceDetail": "77 77 77"
+        },
+        {
+          "raceNumber": 4,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18",
+          "sourceRaceDetail": "18 18 18"
+        }
+      ],
+      "participants": [
+        {
+          "name": "水谷 智子",
+          "role": "solo",
+          "sailorId": "6e3927aa-a435-5bc6-bb40-867479f8ed5d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "6e3927aa-a435-5bc6-bb40-867479f8ed5d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 44,
+      "name": "田淵 隼矢",
+      "sailOrBoardNumber": "3020",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "5",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 201.0,
+      "nettScore": 110.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 74.0,
+          "code": null,
+          "discarded": false,
+          "raw": "74",
+          "sourceRaceDetail": "75 74 74"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12",
+          "sourceRaceDetail": "12 12 12"
+        },
+        {
+          "raceNumber": 4,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24",
+          "sourceRaceDetail": "24 24 24"
+        }
+      ],
+      "participants": [
+        {
+          "name": "田淵 隼矢",
+          "role": "solo",
+          "sailorId": "03255e8b-9496-5297-af53-6945dfbe901e",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "03255e8b-9496-5297-af53-6945dfbe901e",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 45,
+      "name": "長堀 奨",
+      "sailOrBoardNumber": "3153",
+      "club": "中央区JYC",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 181.0,
+      "nettScore": 111.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 70.0,
+          "code": null,
+          "discarded": true,
+          "raw": "70",
+          "sourceRaceDetail": "71 70 70"
+        },
+        {
+          "raceNumber": 2,
+          "score": 63.0,
+          "code": null,
+          "discarded": false,
+          "raw": "63",
+          "sourceRaceDetail": "63 63 63"
+        },
+        {
+          "raceNumber": 3,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39",
+          "sourceRaceDetail": "39 39 39"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9",
+          "sourceRaceDetail": "9 9 9"
+        }
+      ],
+      "participants": [
+        {
+          "name": "長堀 奨",
+          "role": "solo",
+          "sailorId": "11621fc9-3a7c-5509-8e01-5a2c92eeca01",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "11621fc9-3a7c-5509-8e01-5a2c92eeca01",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 46,
+      "name": "山口 凌平",
+      "sailOrBoardNumber": "3416",
+      "club": "福岡SC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 176.0,
+      "nettScore": 111.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39",
+          "sourceRaceDetail": "40 39 39"
+        },
+        {
+          "raceNumber": 2,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17",
+          "sourceRaceDetail": "17 17 17"
+        },
+        {
+          "raceNumber": 3,
+          "score": 55.0,
+          "code": null,
+          "discarded": false,
+          "raw": "55",
+          "sourceRaceDetail": "55 55 55"
+        },
+        {
+          "raceNumber": 4,
+          "score": 65.0,
+          "code": null,
+          "discarded": true,
+          "raw": "65",
+          "sourceRaceDetail": "65 65 65"
+        }
+      ],
+      "participants": [
+        {
+          "name": "山口 凌平",
+          "role": "solo",
+          "sailorId": "4e0c0402-8c97-5d4e-a1ec-eb057942d1f0",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "4e0c0402-8c97-5d4e-a1ec-eb057942d1f0",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 47,
+      "name": "富岡 英恵",
+      "sailOrBoardNumber": "3211",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 199.0,
+      "nettScore": 114.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38",
+          "sourceRaceDetail": "39 38 38"
+        },
+        {
+          "raceNumber": 2,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30",
+          "sourceRaceDetail": "30 30 30"
+        },
+        {
+          "raceNumber": 3,
+          "score": 46.0,
+          "code": null,
+          "discarded": false,
+          "raw": "46",
+          "sourceRaceDetail": "46 46 46"
+        },
+        {
+          "raceNumber": 4,
+          "score": 85.0,
+          "code": null,
+          "discarded": true,
+          "raw": "85",
+          "sourceRaceDetail": "85 85 85"
+        }
+      ],
+      "participants": [
+        {
+          "name": "富岡 英恵",
+          "role": "solo",
+          "sailorId": "b62a8c3f-fdc5-5574-85c1-e0731ba62fda",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b62a8c3f-fdc5-5574-85c1-e0731ba62fda",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 48,
+      "name": "辰野 志奈乃",
+      "sailOrBoardNumber": "3425",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 175.0,
+      "nettScore": 117.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 58.0,
+          "code": null,
+          "discarded": true,
+          "raw": "58",
+          "sourceRaceDetail": "59 58 58"
+        },
+        {
+          "raceNumber": 2,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38",
+          "sourceRaceDetail": "38 38 38"
+        },
+        {
+          "raceNumber": 3,
+          "score": 44.0,
+          "code": null,
+          "discarded": false,
+          "raw": "44",
+          "sourceRaceDetail": "44 44 44"
+        },
+        {
+          "raceNumber": 4,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35",
+          "sourceRaceDetail": "35 35 35"
+        }
+      ],
+      "participants": [
+        {
+          "name": "辰野 志奈乃",
+          "role": "solo",
+          "sailorId": "d5b1460c-ffb5-5bb9-bd8b-7f4e2c4bfab1",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "d5b1460c-ffb5-5bb9-bd8b-7f4e2c4bfab1",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 49,
+      "name": "平野 萌生",
+      "sailOrBoardNumber": "3358",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 202.0,
+      "nettScore": 120.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29",
+          "sourceRaceDetail": "30 29 29"
+        },
+        {
+          "raceNumber": 2,
+          "score": 41.0,
+          "code": null,
+          "discarded": false,
+          "raw": "41",
+          "sourceRaceDetail": "41 41 41"
+        },
+        {
+          "raceNumber": 3,
+          "score": 50.0,
+          "code": null,
+          "discarded": false,
+          "raw": "50",
+          "sourceRaceDetail": "50 50 50"
+        },
+        {
+          "raceNumber": 4,
+          "score": 82.0,
+          "code": null,
+          "discarded": true,
+          "raw": "82",
+          "sourceRaceDetail": "82 82 82"
+        }
+      ],
+      "participants": [
+        {
+          "name": "平野 萌生",
+          "role": "solo",
+          "sailorId": "9c2aa8a7-86d0-5c81-9bef-ba0f0878d944",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "9c2aa8a7-86d0-5c81-9bef-ba0f0878d944",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 50,
+      "name": "檜垣 菜々子",
+      "sailOrBoardNumber": "3434",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 171.0,
+      "nettScore": 120.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 41.0,
+          "code": null,
+          "discarded": false,
+          "raw": "41",
+          "sourceRaceDetail": "42 41 41"
+        },
+        {
+          "raceNumber": 2,
+          "score": 47.0,
+          "code": null,
+          "discarded": false,
+          "raw": "47",
+          "sourceRaceDetail": "47 47 47"
+        },
+        {
+          "raceNumber": 3,
+          "score": 51.0,
+          "code": null,
+          "discarded": true,
+          "raw": "51",
+          "sourceRaceDetail": "51 51 51"
+        },
+        {
+          "raceNumber": 4,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32",
+          "sourceRaceDetail": "32 32 32"
+        }
+      ],
+      "participants": [
+        {
+          "name": "檜垣 菜々子",
+          "role": "solo",
+          "sailorId": "c764b218-e565-5b0b-905e-d56b0c7d4a9d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "c764b218-e565-5b0b-905e-d56b0c7d4a9d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 51,
+      "name": "宮崎 心桜",
+      "sailOrBoardNumber": "3476",
+      "club": "博多ﾊｲｸｱｳﾂJYC",
+      "school": null,
+      "sourceSchoolYear": "9*",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 205.0,
+      "nettScore": 123.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35",
+          "sourceRaceDetail": "36 35 35"
+        },
+        {
+          "raceNumber": 2,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16",
+          "sourceRaceDetail": "16 16 16"
+        },
+        {
+          "raceNumber": 3,
+          "score": 82.0,
+          "code": null,
+          "discarded": true,
+          "raw": "82",
+          "sourceRaceDetail": "82 82 82"
+        },
+        {
+          "raceNumber": 4,
+          "score": 72.0,
+          "code": null,
+          "discarded": false,
+          "raw": "72",
+          "sourceRaceDetail": "72 72 72"
+        }
+      ],
+      "participants": [
+        {
+          "name": "宮崎 心桜",
+          "role": "solo",
+          "sailorId": "659a7737-50cd-5c70-ae0b-7827574aac17",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "659a7737-50cd-5c70-ae0b-7827574aac17",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 52,
+      "name": "樋口 耀紀",
+      "sailOrBoardNumber": "3442",
+      "club": "湘南JYC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 183.0,
+      "nettScore": 124.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 55.0,
+          "code": null,
+          "discarded": false,
+          "raw": "55",
+          "sourceRaceDetail": "56 55 55"
+        },
+        {
+          "raceNumber": 2,
+          "score": 58.0,
+          "code": null,
+          "discarded": false,
+          "raw": "58",
+          "sourceRaceDetail": "58 58 58"
+        },
+        {
+          "raceNumber": 3,
+          "score": 59.0,
+          "code": null,
+          "discarded": true,
+          "raw": "59",
+          "sourceRaceDetail": "59 59 59"
+        },
+        {
+          "raceNumber": 4,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11",
+          "sourceRaceDetail": "11 11 11"
+        }
+      ],
+      "participants": [
+        {
+          "name": "樋口 耀紀",
+          "role": "solo",
+          "sailorId": "f328eec8-af48-5826-9ffd-36ba379122c2",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "f328eec8-af48-5826-9ffd-36ba379122c2",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 53,
+      "name": "松浦 瑛士",
+      "sailOrBoardNumber": "3322",
+      "club": "三重JYYC",
+      "school": null,
+      "sourceSchoolYear": "5",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 215.0,
+      "nettScore": 124.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 66.0,
+          "code": null,
+          "discarded": false,
+          "raw": "66",
+          "sourceRaceDetail": "67 66 66"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25",
+          "sourceRaceDetail": "25 25 25"
+        },
+        {
+          "raceNumber": 4,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33",
+          "sourceRaceDetail": "33 33 33"
+        }
+      ],
+      "participants": [
+        {
+          "name": "松浦 瑛士",
+          "role": "solo",
+          "sailorId": "a4fc7a7a-62dc-5c60-b40b-089d09341dcb",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "a4fc7a7a-62dc-5c60-b40b-089d09341dcb",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 54,
+      "name": "吉岡 祐月",
+      "sailOrBoardNumber": "3472",
+      "club": "真野浜SC",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 207.0,
+      "nettScore": 126.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30",
+          "sourceRaceDetail": "31 30 30"
+        },
+        {
+          "raceNumber": 2,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29",
+          "sourceRaceDetail": "29 29 29"
+        },
+        {
+          "raceNumber": 3,
+          "score": 67.0,
+          "code": null,
+          "discarded": false,
+          "raw": "67",
+          "sourceRaceDetail": "67 67 67"
+        },
+        {
+          "raceNumber": 4,
+          "score": 81.0,
+          "code": null,
+          "discarded": true,
+          "raw": "81",
+          "sourceRaceDetail": "81 81 81"
+        }
+      ],
+      "participants": [
+        {
+          "name": "吉岡 祐月",
+          "role": "solo",
+          "sailorId": "e373e71d-025b-55b0-acf6-ce6dfb8eb06c",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "e373e71d-025b-55b0-acf6-ce6dfb8eb06c",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 55,
+      "name": "吉田 琉良",
+      "sailOrBoardNumber": "3381",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "3",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 219.0,
+      "nettScore": 128.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16",
+          "sourceRaceDetail": "16 16 16"
+        },
+        {
+          "raceNumber": 4,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21",
+          "sourceRaceDetail": "21 21 21"
+        }
+      ],
+      "participants": [
+        {
+          "name": "吉田 琉良",
+          "role": "solo",
+          "sailorId": "5c489dbf-8fa5-5c2f-bf4e-dc55f6b8ba08",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5c489dbf-8fa5-5c2f-bf4e-dc55f6b8ba08",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 56,
+      "name": "髙野 光",
+      "sailOrBoardNumber": "3435",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 220.0,
+      "nettScore": 129.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 62.0,
+          "code": null,
+          "discarded": false,
+          "raw": "62",
+          "sourceRaceDetail": "63 62 62"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21",
+          "sourceRaceDetail": "21 21 21"
+        },
+        {
+          "raceNumber": 4,
+          "score": 46.0,
+          "code": null,
+          "discarded": false,
+          "raw": "46",
+          "sourceRaceDetail": "46 46 46"
+        }
+      ],
+      "participants": [
+        {
+          "name": "髙野 光",
+          "role": "solo",
+          "sailorId": "b1713fdf-e19a-5b91-af9f-8db1a0fe4165",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b1713fdf-e19a-5b91-af9f-8db1a0fe4165",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 57,
+      "name": "椎名 悠貴",
+      "sailOrBoardNumber": "3448",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 210.0,
+      "nettScore": 136.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33",
+          "sourceRaceDetail": "34 33 33"
+        },
+        {
+          "raceNumber": 2,
+          "score": 61.0,
+          "code": null,
+          "discarded": false,
+          "raw": "61",
+          "sourceRaceDetail": "61 61 61"
+        },
+        {
+          "raceNumber": 3,
+          "score": 74.0,
+          "code": null,
+          "discarded": true,
+          "raw": "74",
+          "sourceRaceDetail": "74 74 74"
+        },
+        {
+          "raceNumber": 4,
+          "score": 42.0,
+          "code": null,
+          "discarded": false,
+          "raw": "42",
+          "sourceRaceDetail": "42 42 42"
+        }
+      ],
+      "participants": [
+        {
+          "name": "椎名 悠貴",
+          "role": "solo",
+          "sailorId": "13bd0aab-ee6e-5536-8fb7-836169c66fac",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "13bd0aab-ee6e-5536-8fb7-836169c66fac",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 58,
+      "name": "坂上 雄誠",
+      "sailOrBoardNumber": "3168",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "5",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 228.0,
+      "nettScore": 137.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 82.0,
+          "code": null,
+          "discarded": false,
+          "raw": "82",
+          "sourceRaceDetail": "83 82 82"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18",
+          "sourceRaceDetail": "18 18 18"
+        },
+        {
+          "raceNumber": 4,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37",
+          "sourceRaceDetail": "37 37 37"
+        }
+      ],
+      "participants": [
+        {
+          "name": "坂上 雄誠",
+          "role": "solo",
+          "sailorId": "e0235830-8309-53a8-937e-6f339c5554eb",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "e0235830-8309-53a8-937e-6f339c5554eb",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 59,
+      "name": "野村 厚太",
+      "sailOrBoardNumber": "3456",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 221.0,
+      "nettScore": 142.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 79.0,
+          "code": null,
+          "discarded": true,
+          "raw": "79",
+          "sourceRaceDetail": "80 79 79"
+        },
+        {
+          "raceNumber": 2,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27",
+          "sourceRaceDetail": "27 27 27"
+        },
+        {
+          "raceNumber": 3,
+          "score": 65.0,
+          "code": null,
+          "discarded": false,
+          "raw": "65",
+          "sourceRaceDetail": "65 65 65"
+        },
+        {
+          "raceNumber": 4,
+          "score": 50.0,
+          "code": null,
+          "discarded": false,
+          "raw": "50",
+          "sourceRaceDetail": "50 50 50"
+        }
+      ],
+      "participants": [
+        {
+          "name": "野村 厚太",
+          "role": "solo",
+          "sailorId": "6983fb52-7275-5278-86f0-9674f98aca01",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "6983fb52-7275-5278-86f0-9674f98aca01",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 60,
+      "name": "小坂 一花凜",
+      "sailOrBoardNumber": "3157",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 221.0,
+      "nettScore": 143.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 78.0,
+          "code": null,
+          "discarded": true,
+          "raw": "78",
+          "sourceRaceDetail": "79 78 78"
+        },
+        {
+          "raceNumber": 2,
+          "score": 62.0,
+          "code": null,
+          "discarded": false,
+          "raw": "62",
+          "sourceRaceDetail": "62 62 62"
+        },
+        {
+          "raceNumber": 3,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29",
+          "sourceRaceDetail": "29 29 29"
+        },
+        {
+          "raceNumber": 4,
+          "score": 52.0,
+          "code": null,
+          "discarded": false,
+          "raw": "52",
+          "sourceRaceDetail": "52 52 52"
+        }
+      ],
+      "participants": [
+        {
+          "name": "小坂 一花凜",
+          "role": "solo",
+          "sailorId": "48867110-3451-5b67-a8bd-247b239b21b7",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "48867110-3451-5b67-a8bd-247b239b21b7",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 61,
+      "name": "川北 華子",
+      "sailOrBoardNumber": "3437",
+      "club": "B&G高松海洋C",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 207.0,
+      "nettScore": 144.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 59.0,
+          "code": null,
+          "discarded": false,
+          "raw": "59",
+          "sourceRaceDetail": "60 59 59"
+        },
+        {
+          "raceNumber": 2,
+          "score": 55.0,
+          "code": null,
+          "discarded": false,
+          "raw": "55",
+          "sourceRaceDetail": "55 55 55"
+        },
+        {
+          "raceNumber": 3,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30",
+          "sourceRaceDetail": "30 30 30"
+        },
+        {
+          "raceNumber": 4,
+          "score": 63.0,
+          "code": null,
+          "discarded": true,
+          "raw": "63",
+          "sourceRaceDetail": "63 63 63"
+        }
+      ],
+      "participants": [
+        {
+          "name": "川北 華子",
+          "role": "solo",
+          "sailorId": "b7d594e0-5ac0-5eb9-91eb-47f115074104",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b7d594e0-5ac0-5eb9-91eb-47f115074104",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 62,
+      "name": "仲山 結夏",
+      "sailOrBoardNumber": "3345",
+      "club": "サウスSC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 214.0,
+      "nettScore": 144.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 51.0,
+          "code": null,
+          "discarded": false,
+          "raw": "51",
+          "sourceRaceDetail": "52 51 51"
+        },
+        {
+          "raceNumber": 2,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35",
+          "sourceRaceDetail": "35 35 35"
+        },
+        {
+          "raceNumber": 3,
+          "score": 70.0,
+          "code": null,
+          "discarded": true,
+          "raw": "70",
+          "sourceRaceDetail": "70 70 70"
+        },
+        {
+          "raceNumber": 4,
+          "score": 58.0,
+          "code": null,
+          "discarded": false,
+          "raw": "58",
+          "sourceRaceDetail": "58 58 58"
+        }
+      ],
+      "participants": [
+        {
+          "name": "仲山 結夏",
+          "role": "solo",
+          "sailorId": "046f010b-9c1c-5f1a-9646-267d9b5a36a5",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "046f010b-9c1c-5f1a-9646-267d9b5a36a5",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 63,
+      "name": "廣田 士",
+      "sailOrBoardNumber": "2930",
+      "club": "琵琶湖JYC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 210.0,
+      "nettScore": 145.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 65.0,
+          "code": null,
+          "discarded": true,
+          "raw": "65",
+          "sourceRaceDetail": "66 65 65"
+        },
+        {
+          "raceNumber": 2,
+          "score": 48.0,
+          "code": null,
+          "discarded": false,
+          "raw": "48",
+          "sourceRaceDetail": "48 48 48"
+        },
+        {
+          "raceNumber": 3,
+          "score": 53.0,
+          "code": null,
+          "discarded": false,
+          "raw": "53",
+          "sourceRaceDetail": "53 53 53"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": null,
+          "discarded": false,
+          "raw": "44",
+          "sourceRaceDetail": "44 44 44"
+        }
+      ],
+      "participants": [
+        {
+          "name": "廣田 士",
+          "role": "solo",
+          "sailorId": "7ab84ead-c647-53b3-b905-4045acfac377",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "7ab84ead-c647-53b3-b905-4045acfac377",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 64,
+      "name": "根岸 渚沙",
+      "sailOrBoardNumber": "3202",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 239.0,
+      "nettScore": 148.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 44.0,
+          "code": null,
+          "discarded": false,
+          "raw": "44",
+          "sourceRaceDetail": "45 44 44"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 79.0,
+          "code": null,
+          "discarded": false,
+          "raw": "79",
+          "sourceRaceDetail": "79 79 79"
+        },
+        {
+          "raceNumber": 4,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25",
+          "sourceRaceDetail": "25 25 25"
+        }
+      ],
+      "participants": [
+        {
+          "name": "根岸 渚沙",
+          "role": "solo",
+          "sailorId": "c70ced96-bb4c-5869-9d1d-38d1ec05f79f",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "c70ced96-bb4c-5869-9d1d-38d1ec05f79f",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 65,
+      "name": "山内 琉太郎",
+      "sailOrBoardNumber": "3392",
+      "club": "B&G高松海洋C",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 226.0,
+      "nettScore": 150.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37",
+          "sourceRaceDetail": "38 37 37"
+        },
+        {
+          "raceNumber": 2,
+          "score": 45.0,
+          "code": null,
+          "discarded": false,
+          "raw": "45",
+          "sourceRaceDetail": "45 45 45"
+        },
+        {
+          "raceNumber": 3,
+          "score": 76.0,
+          "code": null,
+          "discarded": true,
+          "raw": "76",
+          "sourceRaceDetail": "76 76 76"
+        },
+        {
+          "raceNumber": 4,
+          "score": 68.0,
+          "code": null,
+          "discarded": false,
+          "raw": "68",
+          "sourceRaceDetail": "68 68 68"
+        }
+      ],
+      "participants": [
+        {
+          "name": "山内 琉太郎",
+          "role": "solo",
+          "sailorId": "bfb6cdc3-693b-59fe-920f-dfa21ea37457",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "bfb6cdc3-693b-59fe-920f-dfa21ea37457",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 66,
+      "name": "宮永 聖汰朗",
+      "sailOrBoardNumber": "3491",
+      "club": "石垣JYC *",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 219.0,
+      "nettScore": 150.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 64.0,
+          "code": null,
+          "discarded": false,
+          "raw": "64",
+          "sourceRaceDetail": "65 64 64"
+        },
+        {
+          "raceNumber": 2,
+          "score": 46.0,
+          "code": null,
+          "discarded": false,
+          "raw": "46",
+          "sourceRaceDetail": "46 46 46"
+        },
+        {
+          "raceNumber": 3,
+          "score": 69.0,
+          "code": null,
+          "discarded": true,
+          "raw": "69",
+          "sourceRaceDetail": "69 69 69"
+        },
+        {
+          "raceNumber": 4,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40",
+          "sourceRaceDetail": "40 40 40"
+        }
+      ],
+      "participants": [
+        {
+          "name": "宮永 聖汰朗",
+          "role": "solo",
+          "sailorId": "68613c6a-8e51-584c-96b3-f898b9e9418d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "68613c6a-8e51-584c-96b3-f898b9e9418d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 67,
+      "name": "高橋 武尊",
+      "sailOrBoardNumber": "3367",
+      "club": "海陽海洋C",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 247.0,
+      "nettScore": 156.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "DNS",
+          "discarded": true,
+          "raw": "91 DNS",
+          "sourceRaceDetail": "DNS DNS 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32",
+          "sourceRaceDetail": "32 32 32"
+        },
+        {
+          "raceNumber": 3,
+          "score": 64.0,
+          "code": null,
+          "discarded": false,
+          "raw": "64",
+          "sourceRaceDetail": "64 64 64"
+        },
+        {
+          "raceNumber": 4,
+          "score": 60.0,
+          "code": null,
+          "discarded": false,
+          "raw": "60",
+          "sourceRaceDetail": "60 60 60"
+        }
+      ],
+      "participants": [
+        {
+          "name": "高橋 武尊",
+          "role": "solo",
+          "sailorId": "25ac7774-b971-5708-afb2-ce8fed50bbd3",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "25ac7774-b971-5708-afb2-ce8fed50bbd3",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 68,
+      "name": "石井 瑠里",
+      "sailOrBoardNumber": "3282",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 238.0,
+      "nettScore": 160.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 45.0,
+          "code": null,
+          "discarded": false,
+          "raw": "45",
+          "sourceRaceDetail": "46 45 45"
+        },
+        {
+          "raceNumber": 2,
+          "score": 53.0,
+          "code": null,
+          "discarded": false,
+          "raw": "53",
+          "sourceRaceDetail": "53 53 53"
+        },
+        {
+          "raceNumber": 3,
+          "score": 62.0,
+          "code": null,
+          "discarded": false,
+          "raw": "62",
+          "sourceRaceDetail": "62 62 62"
+        },
+        {
+          "raceNumber": 4,
+          "score": 78.0,
+          "code": null,
+          "discarded": true,
+          "raw": "78",
+          "sourceRaceDetail": "78 78 78"
+        }
+      ],
+      "participants": [
+        {
+          "name": "石井 瑠里",
+          "role": "solo",
+          "sailorId": "b04104ba-7b19-5217-ac34-e806fbefd542",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b04104ba-7b19-5217-ac34-e806fbefd542",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 69,
+      "name": "渡邉 幹人",
+      "sailOrBoardNumber": "3510",
+      "club": "B&G高松海洋C",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 238.0,
+      "nettScore": 161.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 76.0,
+          "code": null,
+          "discarded": false,
+          "raw": "76",
+          "sourceRaceDetail": "77 76 76"
+        },
+        {
+          "raceNumber": 2,
+          "score": 59.0,
+          "code": null,
+          "discarded": false,
+          "raw": "59",
+          "sourceRaceDetail": "59 59 59"
+        },
+        {
+          "raceNumber": 3,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26",
+          "sourceRaceDetail": "26 26 26"
+        },
+        {
+          "raceNumber": 4,
+          "score": 77.0,
+          "code": null,
+          "discarded": true,
+          "raw": "77",
+          "sourceRaceDetail": "77 77 77"
+        }
+      ],
+      "participants": [
+        {
+          "name": "渡邉 幹人",
+          "role": "solo",
+          "sailorId": "5c3eff3d-3a16-506c-96de-861b6cb9abd9",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "5c3eff3d-3a16-506c-96de-861b6cb9abd9",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 70,
+      "name": "岩波 由夏",
+      "sailOrBoardNumber": "3376",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 254.0,
+      "nettScore": 163.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 77.0,
+          "code": null,
+          "discarded": false,
+          "raw": "77",
+          "sourceRaceDetail": "78 77 77"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38",
+          "sourceRaceDetail": "38 38 38"
+        },
+        {
+          "raceNumber": 4,
+          "score": 48.0,
+          "code": null,
+          "discarded": false,
+          "raw": "48",
+          "sourceRaceDetail": "48 48 48"
+        }
+      ],
+      "participants": [
+        {
+          "name": "岩波 由夏",
+          "role": "solo",
+          "sailorId": "dcd4351e-c984-5c40-bcd0-14f7698e841c",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "dcd4351e-c984-5c40-bcd0-14f7698e841c",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 71,
+      "name": "宮﨑 咲帆",
+      "sailOrBoardNumber": "3163",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 252.0,
+      "nettScore": 164.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 57.0,
+          "code": null,
+          "discarded": false,
+          "raw": "57",
+          "sourceRaceDetail": "58 57 57"
+        },
+        {
+          "raceNumber": 2,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36",
+          "sourceRaceDetail": "36 36 36"
+        },
+        {
+          "raceNumber": 3,
+          "score": 88.0,
+          "code": null,
+          "discarded": true,
+          "raw": "88",
+          "sourceRaceDetail": "88 88 88"
+        },
+        {
+          "raceNumber": 4,
+          "score": 71.0,
+          "code": null,
+          "discarded": false,
+          "raw": "71",
+          "sourceRaceDetail": "71 71 71"
+        }
+      ],
+      "participants": [
+        {
+          "name": "宮﨑 咲帆",
+          "role": "solo",
+          "sailorId": "e9654b43-fcbb-59f6-9ca2-6d95eea04675",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "e9654b43-fcbb-59f6-9ca2-6d95eea04675",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 72,
+      "name": "川端-ダンカン あいら",
+      "sailOrBoardNumber": "3127",
+      "club": "FSSC *",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 258.0,
+      "nettScore": 171.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 61.0,
+          "code": null,
+          "discarded": false,
+          "raw": "61",
+          "sourceRaceDetail": "62 61 61"
+        },
+        {
+          "raceNumber": 2,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31",
+          "sourceRaceDetail": "31 31 31"
+        },
+        {
+          "raceNumber": 3,
+          "score": 87.0,
+          "code": null,
+          "discarded": true,
+          "raw": "87",
+          "sourceRaceDetail": "87 87 87"
+        },
+        {
+          "raceNumber": 4,
+          "score": 79.0,
+          "code": null,
+          "discarded": false,
+          "raw": "79",
+          "sourceRaceDetail": "79 79 79"
+        }
+      ],
+      "participants": [
+        {
+          "name": "川端-ダンカン あいら",
+          "role": "solo",
+          "sailorId": "7983e169-6802-58d2-b8c3-8b7a65225184",
+          "matchReason": "verified name-order/transliteration + sail number match"
+        }
+      ],
+      "sailorId": "7983e169-6802-58d2-b8c3-8b7a65225184",
+      "matchReason": "verified name-order/transliteration + sail number match"
+    },
+    {
+      "rank": 73,
+      "name": "上敷領 美海",
+      "sailOrBoardNumber": "3231",
+      "club": "YJYC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 249.0,
+      "nettScore": 171.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 47.0,
+          "code": null,
+          "discarded": false,
+          "raw": "47",
+          "sourceRaceDetail": "48 47 47"
+        },
+        {
+          "raceNumber": 2,
+          "score": 54.0,
+          "code": null,
+          "discarded": false,
+          "raw": "54",
+          "sourceRaceDetail": "54 54 54"
+        },
+        {
+          "raceNumber": 3,
+          "score": 78.0,
+          "code": null,
+          "discarded": true,
+          "raw": "78",
+          "sourceRaceDetail": "78 78 78"
+        },
+        {
+          "raceNumber": 4,
+          "score": 70.0,
+          "code": null,
+          "discarded": false,
+          "raw": "70",
+          "sourceRaceDetail": "70 70 70"
+        }
+      ],
+      "participants": [
+        {
+          "name": "上敷領 美海",
+          "role": "solo",
+          "sailorId": "4c6c867b-dead-5727-b7c7-c79d8a61176f",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "4c6c867b-dead-5727-b7c7-c79d8a61176f",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 74,
+      "name": "佐藤 英司",
+      "sailOrBoardNumber": "3447",
+      "club": "夢の島YC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 262.0,
+      "nettScore": 171.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 56.0,
+          "code": null,
+          "discarded": false,
+          "raw": "56",
+          "sourceRaceDetail": "57 56 56"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 56.0,
+          "code": null,
+          "discarded": false,
+          "raw": "56",
+          "sourceRaceDetail": "56 56 56"
+        },
+        {
+          "raceNumber": 4,
+          "score": 59.0,
+          "code": null,
+          "discarded": false,
+          "raw": "59",
+          "sourceRaceDetail": "59 59 59"
+        }
+      ],
+      "participants": [
+        {
+          "name": "佐藤 英司",
+          "role": "solo",
+          "sailorId": "d292d6d5-a89b-568f-82f3-a448289014e4",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "d292d6d5-a89b-568f-82f3-a448289014e4",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 75,
+      "name": "岡﨑 亘作",
+      "sailOrBoardNumber": "3275",
+      "club": "B&G高松海洋C",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 240.0,
+      "nettScore": 177.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 60.0,
+          "code": null,
+          "discarded": false,
+          "raw": "60",
+          "sourceRaceDetail": "61 60 60"
+        },
+        {
+          "raceNumber": 2,
+          "score": 56.0,
+          "code": null,
+          "discarded": false,
+          "raw": "56",
+          "sourceRaceDetail": "56 56 56"
+        },
+        {
+          "raceNumber": 3,
+          "score": 63.0,
+          "code": null,
+          "discarded": true,
+          "raw": "63",
+          "sourceRaceDetail": "63 63 63"
+        },
+        {
+          "raceNumber": 4,
+          "score": 61.0,
+          "code": null,
+          "discarded": false,
+          "raw": "61",
+          "sourceRaceDetail": "61 61 61"
+        }
+      ],
+      "participants": [
+        {
+          "name": "岡﨑 亘作",
+          "role": "solo",
+          "sailorId": "328e9f20-6d65-5279-b4ae-41eb8565343d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "328e9f20-6d65-5279-b4ae-41eb8565343d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 76,
+      "name": "廣田 穣",
+      "sailOrBoardNumber": "3395",
+      "club": "琵琶湖JYC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 272.0,
+      "nettScore": 182.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 43.0,
+          "code": null,
+          "discarded": false,
+          "raw": "43",
+          "sourceRaceDetail": "44 43 43"
+        },
+        {
+          "raceNumber": 2,
+          "score": 50.0,
+          "code": null,
+          "discarded": false,
+          "raw": "50",
+          "sourceRaceDetail": "50 50 50"
+        },
+        {
+          "raceNumber": 3,
+          "score": 89.0,
+          "code": null,
+          "discarded": false,
+          "raw": "89",
+          "sourceRaceDetail": "89 89 89"
+        },
+        {
+          "raceNumber": 4,
+          "score": 90.0,
+          "code": null,
+          "discarded": true,
+          "raw": "90",
+          "sourceRaceDetail": "90 90 90"
+        }
+      ],
+      "participants": [
+        {
+          "name": "廣田 穣",
+          "role": "solo",
+          "sailorId": "1ceeb9fd-977e-5c55-bec1-1a0b14846e1b",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "1ceeb9fd-977e-5c55-bec1-1a0b14846e1b",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 77,
+      "name": "汐川陸人",
+      "sailOrBoardNumber": "3283",
+      "club": "HSS",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 275.0,
+      "nettScore": 184.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 42.0,
+          "code": null,
+          "discarded": false,
+          "raw": "42",
+          "sourceRaceDetail": "42 42 42"
+        },
+        {
+          "raceNumber": 4,
+          "score": 51.0,
+          "code": null,
+          "discarded": false,
+          "raw": "51",
+          "sourceRaceDetail": "51 51 51"
+        }
+      ],
+      "participants": [
+        {
+          "name": "汐川陸人",
+          "role": "solo",
+          "sailorId": "6c64e8bd-d1a0-526e-b66e-88ba470b4c1d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "6c64e8bd-d1a0-526e-b66e-88ba470b4c1d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 78,
+      "name": "稲葉 絢圭",
+      "sailOrBoardNumber": "3445",
+      "club": "夢の島YC",
+      "school": null,
+      "sourceSchoolYear": "5",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 279.0,
+      "nettScore": 188.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 84.0,
+          "code": null,
+          "discarded": false,
+          "raw": "84",
+          "sourceRaceDetail": "85 84 84"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 66.0,
+          "code": null,
+          "discarded": false,
+          "raw": "66",
+          "sourceRaceDetail": "66 66 66"
+        },
+        {
+          "raceNumber": 4,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38",
+          "sourceRaceDetail": "38 38 38"
+        }
+      ],
+      "participants": [
+        {
+          "name": "稲葉 絢圭",
+          "role": "solo",
+          "sailorId": "70fcc745-a909-53ab-a54b-1ba753b5c569",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "70fcc745-a909-53ab-a54b-1ba753b5c569",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 79,
+      "name": "川島 美彩",
+      "sailOrBoardNumber": "3396",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "5",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 280.0,
+      "nettScore": 189.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 75.0,
+          "code": null,
+          "discarded": false,
+          "raw": "75",
+          "sourceRaceDetail": "76 75 75"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 80.0,
+          "code": null,
+          "discarded": false,
+          "raw": "80",
+          "sourceRaceDetail": "80 80 80"
+        },
+        {
+          "raceNumber": 4,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34",
+          "sourceRaceDetail": "34 34 34"
+        }
+      ],
+      "participants": [
+        {
+          "name": "川島 美彩",
+          "role": "solo",
+          "sailorId": "652c1835-ecb4-5ee1-8ee0-cdd5bc9e6d55",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "652c1835-ecb4-5ee1-8ee0-cdd5bc9e6d55",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 80,
+      "name": "Xue Jiayuan",
+      "sailOrBoardNumber": "6917",
+      "club": "XFSC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "F",
+      "nationality": "CHN",
+      "officialNationality": null,
+      "grossScore": 278.0,
+      "nettScore": 192.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 81.0,
+          "code": null,
+          "discarded": false,
+          "raw": "81",
+          "sourceRaceDetail": "82 81 81"
+        },
+        {
+          "raceNumber": 2,
+          "score": 64.0,
+          "code": null,
+          "discarded": false,
+          "raw": "64",
+          "sourceRaceDetail": "64 64 64"
+        },
+        {
+          "raceNumber": 3,
+          "score": 86.0,
+          "code": null,
+          "discarded": true,
+          "raw": "86",
+          "sourceRaceDetail": "86 86 86"
+        },
+        {
+          "raceNumber": 4,
+          "score": 47.0,
+          "code": null,
+          "discarded": false,
+          "raw": "47",
+          "sourceRaceDetail": "47 47 47"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Xue Jiayuan",
+          "role": "solo",
+          "sailorId": "a64c1521-07fe-5846-b36a-d485e3979dab",
+          "matchReason": "new profile; no exact official-name or registered-alias match",
+          "newProfile": {
+            "id": "a64c1521-07fe-5846-b36a-d485e3979dab",
+            "name": "Xue Jiayuan",
+            "handle": "chn-aj26-e5c017f7d6f1",
+            "sailNumber": "6917",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "XFSC",
+            "nationality": "CHN",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "a64c1521-07fe-5846-b36a-d485e3979dab",
+      "matchReason": "new profile; no exact official-name or registered-alias match",
+      "newProfile": {
+        "id": "a64c1521-07fe-5846-b36a-d485e3979dab",
+        "name": "Xue Jiayuan",
+        "handle": "chn-aj26-e5c017f7d6f1",
+        "sailNumber": "6917",
+        "sailNumberIlca4": null,
+        "boardNumber": null,
+        "club": "XFSC",
+        "nationality": "CHN",
+        "gender": "F"
+      }
+    },
+    {
+      "rank": 81,
+      "name": "井上 仁希",
+      "sailOrBoardNumber": "3239",
+      "club": "B&G兵庫J海洋C",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 293.0,
+      "nettScore": 202.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 72.0,
+          "code": null,
+          "discarded": false,
+          "raw": "72",
+          "sourceRaceDetail": "73 72 72"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 47.0,
+          "code": null,
+          "discarded": false,
+          "raw": "47",
+          "sourceRaceDetail": "47 47 47"
+        },
+        {
+          "raceNumber": 4,
+          "score": 83.0,
+          "code": null,
+          "discarded": false,
+          "raw": "83",
+          "sourceRaceDetail": "83 83 83"
+        }
+      ],
+      "participants": [
+        {
+          "name": "井上 仁希",
+          "role": "solo",
+          "sailorId": "293dfa2f-e955-5053-9a92-d846f5a93164",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "293dfa2f-e955-5053-9a92-d846f5a93164",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 82,
+      "name": "Daniel Shan",
+      "sailOrBoardNumber": "230",
+      "club": "RHKYC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "HKG",
+      "officialNationality": null,
+      "grossScore": 295.0,
+      "nettScore": 204.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 80.0,
+          "code": null,
+          "discarded": false,
+          "raw": "80",
+          "sourceRaceDetail": "81 80 80"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 71.0,
+          "code": null,
+          "discarded": false,
+          "raw": "71",
+          "sourceRaceDetail": "71 71 71"
+        },
+        {
+          "raceNumber": 4,
+          "score": 53.0,
+          "code": null,
+          "discarded": false,
+          "raw": "53",
+          "sourceRaceDetail": "53 53 53"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Daniel Shan",
+          "role": "solo",
+          "sailorId": "115073fc-e588-5843-9cbd-99fcd5990874",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "115073fc-e588-5843-9cbd-99fcd5990874",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 83,
+      "name": "Darryl Fok",
+      "sailOrBoardNumber": "125",
+      "club": "RHKYC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "HKG",
+      "officialNationality": null,
+      "grossScore": 298.0,
+      "nettScore": 207.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 63.0,
+          "code": null,
+          "discarded": false,
+          "raw": "63",
+          "sourceRaceDetail": "64 63 63"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 68.0,
+          "code": null,
+          "discarded": false,
+          "raw": "68",
+          "sourceRaceDetail": "68 68 68"
+        },
+        {
+          "raceNumber": 4,
+          "score": 76.0,
+          "code": null,
+          "discarded": false,
+          "raw": "76",
+          "sourceRaceDetail": "76 76 76"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Darryl Fok",
+          "role": "solo",
+          "sailorId": "a081ac6d-9448-4270-8d93-05480f671b0f",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "a081ac6d-9448-4270-8d93-05480f671b0f",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 84,
+      "name": "池ヶ谷 絢真",
+      "sailOrBoardNumber": "3018",
+      "club": "海陽海洋C",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 298.0,
+      "nettScore": 207.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 71.0,
+          "code": null,
+          "discarded": false,
+          "raw": "71",
+          "sourceRaceDetail": "72 71 71"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 72.0,
+          "code": null,
+          "discarded": false,
+          "raw": "72",
+          "sourceRaceDetail": "72 72 72"
+        },
+        {
+          "raceNumber": 4,
+          "score": 64.0,
+          "code": null,
+          "discarded": false,
+          "raw": "64",
+          "sourceRaceDetail": "64 64 64"
+        }
+      ],
+      "participants": [
+        {
+          "name": "池ヶ谷 絢真",
+          "role": "solo",
+          "sailorId": "fe4c5005-571b-5805-8bbb-6063851835f9",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "fe4c5005-571b-5805-8bbb-6063851835f9",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 85,
+      "name": "澤村 真之介",
+      "sailOrBoardNumber": "3426",
+      "club": "B&GFJYC",
+      "school": null,
+      "sourceSchoolYear": "6",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 311.0,
+      "nettScore": 220.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 73.0,
+          "code": null,
+          "discarded": false,
+          "raw": "73",
+          "sourceRaceDetail": "74 73 73"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 61.0,
+          "code": null,
+          "discarded": false,
+          "raw": "61",
+          "sourceRaceDetail": "61 61 61"
+        },
+        {
+          "raceNumber": 4,
+          "score": 86.0,
+          "code": null,
+          "discarded": false,
+          "raw": "86",
+          "sourceRaceDetail": "86 86 86"
+        }
+      ],
+      "participants": [
+        {
+          "name": "澤村 真之介",
+          "role": "solo",
+          "sailorId": "e210f42c-f575-5e8a-8546-db86dbeb9f7e",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "e210f42c-f575-5e8a-8546-db86dbeb9f7e",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 86,
+      "name": "竹原 円豊",
+      "sailOrBoardNumber": "3361",
+      "club": "葉山町SA",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 319.0,
+      "nettScore": 228.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 69.0,
+          "code": null,
+          "discarded": false,
+          "raw": "69",
+          "sourceRaceDetail": "70 69 69"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 85.0,
+          "code": null,
+          "discarded": false,
+          "raw": "85",
+          "sourceRaceDetail": "85 85 85"
+        },
+        {
+          "raceNumber": 4,
+          "score": 74.0,
+          "code": null,
+          "discarded": false,
+          "raw": "74",
+          "sourceRaceDetail": "74 74 74"
+        }
+      ],
+      "participants": [
+        {
+          "name": "竹原 円豊",
+          "role": "solo",
+          "sailorId": "cc7f1a70-617c-5f0f-95c0-11ff6c600a27",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "cc7f1a70-617c-5f0f-95c0-11ff6c600a27",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 87,
+      "name": "Zhang Xiaoyu",
+      "sailOrBoardNumber": "401",
+      "club": "XFSC",
+      "school": null,
+      "sourceSchoolYear": "7",
+      "gender": "F",
+      "nationality": "CHN",
+      "officialNationality": null,
+      "grossScore": 322.0,
+      "nettScore": 231.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 83.0,
+          "code": null,
+          "discarded": false,
+          "raw": "83",
+          "sourceRaceDetail": "84 83 83"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 73.0,
+          "code": null,
+          "discarded": false,
+          "raw": "73",
+          "sourceRaceDetail": "73 73 73"
+        },
+        {
+          "raceNumber": 4,
+          "score": 75.0,
+          "code": null,
+          "discarded": false,
+          "raw": "75",
+          "sourceRaceDetail": "75 75 75"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zhang Xiaoyu",
+          "role": "solo",
+          "sailorId": "b03ac947-5087-5e6f-a120-e7d192731767",
+          "matchReason": "new profile; no exact official-name or registered-alias match",
+          "newProfile": {
+            "id": "b03ac947-5087-5e6f-a120-e7d192731767",
+            "name": "Zhang Xiaoyu",
+            "handle": "chn-aj26-25c730bde70e",
+            "sailNumber": "401",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "XFSC",
+            "nationality": "CHN",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "b03ac947-5087-5e6f-a120-e7d192731767",
+      "matchReason": "new profile; no exact official-name or registered-alias match",
+      "newProfile": {
+        "id": "b03ac947-5087-5e6f-a120-e7d192731767",
+        "name": "Zhang Xiaoyu",
+        "handle": "chn-aj26-25c730bde70e",
+        "sailNumber": "401",
+        "sailNumberIlca4": null,
+        "boardNumber": null,
+        "club": "XFSC",
+        "nationality": "CHN",
+        "gender": "F"
+      }
+    },
+    {
+      "rank": 88,
+      "name": "眞田 彩愛",
+      "sailOrBoardNumber": "3255",
+      "club": "YJYC",
+      "school": null,
+      "sourceSchoolYear": "9",
+      "gender": "F",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 330.0,
+      "nettScore": 239.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 68.0,
+          "code": null,
+          "discarded": false,
+          "raw": "68",
+          "sourceRaceDetail": "69 68 68"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 83.0,
+          "code": null,
+          "discarded": false,
+          "raw": "83",
+          "sourceRaceDetail": "83 83 83"
+        },
+        {
+          "raceNumber": 4,
+          "score": 88.0,
+          "code": null,
+          "discarded": false,
+          "raw": "88",
+          "sourceRaceDetail": "88 88 88"
+        }
+      ],
+      "participants": [
+        {
+          "name": "眞田 彩愛",
+          "role": "solo",
+          "sailorId": "2bdc9622-d3e1-5026-a3bc-f0b8f30f1b6d",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "2bdc9622-d3e1-5026-a3bc-f0b8f30f1b6d",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 89,
+      "name": "猪俣 汰星",
+      "sailOrBoardNumber": "3378",
+      "club": "EYCJ",
+      "school": null,
+      "sourceSchoolYear": "4",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 343.0,
+      "nettScore": 252.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "91 DNC",
+          "sourceRaceDetail": "DNC DNC 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 81.0,
+          "code": null,
+          "discarded": false,
+          "raw": "81",
+          "sourceRaceDetail": "81 81 81"
+        },
+        {
+          "raceNumber": 4,
+          "score": 80.0,
+          "code": null,
+          "discarded": false,
+          "raw": "80",
+          "sourceRaceDetail": "80 80 80"
+        }
+      ],
+      "participants": [
+        {
+          "name": "猪俣 汰星",
+          "role": "solo",
+          "sailorId": "d93c9115-6be9-5d29-80e2-e232e4cc89d4",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "d93c9115-6be9-5d29-80e2-e232e4cc89d4",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    },
+    {
+      "rank": 90,
+      "name": "米倉 瑛斗",
+      "sailOrBoardNumber": "3021",
+      "club": "横浜市民YHJYC *",
+      "school": null,
+      "sourceSchoolYear": "8",
+      "gender": "M",
+      "nationality": "JPN",
+      "officialNationality": null,
+      "grossScore": 359.0,
+      "nettScore": 268.0,
+      "sourcePage": 1,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 91.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "91 DNF",
+          "sourceRaceDetail": "DNF DNF 91"
+        },
+        {
+          "raceNumber": 2,
+          "score": 91.0,
+          "code": "RET",
+          "discarded": false,
+          "raw": "91 RET",
+          "sourceRaceDetail": "RET RET 91"
+        },
+        {
+          "raceNumber": 3,
+          "score": 90.0,
+          "code": null,
+          "discarded": false,
+          "raw": "90",
+          "sourceRaceDetail": "90 90 90"
+        },
+        {
+          "raceNumber": 4,
+          "score": 87.0,
+          "code": null,
+          "discarded": false,
+          "raw": "87",
+          "sourceRaceDetail": "87 87 87"
+        }
+      ],
+      "participants": [
+        {
+          "name": "米倉 瑛斗",
+          "role": "solo",
+          "sailorId": "b6cc0462-6ade-5f4e-9b69-6e439ea2f637",
+          "matchReason": "unique exact NFKC-normalized published name or registered alias"
+        }
+      ],
+      "sailorId": "b6cc0462-6ade-5f4e-9b69-6e439ea2f637",
+      "matchReason": "unique exact NFKC-normalized published name or registered alias"
+    }
+  ]
+}

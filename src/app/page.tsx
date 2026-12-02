@@ -21,11 +21,12 @@ import {
 import { formatNewsDate, listPublishedNews, type PublishedNewsArticle } from "@/lib/news";
 import { SAMPLE_SAILOR } from "@/lib/sampleProfile";
 import type { RegattaRecord } from "@/lib/ranking";
+import { HomeSailorSearch } from "@/components/home/HomeSailorSearch";
 import {
   ArrowRight,
   ChartNoAxesColumnIncreasing,
+  Globe,
   Newspaper,
-  Search,
   Trophy,
   UserRound,
   UsersRound,
@@ -113,37 +114,17 @@ export default async function HomePage() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-[15px] sm:text-lg leading-relaxed text-slate-soft">
-            International race results, Singapore standings and your sailing
+            Asia-Oceania and international race results, Singapore standings, and your sailing
             record in one place. Find your next regatta and follow every finish.
           </p>
 
           <search className="mx-auto mt-5 max-w-xl rounded-2xl border border-cool-veil bg-warm-white p-4 text-left shadow-xs sm:p-5">
-            <form action="/sailors" method="GET">
-              <label htmlFor="home-sailor-search" className="block text-sm font-semibold text-harbour-shadow">Find a sailor profile</label>
-              <p id="home-sailor-search-hint" className="mt-1 mb-2.5 text-xs leading-5 text-slate-soft">Browse results and public profiles for free. No account needed.</p>
-              <div className="flex flex-col gap-2.5 sm:flex-row">
-                <input
-                  id="home-sailor-search"
-                  type="search"
-                  name="q"
-                  enterKeyHint="search"
-                  autoCorrect="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  aria-label="Search sailors"
-                  aria-describedby="home-sailor-search-hint"
-                  placeholder="Sailor name, sail number, or club"
-                  className="min-h-12 w-full min-w-0 rounded-xl border border-cool-mist bg-sailcloth/50 px-4 py-3 text-base text-charcoal shadow-2xs transition-colors placeholder:text-slate-soft hover:border-harbour/50 focus:bg-warm-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harbour"
-                />
-                <button type="submit" className="sp-primary inline-flex min-h-12 shrink-0 items-center justify-center gap-2 px-5 text-sm font-semibold">
-                  <Search className="h-4 w-4" aria-hidden="true" />Find a sailor
-                </button>
-              </div>
-            </form>
+            <HomeSailorSearch />
           </search>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-0 text-sm font-semibold text-harbour">
             <Link href="/results" className="inline-flex min-h-11 items-center gap-2 hover:underline"><Trophy className="h-4 w-4" aria-hidden="true" />Browse published results<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/optimist/asian-index" className="inline-flex min-h-11 items-center gap-2 hover:underline"><Globe className="h-4 w-4" aria-hidden="true" />Asian &amp; Oceania Index<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/rankings" className="inline-flex min-h-11 items-center gap-2 hover:underline">View rankings<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
 
