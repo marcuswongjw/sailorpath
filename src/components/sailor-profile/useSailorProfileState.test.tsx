@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
-import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const confirmMock = vi.hoisted(() => vi.fn().mockResolvedValue(true));
 vi.mock('next/navigation', () => ({useRouter: () => ({push: vi.fn(),replace: vi.fn(),refresh: vi.fn()})}));
 vi.mock('@/components/ui/FeedbackProvider', () => ({useFeedback: () => ({toast:{error:vi.fn(), success:vi.fn(), info:vi.fn()}, confirm:confirmMock})}));
@@ -188,5 +188,199 @@ describe('claim deep link', () => {
       useSailorProfileState({ ...props, canClaim: false, initialClaimOpen: true })
     );
     expect(denied.current.claimPanelOpen).toBe(false);
+  });
+});
+
+const capabilityRows: SailorProfileViewProps['initialResults'] = [
+  {
+    id: 'display-personal', resultId: 'owner-result', regattaId: 'owner-event',
+    regattaName: 'Personal ILCA Cup', regattaSlug: 'not-a-log-slug',
+    boatClass: 'ILCA 7', regattaDate: '2026-01-01', geography: 'SGP',
+    rank: 2, countsForRanking: false, verificationStatus: 'verified',
+    raceResults: [{raceNumber: 1, score: 2, rawValue: '2', discarded: false}],
+    participants: [{sailorId: 's1', sourceName: 'Sailor', role: 'solo', displayOrder: 0}],
+  },
+  {
+    id: 'imported-result', regattaId: 'imported-event', regattaName: 'Imported Cup',
+    regattaSlug: 'log-misleading-import', boatClass: 'ILCA 7',
+    regattaDate: '2026-02-01', rank: 4, countsForRanking: false,
+  },
+  {
+    id: 'missing-result', regattaId: 'missing-event', regattaName: 'Legacy Cup',
+    boatClass: 'ILCA 7', regattaDate: '2026-03-01', rank: 6, countsForRanking: false,
+  },
+];
+const ownerProps: SailorProfileViewProps = {
+  ...props, initialResults: capabilityRows, isOwner: true, isLoggedIn: true,
+};
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => { resolve = done; });
+  return { promise, resolve };
+}
+const response = (data: unknown, ok = true) => ({ok, json: async () => data}) as Response;
+const capabilityData = {
+  results: [
+    {id: 'owner-result', canEditPersonalResult: true, rank: 999, regattaName: 'Do not overwrite', raceResults: []},
+    {id: 'imported-result', canEditPersonalResult: false},
+    {id: 'missing-result'},
+    {id: 'not-in-public-snapshot', canEditPersonalResult: true},
+  ],
+};
+
+describe('owner-only result capability integration', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    confirmMock.mockResolvedValue(true);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(capabilityData)));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('merges only the explicit capability by result identity, preserving all published facts, races and crew', async () => {
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    expect(result.current.results.every(row => row.canEditPersonalResult === false)).toBe(true);
+    await waitFor(() => expect(result.current.results[0].canEditPersonalResult).toBe(true));
+    expect(fetch).toHaveBeenCalledExactlyOnceWith('/api/account/results?sailorId=s1', expect.objectContaining({
+      credentials: 'include', cache: 'no-store', signal: expect.any(AbortSignal),
+    }));
+    expect(result.current.results).toEqual(capabilityRows.map((row, index) => ({...row, canEditPersonalResult: index === 0})));
+    expect(result.current.results[0].raceResults).toBe(capabilityRows[0].raceResults);
+    expect(result.current.results[0].participants).toBe(capabilityRows[0].participants);
+    expect(result.current.activeResultsList.find(row => row.resultId === 'owner-result')?.canEditPersonalResult).toBe(true);
+    expect(result.current.results).toHaveLength(3);
+  });
+
+  it.each([
+    {isOwner: false, isLoggedIn: false, demoMode: false},
+    {isOwner: true, isLoggedIn: false, demoMode: false},
+    {isOwner: false, isLoggedIn: true, demoMode: false},
+    {isOwner: true, isLoggedIn: true, demoMode: true},
+  ])('does not fetch capabilities or delete for anonymous/nonowner/demo access: %j', async (access) => {
+    const {result} = renderHook(() => useSailorProfileState({
+      ...ownerProps, ...access,
+      initialResults: capabilityRows.map(row => ({...row, canEditPersonalResult: true})),
+    }));
+    await act(async () => { await result.current.deletePersonalResult({id: 'owner-result'}); });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(confirmMock).not.toHaveBeenCalled();
+    expect(result.current.results.every(row => row.canEditPersonalResult === false)).toBe(true);
+  });
+
+  it.each([true, false, undefined])('deletes only a loaded true capability (%s), ignoring caller-supplied permission', async (flag) => {
+    vi.mocked(fetch).mockImplementation(async (_url, init) => init?.method === 'DELETE'
+      ? response({ok: true})
+      : response({results: [{id: 'owner-result', canEditPersonalResult: flag}]}));
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    await act(async () => {});
+    const supplied = {id: 'owner-result', regattaName: 'Personal ILCA Cup', canEditPersonalResult: true};
+    await act(async () => { await result.current.deletePersonalResult(supplied); });
+    const deletes = vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'DELETE');
+    if (flag === true) {
+      expect(confirmMock).toHaveBeenCalledOnce();
+      expect(deletes).toHaveLength(1);
+      expect(JSON.parse(String(deletes[0][1]?.body))).toEqual({resultId: 'owner-result'});
+      expect(result.current.results.some(row => row.resultId === 'owner-result')).toBe(false);
+      expect(result.current.personalMsg).toBe('Removed');
+    } else {
+      expect(confirmMock).not.toHaveBeenCalled();
+      expect(deletes).toHaveLength(0);
+      expect(result.current.results).toHaveLength(3);
+    }
+  });
+
+  it('rejects an unknown result even when the callback caller supplies a true flag', async () => {
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    await waitFor(() => expect(result.current.results[0].canEditPersonalResult).toBe(true));
+    await act(async () => { await result.current.deletePersonalResult({id: 'not-in-public-snapshot'}); });
+    expect(confirmMock).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('masks capabilities and blocks even a captured delete callback in public preview', async () => {
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    await waitFor(() => expect(result.current.results[0].canEditPersonalResult).toBe(true));
+    const capturedDelete = result.current.deletePersonalResult;
+    const signal = vi.mocked(fetch).mock.calls[0][1]?.signal;
+    act(() => result.current.setPreviewPublic(true));
+    expect(result.current.ownerView).toBe(false);
+    expect(result.current.hasPrivateAccess).toBe(false);
+    expect(result.current.results.every(row => row.canEditPersonalResult === false)).toBe(true);
+    expect(signal?.aborted).toBe(true);
+    await act(async () => { await capturedDelete({id: 'owner-result'}); });
+    expect(confirmMock).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('rechecks access after confirmation, so preview cannot trigger a pending deletion', async () => {
+    const confirmation = deferred<boolean>();
+    confirmMock.mockReturnValueOnce(confirmation.promise);
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    await waitFor(() => expect(result.current.results[0].canEditPersonalResult).toBe(true));
+    let deletion!: Promise<void>;
+    act(() => { deletion = result.current.deletePersonalResult({id: 'owner-result'}); });
+    expect(confirmMock).toHaveBeenCalledOnce();
+    act(() => result.current.setPreviewPublic(true));
+    await act(async () => { confirmation.resolve(true); await deletion; });
+    expect(vi.mocked(fetch).mock.calls.some(([, init]) => init?.method === 'DELETE')).toBe(false);
+  });
+
+  it.each(['sailor', 'snapshot'] as const)('cancels stale capability responses after a %s change, even if transport ignores abort', async (change) => {
+    const first = deferred<unknown>();
+    const second = deferred<unknown>();
+    vi.mocked(fetch)
+      .mockResolvedValueOnce({ok: true, json: () => first.promise} as Response)
+      .mockResolvedValueOnce({ok: true, json: () => second.promise} as Response);
+    const {result, rerender} = renderHook((input: SailorProfileViewProps) => useSailorProfileState(input), {initialProps: ownerProps});
+    const oldSignal = vi.mocked(fetch).mock.calls[0][1]?.signal;
+    const nextProps = {
+      ...ownerProps,
+      initialSailor: {...ownerProps.initialSailor, id: change === 'sailor' ? 's2' : 's1'},
+      initialResults: capabilityRows.map(row => ({...row, regattaName: 'New published snapshot'})),
+    };
+    rerender(nextProps);
+    expect(oldSignal?.aborted).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await act(async () => { second.resolve({results: [{id: 'owner-result', canEditPersonalResult: false}]}); });
+    expect(result.current.results[0].regattaName).toBe('New published snapshot');
+    expect(result.current.results[0].canEditPersonalResult).toBe(false);
+    await act(async () => { first.resolve(capabilityData); });
+    expect(result.current.results[0].canEditPersonalResult).toBe(false);
+    expect(result.current.results[0].regattaName).toBe('New published snapshot');
+    expect(result.current.results[0].raceResults).toBe(capabilityRows[0].raceResults);
+  });
+
+  it.each(['preview', 'logout'] as const)('ignores a pending read after %s and never fetches in that view', async (change) => {
+    const pending = deferred<unknown>();
+    vi.mocked(fetch).mockResolvedValueOnce({ok: true, json: () => pending.promise} as Response);
+    const {result, rerender} = renderHook((input: SailorProfileViewProps) => useSailorProfileState(input), {initialProps: ownerProps});
+    const signal = vi.mocked(fetch).mock.calls[0][1]?.signal;
+    if (change === 'preview') act(() => result.current.setPreviewPublic(true));
+    else rerender({...ownerProps, isLoggedIn: false});
+    await act(async () => { pending.resolve(capabilityData); });
+    expect(signal?.aborted).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(result.current.results.every(row => row.canEditPersonalResult === false)).toBe(true);
+  });
+
+  it('aborts pending capability hydration on unmount', async () => {
+    const pending = deferred<unknown>();
+    vi.mocked(fetch).mockResolvedValueOnce({ok: true, json: () => pending.promise} as Response);
+    const {unmount} = renderHook(() => useSailorProfileState(ownerProps));
+    const signal = vi.mocked(fetch).mock.calls[0][1]?.signal;
+    unmount();
+    expect(signal?.aborted).toBe(true);
+    await act(async () => { pending.resolve(capabilityData); });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['forbidden', 'malformed', 'network'] as const)('fails closed and retains race data after a %s capability response', async (failure) => {
+    if (failure === 'network') vi.mocked(fetch).mockRejectedValueOnce(new Error('offline'));
+    else vi.mocked(fetch).mockResolvedValueOnce(response(failure === 'malformed' ? {results: null} : capabilityData, failure !== 'forbidden'));
+    const {result} = renderHook(() => useSailorProfileState(ownerProps));
+    await act(async () => {});
+    expect(result.current.results.every(row => row.canEditPersonalResult === false)).toBe(true);
+    expect(result.current.results[0].raceResults).toBe(capabilityRows[0].raceResults);
+    await act(async () => { await result.current.deletePersonalResult({id: 'owner-result'}); });
+    expect(confirmMock).not.toHaveBeenCalled();
   });
 });

@@ -59,6 +59,53 @@ describe("search page", () => {
     expect(html).not.toContain("SGP 1639");
   });
 
+  it("renders regatta-only matches without narrowing the search to sailors", async () => {
+    search.mockResolvedValue({ sailors: [], regattas: [{
+      id: "cup", name: "NSC Cup", slug: "nsc-cup", date: "2026-08-01",
+      boatClass: "Optimist", href: "/regattas/nsc-cup", score: 1,
+    }], total: 1 });
+    const html = renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve({ q: "NSC Cup" }) }));
+    expect(search).toHaveBeenCalledWith("NSC Cup", { fleet: "all", club: "", nationality: "", limit: 60 });
+    expect(html).toContain('href="/regattas/nsc-cup"');
+    expect(html).toContain("Regattas (1)");
+    expect(html).not.toContain("No regattas match");
+  });
+
+  it("distinguishes failed search from no matches and preserves every filter in a native retry", async () => {
+    search.mockRejectedValueOnce(new Error("Database unavailable"));
+    const params = { query: " NSC Cup ", fleet: "gold", club: "CSC", nationality: "SGP" };
+    const html = renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve(params) }));
+    expect(search).toHaveBeenCalledWith("NSC Cup", { fleet: "gold", club: "CSC", nationality: "SGP", limit: 60 });
+    expect(html).toContain('role="alert"');
+    expect(html).toContain("Search is temporarily unavailable");
+    expect(html).not.toContain("No sailors match");
+    expect(html).not.toContain("No regattas match");
+    expect(html).not.toContain("Sailors (0)");
+    expect(html).not.toContain("Regattas (0)");
+    expect(html).toContain('<form action="/search" method="get">');
+    expect(html).toContain('type="hidden" name="q" value="NSC Cup"');
+    expect(html).toContain('type="hidden" name="fleet" value="gold"');
+    expect(html).toContain('type="hidden" name="club" value="CSC"');
+    expect(html).toContain('type="hidden" name="nationality" value="SGP"');
+    expect(html).toContain("Try again");
+
+    search.mockResolvedValueOnce({ sailors: [], regattas: [], total: 0 });
+    const recovered = renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve(params) }));
+    expect(recovered).not.toContain("Search is temporarily unavailable");
+    expect(recovered).toContain("No sailors match this search.");
+    expect(recovered).toContain("No regattas match this search.");
+    expect(search).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows successful empty results without outage messaging", async () => {
+    search.mockResolvedValue({ sailors: [], regattas: [], total: 0 });
+    const html = renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve({ q: "missing" }) }));
+    expect(html).toContain("No sailors match this search.");
+    expect(html).toContain("No regattas match this search.");
+    expect(html).not.toContain('role="alert"');
+    expect(html).not.toContain("temporarily unavailable");
+  });
+
   it("sets a query-specific title", async () => {
     const metadata = await generateMetadata({ searchParams: Promise.resolve({ q: "SGP 115" }) });
     expect(metadata.title).toBe("Search “SGP 115” | SailorPath");

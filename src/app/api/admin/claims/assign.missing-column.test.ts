@@ -45,6 +45,10 @@ vi.mock("@/lib/roleChangeNotify", () => ({
 vi.mock("@/lib/usage", () => ({
   trackUsage: vi.fn().mockResolvedValue(undefined),
 }));
+vi.mock("@/lib/notifications", () => ({
+  notifySuperadminAssignedRoleAccepted: vi.fn().mockResolvedValue(undefined),
+}));
+vi.mock("@/lib/revalidatePublic", () => ({ revalidatePublicRankings: vi.fn() }));
 
 import { POST as assignSailor } from "./route";
 import { POST as respondToInvite } from "@/app/api/account/sailor-invites/route";

@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     requesterId: "user-1",
     status: "pending",
     source: "admin",
+    inviteToken: "invite-token",
     role: "sailor",
     email: "alex@example.com",
     fullName: "Alex Tan",
@@ -23,24 +24,31 @@ vi.mock("@/lib/auth", () => ({
   },
 }));
 
-vi.mock("@/db", () => ({
-  db: {
+vi.mock("@/db", () => {
+  const database = {
     select: () => ({
       from: () => ({
-        innerJoin: () => ({
-          where: () => ({
-            limit: vi.fn().mockImplementation(() => Promise.resolve([mocks.request])),
-          }),
+        where: () => ({
+          limit: vi.fn().mockImplementation(() => Promise.resolve([mocks.request])),
+          for: vi.fn().mockImplementation(() => Promise.resolve([mocks.request])),
         }),
       }),
     }),
     update: () => ({
       set: (vals: unknown) => {
         mocks.updateSet(vals);
-        return { where: () => Promise.resolve([]) };
+        return { where: () => ({
+          returning: () => Promise.resolve([{ id: "req-1" }]),
+          then: (resolve: (v: unknown) => unknown) => Promise.resolve([]).then(resolve),
+        }) };
       },
     }),
-  },
+  };
+  return { db: { ...database, transaction: (work: (tx: typeof database) => Promise<unknown>) => work(database) } };
+});
+
+vi.mock("@/lib/notifications", () => ({
+  notifySuperadminAssignedRoleAccepted: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("@/lib/roleChangeNotify", () => ({
@@ -59,7 +67,8 @@ function call(action: string) {
   );
 }
 
-describe("POST /api/account/coach-invites", () => {
+// Mocked contract coverage; real SQL rollback/interleavings are tested separately.
+describe("POST /api/account/coach-invites (mocked contracts)", () => {
   beforeEach(() => {
     mocks.updateSet.mockReset();
     mocks.notifyAccountRoleChange.mockReset();

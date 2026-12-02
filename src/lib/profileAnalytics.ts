@@ -25,6 +25,8 @@ export type ProfileResult = {
   geography?: string | null;
   raceCount?: number | null;
   countsForRanking?: boolean;
+  /** Server-provenance capability; missing is not permission to edit/delete. */
+  canEditPersonalResult?: boolean;
   boatClass?: string | null;
   entryLabel?: string | null;
   entrySailNumber?: string | null;

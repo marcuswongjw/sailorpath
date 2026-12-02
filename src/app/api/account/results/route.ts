@@ -5,7 +5,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { getAuthContext, jsonError } from "@/lib/auth";
 import { canManageSailor } from "@/lib/claimAccess";
 import { db } from "@/db";
-import { regattaResultParticipants, regattaResults, regattas, sailors } from "@/db/schema";
+import { adminChangeLog, regattaRaceResults, regattaResultParticipants, regattaResults, regattas, sailors } from "@/db/schema";
 import { displayedResultVerificationStatus } from "@/lib/resultVerification";
 import { slugify } from "@/lib/slug";
 import { normalizeDob } from "@/lib/normalize";
@@ -57,6 +57,77 @@ function parseSafeUrl(
   }
   return { ok: false };
 }
+
+// Use server-written creation provenance, never ranking eligibility or a slug
+// as proof of ownership. Legacy successful POST audits contain these same IDs.
+// Missing provenance fails closed; it must not be inferred from `log-` alone.
+const personalCreationProvenance = sql<boolean>`exists (
+  select 1 from ${adminChangeLog}
+  where ${adminChangeLog.source} = '/api/account/results'
+    and ${adminChangeLog.actorUserId} is not null
+    and ${adminChangeLog.entityId} = ${regattaResults.id}
+    and (
+      (${adminChangeLog.action} = 'result.personal.create'
+        and ${adminChangeLog.entityType} = 'regatta_result')
+      or (${adminChangeLog.action} = 'user.results.saved'
+        and ${adminChangeLog.entityType} = 'results')
+    )
+    and ${adminChangeLog.details}->'identifiers'->>'regattaId' = ${regattaResults.regattaId}::text
+    and ${adminChangeLog.details}->'identifiers'->>'sailorId' = ${regattaResults.sailorId}::text
+)`;
+
+const officialRaceFacts = sql<boolean>`exists (
+  select 1 from ${regattaRaceResults}
+  where ${regattaRaceResults.regattaResultId} = ${regattaResults.id}
+)`;
+
+function isEditablePersonalResult(row: {
+  countsForRanking: boolean;
+  ownerCreated: boolean;
+  regattaEventId: string | null;
+  officialResultsUrl: string | null;
+  officialResultsSourceName: string | null;
+  hasOfficialRaceFacts: boolean;
+}) {
+  return row.countsForRanking === false && row.ownerCreated === true &&
+    row.regattaEventId === null && !row.officialResultsUrl &&
+    !row.officialResultsSourceName && row.hasOfficialRaceFacts === false;
+}
+
+const mutationResultSelection = {
+  resultId: regattaResults.id,
+  sailorId: regattaResults.sailorId,
+  regattaId: regattaResults.regattaId,
+  rank: regattaResults.rank,
+  nettScore: regattaResults.nettScore,
+  totalScore: regattaResults.totalScore,
+  isDns: regattaResults.isDns,
+  isOverseasCommitment: regattaResults.isOverseasCommitment,
+  evidenceUrl: regattaResults.evidenceUrl,
+  evidenceName: regattaResults.evidenceName,
+  evidenceType: regattaResults.evidenceType,
+  officialUrl: regattaResults.officialUrl,
+  evidenceNotes: regattaResults.evidenceNotes,
+  verificationStatus: regattaResults.verificationStatus,
+  verifiedAt: regattaResults.verifiedAt,
+  verifiedBy: regattaResults.verifiedBy,
+  countsForRanking: regattas.countsForRanking,
+  regattaSlug: regattas.slug,
+  regattaName: regattas.name,
+  regattaDate: regattas.date,
+  regattaEndDate: regattas.endDate,
+  regattaVenue: regattas.venue,
+  regattaDivision: regattas.division,
+  regattaFleetSize: regattas.totalFleetSize,
+  regattaGeography: regattas.geography,
+  regattaRaceCount: regattas.raceCount,
+  regattaBoatClass: regattas.boatClass,
+  regattaEventId: regattas.eventId,
+  officialResultsUrl: regattas.officialResultsUrl,
+  officialResultsSourceName: regattas.officialResultsSourceName,
+  ownerCreated: personalCreationProvenance,
+  hasOfficialRaceFacts: officialRaceFacts,
+};
 
 /**
  * GET /api/account/results?sailorId=<id>
@@ -112,14 +183,26 @@ export async function GET(req: Request) {
         totalFleetSize: regattas.totalFleetSize,
         countsForRanking: regattas.countsForRanking,
         slug: regattas.slug,
+        ownerCreated: personalCreationProvenance,
+        regattaEventId: regattas.eventId,
+        officialResultsUrl: regattas.officialResultsUrl,
+        officialResultsSourceName: regattas.officialResultsSourceName,
+        hasOfficialRaceFacts: officialRaceFacts,
       })
       .from(regattaResults)
       .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
       .where(eq(regattaResults.sailorId, sailorId))
       .orderBy(desc(regattas.date));
 
-    const mappedRows = rows.map((r) => ({
+    const mappedRows = rows.map(({
+      ownerCreated, regattaEventId, officialResultsUrl,
+      officialResultsSourceName, hasOfficialRaceFacts, ...r
+    }) => ({
       ...r,
+      canEditPersonalResult: isEditablePersonalResult({
+        countsForRanking: r.countsForRanking, ownerCreated, regattaEventId,
+        officialResultsUrl, officialResultsSourceName, hasOfficialRaceFacts,
+      }),
       regattaSlug: r.slug,
       evidenceUrl: evidenceDownloadUrl(r.evidenceUrl),
       officialUrl: evidenceDownloadUrl(r.officialUrl),
@@ -247,52 +330,67 @@ async function handlePOST(req: Request) {
       slug = `${baseSlug}-${Math.random().toString(36).slice(2, 5)}`;
     }
 
-    const [reg] = await db
-      .insert(regattas)
-      .values({
-        name,
-        slug,
-        date,
-        endDate,
-        venue,
-        totalFleetSize,
-        division,
-        geography,
-        boatClass,
-        countsForRanking: false,
-        raceCount: null,
-      })
-      .returning();
+    const { reg, result } = await db.transaction(async (tx) => {
+      const [reg] = await tx
+        .insert(regattas)
+        .values({
+          name,
+          slug,
+          date,
+          endDate,
+          venue,
+          totalFleetSize,
+          division,
+          geography,
+          boatClass,
+          countsForRanking: false,
+          raceCount: null,
+        })
+        .returning();
 
-    const [result] = await db
-      .insert(regattaResults)
-      .values({
-        regattaId: reg.id,
+      const [result] = await tx
+        .insert(regattaResults)
+        .values({
+          regattaId: reg.id,
+          sailorId,
+          rank,
+          nettScore:
+            nett != null && Number.isFinite(nett) ? nett : null,
+          totalScore:
+            total != null && Number.isFinite(total) ? total : null,
+          isDns: false,
+          isOverseasCommitment: false,
+          evidenceUrl,
+          evidenceName,
+          evidenceType,
+          officialUrl,
+          evidenceNotes,
+          verificationStatus,
+        })
+        .returning();
+
+      await tx.insert(regattaResultParticipants).values({
+        regattaResultId: result.id,
         sailorId,
-        rank,
-        nettScore:
-          nett != null && Number.isFinite(nett) ? nett : null,
-        totalScore:
-          total != null && Number.isFinite(total) ? total : null,
-        isDns: false,
-        isOverseasCommitment: false,
-        evidenceUrl,
-        evidenceName,
-        evidenceType,
-        officialUrl,
-        evidenceNotes,
-        verificationStatus,
-      })
-      .returning();
+        sourceName: sailorName.trim().slice(0, 200) || "Sailor",
+        displayOrder: 1,
+        role: "solo",
+        matchStatus: "matched",
+        rankingCredit: false,
+      });
 
-    await db.insert(regattaResultParticipants).values({
-      regattaResultId: result.id,
-      sailorId,
-      sourceName: sailorName.trim().slice(0, 200) || "Sailor",
-      displayOrder: 1,
-      role: "solo",
-      matchStatus: "matched",
-      rankingCredit: false,
+      // Unlike the fail-soft activity wrapper, this creation marker is part of
+      // the write transaction. A successful new log must remain editable.
+      await tx.insert(adminChangeLog).values({
+        actorUserId: auth.userId,
+        action: "result.personal.create",
+        entityType: "regatta_result",
+        entityId: result.id,
+        summary: "Created personal result",
+        source: "/api/account/results",
+        details: { identifiers: { regattaId: reg.id, sailorId } },
+      });
+      return { reg, result };
     });
 
     void trackUsage({
@@ -329,6 +427,7 @@ async function handlePOST(req: Request) {
         geography: reg.geography,
         boatClass: reg.boatClass,
         countsForRanking: false,
+        canEditPersonalResult: true,
         evidenceUrl: evidenceDownloadUrl(result.evidenceUrl),
         evidenceName: result.evidenceName,
         evidenceType: result.evidenceType,
@@ -357,33 +456,17 @@ async function handlePATCH(req: Request) {
       return NextResponse.json({ error: "resultId required" }, { status: 400 });
     }
 
-    const [row] = await db
-      .select({
-        resultId: regattaResults.id,
-        sailorId: regattaResults.sailorId,
-        regattaId: regattaResults.regattaId,
-        countsForRanking: regattas.countsForRanking,
-        evidenceUrl: regattaResults.evidenceUrl,
-        officialUrl: regattaResults.officialUrl,
-        regattaSlug: regattas.slug,
-        regattaName: regattas.name,
-        regattaDate: regattas.date,
-        regattaEndDate: regattas.endDate,
-        regattaVenue: regattas.venue,
-        regattaDivision: regattas.division,
-        regattaFleetSize: regattas.totalFleetSize,
-        regattaGeography: regattas.geography,
-        regattaBoatClass: regattas.boatClass,
-      })
+    const [initialRow] = await db
+      .select(mutationResultSelection)
       .from(regattaResults)
       .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
       .where(eq(regattaResults.id, resultId))
       .limit(1);
 
-    if (!row) {
+    if (!initialRow) {
       return NextResponse.json({ error: "Result not found" }, { status: 404 });
     }
-    if (row.countsForRanking !== false) {
+    if (initialRow.countsForRanking !== false) {
       return NextResponse.json(
         { error: "Official ranking series results can only be updated by admins" },
         { status: 403 }
@@ -391,7 +474,7 @@ async function handlePATCH(req: Request) {
     }
 
     const gate = await assertOwner(
-      row.sailorId,
+      initialRow.sailorId,
       auth.userId,
       auth.role === "superadmin"
     );
@@ -399,91 +482,78 @@ async function handlePATCH(req: Request) {
       return NextResponse.json({ error: gate.error }, { status: gate.status });
     }
 
-    // Only personal logbook regattas (created via POST here, slug `log-…`)
-    // may have their event details edited by an owner. Shared non-ranking
-    // regattas (e.g. admin imports) hold other sailors' results, so an owner
-    // of one result must not rename/reschedule the whole event.
-    const isPersonalLog = row.regattaSlug.startsWith("log-");
-
-    const resultPatch: Record<string, unknown> = { updatedAt: new Date() };
-    const regattaPatch: Record<string, unknown> = { updatedAt: new Date() };
-
-    if (body.rank !== undefined) {
-      resultPatch.rank = Math.max(1, Math.round(Number(body.rank) || 1));
-    }
-    if (body.nettScore !== undefined) {
-      const n =
-        body.nettScore === "" || body.nettScore == null
-          ? null
-          : Number(body.nettScore);
-      resultPatch.nettScore = n != null && Number.isFinite(n) ? n : null;
-    }
-    if (body.totalScore !== undefined) {
-      const n =
-        body.totalScore === "" || body.totalScore == null
-          ? null
-          : Number(body.totalScore);
-      resultPatch.totalScore = n != null && Number.isFinite(n) ? n : null;
-    }
-    if (body.evidenceUrl !== undefined) {
-      const p = parseSafeUrl(body.evidenceUrl);
-      if (!p.ok) {
-        return NextResponse.json(
-          { error: "Evidence URL must be a valid http(s) link" },
-          { status: 400 }
-        );
+    const response = await db.transaction(async (tx) => {
+      // Authorize before opening the transaction: canManageSailor uses db itself.
+      // Serialize event/result mutations and compare current facts under lock.
+      await tx.select({ id: regattas.id }).from(regattas)
+        .where(eq(regattas.id, initialRow.regattaId)).for("update");
+      const [row] = await tx.select(mutationResultSelection)
+        .from(regattaResults)
+        .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
+        .where(eq(regattaResults.id, resultId)).limit(1)
+        .for("update", { of: regattaResults });
+      if (!row) return NextResponse.json({ error: "Result not found" }, { status: 404 });
+      if (row.sailorId !== initialRow.sailorId || row.regattaId !== initialRow.regattaId) {
+        return NextResponse.json({ error: "Result changed; reload before editing" }, { status: 409 });
       }
-      resultPatch.evidenceUrl = p.value;
-    }
-    if (body.evidenceName !== undefined) {
-      resultPatch.evidenceName = body.evidenceName ? String(body.evidenceName).trim().slice(0, 200) : null;
-    }
-    if (body.officialUrl !== undefined) {
-      const p = parseSafeUrl(body.officialUrl);
-      if (!p.ok) {
-        return NextResponse.json(
-          { error: "Official results URL must be a valid http(s) link" },
-          { status: 400 }
-        );
+      if (row.countsForRanking !== false) {
+        return NextResponse.json({ error: "Official ranking series results can only be updated by admins" }, { status: 403 });
       }
-      resultPatch.officialUrl = p.value;
-    }
-    if (body.evidenceNotes !== undefined) {
-      resultPatch.evidenceNotes = body.evidenceNotes ? String(body.evidenceNotes).trim().slice(0, 500) : null;
-    }
-    if (body.evidenceType !== undefined) {
-      resultPatch.evidenceType =
-        body.evidenceType && ["pdf", "image", "link"].includes(body.evidenceType)
-          ? body.evidenceType
-          : null;
-    }
+      const isPersonalLog = isEditablePersonalResult(row);
 
-    // Reset verification only when evidence actually changed — the edit form
-    // echoes back unchanged URLs, which must not regress a verified result.
-    const nextEvidenceUrl =
-      body.evidenceUrl !== undefined
-        ? (resultPatch.evidenceUrl as string | null)
-        : row.evidenceUrl;
-    const nextOfficialUrl =
-      body.officialUrl !== undefined
-        ? (resultPatch.officialUrl as string | null)
-        : row.officialUrl;
-    if (
-      evidenceDownloadUrl(nextEvidenceUrl) !== evidenceDownloadUrl(row.evidenceUrl) ||
-      evidenceDownloadUrl(nextOfficialUrl) !== evidenceDownloadUrl(row.officialUrl)
-    ) {
-      resultPatch.verifiedAt = null;
-      resultPatch.verifiedBy = null;
-      if (nextEvidenceUrl || nextOfficialUrl) {
-        resultPatch.verificationStatus = "pending_review";
-        if (isPersonalLog) regattaPatch.reviewedAt = null;
-      } else {
-        // Evidence removed entirely — back to self-reported
-        resultPatch.verificationStatus = "self_reported";
+      const resultPatch: Record<string, unknown> = {};
+      const regattaPatch: Record<string, unknown> = {};
+
+      if (body.rank !== undefined) {
+        resultPatch.rank = Math.max(1, Math.round(Number(body.rank) || 1));
       }
-    }
+      if (body.nettScore !== undefined) {
+        const n =
+          body.nettScore === "" || body.nettScore == null
+            ? null
+            : Number(body.nettScore);
+        resultPatch.nettScore = n != null && Number.isFinite(n) ? n : null;
+      }
+      if (body.totalScore !== undefined) {
+        const n =
+          body.totalScore === "" || body.totalScore == null
+            ? null
+            : Number(body.totalScore);
+        resultPatch.totalScore = n != null && Number.isFinite(n) ? n : null;
+      }
+      if (body.evidenceUrl !== undefined) {
+        const p = parseSafeUrl(body.evidenceUrl);
+        if (!p.ok) {
+          return NextResponse.json(
+            { error: "Evidence URL must be a valid http(s) link" },
+            { status: 400 }
+          );
+        }
+        resultPatch.evidenceUrl = p.value;
+      }
+      if (body.evidenceName !== undefined) {
+        resultPatch.evidenceName = body.evidenceName ? String(body.evidenceName).trim().slice(0, 200) : null;
+      }
+      if (body.officialUrl !== undefined) {
+        const p = parseSafeUrl(body.officialUrl);
+        if (!p.ok) {
+          return NextResponse.json(
+            { error: "Official results URL must be a valid http(s) link" },
+            { status: 400 }
+          );
+        }
+        resultPatch.officialUrl = p.value;
+      }
+      if (body.evidenceNotes !== undefined) {
+        resultPatch.evidenceNotes = body.evidenceNotes ? String(body.evidenceNotes).trim().slice(0, 500) : null;
+      }
+      if (body.evidenceType !== undefined) {
+        resultPatch.evidenceType =
+          body.evidenceType && ["pdf", "image", "link"].includes(body.evidenceType)
+            ? body.evidenceType
+            : null;
+      }
 
-    if (isPersonalLog) {
       if (body.name !== undefined && String(body.name).trim()) {
         regattaPatch.name = String(body.name).trim().slice(0, 160);
       }
@@ -504,6 +574,9 @@ async function handlePATCH(req: Request) {
       if (body.boatClass !== undefined) {
         regattaPatch.boatClass = String(body.boatClass || "Optimist").trim().slice(0, 40) || "Optimist";
       }
+      if (body.division !== undefined) {
+        regattaPatch.division = String(body.division || "NonRanking").trim().slice(0, 40) || "NonRanking";
+      }
       if (body.venue !== undefined) {
         regattaPatch.venue = body.venue ? String(body.venue).trim().slice(0, 120) : null;
       }
@@ -513,69 +586,119 @@ async function handlePATCH(req: Request) {
             ? body.endDate.slice(0, 10)
             : null;
       }
-    }
 
-    const [updatedResult] = await db
-      .update(regattaResults)
-      .set(resultPatch)
-      .where(eq(regattaResults.id, resultId))
-      .returning();
+      // The edit form echoes the complete record. Compare parsed values, not
+      // field presence; equivalent private-reader URLs must not change evidence.
+      const currentResult: Record<string, unknown> = row;
+      for (const [key, value] of Object.entries(resultPatch)) {
+        const unchanged = key === "evidenceUrl" || key === "officialUrl"
+          ? evidenceDownloadUrl(value as string | null) === evidenceDownloadUrl(currentResult[key] as string | null)
+          : value === currentResult[key];
+        if (unchanged) delete resultPatch[key];
+      }
+      const currentRegatta: Record<string, unknown> = {
+        name: row.regattaName,
+        date: row.regattaDate,
+        endDate: row.regattaEndDate,
+        venue: row.regattaVenue,
+        division: row.regattaDivision,
+        totalFleetSize: row.regattaFleetSize,
+        geography: row.regattaGeography,
+        boatClass: row.regattaBoatClass,
+      };
+      for (const [key, value] of Object.entries(regattaPatch)) {
+        if (value === currentRegatta[key]) delete regattaPatch[key];
+      }
+      const eventChanged = Object.keys(regattaPatch).length > 0;
+      const scoresChanged = ["rank", "nettScore", "totalScore"].some((key) => key in resultPatch);
+      if (!isPersonalLog && (scoresChanged || eventChanged)) {
+        return NextResponse.json({ error: "Imported result scores and event facts can only be changed through the admin workflow" }, { status: 403 });
+      }
+      if (eventChanged) {
+        const [otherResult] = await tx.select({ id: regattaResults.id })
+          .from(regattaResults)
+          .where(and(eq(regattaResults.regattaId, row.regattaId), sql`${regattaResults.id} <> ${resultId}`))
+          .limit(1);
+        if (otherResult) {
+          return NextResponse.json({ error: "Shared event facts can only be changed through the admin workflow" }, { status: 403 });
+        }
+      }
+      if (Object.keys(resultPatch).length > 0 || eventChanged) {
+        const nextEvidenceUrl = "evidenceUrl" in resultPatch ? resultPatch.evidenceUrl : row.evidenceUrl;
+        const nextOfficialUrl = "officialUrl" in resultPatch ? resultPatch.officialUrl : row.officialUrl;
+        resultPatch.verifiedAt = null;
+        resultPatch.verifiedBy = null;
+        resultPatch.verificationStatus = nextEvidenceUrl || nextOfficialUrl ? "pending_review" : "self_reported";
+        resultPatch.updatedAt = new Date();
+        // Re-open reviewed/dismissed personal suggestions for every changed fact,
+        // including evidence removed entirely, so stale review cannot survive.
+        if (isPersonalLog) regattaPatch.reviewedAt = null;
+      }
 
-    let updatedReg;
-    if (isPersonalLog) {
-      [updatedReg] = await db
-        .update(regattas)
-        .set(regattaPatch)
-        .where(eq(regattas.id, row.regattaId))
-        .returning();
-    }
-    const reg = updatedReg ?? {
-      id: row.regattaId,
-      name: row.regattaName,
-      slug: row.regattaSlug,
-      date: row.regattaDate,
-      endDate: row.regattaEndDate,
-      venue: row.regattaVenue,
-      division: row.regattaDivision,
-      totalFleetSize: row.regattaFleetSize,
-      geography: row.regattaGeography,
-      boatClass: row.regattaBoatClass,
-    };
+      const [updatedResult] = Object.keys(resultPatch).length > 0
+        ? await tx.update(regattaResults).set(resultPatch)
+          .where(eq(regattaResults.id, resultId)).returning()
+        : [{ ...row, id: row.resultId }];
 
-    revalidatePublicRankings(`account-result:${row.sailorId}`);
-    return NextResponse.json({
-      ok: true,
-      entry: {
-        id: updatedResult.id,
-        resultId: updatedResult.id,
-        regattaId: reg.id,
-        regattaName: reg.name,
-        regattaSlug: reg.slug,
-        regattaDate: reg.date,
-        endDate: reg.endDate,
-        venue: reg.venue,
-        division: reg.division,
-        fleetSize: reg.totalFleetSize,
-        totalFleetSize: reg.totalFleetSize,
-        rank: updatedResult.rank,
-        nettScore: updatedResult.nettScore,
-        totalScore: updatedResult.totalScore,
-        isDns: false,
-        isDNS: false,
-        isOverseasCommitment: false,
-        raceCount: null,
-        geography: reg.geography,
-        boatClass: reg.boatClass,
-        countsForRanking: false,
-        evidenceUrl: evidenceDownloadUrl(updatedResult.evidenceUrl),
-        evidenceName: updatedResult.evidenceName,
-        evidenceType: updatedResult.evidenceType,
-        officialUrl: updatedResult.officialUrl,
-        evidenceNotes: updatedResult.evidenceNotes,
-        verificationStatus: updatedResult.verificationStatus,
-        verifiedAt: updatedResult.verifiedAt,
-      },
+      let updatedReg;
+      if (Object.keys(regattaPatch).length > 0) {
+        regattaPatch.updatedAt = new Date();
+        [updatedReg] = await tx
+          .update(regattas)
+          .set(regattaPatch)
+          .where(eq(regattas.id, row.regattaId))
+          .returning();
+      }
+      const reg = updatedReg ?? {
+        id: row.regattaId,
+        name: row.regattaName,
+        slug: row.regattaSlug,
+        date: row.regattaDate,
+        endDate: row.regattaEndDate,
+        venue: row.regattaVenue,
+        division: row.regattaDivision,
+        totalFleetSize: row.regattaFleetSize,
+        geography: row.regattaGeography,
+        boatClass: row.regattaBoatClass,
+      };
+
+      return NextResponse.json({
+        ok: true,
+        entry: {
+          id: updatedResult.id,
+          resultId: updatedResult.id,
+          regattaId: reg.id,
+          regattaName: reg.name,
+          regattaSlug: reg.slug,
+          regattaDate: reg.date,
+          endDate: reg.endDate,
+          venue: reg.venue,
+          division: reg.division,
+          fleetSize: reg.totalFleetSize,
+          totalFleetSize: reg.totalFleetSize,
+          rank: updatedResult.rank,
+          nettScore: updatedResult.nettScore,
+          totalScore: updatedResult.totalScore,
+          isDns: updatedResult.isDns,
+          isDNS: updatedResult.isDns,
+          isOverseasCommitment: updatedResult.isOverseasCommitment,
+          raceCount: row.regattaRaceCount,
+          geography: reg.geography,
+          boatClass: reg.boatClass,
+          countsForRanking: false,
+          canEditPersonalResult: isPersonalLog,
+          evidenceUrl: evidenceDownloadUrl(updatedResult.evidenceUrl),
+          evidenceName: updatedResult.evidenceName,
+          evidenceType: updatedResult.evidenceType,
+          officialUrl: updatedResult.officialUrl,
+          evidenceNotes: updatedResult.evidenceNotes,
+          verificationStatus: updatedResult.verificationStatus,
+          verifiedAt: updatedResult.verifiedAt,
+        },
+      });
     });
+    if (response.ok) revalidatePublicRankings(`account-result:${initialRow.sailorId}`);
+    return response;
   } catch (e) {
     console.error("account results PATCH", e);
     return jsonError(e);
@@ -583,9 +706,8 @@ async function handlePATCH(req: Request) {
 }
 
 /**
- * Delete an owner-added non-ranking result. The regatta row is removed only
- * when it is an empty personal log (slug log-…). Shared non-ranking events
- * stay, including their race observations.
+ * Delete an explicitly owner-created non-ranking result, never an import.
+ * Delete the personal regatta only when no other results remain, atomically.
  */
 async function handleDELETE(req: Request) {
   try {
@@ -599,23 +721,17 @@ async function handleDELETE(req: Request) {
       return NextResponse.json({ error: "resultId required" }, { status: 400 });
     }
 
-    const [row] = await db
-      .select({
-        resultId: regattaResults.id,
-        sailorId: regattaResults.sailorId,
-        regattaId: regattaResults.regattaId,
-        regattaSlug: regattas.slug,
-        countsForRanking: regattas.countsForRanking,
-      })
+    const [initialRow] = await db
+      .select(mutationResultSelection)
       .from(regattaResults)
       .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
       .where(eq(regattaResults.id, resultId))
       .limit(1);
 
-    if (!row) {
+    if (!initialRow) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
-    if (row.countsForRanking !== false) {
+    if (initialRow.countsForRanking !== false) {
       return NextResponse.json(
         {
           error:
@@ -626,7 +742,7 @@ async function handleDELETE(req: Request) {
     }
 
     const gate = await assertOwner(
-      row.sailorId,
+      initialRow.sailorId,
       auth.userId,
       auth.role === "superadmin"
     );
@@ -634,27 +750,32 @@ async function handleDELETE(req: Request) {
       return NextResponse.json({ error: gate.error }, { status: gate.status });
     }
 
-    await db.delete(regattaResults).where(eq(regattaResults.id, resultId));
-
-    const personalLog = (row.regattaSlug ?? "").startsWith("log-");
-    if (personalLog) {
-      const [left] = await db
-        .select({ n: sql<number>`count(*)::int` })
+    const response = await db.transaction(async (tx) => {
+      await tx.select({ id: regattas.id }).from(regattas)
+        .where(eq(regattas.id, initialRow.regattaId)).for("update");
+      const [row] = await tx.select(mutationResultSelection)
         .from(regattaResults)
-        .where(eq(regattaResults.regattaId, row.regattaId));
-      if (!left?.n) {
-        await db.delete(regattas).where(
-          and(
-            eq(regattas.id, row.regattaId),
-            eq(regattas.countsForRanking, false),
-            sql`${regattas.slug} like 'log-%'`
-          )
-        );
+        .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
+        .where(eq(regattaResults.id, resultId)).limit(1)
+        .for("update", { of: regattaResults });
+      if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
+      if (row.sailorId !== initialRow.sailorId || row.regattaId !== initialRow.regattaId) {
+        return NextResponse.json({ error: "Result changed; reload before deleting" }, { status: 409 });
       }
-    }
+      if (!isEditablePersonalResult(row)) {
+        return NextResponse.json({ error: "Imported results can only be deleted through the admin workflow" }, { status: 403 });
+      }
+      await tx.delete(regattaResults).where(eq(regattaResults.id, resultId));
+      const [left] = await tx.select({ id: regattaResults.id })
+        .from(regattaResults).where(eq(regattaResults.regattaId, row.regattaId)).limit(1);
+      if (!left) {
+        await tx.delete(regattas).where(eq(regattas.id, row.regattaId));
+      }
+      return NextResponse.json({ ok: true });
+    });
 
-    revalidatePublicRankings(`account-result:${row.sailorId}`);
-    return NextResponse.json({ ok: true });
+    if (response.ok) revalidatePublicRankings(`account-result:${initialRow.sailorId}`);
+    return response;
   } catch (e) {
     return jsonError(e);
   }

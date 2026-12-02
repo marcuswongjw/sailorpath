@@ -43,6 +43,8 @@ export interface RegattaResultItem {
   regattaName?: string;
   rank?: number | null;
   nettScore?: number | null;
+  /** Supplied by the owner-only results API, never inferred from event facts. */
+  canEditPersonalResult?: boolean;
   isDns?: boolean;
   notes?: string | null;
   raceResults?: Array<{

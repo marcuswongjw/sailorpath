@@ -2,7 +2,7 @@
 
 import { PROFILE_ILCA_CLASSES, isProfileIlcaClass, profileIlcaLabel, type ProfileIlcaClass } from "@/lib/profileClasses";
 import { shouldShowProfileRankSection } from "./rankBasis";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { geographySelectOptions, normalizeGeography } from "@/lib/countries";
 import { normalizeNationality } from "@/lib/seriesMembership";
@@ -140,7 +140,73 @@ export function useSailorProfileState({
     ),
   });
   const [displaySailor, setDisplaySailor] = useState(initialSailor);
-  const [results, setResults] = useState(initialResults || []);
+  const mayManageResults = isOwner && isLoggedIn && !demoMode && !previewPublic;
+  // Identity includes the published snapshot and access context, so a response
+  // from an older profile/view cannot grant a capability in the current view.
+  const capabilityScope = useMemo(() => ({
+    sailorId: initialSailor.id,
+    source: initialResults,
+    allowed: mayManageResults,
+  }), [initialSailor.id, initialResults, mayManageResults]);
+  const [resultCapabilities, setResultCapabilities] = useState<{
+    scope: typeof capabilityScope;
+    flags: Map<string, boolean>;
+  } | null>(null);
+  const [removedResults, setRemovedResults] = useState<{
+    sailorId: string;
+    ids: string[];
+  }>({ sailorId: initialSailor.id, ids: [] });
+  const results = useMemo<RegattaResultItem[]>(() => {
+    const flags = resultCapabilities?.scope === capabilityScope
+      ? resultCapabilities.flags
+      : null;
+    return (initialResults || [])
+      .filter((row) => removedResults.sailorId !== initialSailor.id ||
+        !removedResults.ids.includes(String(row.resultId ?? row.id)))
+      .map((row) => ({
+        ...row,
+        // Merge only the capability; account results lack public race/crew data.
+        canEditPersonalResult: mayManageResults && (flags
+          ? flags.get(String(row.resultId ?? row.id)) === true
+          : row.canEditPersonalResult === true),
+      }));
+  }, [initialResults, initialSailor.id, capabilityScope, resultCapabilities, removedResults, mayManageResults]);
+  const resultDeleteContext = useRef<{
+    scope: typeof capabilityScope;
+    rows: RegattaResultItem[];
+  } | null>(null);
+  useEffect(() => {
+    resultDeleteContext.current = { scope: capabilityScope, rows: results };
+    return () => { resultDeleteContext.current = null; };
+  }, [capabilityScope, results]);
+  useEffect(() => {
+    if (!capabilityScope.allowed) return;
+    let cancelled = false;
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await fetch(
+          `/api/account/results?sailorId=${encodeURIComponent(capabilityScope.sailorId)}`,
+          { credentials: "include", cache: "no-store", signal: controller.signal }
+        );
+        const data = await response.json();
+        if (!response.ok || cancelled || !Array.isArray(data.results)) return;
+        const flags = new Map<string, boolean>();
+        for (const row of data.results) {
+          if (row && typeof row.id === "string") {
+            flags.set(row.id, row.canEditPersonalResult === true);
+          }
+        }
+        setResultCapabilities({ scope: capabilityScope, flags });
+      } catch {
+        // Capabilities are optional UI hints; failed/cancelled reads grant none.
+      }
+    })();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [capabilityScope]);
   const [personalBusy, setPersonalBusy] = useState(false);
   const [personalMsg, setPersonalMsg] = useState<string | null>(null);
   const [avatarBusy, setAvatarBusy] = useState(false);
@@ -749,13 +815,20 @@ export function useSailorProfileState({
     regattaName?: string | null;
   }) => {
     const resultId = res.resultId ?? res.id;
-    if (demoMode || resultId == null || resultId === "") return;
+    const context = resultDeleteContext.current;
+    const canDelete = (current: typeof context) => current?.scope.allowed &&
+      current.scope === capabilityScope &&
+      current.rows.some((row) => (row.resultId ?? row.id) === resultId &&
+        row.canEditPersonalResult === true);
+    // Use current loaded capabilities, not a caller-supplied flag or slug.
+    if (!resultId || !canDelete(context)) return;
     const ok = await confirm({
       title: `Remove “${res.regattaName ?? "event"}” from your logbook?`,
       tone: "danger",
       confirmLabel: "Remove",
     });
-    if (!ok) return;
+    // Access/profile can change while the confirmation dialog is open.
+    if (!ok || !canDelete(resultDeleteContext.current)) return;
     setPersonalBusy(true);
     try {
       const r = await fetch("/api/account/results", {
@@ -766,11 +839,14 @@ export function useSailorProfileState({
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || "Delete failed");
-      setResults((prev: RegattaResultItem[]) =>
-        prev.filter((x) => x.resultId !== resultId && x.id !== resultId)
-      );
+      if (resultDeleteContext.current?.scope !== capabilityScope) return;
+      setRemovedResults((prev) => ({
+        sailorId: capabilityScope.sailorId,
+        ids: [...(prev.sailorId === capabilityScope.sailorId ? prev.ids : []), resultId],
+      }));
       setPersonalMsg("Removed");
     } catch (e: unknown) {
+      if (resultDeleteContext.current?.scope !== capabilityScope) return;
       const msg = errorMessage(e, "Delete failed");
       toast.error(msg);
       setPersonalMsg(msg);

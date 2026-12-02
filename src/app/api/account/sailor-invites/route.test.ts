@@ -28,12 +28,13 @@ vi.mock("@/lib/auth", () => ({
   },
 }));
 
-vi.mock("@/db", () => ({
-  db: {
+vi.mock("@/db", () => {
+  const database = {
     select: () => ({
       from: () => ({
         where: () => ({
           limit: vi.fn().mockImplementation(() => Promise.resolve([mocks.claim])),
+          for: vi.fn().mockImplementation(() => Promise.resolve([mocks.claim])),
         }),
       }),
     }),
@@ -41,11 +42,22 @@ vi.mock("@/db", () => ({
       set: (vals: unknown) => {
         mocks.updateSet(vals);
         return {
-          where: () => Promise.resolve([]),
+          where: () => ({
+            returning: () => Promise.resolve([{ id: "claim-1" }]),
+            then: (resolve: (v: unknown) => unknown) => Promise.resolve([]).then(resolve),
+          }),
         };
       },
     }),
-  },
+  };
+  return { db: { ...database, transaction: (work: (tx: typeof database) => Promise<unknown>) => work(database) } };
+});
+
+vi.mock("@/lib/notifications", () => ({
+  notifySuperadminAssignedRoleAccepted: vi.fn().mockResolvedValue(undefined),
+}));
+vi.mock("@/lib/revalidatePublic", () => ({
+  revalidatePublicRankings: vi.fn(),
 }));
 
 vi.mock("@/lib/claimAccountRole", () => ({
@@ -58,7 +70,9 @@ vi.mock("@/lib/roleChangeNotify", () => ({
 
 import { POST } from "./route";
 
-describe("POST /api/account/sailor-invites", () => {
+// Mocked contract coverage; real SQL rollback/interleavings are in
+// inviteTransitionLocks.transaction.test.ts (not proven by these mocks).
+describe("POST /api/account/sailor-invites (mocked contracts)", () => {
   beforeEach(() => {
     mocks.updateSet.mockReset();
     mocks.applyClaimAccountRole.mockReset();

@@ -36,6 +36,7 @@ vi.mock("@/db", () => {
         where: () => ({
           limit: vi.fn().mockImplementation(rows),
           for: vi.fn().mockImplementation(rows),
+          orderBy: () => ({ for: vi.fn().mockImplementation(rows) }),
         }),
       }),
     }),
@@ -83,10 +84,12 @@ vi.mock("@/lib/sailorInviteNotify", () => ({
 vi.mock("next/cache", () => ({
   revalidatePath: vi.fn(),
 }));
+vi.mock("@/lib/usage", () => ({ trackUsage: vi.fn().mockResolvedValue(undefined) }));
+vi.mock("@/lib/revalidatePublic", () => ({ revalidatePublicRankings: vi.fn() }));
 
 import { PATCH, POST } from "./route";
 
-describe("PATCH /api/admin/claims", () => {
+describe("PATCH /api/admin/claims (mocked contracts)", () => {
   beforeEach(() => {
     mocks.requireSuperadmin.mockReset();
     mocks.updateSet.mockReset();

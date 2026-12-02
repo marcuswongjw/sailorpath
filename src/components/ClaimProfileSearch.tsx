@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 
@@ -15,34 +15,38 @@ type SailorHit = {
 
 export function ClaimProfileSearch() {
   const [query, setQuery] = useState("");
-  const [hits, setHits] = useState<SailorHit[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [searched, setSearched] = useState(false);
-
+  const [attempt, setAttempt] = useState(0);
+  const [search, setSearch] = useState<{
+    query: string;
+    attempt: number;
+    status: "idle" | "loading" | "success" | "error";
+    hits: SailorHit[];
+  }>({ query: "", attempt: 0, status: "idle", hits: [] });
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const trimmed = query.trim();
 
   useEffect(() => {
     if (trimmed.length < 2) return;
 
     const controller = new AbortController();
+    abortControllerRef.current = controller;
     const timer = setTimeout(async () => {
-      setLoading(true);
+      if (controller.signal.aborted) return;
       try {
         const res = await fetch(
           `/api/search?type=sailors&limit=6&q=${encodeURIComponent(trimmed)}`,
           { signal: controller.signal }
         );
         if (!res.ok) throw new Error("Search failed");
-        const data = (await res.json()) as { sailors?: SailorHit[] };
-        setHits(data.sailors ?? []);
-        setSearched(true);
-      } catch (err) {
-        if ((err as { name?: string })?.name !== "AbortError") {
-          setHits([]);
-          setSearched(true);
+        const data = (await res.json()) as { sailors?: SailorHit[]; error?: unknown };
+        if (data.error || !Array.isArray(data.sailors)) throw new Error("Invalid search response");
+        if (controller.signal.aborted) return;
+        setSearch({ query: trimmed, attempt, status: "success", hits: data.sailors });
+      } catch {
+        if (!controller.signal.aborted) {
+          setSearch({ query: trimmed, attempt, status: "error", hits: [] });
         }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
       }
     }, 220);
 
@@ -50,16 +54,17 @@ export function ClaimProfileSearch() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [trimmed]);
+  }, [trimmed, attempt]);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    if (value.trim().length < 2) {
-      setHits([]);
-      setSearched(false);
-      setLoading(false);
-    }
+    if (value.trim() === trimmed) return;
+    abortControllerRef.current?.abort();
+    setSearch({ query: value.trim(), attempt, status: value.trim().length >= 2 ? "loading" : "idle", hits: [] });
   };
+
+  const status = trimmed.length < 2 ? "idle" : search.query === trimmed && search.attempt === attempt ? search.status : "loading";
+  const hits = status === "success" ? search.hits : [];
 
   return (
     <div className="mt-3 space-y-2.5">
@@ -69,6 +74,7 @@ export function ClaimProfileSearch() {
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           type="search"
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
@@ -78,11 +84,21 @@ export function ClaimProfileSearch() {
         />
       </div>
 
-      {loading && (
-        <p className="text-xs text-slate-soft">Searching profiles…</p>
+      <p role="status" aria-live="polite" aria-atomic="true" className="text-xs text-slate-soft">
+        {status === "idle" && "Enter at least two characters to search for a public sailor profile."}
+        {status === "loading" && "Searching profiles…"}
+        {status === "success" && hits.length > 0 && `${hits.length} matching ${hits.length === 1 ? "profile" : "profiles"} found.`}
+        {status === "success" && hits.length === 0 && "No matching profile found for this search."}
+      </p>
+
+      {status === "error" && (
+        <div role="alert" className="space-y-2 text-xs text-slate-soft">
+          <p>Profile search is temporarily unavailable. We couldn’t check whether a matching profile exists.</p>
+          <button type="button" onClick={() => { abortControllerRef.current?.abort(); setAttempt((value) => value + 1); inputRef.current?.focus(); }} className="font-semibold text-harbour underline underline-offset-4">Try again</button>
+        </div>
       )}
 
-      {!loading && hits.length > 0 && (
+      {hits.length > 0 && (
         <ul className="divide-y divide-cool-veil rounded-xl border border-cool-veil bg-sailcloth/40 overflow-hidden">
           {hits.map((sailor) => {
             const sail = sailor.sailNumber || sailor.sailNumberIlca4 || "";
@@ -114,17 +130,15 @@ export function ClaimProfileSearch() {
         </ul>
       )}
 
-      {!loading && searched && hits.length === 0 && (
+      {status === "success" && hits.length === 0 && (
         <p className="text-xs text-slate-soft">
-          No matching profile found.{" "}
-          <Link href="/sailors" className="font-semibold text-harbour hover:underline">
+          Try another name or sail number,{" "}
+          <Link href={`/sailors?q=${encodeURIComponent(trimmed)}`} className="font-semibold text-harbour hover:underline">
             Browse the full directory
           </Link>{" "}
-          or{" "}
-          <Link href="/register" className="font-semibold text-harbour hover:underline">
-            create an account
-          </Link>{" "}
-          to start a new logbook.
+          or contact{" "}
+          <Link href="/support" className="font-semibold text-harbour hover:underline">support about a missing profile</Link>.
+          {" "}Creating an account does not create a sailor profile; an existing profile must be found before it can be claimed.
         </p>
       )}
     </div>

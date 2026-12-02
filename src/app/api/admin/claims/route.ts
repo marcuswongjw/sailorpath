@@ -15,6 +15,7 @@ import { logAdminChange } from "@/lib/adminChangeLog";
 import { applyClaimAccountRole } from "@/lib/claimAccountRole";
 import { notifyAccountRoleChange } from "@/lib/roleChangeNotify";
 import { notifySailorAssignmentInvite } from "@/lib/sailorInviteNotify";
+import { lockInviteProfile } from "@/lib/inviteTransitionLocks";
 
 /**
  * Same table as `sailorClaims`, without `heard_about`.
@@ -238,22 +239,31 @@ export async function PATCH(req: Request) {
           ...(relation ? { relation } : {}),
           updatedAt: now,
         })
-        .where(eq(sailorClaimsAssignable.id, id))
+        .where(and(
+          eq(sailorClaimsAssignable.id, id),
+          eq(sailorClaimsAssignable.sailorId, claim.sailorId),
+          eq(sailorClaimsAssignable.requesterId, claim.requesterId),
+          eq(sailorClaimsAssignable.status, claim.status),
+          eq(sailorClaimsAssignable.source, claim.source)
+        ))
         .returning(sailorClaimColumns);
+      if (!updated) throw new Error("Claim changed. Reload and retry.");
 
       let roleNotice: Awaited<ReturnType<typeof applyClaimAccountRole>> = null;
       if (nextStatus === "approved" && relation) {
         // Other approved claimants keep management access; do not replace an
         // existing primary owner when approving or editing a secondary claim.
         if (!target.parentId || target.parentId === claim.requesterId) {
-          await tx
+          const [owner] = await tx
             .update(sailors)
             .set({
               parentId: claim.requesterId,
               ownerRelation: relation,
               updatedAt: now,
             })
-            .where(eq(sailors.id, claim.sailorId));
+            .where(eq(sailors.id, claim.sailorId))
+            .returning({ id: sailors.id });
+          if (!owner) throw new Error("Sailor ownership changed. Reload and retry.");
         }
         if (body.setAccountRole !== false) {
           roleNotice = await applyClaimAccountRole(claim.requesterId, relation, tx);
@@ -277,7 +287,7 @@ export async function PATCH(req: Request) {
           )
           .limit(1)
           .for("update");
-        await tx
+        const [owner] = await tx
           .update(sailors)
           .set({
             parentId: otherClaim?.requesterId ?? null,
@@ -287,7 +297,9 @@ export async function PATCH(req: Request) {
               : null,
             updatedAt: now,
           })
-          .where(eq(sailors.id, claim.sailorId));
+          .where(eq(sailors.id, claim.sailorId))
+          .returning({ id: sailors.id });
+        if (!owner) throw new Error("Sailor ownership changed. Reload and retry.");
       }
 
       // Repeated approvals or edits to an unchanged approved relation do not
@@ -388,84 +400,47 @@ export async function POST(req: Request) {
       );
     }
 
-    const [user] = await db
-      .select({
-        email: profiles.email,
-        fullName: profiles.fullName,
-      })
-      .from(profiles)
-      .where(eq(profiles.id, userId))
-      .limit(1);
-    if (!user) {
-      return NextResponse.json({ error: "User account not found" }, { status: 404 });
-    }
-
-    const [sailor] = await db
-      .select({
-        name: sailors.name,
-      })
-      .from(sailors)
-      .where(eq(sailors.id, sailorId))
-      .limit(1);
-    if (!sailor) {
-      return NextResponse.json({ error: "Sailor profile not found" }, { status: 404 });
-    }
-
-    const [existingClaim] = await db
-      .select(sailorClaimColumns)
-      .from(sailorClaimsAssignable)
-      .where(
-        and(
+    const result = await db.transaction(async (tx) => {
+      // Same lock order as acceptance/unlink: sailor -> claims -> profile.
+      const [sailor] = await tx.select({ name: sailors.name }).from(sailors)
+        .where(eq(sailors.id, sailorId)).for("update");
+      if (!sailor) return { error: "Sailor profile not found", status: 404 } as const;
+      const existingClaims = await tx.select(sailorClaimColumns)
+        .from(sailorClaimsAssignable).where(and(
           eq(sailorClaimsAssignable.sailorId, sailorId),
           eq(sailorClaimsAssignable.requesterId, userId)
-        )
-      )
-      .limit(1);
-
-    if (existingClaim?.status === "approved") {
-      return NextResponse.json({
-        ok: true,
-        alreadyLinked: true,
-        claim: existingClaim,
-      });
+        )).orderBy(asc(sailorClaimsAssignable.createdAt), asc(sailorClaimsAssignable.id))
+        .for("update");
+      const user = await lockInviteProfile(tx, userId);
+      if (!user) return { error: "User account not found", status: 404 } as const;
+      // Keep existing duplicate rows intact, and never reopen an approved link.
+      const approved = existingClaims.find(claim => claim.status === "approved");
+      if (approved) return { alreadyLinked: true, claimRecord: approved, user, sailor } as const;
+      const existingClaim = existingClaims[0];
+      const [claimRecord] = existingClaim
+        ? await tx.update(sailorClaimsAssignable).set({
+            status: "pending", relation, note, source: "admin", updatedAt: new Date(),
+          }).where(and(
+            eq(sailorClaimsAssignable.id, existingClaim.id),
+            eq(sailorClaimsAssignable.sailorId, sailorId),
+            eq(sailorClaimsAssignable.requesterId, userId),
+            eq(sailorClaimsAssignable.status, existingClaim.status)
+          )).returning(sailorClaimColumns)
+        : await tx.insert(sailorClaimsAssignable).values({
+            sailorId, requesterId: userId, status: "pending", relation, note, source: "admin",
+          }).returning(sailorClaimColumns);
+      if (!claimRecord) throw new Error("Could not save the invitation");
+      return { claimRecord, user, sailor } as const;
+    });
+    if ("error" in result) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+    const { claimRecord, user, sailor } = result;
+    if ("alreadyLinked" in result) {
+      return NextResponse.json({ ok: true, alreadyLinked: true, claim: claimRecord });
     }
 
-    let claimRecord;
-    if (existingClaim) {
-      const [updated] = await db
-        .update(sailorClaimsAssignable)
-        .set({
-          status: "pending",
-          relation,
-          note,
-          source: "admin",
-          updatedAt: new Date(),
-        })
-        .where(eq(sailorClaimsAssignable.id, existingClaim.id))
-        .returning(sailorClaimColumns);
-      claimRecord = updated;
-    } else {
-      const [created] = await db
-        .insert(sailorClaimsAssignable)
-        .values({
-          sailorId,
-          requesterId: userId,
-          status: "pending",
-          relation,
-          note,
-          source: "admin",
-        })
-        .returning(sailorClaimColumns);
-      claimRecord = created;
-    }
-
-    if (!claimRecord) {
-      return NextResponse.json(
-        { error: "Could not save the invitation" },
-        { status: 500 }
-      );
-    }
-
+    // Send only after the pending invitation has committed.
     await notifySailorAssignmentInvite({
       to: user.email,
       name: user.fullName,

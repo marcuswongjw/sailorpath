@@ -4,7 +4,7 @@ import { profilePhotoUrl } from "@/lib/profilePhoto";
 import { sailingClassDisplayLabel } from "@/lib/classPresentation";
 import { qualifyingParticipation } from "@/lib/qualifyingParticipation";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -107,6 +107,11 @@ function AthleteWorkspace({
 
   // Results & reflections state
   const [results, setResults] = useState<RegattaResultItem[]>([]);
+  const deleteResultsRef = useRef<RegattaResultItem[] | null>(null);
+  useEffect(() => {
+    deleteResultsRef.current = results;
+    return () => { deleteResultsRef.current = null; };
+  }, [results]);
   const [reflections, setReflections] = useState<LogbookReflection[]>([]);
   const [loadingResults, setLoadingResults] = useState(true);
   const [resultFilter, setResultFilter] = useState<
@@ -206,13 +211,18 @@ function AthleteWorkspace({
   };
 
   const handleDeleteResult = async (resultId: string, eventName: string) => {
+    // Rendering is not authorization: guard direct/stale callback invocations too.
+    const canDelete = () => deleteResultsRef.current?.some(
+      (result) => result.id === resultId && result.canEditPersonalResult === true
+    );
+    if (!canDelete()) return;
     const ok = await confirm({
       title: "Delete Regatta Result",
       message: `Are you sure you want to remove ${eventName} from your athlete logbook?`,
       confirmLabel: "Delete Result",
       tone: "danger",
     });
-    if (!ok) return;
+    if (!ok || !canDelete()) return;
 
     try {
       const res = await fetch("/api/account/results", {
@@ -507,7 +517,8 @@ function AthleteWorkspace({
               {filteredResults.map((r) => {
                 const verified = isResultVerified(r);
                 const regSlug = r.regattaSlug ?? r.slug ?? "";
-                const isPersonalLog = regSlug.startsWith("log-");
+                const isPersonalLog = r.canEditPersonalResult === true;
+                const canUpdateEvidence = isPersonalLog || r.countsForRanking === false;
                 const showUserEvidenceNotes = Boolean(
                   r.evidenceNotes &&
                     r.verificationStatus !== "rejected" &&
@@ -526,7 +537,7 @@ function AthleteWorkspace({
                           <h3 className="text-sm sm:text-base font-bold text-[var(--sp-charcoal)]">
                             {r.regattaName}
                           </h3>
-                          {!r.countsForRanking && (
+                          {isPersonalLog && (
                             <span className="rounded-full bg-[var(--sp-sailcloth)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sp-slate-soft)]">
                               Personal log
                             </span>
@@ -587,7 +598,7 @@ function AthleteWorkspace({
                       </div>
                     </div>
 
-                    {r.verificationStatus === "rejected" && (
+                    {canUpdateEvidence && r.verificationStatus === "rejected" && (
                       <div className="rounded-xl border border-rose-200 bg-rose-50/90 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-rose-900">
                         <span>
                           <strong>Review note:</strong>{" "}
@@ -669,28 +680,28 @@ function AthleteWorkspace({
                           </span>
                         </button>
 
-                        {!verified && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingResult(r);
-                                setEvidenceModalOpen(true);
-                              }}
-                              className="inline-flex min-h-9 items-center gap-1 font-semibold text-[var(--sp-charcoal)] hover:underline cursor-pointer"
-                            >
-                              <Edit2 className="h-3 w-3" aria-hidden="true" />
-                              <span>Edit / Evidence</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteResult(r.id, r.regattaName)}
-                              className="inline-flex min-h-9 items-center gap-1 font-semibold text-rose-700 hover:underline cursor-pointer"
-                            >
-                              <Trash2 className="h-3 w-3" aria-hidden="true" />
-                              <span>Delete</span>
-                            </button>
-                          </>
+                        {canUpdateEvidence && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingResult(r);
+                              setEvidenceModalOpen(true);
+                            }}
+                            className="inline-flex min-h-9 items-center gap-1 font-semibold text-[var(--sp-charcoal)] hover:underline cursor-pointer"
+                          >
+                            <Edit2 className="h-3 w-3" aria-hidden="true" />
+                            <span>{isPersonalLog ? "Edit / Evidence" : "Edit evidence"}</span>
+                          </button>
+                        )}
+                        {isPersonalLog && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteResult(r.id, r.regattaName)}
+                            className="inline-flex min-h-9 items-center gap-1 font-semibold text-rose-700 hover:underline cursor-pointer"
+                          >
+                            <Trash2 className="h-3 w-3" aria-hidden="true" />
+                            <span>Delete</span>
+                          </button>
                         )}
                       </div>
                     </div>

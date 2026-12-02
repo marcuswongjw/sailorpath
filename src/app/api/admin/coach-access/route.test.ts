@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
     requesterName: string | null;
     requesterEmail: string;
     requesterRole: string;
+    status?: string;
+    source?: string;
   } | null,
   notifyAccountRoleChange: vi.fn(),
   notifyCoachInvite: vi.fn(),
@@ -41,68 +43,57 @@ vi.mock("@/lib/coachInviteNotify", () => ({
   notifyCoachInvite: mocks.notifyCoachInvite,
 }));
 
-vi.mock("@/db", () => ({
-  withDatabaseRetry: <T>(fn: () => Promise<T>) => fn(),
-  withSequentialDatabaseReads: async (reads: ReadonlyArray<() => Promise<unknown>>) => {
-    const results = [];
-    for (const read of reads) results.push(await read());
-    return results;
-  },
-  db: {
+vi.mock("@/db", async () => {
+  const { getTableName } = await import("drizzle-orm");
+  const rows = (table: Parameters<typeof getTableName>[0]) => {
+    if (getTableName(table) === "profiles") {
+      return [{ ...mocks.mockUser, role: mocks.requestRow?.requesterRole || mocks.mockUser.role }];
+    }
+    return mocks.requestRow
+      ? [{ id: "req-1", status: "pending", source: "user", inviteToken: null, ...mocks.requestRow }]
+      : mocks.existingReq ? [mocks.existingReq] : [];
+  };
+  const database = {
     select: () => ({
-      from: () => ({
+      from: (table: Parameters<typeof getTableName>[0]) => ({
         where: () => ({
-          orderBy: () => Promise.resolve([]),
-          limit: vi.fn().mockImplementation(() => {
-            return Promise.resolve(mocks.mockUser ? [mocks.mockUser] : []);
+          limit: () => Promise.resolve(rows(table)),
+          for: () => Promise.resolve(rows(table)),
+          orderBy: () => ({
+            for: () => Promise.resolve(rows(table)),
+            then: (resolve: (v: unknown) => unknown) => Promise.resolve([]).then(resolve),
           }),
         }),
-        innerJoin: () => ({
-          orderBy: () => Promise.resolve([]),
-        }),
+        innerJoin: () => ({ orderBy: () => Promise.resolve([]) }),
       }),
     }),
-    transaction: async (cb: (tx: unknown) => Promise<unknown>) => {
-      const tx = {
-        update: () => ({
-          set: (vals: unknown) => {
-            mocks.updateSet(vals);
-            return {
-              where: () => Promise.resolve([]),
-            };
-          },
-        }),
-        select: () => ({
-          from: () => ({
-            where: () => ({
-              limit: vi.fn().mockImplementation(() => {
-                return Promise.resolve(mocks.existingReq ? [mocks.existingReq] : []);
-              }),
-            }),
-            innerJoin: () => ({
-              where: () => ({
-                limit: vi.fn().mockImplementation(() => {
-                  return Promise.resolve(mocks.requestRow ? [mocks.requestRow] : []);
-                }),
-              }),
-            }),
-          }),
-        }),
-        insert: () => ({
-          values: (vals: unknown) => {
-            mocks.insertValues(vals);
-            return Promise.resolve([]);
-          },
-        }),
-      };
-      return cb(tx);
+    update: (table: Parameters<typeof getTableName>[0]) => ({
+      set: (vals: unknown) => {
+        mocks.updateSet(vals);
+        return { where: () => ({
+          returning: () => Promise.resolve(rows(table)),
+          then: (resolve: (v: unknown) => unknown) => Promise.resolve([]).then(resolve),
+        }) };
+      },
+    }),
+    insert: () => ({ values: (vals: unknown) => {
+      mocks.insertValues(vals);
+      return { returning: () => Promise.resolve([{ id: "req-1" }]) };
+    } }),
+  };
+  return {
+    withSequentialDatabaseReads: async (reads: ReadonlyArray<() => Promise<unknown>>) => {
+      const results = [];
+      for (const read of reads) results.push(await read());
+      return results;
     },
-  },
-}));
+    db: { ...database, transaction: (work: (tx: typeof database) => Promise<unknown>) => work(database) },
+  };
+});
 
 import { GET, PATCH, POST } from "./route";
 
-describe("/api/admin/coach-access", () => {
+describe("/api/admin/coach-access (mocked contracts)", () => {
   beforeEach(() => {
     mocks.requireSuperadmin.mockReset();
     mocks.updateSet.mockReset();

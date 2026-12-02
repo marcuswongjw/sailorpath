@@ -39,6 +39,8 @@ export type RegattaResultItem = {
   geography?: string | null;
   totalFleetSize?: number | null;
   countsForRanking?: boolean | null;
+  /** Server-provenance capability; false or absent permits evidence edits only. */
+  canEditPersonalResult?: boolean;
 };
 
 interface RegattaEvidenceModalProps {
@@ -90,9 +92,9 @@ function RegattaEvidenceForm({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadXhrRef = useRef<XMLHttpRequest | null>(null);
 
-  const regSlug = initialResult?.regattaSlug ?? initialResult?.slug;
-  // Check if editing a shared/official regatta managed centrally
-  const isSharedRegatta = Boolean(regSlug && !regSlug.startsWith("log-"));
+  // A slug or non-ranking status is not proof that this is an owner-created log.
+  // New results remain fully editable; existing results fail closed on facts.
+  const evidenceOnly = Boolean(initialResult) && initialResult?.canEditPersonalResult !== true;
 
   const [name, setName] = useState(initialResult?.regattaName || "");
   const [date, setDate] = useState(
@@ -276,7 +278,7 @@ function RegattaEvidenceForm({
       const ok = await confirm({
         title: "Remove Verified Document?",
         message:
-          "Removing this document will remove your Verified ✓ badge and revert this result to Self-Reported. Continue?",
+          "Removing this document may change the result’s verification status when you save. Published event details and scores will not change unless you have permission to edit them. Continue?",
         confirmLabel: "Remove Document",
         tone: "danger",
       });
@@ -308,27 +310,31 @@ function RegattaEvidenceForm({
 
     // Inline validation
     const errors: FieldErrors = {};
-    if (!name.trim()) {
-      errors.name = "Please enter the regatta name";
-    }
-    if (!date) {
-      errors.date = "Please pick the regatta start date";
-    } else if (date > localTodayStr()) {
-      errors.date = "Start date can't be in the future";
-    }
-    if (date && endDate && endDate < date) {
-      errors.endDate = "End date can't be before the start date";
-    }
     const rankNum = parseInt(rank, 10);
-    if (isNaN(rankNum) || rankNum < 1) {
-      errors.rank = "Enter a valid finish rank (1 or higher)";
-    }
     const fleetNum = totalFleetSize.trim() ? parseInt(totalFleetSize, 10) : null;
-    if (fleetNum != null) {
-      if (isNaN(fleetNum) || fleetNum < 1) {
-        errors.fleet = "Enter a valid fleet size (1 or higher)";
-      } else if (!isNaN(rankNum) && rankNum >= 1 && fleetNum < rankNum) {
-        errors.fleet = "Fleet size can't be smaller than the finish rank";
+    // Imported facts can be incomplete or use scoring conventions this form
+    // cannot represent. Do not validate or normalize facts in evidence-only mode.
+    if (!evidenceOnly) {
+      if (!name.trim()) {
+        errors.name = "Please enter the regatta name";
+      }
+      if (!date) {
+        errors.date = "Please pick the regatta start date";
+      } else if (date > localTodayStr()) {
+        errors.date = "Start date can't be in the future";
+      }
+      if (date && endDate && endDate < date) {
+        errors.endDate = "End date can't be before the start date";
+      }
+      if (isNaN(rankNum) || rankNum < 1) {
+        errors.rank = "Enter a valid finish rank (1 or higher)";
+      }
+      if (fleetNum != null) {
+        if (isNaN(fleetNum) || fleetNum < 1) {
+          errors.fleet = "Enter a valid fleet size (1 or higher)";
+        } else if (!isNaN(rankNum) && rankNum >= 1 && fleetNum < rankNum) {
+          errors.fleet = "Fleet size can't be smaller than the finish rank";
+        }
       }
     }
 
@@ -352,7 +358,15 @@ function RegattaEvidenceForm({
         finalEvidenceType = "link";
       }
 
-      const payload = {
+      const evidencePayload = {
+        officialUrl: officialUrl.trim() || null,
+        evidenceUrl: existingEvidenceUrl || null,
+        evidenceName: existingEvidenceName || null,
+        evidenceType: finalEvidenceType || null,
+        evidenceNotes: evidenceNotes.trim() || null,
+      };
+      // Never echo normalized event/score values back for an imported result.
+      const payload = evidenceOnly ? evidencePayload : {
         sailorId,
         name: name.trim(),
         date,
@@ -365,11 +379,7 @@ function RegattaEvidenceForm({
         totalFleetSize: fleetNum,
         nettScore: nettScore.trim() ? parseFloat(nettScore) : null,
         totalScore: totalScore.trim() ? parseFloat(totalScore) : null,
-        officialUrl: officialUrl.trim() || null,
-        evidenceUrl: existingEvidenceUrl || null,
-        evidenceName: existingEvidenceName || null,
-        evidenceType: finalEvidenceType || null,
-        evidenceNotes: evidenceNotes.trim() || null,
+        ...evidencePayload,
       };
 
       if (initialResult) {
@@ -386,7 +396,9 @@ function RegattaEvidenceForm({
         if (!res.ok) throw new Error(data.error || "Failed to update regatta result");
 
         toast.success(
-          existingEvidenceUrl || officialUrl.trim()
+          evidenceOnly
+            ? "Evidence updated. Event details and scores were not changed."
+            : existingEvidenceUrl || officialUrl.trim()
             ? "Result updated! Attached evidence is now Under Review."
             : "Regatta result updated."
         );
@@ -419,14 +431,17 @@ function RegattaEvidenceForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-1 min-h-0 flex-col bg-[var(--sp-warm-white)] text-[var(--sp-charcoal)]">
       <div className="flex-1 min-h-0 space-y-6 overflow-y-auto p-4 sm:p-6">
-        {/* Shared / Official Regatta Notice */}
-        {isSharedRegatta && (
+        {/* Managed event/score facts are read-only, including non-ranking imports. */}
+        {evidenceOnly && (
           <div className="rounded-2xl border border-sky-200 bg-sky-50/80 p-3.5 text-xs text-sky-950 flex items-start gap-3">
             <ShieldCheck className="h-5 w-5 text-[var(--sp-harbour-teal)] shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold text-[var(--sp-harbour-shadow)]">Official SailorPath Event</p>
+              <p className="font-bold text-[var(--sp-harbour-shadow)]">Managed result — evidence only</p>
               <p className="text-[var(--sp-slate-soft)] text-xs leading-relaxed mt-0.5">
-                Event details (name, dates, class, venue) are managed centrally by SailorPath. You can edit your personal finish rank, fleet size, scores, and official evidence.
+                Event details, finish rank, fleet size, and scores are managed by SailorPath. You can update evidence only. Need to correct event details or scores?{" "}
+                <a href={`/support?from=${encodeURIComponent(`/athlete?id=${sailorId}`)}`} className="font-semibold text-[var(--sp-harbour-teal)] underline">
+                  Request a results correction
+                </a>.
               </p>
             </div>
           </div>
@@ -438,7 +453,7 @@ function RegattaEvidenceForm({
             <h4 className="text-xs font-black uppercase tracking-wider text-[var(--sp-harbour-teal)]">
               Event Details
             </h4>
-            {isSharedRegatta && (
+            {evidenceOnly && (
               <span className="text-[11px] font-semibold text-slate-500">
                 Managed by SailorPath
               </span>
@@ -453,7 +468,7 @@ function RegattaEvidenceForm({
               <input
                 id="regatta-field-name"
                 type="text"
-                disabled={isSharedRegatta}
+                disabled={evidenceOnly}
                 required
                 placeholder="e.g. Pattaya International Regatta 2026"
                 value={name}
@@ -461,7 +476,7 @@ function RegattaEvidenceForm({
                   setName(e.target.value);
                   clearFieldError("name");
                 }}
-                className={inputCls(fieldErrors.name, isSharedRegatta)}
+                className={inputCls(fieldErrors.name, evidenceOnly)}
               />
               {fieldErrors.name && (
                 <p className="mt-1 text-[13px] text-[var(--sp-color-error)] font-semibold">{fieldErrors.name}</p>
@@ -475,7 +490,7 @@ function RegattaEvidenceForm({
               <input
                 id="regatta-field-date"
                 type="date"
-                disabled={isSharedRegatta}
+                disabled={evidenceOnly}
                 required
                 max={localTodayStr()}
                 value={date}
@@ -483,7 +498,7 @@ function RegattaEvidenceForm({
                   setDate(e.target.value);
                   clearFieldError("date");
                 }}
-                className={inputCls(fieldErrors.date, isSharedRegatta)}
+                className={inputCls(fieldErrors.date, evidenceOnly)}
               />
               {fieldErrors.date && (
                 <p className="mt-1 text-[13px] text-[var(--sp-color-error)] font-semibold">{fieldErrors.date}</p>
@@ -497,14 +512,14 @@ function RegattaEvidenceForm({
               <input
                 id="regatta-field-endDate"
                 type="date"
-                disabled={isSharedRegatta}
+                disabled={evidenceOnly}
                 min={date || undefined}
                 value={endDate}
                 onChange={(e) => {
                   setEndDate(e.target.value);
                   clearFieldError("endDate");
                 }}
-                className={inputCls(fieldErrors.endDate, isSharedRegatta)}
+                className={inputCls(fieldErrors.endDate, evidenceOnly)}
               />
               {fieldErrors.endDate && (
                 <p className="mt-1 text-[13px] text-[var(--sp-color-error)] font-semibold">{fieldErrors.endDate}</p>
@@ -516,10 +531,10 @@ function RegattaEvidenceForm({
                 Boat Class
               </label>
               <select
-                disabled={isSharedRegatta}
+                disabled={evidenceOnly}
                 value={boatClass}
                 onChange={(e) => setBoatClass(e.target.value)}
-                className={inputCls(undefined, isSharedRegatta)}
+                className={inputCls(undefined, evidenceOnly)}
               >
                 <option value="Optimist">Optimist</option>
                 <option value="ILCA 4">ILCA 4</option>
@@ -538,7 +553,7 @@ function RegattaEvidenceForm({
               <label className="block text-xs font-semibold text-[var(--sp-slate-soft)] mb-1">
                 Country / Region
               </label>
-              {isSharedRegatta ? (
+              {evidenceOnly ? (
                 <input
                   type="text"
                   disabled
@@ -560,11 +575,11 @@ function RegattaEvidenceForm({
               </label>
               <input
                 type="text"
-                disabled={isSharedRegatta}
+                disabled={evidenceOnly}
                 placeholder="e.g. Royal Varuna Yacht Club, Chonburi"
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
-                className={inputCls(undefined, isSharedRegatta)}
+                className={inputCls(undefined, evidenceOnly)}
               />
             </div>
           </div>
@@ -583,6 +598,7 @@ function RegattaEvidenceForm({
               <input
                 id="regatta-field-rank"
                 type="number"
+                disabled={evidenceOnly}
                 min="1"
                 required
                 placeholder="e.g. 3"
@@ -591,7 +607,7 @@ function RegattaEvidenceForm({
                   setRank(e.target.value);
                   clearFieldError("rank");
                 }}
-                className={inputCls(fieldErrors.rank)}
+                className={inputCls(fieldErrors.rank, evidenceOnly)}
               />
               {fieldErrors.rank && (
                 <p className="mt-1 text-[13px] text-[var(--sp-color-error)] font-semibold">{fieldErrors.rank}</p>
@@ -605,6 +621,7 @@ function RegattaEvidenceForm({
               <input
                 id="regatta-field-fleet"
                 type="number"
+                disabled={evidenceOnly}
                 min="1"
                 placeholder="e.g. 65"
                 value={totalFleetSize}
@@ -612,7 +629,7 @@ function RegattaEvidenceForm({
                   setTotalFleetSize(e.target.value);
                   clearFieldError("fleet");
                 }}
-                className={inputCls(fieldErrors.fleet)}
+                className={inputCls(fieldErrors.fleet, evidenceOnly)}
               />
               {fieldErrors.fleet && (
                 <p className="mt-1 text-[13px] text-[var(--sp-color-error)] font-semibold">{fieldErrors.fleet}</p>
@@ -625,11 +642,12 @@ function RegattaEvidenceForm({
               </label>
               <input
                 type="number"
+                disabled={evidenceOnly}
                 step="any"
                 placeholder="e.g. 18.0"
                 value={nettScore}
                 onChange={(e) => setNettScore(e.target.value)}
-                className="w-full min-h-11 rounded-xl bg-white border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-charcoal)] font-mono focus:border-[var(--sp-harbour-teal)] focus:ring-1 focus:ring-[var(--sp-harbour-teal)] focus:outline-none"
+                className={`${inputCls(undefined, evidenceOnly)} font-mono`}
               />
             </div>
 
@@ -639,11 +657,12 @@ function RegattaEvidenceForm({
               </label>
               <input
                 type="number"
+                disabled={evidenceOnly}
                 step="any"
                 placeholder="e.g. 24.0"
                 value={totalScore}
                 onChange={(e) => setTotalScore(e.target.value)}
-                className="w-full min-h-11 rounded-xl bg-white border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-charcoal)] font-mono focus:border-[var(--sp-harbour-teal)] focus:ring-1 focus:ring-[var(--sp-harbour-teal)] focus:outline-none"
+                className={`${inputCls(undefined, evidenceOnly)} font-mono`}
               />
             </div>
           </div>
@@ -831,7 +850,7 @@ function RegattaEvidenceForm({
           ) : (
             <>
               <CheckCircle2 className="h-4 w-4" />
-              <span>{initialResult ? "Save Changes" : "Log Result"}</span>
+              <span>{evidenceOnly ? "Save Evidence" : initialResult ? "Save Changes" : "Log Result"}</span>
             </>
           )}
         </button>
@@ -899,7 +918,11 @@ export function RegattaEvidenceModal({
             </div>
             <div>
               <h3 id={titleId} className="text-base font-bold text-[var(--sp-harbour-shadow)]">
-                {initialResult ? "Edit Regatta Score & Evidence" : "Log Regatta Score & Evidence"}
+                {initialResult
+                  ? initialResult.canEditPersonalResult === true
+                    ? "Edit Regatta Score & Evidence"
+                    : "Edit Regatta Evidence"
+                  : "Log Regatta Score & Evidence"}
               </h3>
               <p className="text-xs text-[var(--sp-slate-soft)]">
                 Athlete: <span className="text-[var(--sp-charcoal)] font-bold">{sailorName}</span>

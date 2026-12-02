@@ -50,6 +50,7 @@ export default async function SearchPage({
   const query = queryFrom(await searchParams);
   let sailors: SailorSearchResult[] = [];
   let regattas: RegattaSearchResult[] = [];
+  let unavailable = false;
   try {
     const result = await unifiedSearch(query.q, {
       fleet: query.fleet,
@@ -60,8 +61,7 @@ export default async function SearchPage({
     sailors = result.sailors;
     regattas = result.regattas;
   } catch {
-    sailors = [];
-    regattas = [];
+    unavailable = true;
   }
 
   return (
@@ -76,32 +76,50 @@ export default async function SearchPage({
         </p>
       </header>
       <SearchFilters q={query.q} fleet={query.fleet} club={query.club} nationality={query.nationality} />
-      <section aria-label="Sailors" className="space-y-3">
-        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-soft">Sailors ({sailors.length})</h2>
-        {sailors.length ? sailors.map((sailor) => (
-          <Link key={sailor.id} href={`/sailors/${encodeURIComponent(sailor.handle)}`} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50">
-            <h3 className="text-lg font-bold text-harbour-shadow">{sailor.name}</h3>
-            <p className="mt-1 text-sm text-slate-soft">
-              {[formatSailNumber(sailor.sailNumber, sailor.nationality), sailor.club, sailor.nationality, sailor.activeFleet].filter(Boolean).join(" · ")}
-            </p>
-          </Link>
-        )) : (
-          <p className="rounded-2xl border border-dashed border-cool-veil p-6 text-sm text-slate-soft">No sailors match this search.</p>
-        )}
-      </section>
-      <section aria-label="Regattas" className="space-y-3">
-        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-soft">Regattas ({regattas.length})</h2>
-        {regattas.length ? regattas.map((regatta) => (
-          <Link key={regatta.id} href={regatta.href} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50">
-            <h3 className="text-lg font-bold text-harbour-shadow">{regatta.name}</h3>
-            <p className="mt-1 text-sm text-slate-soft">
-              {[regatta.date, regatta.venue, regatta.boatClass].filter(Boolean).join(" · ")}
-            </p>
-          </Link>
-        )) : (
-          <p className="rounded-2xl border border-dashed border-cool-veil p-6 text-sm text-slate-soft">No regattas match this search.</p>
-        )}
-      </section>
+      {unavailable ? (
+        <section role="alert" className="rounded-2xl border border-cool-veil bg-warm-white p-6 space-y-3">
+          <h2 className="text-lg font-bold text-harbour-shadow">Search is temporarily unavailable</h2>
+          <p className="text-sm text-slate-soft">We couldn’t check for matching sailors or regattas. Your search and filters are preserved; please try again.</p>
+          {/* A native GET submission requests fresh server results, rather than
+              reusing a prefetched client navigation to this failed page. */}
+          <form action="/search" method="get">
+            <input type="hidden" name="q" value={query.q} />
+            <input type="hidden" name="fleet" value={query.fleet} />
+            <input type="hidden" name="club" value={query.club} />
+            <input type="hidden" name="nationality" value={query.nationality} />
+            <button type="submit" className="sp-primary rounded-xl px-4 py-2 text-sm font-bold text-white">Try again</button>
+          </form>
+        </section>
+      ) : (
+        <>
+          <section aria-label="Sailors" className="space-y-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-soft">Sailors ({sailors.length})</h2>
+            {sailors.length ? sailors.map((sailor) => (
+              <Link key={sailor.id} href={`/sailors/${encodeURIComponent(sailor.handle)}`} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50">
+                <h3 className="text-lg font-bold text-harbour-shadow">{sailor.name}</h3>
+                <p className="mt-1 text-sm text-slate-soft">
+                  {[formatSailNumber(sailor.sailNumber, sailor.nationality), sailor.club, sailor.nationality, sailor.activeFleet].filter(Boolean).join(" · ")}
+                </p>
+              </Link>
+            )) : (
+              <p className="rounded-2xl border border-dashed border-cool-veil p-6 text-sm text-slate-soft">No sailors match this search.</p>
+            )}
+          </section>
+          <section aria-label="Regattas" className="space-y-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-soft">Regattas ({regattas.length})</h2>
+            {regattas.length ? regattas.map((regatta) => (
+              <Link key={regatta.id} href={regatta.href} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50">
+                <h3 className="text-lg font-bold text-harbour-shadow">{regatta.name}</h3>
+                <p className="mt-1 text-sm text-slate-soft">
+                  {[regatta.date, regatta.venue, regatta.boatClass].filter(Boolean).join(" · ")}
+                </p>
+              </Link>
+            )) : (
+              <p className="rounded-2xl border border-dashed border-cool-veil p-6 text-sm text-slate-soft">No regattas match this search.</p>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }

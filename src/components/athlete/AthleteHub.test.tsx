@@ -1,15 +1,16 @@
 /** @vitest-environment jsdom */
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AthleteHub } from "./AthleteHub";
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+const confirmMock = vi.hoisted(() => vi.fn().mockResolvedValue(true));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
 }));
 vi.mock("@/components/ui/FeedbackProvider", () => ({
-  useFeedback: () => ({ toast, confirm: vi.fn().mockResolvedValue(true) }),
+  useFeedback: () => ({ toast, confirm: confirmMock }),
 }));
 vi.mock("@/components/equipment/EquipmentInventory", () => ({
   EquipmentInventory: () => <div data-testid="equipment-inventory" />,
@@ -152,5 +153,69 @@ describe("AthleteHub logbook & reflections", () => {
     render(<AthleteHub athletes={athletes} currentSailorId="sailor-2" />);
     expect(screen.queryByRole("button", { name: "Close regatta form" })).not.toBeInTheDocument();
     window.history.replaceState(null, "", "/");
+  });
+
+  it.each([
+    { flag: true, verificationStatus: "verified", slug: "centrally-named-event" },
+    { flag: false, verificationStatus: "self_reported", slug: "log-spoofed-import" },
+    { flag: undefined, verificationStatus: "self_reported", slug: "log-legacy-import" },
+    { flag: false, verificationStatus: "verified", slug: "verified-nonranking-import" },
+  ])("gates personal controls by capability $flag, not status $verificationStatus or slug $slug", async ({ flag, verificationStatus, slug }) => {
+    const user = userEvent.setup();
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      if (init?.method === "DELETE") return { ok: true, json: async () => ({}) } as Response;
+      if (String(url).startsWith("/api/account/results")) {
+        return { ok: true, json: async () => ({ results: [{
+          id: "cap-result", regattaId: "cap-event", regattaName: "Capability Cup",
+          regattaDate: "2026-01-01", regattaSlug: slug, rank: 2,
+          countsForRanking: false, canEditPersonalResult: flag, verificationStatus,
+        }] }) } as Response;
+      }
+      return { ok: true, json: async () => ({ observations: [] }) } as Response;
+    });
+    render(<AthleteHub athletes={[{ id: "cap-sailor", name: "Capability Sailor", handle: "cap" }]} />);
+    expect(await screen.findByText("Capability Cup")).toBeInTheDocument();
+    if (flag === true) {
+      expect(screen.getByText("Personal log")).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Edit / Evidence" }));
+      expect(screen.getByRole("dialog", { name: "Edit Regatta Score & Evidence" })).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("e.g. 3")).toBeEnabled();
+      await user.click(screen.getByRole("button", { name: "Close regatta form" }));
+      await user.click(screen.getByRole("button", { name: "Delete" }));
+      await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/account/results", expect.objectContaining({
+        method: "DELETE", body: JSON.stringify({ resultId: "cap-result" }),
+      })));
+      expect(confirmMock).toHaveBeenCalledOnce();
+    } else {
+      expect(screen.queryByText("Personal log")).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Edit / Evidence" })).not.toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Edit evidence" }));
+      expect(screen.getByRole("dialog", { name: "Edit Regatta Evidence" })).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("e.g. 3")).toBeDisabled();
+      expect(confirmMock).not.toHaveBeenCalled();
+      expect(vi.mocked(fetch).mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
+    }
+  });
+
+  it("does not delete a result when its workspace is switched while confirmation is pending", async () => {
+    const user = userEvent.setup();
+    let resolveConfirmation!: (confirmed: boolean) => void;
+    confirmMock.mockReturnValueOnce(new Promise<boolean>((resolve) => { resolveConfirmation = resolve; }));
+    vi.mocked(fetch).mockImplementation(async (url) => String(url).startsWith("/api/account/results")
+      ? { ok: true, json: async () => ({ results: [{
+        id: "personal-result", regattaId: "personal-event", regattaName: "Personal Cup",
+        regattaDate: "2026-01-01", rank: 2, countsForRanking: false, canEditPersonalResult: true,
+      }] }) } as Response
+      : { ok: true, json: async () => ({ observations: [] }) } as Response);
+    render(<AthleteHub athletes={[
+      { id: "first", name: "First Sailor", handle: "first" },
+      { id: "second", name: "Second Sailor", handle: "second" },
+    ]} />);
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
+    expect(confirmMock).toHaveBeenCalledOnce();
+    await user.click(screen.getByRole("button", { name: "Second Sailor" }));
+    await act(async () => { resolveConfirmation(true); });
+    expect(vi.mocked(fetch).mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
   });
 });

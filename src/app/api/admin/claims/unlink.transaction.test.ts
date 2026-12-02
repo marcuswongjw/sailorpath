@@ -23,6 +23,7 @@ vi.mock("@/lib/adminChangeLog", () => ({ logAdminChange: vi.fn().mockResolvedVal
 vi.mock("@/lib/usage", () => ({ trackUsage: vi.fn().mockResolvedValue(undefined) }));
 vi.mock("@/lib/roleChangeNotify", () => ({ notifyAccountRoleChange: vi.fn().mockResolvedValue("sent") }));
 vi.mock("@/lib/sailorInviteNotify", () => ({ notifySailorAssignmentInvite: vi.fn().mockResolvedValue("sent") }));
+vi.mock("@/lib/revalidatePublic", () => ({ revalidatePublicRankings: vi.fn() }));
 
 import { PATCH } from "./route";
 import { logAdminChange } from "@/lib/adminChangeLog";

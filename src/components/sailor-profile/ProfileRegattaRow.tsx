@@ -23,7 +23,6 @@ import {
   profileBoatClassGroup,
   type ProfileResult,
 } from "@/lib/profileAnalytics";
-import { regattaCountsForRanking } from "@/lib/ranking";
 import { fleetPillClass } from "./helpers";
 import type { RaceObservationForm as RaceObservationFormType } from "./RaceObservationForm";
 import type { ObservationItem } from "./types";
@@ -106,7 +105,6 @@ export function ProfileRegattaRow({
   );
   const fleetSize = res.totalFleetSize ?? res.fleetSize;
   const qualifyingCount = qualifyingParticipation(res.regattaSlug);
-  const nonRanking = !regattaCountsForRanking(res);
   const canExpand =
     officialRaces.length > 0 ||
     raceNotes.length > 0 ||
@@ -434,7 +432,7 @@ export function ProfileRegattaRow({
         )}
       </div>
 
-      {ownerView && !demoMode && nonRanking && res.resultId && (
+      {ownerView && !demoMode && res.canEditPersonalResult === true && res.resultId && (
           <button
             type="button"
             disabled={personalBusy}

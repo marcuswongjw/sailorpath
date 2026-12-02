@@ -2,7 +2,7 @@
 
 import { RankingScenarioNotice } from "@/components/RankingScenarioNotice";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   type IlcaBoatClass,
@@ -81,6 +81,10 @@ function scoreCell(points: number | undefined, isDns?: boolean) {
   return String(points);
 }
 
+function intakePeriodLabel(kind: IlcaIntakeKind, year: number) {
+  return kind === "january" ? `Jul – Dec ${year - 1}` : `Jan – Jun ${year}`;
+}
+
 /**
  * Public ILCA 4 standings — same layout language as Optimist Gold/Silver.
  * Board is computed on the server (cached); intake switches hit /api/rankings.
@@ -98,15 +102,32 @@ export function IlcaRankingsView({
   const isLoggedIn = Boolean(acct?.email);
   const accountReady = acct ? acct.ready : true;
 
-  const [intakeKind, setIntakeKind] = useState<IlcaIntakeKind>(initialIntakeKind);
-  const [intakeYear, setIntakeYear] = useState(initialIntakeYear);
-  const [ranked, setRanked] = useState(initialRanked);
-  const [asOf, setAsOf] = useState(initialAsOf);
+  const [selectedPeriod, setSelectedPeriod] = useState({
+    kind: initialIntakeKind,
+    year: initialIntakeYear,
+  });
+  // Keep the period/cutoff attached to the rows, even while another period loads.
+  const [board, setBoard] = useState({
+    intakeKind: initialIntakeKind,
+    intakeYear: initialIntakeYear,
+    ranked: initialRanked,
+    asOf: initialAsOf,
+  });
+  const { intakeKind, intakeYear, ranked, asOf } = board;
+  const displayedLabel = intakePeriodLabel(intakeKind, intakeYear);
+  const selectedLabel = intakePeriodLabel(selectedPeriod.kind, selectedPeriod.year);
   const [genderFilter, setGenderFilter] = useState<"all" | "M" | "F">("all");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const intakeOptions = useMemo(() => getIlcaIntakeOptions(new Date()), []);
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
+  const activeRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => {
+    const request = activeRequest.current;
+    activeRequest.current = null;
+    request?.abort();
+  }, []);
 
   const toggleExclude = (regattaId: string) => {
     setExcluded((prev) => {
@@ -118,14 +139,21 @@ export function IlcaRankingsView({
   };
 
   const loadBoard = useCallback(async (kind: IlcaIntakeKind, year: number) => {
+    const previousRequest = activeRequest.current;
+    const request = new AbortController();
+    activeRequest.current = request;
+    previousRequest?.abort();
+    // Cancellation alone is insufficient if a response/body already completed.
+    const isCurrentRequest = () => activeRequest.current === request && !request.signal.aborted;
     setLoading(true);
     setError(null);
     try {
       const fleetParam = boatClass.replace(/\s+/g, "");
       const res = await fetch(
         `/api/rankings?fleet=${encodeURIComponent(fleetParam)}&intake=${encodeURIComponent(kind)}&year=${year}`,
-        { credentials: "same-origin" }
+        { credentials: "same-origin", signal: request.signal }
       );
+      if (!isCurrentRequest()) return;
       const data = (await res.json()) as {
         error?: string;
         unavailable?: boolean;
@@ -133,16 +161,24 @@ export function IlcaRankingsView({
         label?: string;
         asOf?: string;
       };
+      if (!isCurrentRequest()) return;
       if (!res.ok || data.unavailable) {
         throw new Error(data.error || "Rankings are temporarily unavailable");
       }
-      setRanked(Array.isArray(data.ranked) ? data.ranked : []);
+      if (!Array.isArray(data.ranked) || typeof data.asOf !== "string" || !data.asOf.trim()) {
+        throw new Error("Rankings response is incomplete. Please try again.");
+      }
+      setBoard({ intakeKind: kind, intakeYear: year, ranked: data.ranked, asOf: data.asOf });
       setExcluded(new Set());
-      if (data.asOf) setAsOf(data.asOf);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not load rankings");
+      if (isCurrentRequest()) {
+        setError(e instanceof Error ? e.message : "Could not load rankings");
+      }
     } finally {
-      setLoading(false);
+      if (isCurrentRequest()) {
+        setLoading(false);
+        activeRequest.current = null;
+      }
     }
   }, [boatClass]);
 
@@ -342,13 +378,12 @@ export function IlcaRankingsView({
           <div className="relative flex items-center min-w-0 w-full sm:w-auto">
             <Calendar className="absolute left-3.5 h-4 w-4 text-harbour pointer-events-none" />
             <select
-              value={`${intakeKind}|${intakeYear}`}
+              value={`${selectedPeriod.kind}|${selectedPeriod.year}`}
               onChange={(e) => {
                 const [kind, year] = e.target.value.split("|");
                 const nextKind = kind as IlcaIntakeKind;
                 const nextYear = Number(year) || y;
-                setIntakeKind(nextKind);
-                setIntakeYear(nextYear);
+                setSelectedPeriod({ kind: nextKind, year: nextYear });
                 trackClientUsage("ranking_period_change", "/sg/ilca4", {
                   fleet: "ILCA4",
                   intake: nextKind,
@@ -394,20 +429,40 @@ export function IlcaRankingsView({
         </div>
       </div>
 
-      {loading && (
-        <p className="text-[11px] text-harbour font-medium inline-flex items-center gap-2">
-          <RefreshCw className="h-3 w-3 animate-spin" />
-          <span>Updating standings…</span>
-        </p>
-      )}
-      {!loading && ranked.length > 0 && (
+      <p role="status" aria-label="Rankings update" aria-live="polite" aria-atomic="true" className="text-[11px] text-harbour font-medium flex items-center gap-2">
+        {loading ? (
+          <>
+            <RefreshCw className="h-3 w-3 shrink-0 animate-spin" aria-hidden="true" />
+            <span>
+              Updating standings for {selectedLabel}… Showing {displayedLabel} standings (cutoff {asOf}) until the update succeeds.
+            </span>
+          </>
+        ) : (
+          <span>Showing {displayedLabel} standings · Cutoff {asOf}.</span>
+        )}
+      </p>
+      {ranked.length > 0 && (
         <p className="text-[11px] font-semibold text-slate-700">
           {latestResultDate ? `Results through ${latestResultDate} · ` : ""}
           Source: published regatta results reviewed before import
         </p>
       )}
       {error && (
-        <p className="text-[11px] text-rose-600 font-semibold">{error}</p>
+        <div className="space-y-2 no-print">
+          <p role="alert" className="text-[11px] text-rose-600 font-semibold">
+            Could not load {selectedLabel} standings: {error} Still showing {displayedLabel} standings (cutoff {asOf}).
+          </p>
+          <button
+            type="button"
+            onClick={() => void loadBoard(selectedPeriod.kind, selectedPeriod.year)}
+            disabled={loading}
+            aria-label={`Retry loading ${selectedLabel} standings`}
+            className="inline-flex items-center gap-1 rounded-full border border-harbour/30 bg-harbour/10 px-3 py-1.5 text-xs font-bold text-harbour hover:bg-harbour/20 transition-colors"
+          >
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            Retry standings
+          </button>
+        </div>
       )}
 
       {genderFilter !== "all" && (
@@ -568,7 +623,7 @@ export function IlcaRankingsView({
       )}
 
       {/* Mobile Card List */}
-      <div className="md:hidden space-y-2.5 no-print w-full max-w-full min-w-0">
+      <div role="region" aria-label={`${boatClass} standings for ${displayedLabel}, cutoff ${asOf}`} aria-busy={loading} className="md:hidden space-y-2.5 no-print w-full max-w-full min-w-0">
         {displayRanked.map((s) => {
           const handle = s.handle;
           const born = knownBirthYearLabel(s.birthYear);
@@ -729,7 +784,7 @@ export function IlcaRankingsView({
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block rounded-2xl border border-cool-veil bg-warm-white overflow-hidden w-full max-w-full min-w-0 shadow-xs">
+      <div role="region" aria-label={`${boatClass} standings for ${displayedLabel}, cutoff ${asOf}`} aria-busy={loading} className="hidden md:block rounded-2xl border border-cool-veil bg-warm-white overflow-hidden w-full max-w-full min-w-0 shadow-xs">
         <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left text-sm min-w-[760px] border-collapse">
             <thead className="text-[11px] text-charcoal uppercase tracking-wider font-black">
