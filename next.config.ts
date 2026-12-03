@@ -69,6 +69,15 @@ const nextConfig: NextConfig = {
   // Optimist Gold/Silver prerender the full board. Preview builds exceed
   // Next's 60s default and the deploy is marked failed.
   staticPageGenerationTimeout: 180,
+  webpack(config, { dev, isServer }) {
+    const splitChunks = config.optimization?.splitChunks;
+    if (!dev && !isServer && splitChunks && typeof splitChunks === "object") {
+      // Next's 20KB threshold duplicates small shared helpers across routes.
+      // Keep its cache groups/runtime exclusions, but share smaller modules too.
+      splitChunks.minSize = 4_000;
+    }
+    return config;
+  },
   async headers() {
     return [
       {
