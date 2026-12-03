@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat } from "next/font/google";
 import { Suspense } from "react";
+import "./brand-fonts.css";
 import "./globals.css";
 import { AccountProvider } from "@/components/AccountProvider";
 import { FeedbackProvider } from "@/components/ui/FeedbackProvider";
@@ -8,19 +8,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UsageBeacon } from "@/components/UsageBeacon";
 import { NavigationProgress } from "@/components/NavigationProgress";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
 
 function siteMetadataBase(): URL {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
@@ -59,8 +46,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${montserrat.variable} h-full antialiased overflow-x-clip`}
+      className="h-full antialiased overflow-x-clip"
     >
+      <head>
+        <link rel="preload" href="/fonts/e4af272ccee01ff0-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/904be59b21bd51cb-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-orange-200 overflow-x-clip w-full max-w-[100vw]">
         <AccountProvider>
           <FeedbackProvider>
