@@ -78,11 +78,26 @@ export function validateForm(form: FormValues, final: boolean): Record<string, s
 export function meaningful(form: FormValues): boolean {
   return Boolean(form.session_type || form.what_happened.trim() || form.next_action.trim() || form.location_label.trim() || form.duration_minutes || form.class_key || form.wind_band || form.sea_state || form.current_strength || form.what_went_well.trim() || form.what_to_improve.trim() || form.focus_tags.length || form.finish_position);
 }
-export type DeviceDraft = { version: 1; accountId: string; bookId: string | null; form: FormValues; recovery: QueueRecovery; updatedAt: string };
+export type DeviceDraft = { version: 1; accountId: string; bookId: string | null; form: FormValues; recovery: QueueRecovery; updatedAt: string; ownerId?: string };
+export type DeviceDraftOwner = { ownerId?: string; recovery: { createKey: string } };
 export const DEVICE_PREFIX = "sailorpath:private-logbook:v1:";
+export const DEVICE_DRAFT_EVENT = "sailorpath:logbook-device-draft";
 export function deviceKey(accountId: string, entryId: string) { return `${DEVICE_PREFIX}${encodeURIComponent(accountId)}:${encodeURIComponent(entryId)}`; }
-export function saveDeviceDraft(key: string, draft: DeviceDraft): boolean {
-  try { localStorage.setItem(key, JSON.stringify(draft)); return true; } catch { return false; }
+export function sameDeviceDraftOwner(actual: DeviceDraftOwner, expected: DeviceDraftOwner): boolean {
+  return actual.recovery?.createKey === expected.recovery.createKey && actual.ownerId === expected.ownerId;
+}
+function notifyDeviceDraft(key: string) {
+  // Native storage events reach other tabs, but not other editors in this tab.
+  window.dispatchEvent(new CustomEvent(DEVICE_DRAFT_EVENT, { detail: { key } }));
+}
+export function saveDeviceDraft(key: string, draft: DeviceDraft, expected: DeviceDraftOwner = draft): boolean {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw && !sameDeviceDraftOwner(JSON.parse(raw) as DeviceDraftOwner, expected)) return false;
+    localStorage.setItem(key, JSON.stringify(draft));
+    notifyDeviceDraft(key);
+    return true;
+  } catch { return false; }
 }
 export function readDeviceDraft(key: string, accountId: string): DeviceDraft | null {
   try {
@@ -90,6 +105,8 @@ export function readDeviceDraft(key: string, accountId: string): DeviceDraft | n
     if (!raw || typeof raw !== "object") return null;
     const value = raw as Partial<DeviceDraft>;
     if (value.version !== 1 || value.accountId !== accountId || !value.form || !value.recovery || typeof value.recovery.createKey !== "string") return null;
+    if (value.ownerId !== undefined && typeof value.ownerId !== "string") return null;
+    if (value.recovery.conflict !== undefined && typeof value.recovery.conflict !== "boolean") return null;
     // Local storage is untrusted input. Reject missing/mistyped fields rather
     // than silently uploading a partially decoded recovery record.
     const template = emptyForm();
@@ -101,8 +118,15 @@ export function readDeviceDraft(key: string, accountId: string): DeviceDraft | n
     return value as DeviceDraft;
   } catch { return null; }
 }
-export function clearDeviceDraft(key: string): boolean {
-  try { localStorage.removeItem(key); return true; } catch { return false; }
+export function clearDeviceDraft(key: string, expected?: DeviceDraftOwner): boolean {
+  try {
+    const raw = localStorage.getItem(key);
+    // Another editor's record is not ours to retire. A no-op is successful.
+    if (raw && expected && !sameDeviceDraftOwner(JSON.parse(raw) as DeviceDraftOwner, expected)) return true;
+    localStorage.removeItem(key);
+    notifyDeviceDraft(key);
+    return true;
+  } catch { return false; }
 }
 export function clearAllDeviceDrafts(): void {
   try {

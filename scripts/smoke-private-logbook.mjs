@@ -60,11 +60,21 @@ try {
   const dateParts = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
   const today = ["year","month","day"].map(name=>dateParts.find(part=>part.type===name).value).join("-");
   const draft = {status:"draft",session_date:today,session_timezone:"Asia/Singapore",session_type:null,what_happened:null,focus_tags:[]};
-  const made = await request(owner,`${root}/sessions`,"POST",draft,key);
+  const createOutcomes = await Promise.allSettled([
+    request(owner,`${root}/sessions`,"POST",draft,key),
+    request(owner,`${root}/sessions`,"POST",draft,key),
+  ]);
+  const concurrentCreates = createOutcomes.filter(result=>result.status==="fulfilled").map(result=>result.value);
+  // Register every returned QA-only ID before assertions, including an unexpected duplicate.
+  for (const id of new Set(concurrentCreates.map(result=>result.json?.session?.id).filter(Boolean))) {
+    cleanup.push({actor:owner,path:`${root}/sessions/${id}`});
+  }
+  check("both concurrent create requests complete",concurrentCreates.length===2);
+  const made = concurrentCreates[0];
   check("incomplete cloud draft accepted",[200,201].includes(made.status) && made.json?.session?.status==="draft");
+  check("concurrent identical creates return one resource",concurrentCreates.every(result=>[200,201].includes(result.status) && result.json?.session?.id===made.json.session.id));
   let session = made.json.session;
   const path = `${root}/sessions/${session.id}`;
-  cleanup.push({actor:owner,path});
   const saved = await request(owner,path,"PATCH",{expected_revision:session.revision,status:"saved",session_type:"training",what_happened:marker,next_action:"QA acceptance check; safe to delete.",duration_minutes:25,focus_tags:["starts","tactics"],personal_result:{label:"QA recollection",finish_position:3,fleet_size:12}});
   check("draft finalizes to saved entry",saved.status===200 && saved.json?.session?.status==="saved");
   session = saved.json.session;
@@ -78,6 +88,17 @@ try {
   }
   const replay = await request(owner,`${root}/sessions`,"POST",draft,key);
   check("lost create acknowledgement replays current same resource",[200,201].includes(replay.status) && replay.json?.session?.id===session.id && replay.json.session.status==="saved");
+  const caseReplay = await request(owner,`${api}/${logbook.toUpperCase()}/sessions`,"POST",draft,key.toUpperCase());
+  check("equivalent UUID casing replays immutable create",[200,201].includes(caseReplay.status) && caseReplay.json?.session?.id===session.id);
+  const revisionBeforeRace = session.revision;
+  const racingEdits = await Promise.all([
+    request(owner,path,"PATCH",{expected_revision:revisionBeforeRace,next_action:"QA concurrent edit A; safe to delete."}),
+    request(owner,path,"PATCH",{expected_revision:revisionBeforeRace,next_action:"QA concurrent edit B; safe to delete."}),
+  ]);
+  check("concurrent stale-CAS edits have exactly one winner",racingEdits.filter(result=>result.status===200).length===1 && racingEdits.filter(result=>result.status===409).length===1);
+  const afterRace = await request(owner,path);
+  check("concurrent edits advance revision only once",afterRace.status===200 && afterRace.json?.session?.revision===revisionBeforeRace+1);
+  session = afterRace.json.session;
   check("changed create payload under same key conflicts",(await request(owner,`${root}/sessions`,"POST",{...draft,what_happened:marker},key)).status===409);
   check("stale revision conflicts",(await request(owner,path,"PATCH",{expected_revision:1,next_action:"STALE"})).status===409);
   check("saved entries cannot demote to draft",(await request(owner,path,"PATCH",{expected_revision:session.revision,status:"draft"})).status===422);
@@ -95,7 +116,8 @@ try {
   const exported = await request(owner,`${root}/export`);
   check("owner export preserves entry and excludes request hashes",exported.status===200 && exported.text.includes(marker) && !exported.text.includes("create_payload_hash"));
   const options = await request(owner,`${root}/result-options?q=QA`);
-  check("optional result picker is owner-scoped and available",options.status===200 && Array.isArray(options.json?.identities) && Array.isArray(options.json?.sheets));
+  check("optional result context is owner-scoped",options.status===200 && Array.isArray(options.json?.identities) && Array.isArray(options.json?.sheets));
+  check("unverified official linking stays unavailable",options.json.sheets.length===0 && options.json.results.length===0);
   const page = await request(owner,"/logbook/new");
   check("authenticated quick-entry shell renders",page.status===200 && /Opening your private logbook|Log a sail/i.test(page.text));
   check("private page is no-store and noindex",page.headers.get("cache-control")?.includes("no-store") && page.headers.get("x-robots-tag")?.includes("noindex"));

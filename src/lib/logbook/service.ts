@@ -117,8 +117,13 @@ export async function updateLogbook(owner: string, book: string, patch: { title?
     return { logbook: presentLogbook(rows[0]) };
   });
 }
-export function createPayloadHash(owner: string, book: string, input: Required<SessionInput>) {
+function legacyCreatePayloadHash(owner: string, book: string, input: Required<SessionInput>) {
   return createHash("sha256").update(JSON.stringify({ version: 1, method: "POST", owner, book, input })).digest("hex");
+}
+export function createPayloadHash(owner: string, book: string, input: Required<SessionInput>) {
+  // UUID scope spelling is not content. Keep the v1 envelope/body normalization
+  // unchanged so existing lowercase hashes remain compatible without a rewrite.
+  return legacyCreatePayloadHash(owner.toLowerCase(), book.toLowerCase(), input);
 }
 export async function createSession(owner: string, book: string, key: string, raw: unknown) {
   const input = normalizeSession(raw);
@@ -127,7 +132,11 @@ export async function createSession(owner: string, book: string, key: string, ra
     await ownedBook(client, owner, book, true);
     const previous = await client.query<{ id: string; create_payload_hash: string }>("SELECT s.id,s.create_payload_hash FROM sailing_sessions s JOIN private_logbooks b ON b.id=s.logbook_id WHERE s.logbook_id=$1 AND s.create_request_id=$2 AND b.owner_profile_id=$3", [book, key, owner]);
     if (previous.rows[0]) {
-      if (previous.rows[0].create_payload_hash !== hash) throw new LogbookError(409, "IDEMPOTENCY_PAYLOAD_CONFLICT", "This create key was already used for different content.");
+      // Pre-fix hashes included verbatim scope spelling, including mixed case.
+      // Check the retry's original spelling too; never rehash the edited resource
+      // or mutate immutable metadata. Unknown legacy spelling cannot be recovered
+      // from a digest, so it must not be guessed or accepted without a hash match.
+      if (previous.rows[0].create_payload_hash !== hash && previous.rows[0].create_payload_hash !== legacyCreatePayloadHash(owner, book, input)) throw new LogbookError(409, "IDEMPOTENCY_PAYLOAD_CONFLICT", "This create key was already used for different content.");
       return { session: await hydrate(client, owner, await ownedSession(client, owner, book, previous.rows[0].id)), replayed: true };
     }
     assertOfficialLinks(input.result_links);

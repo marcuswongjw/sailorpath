@@ -35,6 +35,8 @@ describe("private sail editor", () => {
     expect(screen.getByRole("radio", { name: "Training" })).not.toBeChecked();
     expect(screen.getByRole("radio", { name: "Racing" })).not.toBeChecked();
     expect(screen.getByRole("radio", { name: "Recreational" })).not.toBeChecked();
+    expect(screen.getByText(/Official result linking is not available in this release/)).toBeInTheDocument();
+    expect(screen.queryByText(/Adding a result link later/)).not.toBeInTheDocument();
     fireEvent.change(reflection(), { target: { value: "A thoughtful sail" } });
     fireEvent.click(screen.getByRole("button", { name: "Save entry" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Choose Training, Racing or Recreational.");

@@ -177,35 +177,37 @@ async function SailorProfileDetails({ sailor_handle, initialSailor, editIntent =
     const mayHaveSession = requestMayHaveSession(
       cookieStore.getAll().map((cookie) => cookie.name)
     );
-    const [sailorResult, authResult] = await Promise.all([
-      Promise.resolve(initialSailor),
-      mayHaveSession ? getAuthContext().catch(() => null) : Promise.resolve(null),
-    ]);
-    sailor = sailorResult;
-    auth = authResult;
+    sailor = initialSailor;
+    auth = mayHaveSession ? await getAuthContext().catch(() => null) : null;
 
     if (sailor) {
-      let hasApprovedClaim = false;
-      if (auth?.userId && sailor.parentId !== auth.userId) {
-        hasApprovedClaim = await canManageSailor(
-          sailor.id,
-          auth.userId,
-          false,
-          sailor.parentId
-        ).catch(() => false);
-      }
+      if (auth?.userId) {
+        // The shared public lookup can retain a revoked owner under SWR.
+        // Read current authority before granting access, never from that cache.
+        // Missing/failed authority leaves the default private-denied access.
+        const currentSailor = await getSailorByHandle(sailor_handle).catch(() => null);
+        if (currentSailor) {
+          let hasApprovedClaim = false;
+          if (currentSailor.parentId !== auth.userId) {
+            hasApprovedClaim = await canManageSailor(
+              currentSailor.id,
+              auth.userId,
+              false,
+              currentSailor.parentId
+            ).catch(() => false);
+          }
 
-      access = resolveProfileAccess({
-        userId: auth?.userId,
-        role: auth?.role,
-        sailorParentId: sailor.parentId,
-        hasApprovedClaim,
-      });
+          access = resolveProfileAccess({
+            userId: auth.userId,
+            role: auth.role,
+            sailorParentId: currentSailor.parentId,
+            hasApprovedClaim,
+          });
 
-      // Owners and admins read this sailor fresh so an edit is visible
-      // immediately. Everyone else uses the shared public cache.
-      if (access.canSeePrivate) {
-        sailor = (await getSailorByHandle(sailor_handle)) ?? sailor;
+          // Private fields use the same fresh snapshot that authorized them.
+          // Public-only viewers continue using the shared public cache.
+          if (access.canSeePrivate) sailor = currentSailor;
+        }
       }
 
       const mayHaveIlca = Boolean(

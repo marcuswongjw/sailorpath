@@ -55,10 +55,10 @@ function Entry({ sessionId }: { sessionId: string }) {
       setError(failure instanceof LogbookError && failure.status === 409 ? "This entry changed elsewhere and was not deleted. Reload it to review the newer version before deleting." : "We could not confirm deletion. Reload to check whether the entry is still available before trying again.");
     } finally { setDeleting(false); }
   }
-  if (loading) return <main className={styles.root}><p role="status">Opening your entry…</p></main>;
+  if (loading) return <div className={styles.root}><p role="status">Opening your entry…</p></div>;
   if (editing && session) return <SessionEditor key={session.id} context={context} initial={session} onCancel={() => { if (session.status === "draft") router.push("/logbook"); else setEditing(false); }} />;
-  return <main className={styles.root}><Link className={styles.back} href="/logbook"><ArrowLeft size={17} aria-hidden="true" />My logbook</Link>
+  return <div className={styles.root}><Link className={styles.back} href="/logbook"><ArrowLeft size={17} aria-hidden="true" />My logbook</Link>
     {error && <div className={styles.alert} role="alert"><p>{error}</p><div className={styles.actions}><button className={styles.secondary} onClick={() => setRetry((value) => value + 1)}>Reload entry</button><Link className={styles.secondary} href={`/login?next=${encodeURIComponent(`/logbook/${sessionId}`)}`}>Sign in again</Link></div></div>}
     {session && <><header className={styles.header}><div><span className={styles.eyebrow}>A sail worth remembering</span><h1>Your sailing entry</h1><p className={`${styles.privacy} mt-3`}><LockKeyhole size={15} aria-hidden="true" />Only you can see this entry</p></div><button className={styles.primary} disabled={deleting} onClick={() => setEditing(true)}>Edit entry</button></header><SessionCard session={session} full actions={false} /><ResultLinkPicker key={`${session.id}-${retry}`} context={context} session={session} onSaved={setSession} /><div className={`${styles.actions} mt-6`}><Link href="/logbook/new" className={styles.secondary}>Log another sail</Link><button className={styles.danger} disabled={deleting} onClick={() => void deleteEntry()}>{deleting ? "Deleting…" : "Delete entry"}</button></div></>}
-  </main>;
+  </div>;
 }

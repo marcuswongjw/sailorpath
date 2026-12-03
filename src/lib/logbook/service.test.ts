@@ -106,6 +106,22 @@ describe("private logbook API with actual migration SQL", () => {
     expect(changed.response.status).toBe(409);
     expect((await database.query("SELECT id FROM sailing_sessions")).rows).toHaveLength(1);
   });
+  it("replays a create across UUID path and request-key casing after later edits", async () => {
+    const letterBook = "abcdefab-cdef-4abc-8def-abcdefabcdef";
+    const key = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    await database.query("INSERT INTO private_logbooks(id,owner_profile_id,subject_kind,subject_label) VALUES ($1,$2,'dependent','Private context')", [letterBook, OWNER]);
+    book = letterBook;
+    const created = await create(request("POST", `/${book.toUpperCase()}/sessions`, input, { "Idempotency-Key": key.toUpperCase() }), ctx(undefined, book.toUpperCase()));
+    expect(created.status).toBe(201);
+    const session = (await created.json()).session as SailingSession;
+    const updated = await patch(request("PATCH", "", { expected_revision: 1, what_happened: "Later reflection." }), ctx(session.id));
+    expect(updated.status).toBe(200);
+    const replay = await make(input, key);
+    expect(replay.response.status).toBe(200);
+    expect(replay.body).toEqual({ session: (await updated.json()).session, replayed: true });
+    expect((await make({ ...input, what_happened: "Different original." }, key)).response.status).toBe(409);
+    expect((await database.query("SELECT id FROM sailing_sessions WHERE logbook_id=$1", [book])).rows).toHaveLength(1);
+  });
   it("serializes parallel same-key creation without duplicates; same-date different keys remain distinct", async () => {
     const results = await Promise.all([make(), make()]);
     expect(results.map((v) => v.response.status).sort()).toEqual([200, 201]);

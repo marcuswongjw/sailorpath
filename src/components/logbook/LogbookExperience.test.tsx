@@ -2,10 +2,10 @@
 import "@testing-library/jest-dom/vitest";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Logbook, ResultOptions, SailingSession } from "@/lib/logbook/types";
+import type { Logbook, SailingSession } from "@/lib/logbook/types";
 import { LogbookList } from "./LogbookList";
 import { LogbookBoundary, useLogbookContext } from "./LogbookBoundary";
-import { NewLogbookEntry } from "./LogbookEntry";
+import { LogbookEntry, NewLogbookEntry } from "./LogbookEntry";
 import { ResultLinkPicker } from "./ResultLinkPicker";
 import { SessionCard } from "./SessionCard";
 
@@ -100,6 +100,44 @@ describe("private logbook access and lists", () => {
     expect(screen.getByRole("region", { name: "Just saved entry" })).toHaveTextContent("Reflection backdated");
     expect(screen.getByRole("region", { name: "Logbook summary" })).toHaveTextContent("1h");
     expect(screen.getByRole("region", { name: "Logbook summary" })).not.toHaveTextContent("1h 45m");
+    expect(screen.getByRole("link", { name: "View entry" })).toHaveAttribute("href", "/logbook/backdated");
+    expect(screen.getByText("Your reflection is private.")).toBeInTheDocument();
+    expect(screen.queryByText(/Linking an official result is optional/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /add race result link/i })).not.toBeInTheDocument();
+  });
+  it("keeps the root main as the only landmark during entry loading and read view, with private context and unavailable historical links intact", async () => {
+    const saved = entry("session");
+    saved.personal_result = { label: "Club race", finish_position: 3, fleet_size: 12, provenance: "self_reported" };
+    saved.result_links = [{ id: "historical", link_kind: "personal_result", regatta_id: null, regatta_result_id: null, available: false, label: "Unverified historical label", rank: 1, score: 0 }];
+    let resolve!: (response: Response) => void;
+    const delayed = new Promise<Response>((done) => { resolve = done; });
+    const fetchMock = vi.fn((url: string) => {
+      if (url === "/api/account") return Promise.resolve(json({ user: { id: "account" } }));
+      if (url === "/api/account/logbooks") return Promise.resolve(json({ logbooks: [book] }));
+      return delayed;
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<main id="main-content"><LogbookEntry sessionId="session" /></main>);
+    await screen.findByText("Opening your entry…");
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    await act(async () => { resolve(json({ session: saved })); await delayed; });
+    expect(await screen.findByRole("heading", { name: "Your sailing entry" })).toBeInTheDocument();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.getByText("Reflection session")).toBeInTheDocument();
+    expect(screen.getByText("Private · Self-reported")).toBeInTheDocument();
+    expect(screen.getByText("Club race: 3 of 12")).toBeInTheDocument();
+    expect(screen.getAllByText("Linked result unavailable")).toHaveLength(2);
+    expect(screen.queryByText("Unverified historical label")).not.toBeInTheDocument();
+    expect(screen.queryByText("Published rank: 1")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Official-result links unavailable" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Add race result link/ })).not.toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => url.includes("result-options"))).toBe(false);
+  });
+  it("keeps only the root main when an entry is unavailable", async () => {
+    vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve(json(url === "/api/account" ? { user: { id: "account" } } : url === "/api/account/logbooks" ? { logbooks: [book] } : { error: "Missing" }, url.includes("/sessions/") ? 404 : 200))));
+    render(<main id="main-content"><LogbookEntry sessionId="missing" /></main>);
+    expect(await screen.findByRole("alert")).toHaveTextContent("This entry is unavailable");
+    expect(screen.getAllByRole("main")).toHaveLength(1);
   });
 });
 
@@ -119,35 +157,54 @@ describe("optional result references", () => {
     expect(screen.getByText("Linked result unavailable")).toBeInTheDocument();
     expect(screen.getByText("Reflection session")).toBeInTheDocument();
   });
-  it("uses the exact options, identity connection, and CAS session-link envelopes", async () => {
-    const saved = entry("session"); const onSaved = vi.fn();
-    const options: ResultOptions = { identities: [{ id: "identity", name: "My verified identity" }], sheets: [{ id: "sheet", name: "Official sheet", start_date: "2026-01-01", class_key: "optimist" }], results: [{ id: "result", regatta_id: "sheet", label: "Matched participation", rank: 2, score: 8 }] };
-    const fetchMock = vi.fn().mockImplementation((url: string, init: RequestInit) => {
-      if (url.includes("result-options")) return Promise.resolve(json(options));
-      if (url.endsWith("/book")) return Promise.resolve(json({ logbook: { ...book, connected_sailor_id: "identity" } }));
-      return Promise.resolve(json({ session: { ...saved, revision: 2, result_links: [{ id: "linked", link_kind: "personal_result", regatta_id: "sheet", regatta_result_id: "result", available: true, label: "Matched participation", rank: 2, score: 8 }] }, sent: init.method }));
-    });
+  it("discloses the disabled feature immediately without suggesting a working search, connection or link action", () => {
+    const saved = entry("session");
+    const fetchMock = vi.fn().mockRejectedValue(new Error("No official linking requests should be made"));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<><SessionCard session={saved} full /><ResultLinkPicker context={context} session={saved} onSaved={vi.fn()} /></>);
+    expect(screen.getByRole("heading", { name: "Official-result links unavailable" })).toBeInTheDocument();
+    expect(screen.getByText(/not available in this release/)).toBeInTheDocument();
+    expect(screen.getByText(/edit your entry and add a private self-reported finish/)).toBeInTheDocument();
+    expect(screen.getByText("Reflection session")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Add race result link|Link sheet context|Link my official result|Connect selected profile/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: /Find an official/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /verified claim/ })).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("removes historical references only after explicit confirmation using an empty CAS patch, preserving private context", async () => {
+    const saved = entry("session");
+    saved.personal_result = { finish_position: 3, fleet_size: 12, provenance: "self_reported" };
+    saved.result_links = [{ id: "old", link_kind: "personal_result", regatta_id: null, regatta_result_id: null, available: false, label: null, rank: null, score: null }];
+    const onSaved = vi.fn();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    const updated = { ...saved, result_links: [], revision: 2 };
+    const fetchMock = vi.fn().mockResolvedValue(json({ session: updated }));
     vi.stubGlobal("fetch", fetchMock);
     render(<ResultLinkPicker context={context} session={saved} onSaved={onSaved} />);
-    fireEvent.click(screen.getByRole("button", { name: /Add race result link/ }));
-    expect(await screen.findByText("Matched participation")).toBeInTheDocument();
-    expect(fetchMock.mock.calls.every(([, init]) => init.cache === "no-store" && init.credentials === "same-origin")).toBe(true);
-    fireEvent.change(screen.getByLabelText("Connect a verified self-profile (optional)"), { target: { value: "identity" } });
-    fireEvent.click(screen.getByRole("button", { name: "Connect selected profile" }));
-    await screen.findByText(/Verified profile connected to this logbook/);
-    expect(fetchMock.mock.calls.some(([url, init]) => url.endsWith("/book") && JSON.parse(init.body as string).connected_sailor_id === "identity")).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Link my official result" }));
-    await waitFor(() => expect(onSaved).toHaveBeenCalled());
-    const patch = fetchMock.mock.calls.find(([url]) => url.endsWith("/sessions/session"));
-    expect(patch?.[1].method).toBe("PATCH");
-    expect(JSON.parse(patch?.[1].body as string)).toEqual({ result_links: [{ link_kind: "personal_result", regatta_id: "sheet", regatta_result_id: "result" }], expected_revision: 1 });
+    const remove = screen.getByRole("button", { name: "Remove all private result references" });
+    fireEvent.click(remove);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(onSaved).not.toHaveBeenCalled();
+    fireEvent.click(remove);
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith(updated));
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining("self-reported finish and official results will not be changed"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/account/logbooks/book/sessions/session");
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "PATCH", cache: "no-store", credentials: "same-origin" });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ result_links: [], expected_revision: 1 });
   });
-  it("does not block the saved reflection when official options are unavailable", async () => {
+  it("keeps the saved reflection and historical references intact when removal conflicts", async () => {
     const saved = entry("session");
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ error: "Unavailable" }, 503)));
-    render(<><SessionCard session={saved} full /><ResultLinkPicker context={context} session={saved} onSaved={vi.fn()} /></>);
-    fireEvent.click(screen.getByRole("button", { name: /Add race result link/ }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Your entry is already saved");
+    saved.result_links = [{ id: "old", link_kind: "sheet_context", regatta_id: null, regatta_result_id: null, available: false, label: null, rank: null, score: null }];
+    const onSaved = vi.fn();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ error: "Entry changed", code: "REVISION_CONFLICT" }, 409)));
+    render(<><SessionCard session={saved} full /><ResultLinkPicker context={context} session={saved} onSaved={onSaved} /></>);
+    fireEvent.click(screen.getByRole("button", { name: "Remove all private result references" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("no stale overwrite was made");
+    expect(onSaved).not.toHaveBeenCalled();
     expect(screen.getByText("Reflection session")).toBeInTheDocument();
+    expect(screen.getAllByText("Linked result unavailable")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Remove all private result references" })).toBeEnabled();
   });
 });
