@@ -18,6 +18,7 @@ const PUBLIC_SINGLE_SEGMENT_PATHS = new Set([
   "forgot-password",
   "how-rankings-work",
   "login",
+  "logbook",
   "news",
   "parent",
   "privacy",
@@ -59,6 +60,8 @@ export function shouldRefreshSession(
     pathname.startsWith("/following/") ||
     pathname === "/athlete" ||
     pathname.startsWith("/athlete/") ||
+    pathname === "/logbook" ||
+    pathname.startsWith("/logbook/") ||
     pathname === "/coach" ||
     pathname === "/coach-tools" ||
     pathname === "/sg/optimist/goldsailors" ||
@@ -144,8 +147,16 @@ export async function proxy(request: NextRequest) {
     ? NextResponse.rewrite(new URL("/admin", request.url))
     : NextResponse.next({ request: { headers: request.headers } });
 
-  if (!shouldRefreshSession(pathname, isAdminRoot)) {
+  const protectLogbookResponse = () => {
+    if (pathname === "/logbook" || pathname.startsWith("/logbook/")) {
+      response.headers.set("Cache-Control", "private, no-store");
+      response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    }
     return response;
+  };
+
+  if (!shouldRefreshSession(pathname, isAdminRoot)) {
+    return protectLogbookResponse();
   }
 
   const supabaseUrl =
@@ -155,10 +166,10 @@ export async function proxy(request: NextRequest) {
     process.env.SUPABASE_ANON_KEY ||
     "";
   if (!hasUsableSupabaseUrl(supabaseUrl) || !supabaseAnonKey) {
-    return response;
+    return protectLogbookResponse();
   }
   if (!requestHasAuthSession(request.cookies.getAll().map((cookie) => cookie.name))) {
-    return response;
+    return protectLogbookResponse();
   }
 
   const cookieOptions = getAuthCookieOptions(host);
@@ -207,7 +218,7 @@ export async function proxy(request: NextRequest) {
   });
 
   await refreshAuthSession(() => supabase.auth.getUser());
-  return response;
+  return protectLogbookResponse();
 }
 
 export const config = {
@@ -217,6 +228,7 @@ export const config = {
     "/athlete-portraits/:path*",
     "/admin/:path*",
     "/account/:path*",
+    "/logbook/:path*",
     "/parent/:path*",
     "/following",
     "/following/:path*",

@@ -50,6 +50,11 @@ export const SAILOR_RELATIONSHIP_MERGE_PLAN = [
   { table: "coachSailorNotes", strategy: "reconcile-target-note" },
   { table: "coachDevelopmentRecords", strategy: "repoint" },
   { table: "coachActionReviews", strategy: "target-wins-conflict" },
+  // Public identity merges never read, transfer ownership of, or rewrite diary
+  // content. ON DELETE SET NULL detaches these optional private references;
+  // the account owner can reconnect only through current identity verification.
+  { table: "privateLogbooks", strategy: "detach-private-reference" },
+  { table: "sailingSessionResultLinks", strategy: "detach-private-reference" },
 ] as const;
 
 type Identified = { id: string };

@@ -110,7 +110,19 @@ export function AccountProvider({ children }: { children: ReactNode }) {
           await loadAccount();
         }
 
+        let currentUserId = session?.user?.id ?? null;
         const { data } = supabase.auth.onAuthStateChange((_e, s) => {
+          const nextUserId = s?.user?.id ?? null;
+          if (nextUserId !== currentUserId) {
+            window.dispatchEvent(new Event("sailorpath:logbook-logout"));
+            try {
+              for (let i = localStorage.length - 1; i >= 0; i--) {
+                const key = localStorage.key(i);
+                if (key?.startsWith("sailorpath:private-logbook:v1:")) localStorage.removeItem(key);
+              }
+            } catch { /* Auth changes must not be blocked by unavailable storage. */ }
+            currentUserId = nextUserId;
+          }
           setEmail(s?.user?.email || s?.user?.phone || (s?.user ? "Account" : null));
           if (s?.user) void loadAccount();
           else {
@@ -132,6 +144,19 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [loadAccount]);
 
   const signOut = useCallback(async () => {
+    // The private logbook can warn about unsaved text without delaying logout
+    // for a network save. No private draft should remain after explicit logout.
+    const beforeLogout = new Event("sailorpath:logbook-before-logout", { cancelable: true });
+    if (!window.dispatchEvent(beforeLogout)) return;
+    window.dispatchEvent(new Event("sailorpath:logbook-logout"));
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key?.startsWith("sailorpath:private-logbook:v1:")) localStorage.removeItem(key);
+      }
+    } catch {
+      // Unavailable browser storage must never prevent session termination.
+    }
     try {
       const { createBrowserSupabase } = await import("@/lib/supabase/browser");
       await createBrowserSupabase().auth.signOut();

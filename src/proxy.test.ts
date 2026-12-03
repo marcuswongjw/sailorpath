@@ -30,6 +30,9 @@ describe("proxy routing", () => {
     expect(shouldRefreshSession("/account", false)).toBe(true);
     expect(shouldRefreshSession("/following", false)).toBe(true);
     expect(shouldRefreshSession("/coach-tools", false)).toBe(true);
+    expect(shouldRefreshSession("/logbook", false)).toBe(true);
+    expect(shouldRefreshSession("/logbook/new", false)).toBe(true);
+    expect(shouldRefreshSession("/logbook/session-id", false)).toBe(true);
     expect(shouldRefreshSession("/sg/optimist/goldsailors", false)).toBe(true);
     expect(shouldRefreshSession("/alice-tan", false)).toBe(true);
     expect(shouldRefreshSession("/blog", false)).toBe(false);
@@ -48,6 +51,18 @@ describe("proxy routing", () => {
     expect(hasUsableSupabaseUrl("placeholder")).toBe(false);
     expect(hasUsableSupabaseUrl("not-a-url")).toBe(false);
   });
+});
+
+describe("private logbook page boundary", () => {
+  it.each(["/logbook", "/logbook/new", "/logbook/session-id"])(
+    "keeps %s private even without auth cookies",
+    async (path) => {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: path })).toBe(true);
+      const response = await proxy(new NextRequest(`https://sailorpath.com${path}`));
+      expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+      expect(response.headers.get("X-Robots-Tag")).toContain("noindex");
+    }
+  );
 });
 
 describe("photo cache bypass protection", () => {

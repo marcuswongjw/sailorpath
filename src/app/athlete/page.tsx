@@ -63,6 +63,10 @@ export default async function AthletePage({ searchParams }: AthletePageProps) {
             </Link>
           </div>
 
+          <Link href="/logbook" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-cool-veil px-5 py-3 font-semibold text-harbour hover:bg-sailcloth">
+            My private logbook — no profile claim needed
+          </Link>
+
           <div className="pt-4 border-t border-[var(--sp-cool-veil)] flex items-center justify-center gap-1.5 text-xs text-[var(--sp-slate-soft)]">
             <span>Haven&apos;t claimed your profile yet?</span>
             <Link
@@ -162,6 +166,9 @@ export default async function AthletePage({ searchParams }: AthletePageProps) {
               <span>Explore Sailor Demo</span>
             </Link>
           </div>
+          <Link href="/logbook" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-cool-veil px-5 py-3 font-semibold text-harbour hover:bg-sailcloth">
+            My private logbook — no profile claim needed
+          </Link>
         </div>
       </div>
     );
@@ -169,6 +176,9 @@ export default async function AthletePage({ searchParams }: AthletePageProps) {
 
   return (
     <div className="mx-auto max-w-4xl w-full px-4 sm:px-6 py-8 sm:py-10">
+      <Link href="/logbook" className="mb-5 inline-flex min-h-11 items-center justify-center rounded-xl border border-cool-veil bg-warm-white px-5 py-3 font-semibold text-harbour hover:bg-sailcloth">
+        My private logbook · Log a sail
+      </Link>
       <AthleteHub
         athletes={athletes}
         currentSailorId={sp.id}

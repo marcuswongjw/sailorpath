@@ -57,6 +57,16 @@ describe("sailor relationship merge planning", () => {
     }
   });
 
+  it("detaches optional private references without moving diary ownership or reading private rows", () => {
+    expect(SAILOR_RELATIONSHIP_MERGE_PLAN.filter(({ table }) => table === "privateLogbooks" || table === "sailingSessionResultLinks"))
+      .toEqual([
+        { table: "privateLogbooks", strategy: "detach-private-reference" },
+        { table: "sailingSessionResultLinks", strategy: "detach-private-reference" },
+      ]);
+    const service = readFileSync(new URL("./mergeSailors.ts", import.meta.url), "utf8");
+    expect(service).not.toMatch(/(?:from|update|delete)\((?:privateLogbooks|sailingSessionResultLinks)\)/);
+  });
+
   it("keeps transaction ownership in the service and both entry points delegate to it", () => {
     const service = readFileSync(
       new URL("./mergeSailors.ts", import.meta.url),

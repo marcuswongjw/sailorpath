@@ -142,6 +142,13 @@ export function SiteHeader() {
                     >
                       My account
                     </Link>
+                    <Link
+                      href="/logbook"
+                      onClick={() => setAccountOpen(false)}
+                      className="block min-h-11 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
+                    >
+                      My logbook
+                    </Link>
                     {primaryProfile && (
                       <Link
                         href={`/sailors/${primaryProfile.handle}`}
@@ -241,6 +248,13 @@ export function SiteHeader() {
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
                   Account
+                </Link>
+                <Link
+                  href="/logbook"
+                  onClick={closeMobile}
+                  className="min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
+                >
+                  My logbook
                 </Link>
                 {primaryProfile && <Link
                   href={`/sailors/${primaryProfile.handle}`}
