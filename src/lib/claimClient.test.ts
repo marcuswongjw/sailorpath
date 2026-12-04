@@ -7,6 +7,19 @@ import {
 } from "./claimClient";
 
 describe("claim client helpers", () => {
+  it("passes only an opaque journey id into the claim body", () => {
+    const input = { sailorId: "s1", relation: "sailor", note: "I am the fixture sailor" };
+    const journeyId = "00000000-0000-4000-8000-000000000001";
+    expect(buildClaimSubmitBody({ ...input, journeyId })).toMatchObject({ journeyId });
+    expect(buildClaimSubmitBody({ ...input, journeyId: "private@example.com" })).not.toHaveProperty("journeyId");
+  });
+
+  it.each([[401, "sign_in"], [429, "rate_limited"], [400, "request_rejected"], [503, "server"]])("classifies claim HTTP %s without copying error text into analytics", async (status, errorKind) => {
+    const fetchImpl = vi.fn().mockResolvedValueOnce(Response.json({})).mockResolvedValueOnce(Response.json({ error: "Private fixture text" }, { status: Number(status) }));
+    const result = await submitClaimRequest({ sailorId: "s1", relation: "sailor", note: "I am the fixture sailor" }, fetchImpl);
+    expect(result).toMatchObject({ ok: false, errorKind });
+  });
+
   it("requires a minimum note length", () => {
     expect(isClaimNoteReady("short")).toBe(false);
     expect(isClaimNoteReady("a".repeat(CLAIM_NOTE_MIN))).toBe(true);
@@ -113,7 +126,7 @@ describe("claim client helpers", () => {
       },
       fetchImpl as unknown as typeof fetch
     );
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       ok: false,
       status: "error",
       message: "Already claimed",

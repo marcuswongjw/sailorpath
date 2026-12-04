@@ -5,7 +5,9 @@ import {
   getAcquisition,
   getUsageSessionId,
   getVisitorId,
+  trackClientUsage,
 } from "@/lib/clientUsage";
+import { getClaimJourneyId } from "@/lib/claimTelemetry";
 import {
   CLAIM_NOTE_MIN,
   HEARD_ABOUT_OPTIONS,
@@ -60,6 +62,8 @@ export function ClaimPanel({
             : "Others"
           : heardAbout;
 
+      const journeyId = getClaimJourneyId(true) || undefined;
+      trackClientUsage("claim_submit_attempt", "/claim-flow", { journeyId, ref: claimRef || null });
       const result = await submitClaimRequest({
         sailorId,
         relation,
@@ -70,7 +74,9 @@ export function ClaimPanel({
         source: acq.source,
         device: acq.device,
         ref: claimRef || undefined,
+        journeyId,
       });
+      if (!result.ok) trackClientUsage("claim_submit_error", "/claim-flow", { journeyId, errorKind: result.errorKind, ref: claimRef || null });
       onResult(result.status, result.message);
       if (result.ok) onClose();
     } finally {

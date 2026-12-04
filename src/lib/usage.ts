@@ -5,6 +5,7 @@
 
 import { db } from "@/db";
 import { usageEvents } from "@/db/schema";
+import { normalizeClaimJourneyId } from "@/lib/claimTelemetry";
 
 export const USAGE_EVENT_TYPES = [
   "page_view",
@@ -15,6 +16,15 @@ export const USAGE_EVENT_TYPES = [
   "claim_cta_click",
   "claim_form_open",
   "claim_submit",
+  "claim_landing_view",
+  "claim_search",
+  "claim_search_result",
+  "claim_match_select",
+  "claim_form_view",
+  "claim_signin_start",
+  "claim_auth_return",
+  "claim_submit_attempt",
+  "claim_submit_error",
   "claim_approved",
   "claim_rejected",
   "import",
@@ -64,6 +74,12 @@ export const USAGE_META_KEYS = [
   "from",
   "to",
   "claimId",
+  "journeyId",
+  "errorKind",
+  "submissionKind",
+  "trafficType",
+  "qa",
+  "isInternal",
   "matched",
   "created",
   "inputRows",
@@ -109,11 +125,37 @@ export function sanitizeUsageMeta(
   const out: Record<string, string | number | boolean | null> = {};
   for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
     if (!META_KEY_SET.has(key)) continue;
+    if (key === "journeyId") {
+      const id = normalizeClaimJourneyId(value);
+      if (id) out[key] = id;
+      continue;
+    }
+    if (key === "errorKind" && !["form_invalid", "account_setup", "sign_in", "rate_limited", "request_rejected", "server", "unconfirmed", "network", "unknown"].includes(String(value))) continue;
+    if (key === "submissionKind" && !["created", "reopened"].includes(String(value))) continue;
+    if (key === "trafficType" && !["public", "qa", "test", "internal"].includes(String(value))) continue;
+    if ((key === "qa" || key === "isInternal") && typeof value !== "boolean") continue;
     const cleaned = sanitizeMetaValue(value);
     if (cleaned === undefined) continue;
     out[key] = cleaned;
   }
   return Object.keys(out).length ? out : null;
+}
+
+/** Never truncate JSON mid-string; retain claim correlation fields first. */
+export function serializeUsageMeta(raw: unknown): string | null {
+  const cleaned = sanitizeUsageMeta(raw);
+  if (!cleaned) return null;
+  const priority = ["claimId", "journeyId", "submissionKind", "qa", "isInternal", "trafficType", "created", "status", "relation", "errorKind", "source", "device", "ref"];
+  const entries = Object.entries(cleaned).sort(([a], [b]) => {
+    const rank = (key: string) => priority.includes(key) ? priority.indexOf(key) : priority.length;
+    return rank(a) - rank(b);
+  });
+  const bounded: Record<string, string | number | boolean | null> = {};
+  for (const [key, value] of entries) {
+    const candidate = { ...bounded, [key]: value };
+    if (JSON.stringify(candidate).length <= 500) bounded[key] = value;
+  }
+  return Object.keys(bounded).length ? JSON.stringify(bounded) : null;
 }
 
 export async function trackUsage(
@@ -129,17 +171,9 @@ export async function trackUsage(
       : null;
   const sessionId =
     input.sessionId != null && String(input.sessionId).trim()
-      ? String(input.sessionId).trim().slice(0, 64)
-      : null;
-  let meta: string | null = null;
-  const cleaned = sanitizeUsageMeta(input.meta);
-  if (cleaned) {
-    try {
-      meta = JSON.stringify(cleaned).slice(0, 500);
-    } catch {
-      meta = null;
-    }
-  }
+        ? String(input.sessionId).trim().slice(0, 64)
+        : null;
+  const meta = serializeUsageMeta(input.meta);
 
   try {
     await db.insert(usageEvents).values({

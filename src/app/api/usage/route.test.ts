@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { POST } from "@/app/api/usage/route";
 import { extractRefFromUrl } from "@/lib/clientUsage";
-import { sanitizeUsageMeta, USAGE_EVENT_TYPES } from "@/lib/usage";
+import { sanitizeUsageMeta, serializeUsageMeta, USAGE_EVENT_TYPES } from "@/lib/usage";
 
 describe("POST /api/usage", () => {
+  it.each(["claim_submit", "claim_approved", "claim_rejected"])("rejects client-spoofed %s before database work", async (eventType) => {
+    const response = await POST(new Request("https://sailorpath.com/api/usage", { method: "POST", body: JSON.stringify({ eventType }) }));
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({ error: "Server-owned eventType" });
+  });
+
   it("rejects custom event names before any analytics write", async () => {
     const response = await POST(
       new Request("https://sailorpath.com/api/usage", {
@@ -36,6 +42,25 @@ describe("POST /api/usage", () => {
 });
 
 describe("sanitizeUsageMeta", () => {
+  it("accepts only opaque journey ids and closed error categories", () => {
+    const journeyId = "00000000-0000-4000-8000-000000000001";
+    expect(sanitizeUsageMeta({ journeyId, errorKind: "network", note: "private" })).toEqual({ journeyId, errorKind: "network" });
+    expect(sanitizeUsageMeta({ journeyId: "email@example.com", errorKind: "private failure text" })).toBeNull();
+  });
+
+  it("persists explicit QA booleans and closed traffic/submission tags, never free text or retry inflation", () => {
+    expect(sanitizeUsageMeta({ qa: true, isInternal: false, trafficType: "test", submissionKind: "reopened" })).toEqual({ qa: true, isInternal: false, trafficType: "test", submissionKind: "reopened" });
+    expect(sanitizeUsageMeta({ qa: "yes", isInternal: "private identity", trafficType: "email@example.com", submissionKind: "pending_retry" })).toBeNull();
+  });
+
+  it("keeps valid bounded JSON and correlation keys with maximal metadata", () => {
+    const journeyId = "00000000-0000-4000-8000-000000000001";
+    const raw = Object.fromEntries(["vid", "source", "refHost", "ref", "fleet", "geography", "topic", "from", "to"].map(k => [k, "x".repeat(80)]));
+    const serialized = serializeUsageMeta({ ...raw, claimId: journeyId, journeyId, created: true, status: "pending", submissionKind: "created", qa: true, trafficType: "qa" })!;
+    expect(serialized.length).toBeLessThanOrEqual(500);
+    expect(JSON.parse(serialized)).toMatchObject({ claimId: journeyId, journeyId, created: true, status: "pending", submissionKind: "created", qa: true, trafficType: "qa" });
+  });
+
   it("keeps allowlisted keys and drops PII-like extras", () => {
     expect(
       sanitizeUsageMeta({

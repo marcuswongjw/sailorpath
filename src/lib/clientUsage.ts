@@ -3,6 +3,8 @@
  * No emails/names — session + visitor ids, coarse acquisition, device only.
  */
 
+import { getClaimJourneyId, isClaimIntentUrl, markClaimSignInStart, normalizeClaimJourneyId, takeClaimAuthReturn } from "@/lib/claimTelemetry";
+
 const SESSION_KEY = "sp_usage_sid";
 const VISITOR_KEY = "sp_usage_vid";
 const ACQ_KEY = "sp_usage_acq";
@@ -156,6 +158,20 @@ export function trackClientUsage(
 ): void {
   if (typeof window === "undefined") return;
   try {
+    if (eventType === "page_view" && path === "/claim-profile") {
+      trackClientUsage("claim_landing_view", "/claim-flow");
+    }
+    if (eventType === "login_start" && isClaimIntentUrl(window.location.href, window.location.origin)) {
+      const journeyId = markClaimSignInStart();
+      trackClientUsage("claim_signin_start", "/claim-flow", { journeyId, mode: meta?.mode, ref: meta?.ref });
+    }
+    if ((eventType === "login" || (eventType === "register" && meta?.mode === "session")) && isClaimIntentUrl(window.location.href, window.location.origin)) {
+      const journeyId = takeClaimAuthReturn();
+      if (journeyId) trackClientUsage("claim_auth_return", "/claim-flow", { journeyId });
+    }
+    const journeyId = eventType.startsWith("claim_")
+      ? normalizeClaimJourneyId(meta?.journeyId) || getClaimJourneyId(true)
+      : null;
     const sessionId = getUsageSessionId();
     const vid = getVisitorId();
     const acq = getAcquisition();
@@ -170,6 +186,7 @@ export function trackClientUsage(
         device: acq.device,
         refHost: acq.refHost,
         ...(meta || {}),
+        ...(eventType.startsWith("claim_") ? { journeyId } : {}),
       },
     });
 
@@ -182,13 +199,15 @@ export function trackClientUsage(
       } catch {
         /* fall through */
       }
-      void fetch("/api/usage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
-        credentials: "include",
-        keepalive: true,
-      }).catch(() => {});
+      try {
+        void Promise.resolve(fetch("/api/usage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          credentials: "include",
+          keepalive: true,
+        })).catch(() => {});
+      } catch { /* analytics must never break navigation */ }
     };
 
     if (typeof requestIdleCallback === "function") {

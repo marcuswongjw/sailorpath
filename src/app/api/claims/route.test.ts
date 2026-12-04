@@ -95,12 +95,13 @@ describe("reviewed public-profile claims", () => {
   });
 
   it("saves a pending claim, preserves referral data separately, and emits only bounded correlation metadata", async () => {
-    const response = await POST(request());
+    const journeyId = "00000000-0000-4000-8000-000000000001";
+    const response = await POST(request({ ...valid, journeyId, submissionKind: "reopened", qa: true, trafficType: "qa", isInternal: "private identity" }));
     const data = await response.json();
     expect(data).toMatchObject({ ok: true, claim: { status: "pending", relation: "sailor" } });
     expect(trackUsage).toHaveBeenCalledOnce();
     expect(trackUsage).toHaveBeenCalledWith({ eventType: "claim_submit", path: "/api/claims", role: "sailor", sessionId: "fixture-session", meta: {
-      claimId: data.claim.id, created: true, status: "pending", relation: "sailor",
+      claimId: data.claim.id, journeyId, created: true, submissionKind: "created", qa: true, trafficType: "qa", isInternal: null, status: "pending", relation: "sailor",
       source: "google", device: "desktop", vid: "fixture-visitor", ref: "fixture-campaign",
     } });
     expect(JSON.stringify(vi.mocked(trackUsage).mock.calls)).not.toMatch(/Fixture Sailor|Private fixture referral|QA 100|heardAbout|requesterId/);
@@ -122,7 +123,7 @@ describe("reviewed public-profile claims", () => {
     const response = await POST(request());
     expect(await response.json()).toMatchObject({ ok: true, claim: { id: claimId, status: "pending" } });
     expect(await claims()).toHaveLength(1);
-    expect(trackUsage).toHaveBeenCalledWith(expect.objectContaining({ meta: expect.objectContaining({ claimId, created: false }) }));
+    expect(trackUsage).toHaveBeenCalledWith(expect.objectContaining({ meta: expect.objectContaining({ claimId, created: false, submissionKind: "reopened" }) }));
     expect((await pg.query("SELECT parent_id FROM sailors")).rows[0]).toMatchObject({ parent_id: otherId });
   });
 

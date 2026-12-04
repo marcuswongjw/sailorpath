@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ClaimPanel } from "@/components/sailor-profile/ClaimPanel";
 import { trackClientUsage } from "@/lib/clientUsage";
 import { claimLoginPath, normalizeClaimRef } from "@/lib/claimJourney";
+import { takeClaimAuthReturn } from "@/lib/claimTelemetry";
 import dynamic from "next/dynamic";
 import {
   type SailorRecordProps,
@@ -178,12 +179,19 @@ export function SailorProfileView(props: SailorProfileViewProps) {
   const trackedClaimOpen = useRef(false);
 
   useEffect(() => {
+    if (!isLoggedIn || demoMode || (!props.initialClaimOpen && !claimPanelOpen)) return;
+    const journeyId = takeClaimAuthReturn();
+    if (journeyId) trackClientUsage("claim_auth_return", "/claim-flow", { journeyId });
+  }, [isLoggedIn, demoMode, props.initialClaimOpen, claimPanelOpen]);
+
+  useEffect(() => {
     const isOpen = claimPanelOpen && canClaim && !demoMode && claimStatus !== "pending";
     if (isOpen && !trackedClaimOpen.current) {
       trackedClaimOpen.current = true;
       trackClientUsage("claim_form_open", null, {
         ref: props.claimRef || null,
       });
+      trackClientUsage("claim_form_view", "/claim-flow", { ref: props.claimRef || null });
     } else if (!isOpen) {
       trackedClaimOpen.current = false;
     }

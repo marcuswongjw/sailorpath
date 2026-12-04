@@ -2,10 +2,14 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClaimProfileSearch } from "./ClaimProfileSearch";
+import { trackClientUsage } from "@/lib/clientUsage";
+
+vi.mock("@/lib/clientUsage", () => ({ trackClientUsage: vi.fn() }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  vi.clearAllMocks();
 });
 
 const sailor = { id: "kim", name: "Kimberly Tan", handle: "kimberly", sailNumber: "SGP 115", club: "CSC" };
@@ -17,6 +21,18 @@ const deferred = <T,>() => {
 };
 
 describe("claim profile search", () => {
+  it("records search, result and selected-match stages without the search or sailor data", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response([sailor])));
+    render(<ClaimProfileSearch claimRef="fixture-campaign" />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Kimberly" } });
+    const link = await screen.findByRole("link", { name: /Kimberly Tan/ });
+    fireEvent.click(link);
+    expect(trackClientUsage).toHaveBeenCalledWith("claim_search", "/claim-flow", { ref: "fixture-campaign" });
+    expect(trackClientUsage).toHaveBeenCalledWith("claim_search_result", "/claim-flow", { status: "success", matched: true, ref: "fixture-campaign" });
+    expect(trackClientUsage).toHaveBeenCalledWith("claim_match_select", "/claim-flow", { ref: "fixture-campaign" });
+    expect(JSON.stringify(vi.mocked(trackClientUsage).mock.calls)).not.toMatch(/Kimberly|SGP 115|CSC/);
+  });
+
   it("stays idle below two characters and separates loading from successful empty results", async () => {
     const fetchMock = vi.fn().mockResolvedValue(response());
     vi.stubGlobal("fetch", fetchMock);

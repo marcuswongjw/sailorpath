@@ -19,6 +19,7 @@ import {
 } from "@/lib/rateLimit";
 import { asBoundedText, asUuid } from "@/lib/validate";
 import { CLAIM_NOTE_MIN } from "@/lib/claimClient";
+import { normalizeClaimJourneyId } from "@/lib/claimTelemetry";
 
 const claimColumns = getTableColumns(sailorClaimsWithoutReferral);
 
@@ -39,7 +40,12 @@ function recordSubmission(
     sessionId: bounded(body.sessionId, 64),
     meta: {
       claimId,
+      journeyId: normalizeClaimJourneyId(body.journeyId),
       created,
+      submissionKind: created ? "created" : "reopened",
+      qa: typeof body.qa === "boolean" ? body.qa : null,
+      isInternal: typeof body.isInternal === "boolean" ? body.isInternal : null,
+      trafficType: typeof body.trafficType === "string" && ["public", "qa", "test", "internal"].includes(body.trafficType) ? body.trafficType : null,
       status: "pending",
       relation,
       source: bounded(body.source, 40)?.toLowerCase() || null,

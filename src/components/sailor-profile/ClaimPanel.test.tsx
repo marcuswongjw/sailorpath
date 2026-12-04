@@ -3,11 +3,17 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ClaimPanel } from "./ClaimPanel";
+import { trackClientUsage } from "@/lib/clientUsage";
 
 vi.mock("@/lib/clientUsage", () => ({
   getAcquisition: () => ({ source: "direct", device: "desktop", refHost: null }),
   getUsageSessionId: () => "sess-test",
   getVisitorId: () => "vid-test",
+  trackClientUsage: vi.fn(),
+}));
+vi.mock("@/lib/claimTelemetry", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@/lib/claimTelemetry")>(),
+  getClaimJourneyId: () => "00000000-0000-4000-8000-000000000001",
 }));
 
 async function fillClaimForm(
@@ -26,6 +32,7 @@ async function fillClaimForm(
 describe("ClaimPanel UI", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.clearAllMocks();
   });
 
   it("keeps submit disabled until relation and note are ready", async () => {
@@ -102,6 +109,8 @@ describe("ClaimPanel UI", () => {
       );
       expect(onClose).toHaveBeenCalled();
     });
+    expect(trackClientUsage).toHaveBeenCalledOnce();
+    expect(trackClientUsage).toHaveBeenCalledWith("claim_submit_attempt", "/claim-flow", { journeyId: "00000000-0000-4000-8000-000000000001", ref: null });
   });
 
   it("surfaces API errors without closing", async () => {
@@ -138,6 +147,8 @@ describe("ClaimPanel UI", () => {
       expect(onResult).toHaveBeenCalledWith("error", "Already claimed");
     });
     expect(onClose).not.toHaveBeenCalled();
+    expect(trackClientUsage).toHaveBeenCalledWith("claim_submit_error", "/claim-flow", { journeyId: "00000000-0000-4000-8000-000000000001", ref: null, errorKind: "request_rejected" });
+    expect(JSON.stringify(vi.mocked(trackClientUsage).mock.calls)).not.toMatch(/Already claimed|Test Sailor|CSC/);
   });
 
   it("submits claim with referral source selection and others write-in", async () => {
@@ -186,8 +197,10 @@ describe("ClaimPanel UI", () => {
         sailorId: "s1",
         relation: "parent",
         heardAbout: "Others: WhatsApp group",
+        journeyId: "00000000-0000-4000-8000-000000000001",
       });
       expect(onClose).toHaveBeenCalled();
     });
+    expect(JSON.stringify(vi.mocked(trackClientUsage).mock.calls)).not.toMatch(/WhatsApp|Test Sailor|CSC/);
   });
 });

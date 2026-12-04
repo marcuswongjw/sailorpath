@@ -35,6 +35,7 @@ import { knownBirthYearLabel } from "@/lib/age";
 import { formatSailNumber } from "@/lib/countries";
 import type { SailorRecordProps, SeriesStandingProps } from "./types";
 import { claimLoginPath } from "@/lib/claimJourney";
+import { trackClientUsage } from "@/lib/clientUsage";
 
 export interface HeroAthleteCardProps {
   displaySailor: SailorRecordProps;
@@ -730,6 +731,7 @@ export function HeroAthleteCard({
             {!showUnclaimedBanner && !demoMode && !isLoggedIn && !profileClaimed && (
               <Link
                 href={claimLoginPath(displaySailor.handle || "", claimRef)}
+                onClick={() => trackClientUsage("claim_cta_click", "/claim-flow", { ref: claimRef || null })}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-harbour hover:bg-harbour-shadow px-4 py-1.5 text-[13px] font-bold text-white shadow-xs transition"
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden />

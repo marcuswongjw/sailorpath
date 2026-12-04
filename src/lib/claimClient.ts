@@ -4,6 +4,7 @@
 
 import type { ClaimRelation } from "@/lib/claimRelation";
 import { parseClaimRelation } from "@/lib/claimRelation";
+import { normalizeClaimJourneyId } from "@/lib/claimTelemetry";
 
 export const CLAIM_NOTE_MIN = 8;
 
@@ -31,6 +32,7 @@ export type ClaimSubmitInput = {
   source?: string;
   device?: string;
   ref?: string;
+  journeyId?: string;
 };
 
 export type ClaimSubmitBody = {
@@ -43,6 +45,7 @@ export type ClaimSubmitBody = {
   source?: string;
   device?: string;
   ref?: string;
+  journeyId?: string;
 };
 
 /**
@@ -72,12 +75,14 @@ export function buildClaimSubmitBody(
     body.device = input.device;
   }
   if (input.ref?.trim()) body.ref = input.ref.trim().slice(0, 80);
+  const journeyId = normalizeClaimJourneyId(input.journeyId);
+  if (journeyId) body.journeyId = journeyId;
   return body;
 }
 
 export type ClaimSubmitResult =
   | { ok: true; message: string; status: "pending" }
-  | { ok: false; message: string; status: "error" };
+  | { ok: false; message: string; status: "error"; errorKind: "form_invalid" | "account_setup" | "sign_in" | "rate_limited" | "request_rejected" | "server" | "unconfirmed" | "network" };
 
 /**
  * Happy-path claim submit used by ClaimPanel (and tests with a mocked fetch).
@@ -91,6 +96,7 @@ export async function submitClaimRequest(
     return {
       ok: false,
       status: "error",
+      errorKind: "form_invalid",
       message: `Add a short note (at least ${CLAIM_NOTE_MIN} characters).`,
     };
   }
@@ -104,6 +110,7 @@ export async function submitClaimRequest(
       return {
         ok: false,
         status: "error",
+        errorKind: accountResponse.status === 401 ? "sign_in" : "account_setup",
         message: accountResponse.status === 401
           ? "Sign in again to submit your claim."
           : "We couldn’t prepare your account. Please try again before submitting a claim.",
@@ -123,6 +130,7 @@ export async function submitClaimRequest(
       return {
         ok: false,
         status: "error",
+        errorKind: res.status === 401 ? "sign_in" : res.status === 429 ? "rate_limited" : res.status >= 500 ? "server" : "request_rejected",
         message: typeof data?.error === "string" && data.error
           ? data.error : "Claim failed. Please try again.",
       };
@@ -131,6 +139,7 @@ export async function submitClaimRequest(
       return {
         ok: false,
         status: "error",
+        errorKind: "unconfirmed",
         message: "We couldn’t confirm your claim was submitted. Check My account before trying again.",
       };
     }
@@ -144,6 +153,7 @@ export async function submitClaimRequest(
     return {
       ok: false,
       status: "error",
+      errorKind: "network",
       message: e instanceof Error ? e.message : "Error",
     };
   }

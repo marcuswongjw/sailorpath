@@ -10,9 +10,10 @@ vi.mock("@/lib/supabase/browser",()=>({createBrowserSupabase:vi.fn()}));
 vi.mock("@/lib/clientUsage",()=>({trackClientUsage:track}));
 import { SailorProfileView } from "@/components/SailorProfileView";
 import { ProfileOwnerEditor, type ProfileOwnerForm } from "./ProfileOwnerEditor";
+import { markClaimSignInStart, takeClaimAuthReturn } from "@/lib/claimTelemetry";
 
 describe("public profile access",()=>{
-  beforeEach(() => { push.mockClear(); track.mockClear(); });
+  beforeEach(() => { push.mockClear(); track.mockClear(); sessionStorage.clear(); });
   afterEach(() => { vi.unstubAllGlobals(); });
   it("leads with the sailor and distinguishes following from reviewed profile access",async()=>{
     render(<SailorProfileView initialSailor={{id:"s1",name:"Public Sailor",handle:"public-sailor",nationality:"SGP"}} initialResults={[]} initialEquipment={{}} followControl={{sailorId:"s1",following:false,disabled:false}} />);
@@ -42,6 +43,25 @@ describe("public profile access",()=>{
     expect(screen.getByLabelText("Verification note")).toBeVisible();
     expect(screen.getByRole("button", { name: "Submit claim" })).toBeDisabled();
     expect(track).toHaveBeenCalledWith("claim_form_open", null, { ref: "fixture-campaign" });
+    expect(track).toHaveBeenCalledWith("claim_form_view", "/claim-flow", { ref: "fixture-campaign" });
+  });
+
+  it("credits actual authenticated claim returns once without participant metadata", () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ claims: [] })));
+    const journeyId = markClaimSignInStart();
+    expect(journeyId).toBeTruthy();
+    const props = { initialSailor: { id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }, initialResults: [], initialEquipment: {}, isLoggedIn: true, canClaim: true, initialClaimOpen: true };
+    const view = render(<SailorProfileView {...props} />);
+    view.rerender(<SailorProfileView {...props} />);
+    expect(track.mock.calls.filter(([event]) => event === "claim_auth_return")).toEqual([["claim_auth_return", "/claim-flow", { journeyId }]]);
+    expect(takeClaimAuthReturn()).toBeNull();
+  });
+
+  it("does not consume a claim-auth marker during unrelated authenticated profile browsing", () => {
+    const journeyId = markClaimSignInStart();
+    render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} initialResults={[]} initialEquipment={{}} isLoggedIn canClaim={false} />);
+    expect(track.mock.calls.some(([event]) => event === "claim_auth_return")).toBe(false);
+    expect(takeClaimAuthReturn()).toBe(journeyId);
   });
 
   it("does not open a claim form when server eligibility is absent", () => {

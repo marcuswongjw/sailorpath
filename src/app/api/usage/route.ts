@@ -50,6 +50,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unsupported eventType" }, { status: 400 });
     }
 
+    // Lifecycle outcomes are recorded by claim/admin handlers, not browsers.
+    if (["claim_submit", "claim_approved", "claim_rejected"].includes(eventType)) {
+      return NextResponse.json({ error: "Server-owned eventType" }, { status: 400 });
+    }
+
     const sessionId =
       body.sessionId != null && String(body.sessionId).trim()
         ? String(body.sessionId).trim().slice(0, 64)

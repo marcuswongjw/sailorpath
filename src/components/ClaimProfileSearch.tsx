@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { profileClaimPath } from "@/lib/claimJourney";
+import { trackClientUsage } from "@/lib/clientUsage";
 
 type SailorHit = {
   id: string;
@@ -26,6 +27,8 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
   const abortControllerRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const trimmed = query.trim();
+  const trackedSearch = useRef(false);
+  const trackedOutcomes = useRef(new Set<string>());
 
   useEffect(() => {
     if (trimmed.length < 2) return;
@@ -34,6 +37,10 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
     abortControllerRef.current = controller;
     const timer = setTimeout(async () => {
       if (controller.signal.aborted) return;
+      if (!trackedSearch.current) {
+        trackedSearch.current = true;
+        trackClientUsage("claim_search", "/claim-flow", { ref: claimRef });
+      }
       try {
         const res = await fetch(
           `/api/search?type=sailors&limit=6&q=${encodeURIComponent(trimmed)}`,
@@ -43,9 +50,18 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
         const data = (await res.json()) as { sailors?: SailorHit[]; error?: unknown };
         if (data.error || !Array.isArray(data.sailors)) throw new Error("Invalid search response");
         if (controller.signal.aborted) return;
+        const outcome = data.sailors.length ? "success" : "empty";
+        if (!trackedOutcomes.current.has(outcome)) {
+          trackedOutcomes.current.add(outcome);
+          trackClientUsage("claim_search_result", "/claim-flow", { status: outcome, matched: data.sailors.length > 0, ref: claimRef });
+        }
         setSearch({ query: trimmed, attempt, status: "success", hits: data.sailors });
       } catch {
         if (!controller.signal.aborted) {
+          if (!trackedOutcomes.current.has("error")) {
+            trackedOutcomes.current.add("error");
+            trackClientUsage("claim_search_result", "/claim-flow", { status: "error", ref: claimRef });
+          }
           setSearch({ query: trimmed, attempt, status: "error", hits: [] });
         }
       }
@@ -55,7 +71,7 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
       clearTimeout(timer);
       controller.abort();
     };
-  }, [trimmed, attempt]);
+  }, [trimmed, attempt, claimRef]);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
@@ -108,6 +124,7 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
               <li key={sailor.id}>
                 <Link
                   href={profileClaimPath(sailor.handle, claimRef)}
+                  onClick={() => trackClientUsage("claim_match_select", "/claim-flow", { ref: claimRef })}
                   className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-aqua-mist/50 transition-colors"
                 >
                   <div className="min-w-0">
