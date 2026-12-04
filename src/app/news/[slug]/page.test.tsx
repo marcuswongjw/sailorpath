@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ getArticle: vi.fn() }));
 
 vi.mock("@/lib/news", () => ({
-  formatNewsDate: () => "15 October 2026",
+  formatNewsDate: (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Singapore" }).format(new Date(iso)),
   getPublishedNewsArticle: mocks.getArticle,
 }));
 vi.mock("next/navigation", () => ({
@@ -58,6 +58,19 @@ describe("published news article route", () => {
     expect(html).not.toContain("<figcaption");
     expect(html).not.toContain("AI-assisted artwork");
     expect(await generateMetadata({ params })).toMatchObject({ openGraph: { publishedTime: logbook.publishedAt, images: [{ url: logbook.imageUrl, alt: logbook.imageAlt }] } });
+  });
+
+  it("renders the approved sharing post dated 18 November with a caption-free cover", async () => {
+    const sharing = { ...article, slug: "a-better-way-to-share-a-sailing-result", title: "A better way to share a sailing result", relatedClass: null, kind: "product_update", body: "Copy the scorecard’s address from your browser.", publishedAt: "2026-11-17T16:00:00.000Z", updatedAt: "2026-12-04T08:15:00.000Z", imageUrl: "/news/share-scorecard-cover.webp", imageAlt: "Illustrated public scorecard and phone joined by an orange link symbol", imageCaption: "", imageCredit: "", sourceUrl: "https://sailorpath.com/results", sourceLabel: "Browse published scorecards" };
+    mocks.getArticle.mockResolvedValue(sharing);
+    const params = Promise.resolve({ slug: sharing.slug });
+    const html = renderToStaticMarkup(await NewsArticlePage({ params }));
+    expect(html).toContain(sharing.imageUrl);
+    expect(html).toMatch(/<time datetime="2026-11-17T16:00:00\.000Z">18 November 2026<\/time>/i);
+    expect(html).toContain("Last updated 4 December 2026");
+    expect(html).toContain('href="https://sailorpath.com/results"');
+    expect(html).not.toContain("<figcaption");
+    expect(await generateMetadata({ params })).toMatchObject({ openGraph: { publishedTime: sharing.publishedAt, modifiedTime: sharing.updatedAt, images: [{ url: sharing.imageUrl, alt: sharing.imageAlt }] } });
   });
 
   it("places the parent demo screenshot beneath the overview heading", async () => {

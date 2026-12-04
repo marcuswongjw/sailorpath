@@ -43,6 +43,13 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCreditUrl: string | null;
   }
 > = {
+  "a-better-way-to-share-a-sailing-result": {
+    imageUrl: "/news/share-scorecard-cover.webp",
+    imageAlt: "SailorPath illustration of a public scorecard and phone joined by an orange link symbol above a sailing dinghy.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "your-next-sail-starts-with-the-last-one": {
     imageUrl: "/news/log-a-sail-cover.webp",
     imageAlt: "SailorPath Log a sail cover with an illustrated notebook, pencil and dinghy on a teal sea.",
@@ -640,7 +647,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v9-private-logbook"],
+  ["published-news-v10-share-scorecard"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -650,7 +657,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v9-private-logbook", slug],
+    ["published-news-article-v10-share-scorecard", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],

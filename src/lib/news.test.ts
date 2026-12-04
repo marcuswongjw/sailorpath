@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const rows = vi.hoisted(() => ({ published: [] as Record<string, unknown>[] }));
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 vi.mock("@/db", () => ({ db: { select: () => ({ from: () => ({ where: () => ({ orderBy: async () => rows.published }) }) }) } }));
-import { listPublishedNews } from "./news";
+import { formatNewsDate, listPublishedNews } from "./news";
 beforeEach(() => { rows.published = []; });
 
 it("gives every published release update a relevant local image, description and credit", async () => {
@@ -36,5 +36,14 @@ it("attaches the approved logbook cover without a visible caption or credit", as
   const article = articles.find((item) => item.slug === "your-next-sail-starts-with-the-last-one");
   expect(article).toMatchObject({ imageUrl: "/news/log-a-sail-cover.webp", imageCaption: "", imageCredit: "", imageCreditUrl: null });
   expect(article?.imageAlt).toContain("illustrated notebook");
+  expect(existsSync(resolve("public", article!.imageUrl!.slice(1)))).toBe(true);
+});
+
+it("attaches the approved sharing cover and preserves the requested archive date", async () => {
+  rows.published = [{ slug: "a-better-way-to-share-a-sailing-result", title: "A better way to share a sailing result", summary: "Share a public fleet scorecard", body: "Copy the scorecard’s address from your browser.", kind: "product_update", authorDisplayName: "SailorPath", publishedAt: new Date("2026-11-18T00:00:00+08:00"), updatedAt: new Date("2026-12-04T08:15:00Z"), tags: ["sharing"] }];
+  const article = (await listPublishedNews()).find((item) => item.slug === "a-better-way-to-share-a-sailing-result");
+  expect(article).toMatchObject({ imageUrl: "/news/share-scorecard-cover.webp", imageCaption: "", imageCredit: "", imageCreditUrl: null, publishedAt: "2026-11-17T16:00:00.000Z", updatedAt: "2026-12-04T08:15:00.000Z" });
+  expect(article?.imageAlt).toContain("orange link symbol");
+  expect(formatNewsDate(article!.publishedAt)).toBe("18 November 2026");
   expect(existsSync(resolve("public", article!.imageUrl!.slice(1)))).toBe(true);
 });
