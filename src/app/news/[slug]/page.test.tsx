@@ -48,6 +48,18 @@ describe("published news article route", () => {
     expect(html).toContain('href="/classes/x15"');
   });
 
+  it("renders the logbook cover and CTA without the removed caption", async () => {
+    const logbook = { ...article, slug: "your-next-sail-starts-with-the-last-one", title: "Your next sail starts with the last one", relatedClass: null, kind: "product_update", publishedAt: "2026-12-04T07:30:00.000Z", updatedAt: "2026-12-04T07:30:00.000Z", imageUrl: "/news/log-a-sail-cover.webp", imageAlt: "Illustrated sailing logbook", imageCaption: "", imageCredit: "", sourceUrl: "https://sailorpath.com/logbook", sourceLabel: "Open your private logbook" };
+    mocks.getArticle.mockResolvedValue(logbook);
+    const params = Promise.resolve({ slug: logbook.slug });
+    const html = renderToStaticMarkup(await NewsArticlePage({ params }));
+    expect(html).toContain(logbook.imageUrl);
+    expect(html).toContain('href="https://sailorpath.com/logbook"');
+    expect(html).not.toContain("<figcaption");
+    expect(html).not.toContain("AI-assisted artwork");
+    expect(await generateMetadata({ params })).toMatchObject({ openGraph: { publishedTime: logbook.publishedAt, images: [{ url: logbook.imageUrl, alt: logbook.imageAlt }] } });
+  });
+
   it("places the parent demo screenshot beneath the overview heading", async () => {
     mocks.getArticle.mockResolvedValue({ ...article, slug: "parent-workspace-gear-coach-notes", relatedClass: null, body: "Introduction.\n\n## Start with the overview\n\nOverview details." });
     const html = renderToStaticMarkup(await NewsArticlePage({ params: Promise.resolve({ slug: "parent-workspace-gear-coach-notes" }) }));

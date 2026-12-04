@@ -43,6 +43,13 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCreditUrl: string | null;
   }
 > = {
+  "your-next-sail-starts-with-the-last-one": {
+    imageUrl: "/news/log-a-sail-cover.webp",
+    imageAlt: "SailorPath Log a sail cover with an illustrated notebook, pencil and dinghy on a teal sea.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "singapore-youth-olympics-windsurfing-dakar-2026": {
     imageUrl: "/news/dakar-2026-kate-teo.jpg",
     imageAlt: "Singapore's Kate Teo windsurfing at the Dakar 2026 Youth Olympic Games.",
@@ -633,7 +640,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v8-x15-worlds"],
+  ["published-news-v9-private-logbook"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -643,7 +650,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v8-x15-worlds", slug],
+    ["published-news-article-v9-private-logbook", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],

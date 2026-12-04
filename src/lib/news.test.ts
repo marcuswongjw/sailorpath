@@ -29,3 +29,12 @@ it("attaches the same media when an article comes from the published database", 
   expect(article).toMatchObject({ title: "Saved title", summary: "Saved summary", body: "Saved copy", imageUrl: "/news/ui-public-records-desktop.jpg" });
   expect(articles.filter((item) => item.slug === article!.slug)).toHaveLength(1);
 });
+
+it("attaches the approved logbook cover without a visible caption or credit", async () => {
+  rows.published = [{ slug: "your-next-sail-starts-with-the-last-one", title: "Your next sail starts with the last one", summary: "Private sailing logbook", body: "Introduced on 3 December 2026.", kind: "product_update", authorDisplayName: "SailorPath", publishedAt: new Date("2026-12-04T15:26:47+08:00"), updatedAt: new Date("2026-12-04T15:26:47+08:00"), tags: ["logbook"] }];
+  const articles = await listPublishedNews();
+  const article = articles.find((item) => item.slug === "your-next-sail-starts-with-the-last-one");
+  expect(article).toMatchObject({ imageUrl: "/news/log-a-sail-cover.webp", imageCaption: "", imageCredit: "", imageCreditUrl: null });
+  expect(article?.imageAlt).toContain("illustrated notebook");
+  expect(existsSync(resolve("public", article!.imageUrl!.slice(1)))).toBe(true);
+});
