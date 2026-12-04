@@ -2,15 +2,23 @@ import Link from "next/link";
 import { Search, UserPlus, Link2 } from "lucide-react";
 import type { Metadata } from "next";
 import { ClaimProfileSearch } from "@/components/ClaimProfileSearch";
+import { normalizeClaimRef } from "@/lib/claimJourney";
 
 export const metadata: Metadata = {
   title: "Claim a sailor profile | SailorPath",
-  description: "Find an existing sailor profile and connect it securely to your SailorPath account.",
+  description: "Find an existing public sailor profile and submit a claim for review. An approved claim enables verified profile management and privacy controls.",
 };
 
 export const dynamic = "force-dynamic";
 
-export default function ClaimProfilePage() {
+export default async function ClaimProfilePage({ searchParams }: {
+  searchParams: Promise<{ ref?: string | string[] }>;
+}) {
+  // Repeated refs are ambiguous; only a single campaign string is preserved.
+  const claimRef = normalizeClaimRef((await searchParams).ref);
+  const returnPath = claimRef ? `/claim-profile?ref=${encodeURIComponent(claimRef)}` : "/claim-profile";
+  const loginPath = `/login?next=${encodeURIComponent(returnPath)}`;
+
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:py-16 space-y-8 text-charcoal">
       <div className="text-center space-y-3">
@@ -21,9 +29,9 @@ export default function ClaimProfilePage() {
           Claim your sailor profile
         </h1>
         <p className="text-sm text-slate-soft leading-relaxed">
-          Find your public competition profile, sign in, and submit a claim as
-          the sailor or parent/guardian to unlock your private logbook,
-          equipment locker, and privacy controls.
+          Find your public competition profile and submit a claim as the sailor
+          or parent/guardian. An approved claim enables verified management of
+          the matched public sailor profile and its privacy controls.
         </p>
       </div>
 
@@ -39,10 +47,10 @@ export default function ClaimProfilePage() {
             </p>
             <p className="text-xs text-slate-soft mt-1 leading-relaxed">
               Search by sailor name or sail number right here, or browse the
-              public directory. Parents can claim and manage one or more kids’
-              profiles under a single account.
+              public directory. Check that the results belong to the sailor
+              you’re eligible to claim before submitting a request.
             </p>
-            <ClaimProfileSearch />
+            <ClaimProfileSearch claimRef={claimRef} />
             <Link
               href="/sailors"
               className="mt-3 inline-flex text-xs font-semibold text-harbour hover:underline"
@@ -61,12 +69,12 @@ export default function ClaimProfilePage() {
               Sign in or create an account
             </p>
             <p className="text-xs text-slate-soft mt-1 leading-relaxed">
-              An account lets us verify your claim and keep private notes,
-              equipment records, and consent settings tied to you.
+              Sign in to submit a claim for review. Creating an account does
+              not create or claim a public sailor profile.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link
-                href="/login?next=%2Fsailors"
+                href={loginPath}
                 className="sp-btn-primary inline-flex px-4 py-2 text-sm font-semibold"
               >
                 Log in or sign up
@@ -88,7 +96,8 @@ export default function ClaimProfilePage() {
               <strong className="text-charcoal">Claim this profile</strong> and
               choose <strong className="text-charcoal">Parent</strong> or{" "}
               <strong className="text-charcoal">Sailor</strong>. Once reviewed
-              and approved, your profile will appear in your{" "}
+              and approved, you can manage the matched public profile and its
+              privacy controls in your{" "}
               <Link
                 href="/account/parent"
                 className="text-harbour font-semibold hover:underline"
@@ -100,6 +109,18 @@ export default function ClaimProfilePage() {
           </div>
         </li>
       </ol>
+
+      <aside className="rounded-2xl border border-cool-veil bg-sailcloth/40 p-5 space-y-2">
+        <h2 className="text-sm font-bold text-harbour-shadow">Looking for your private logbook?</h2>
+        <p className="text-xs text-slate-soft leading-relaxed">
+          Your private logbook is owned by your account. Sign in to use it;
+          no profile claim is needed. Claiming a public profile does not grant
+          access to another account’s private logbook.
+        </p>
+        <Link href="/logbook" className="inline-flex text-xs font-semibold text-harbour hover:underline">
+          Open my private logbook →
+        </Link>
+      </aside>
 
       <p className="text-center text-[13px] text-slate-soft">
         <Link href="/" className="font-semibold text-harbour hover:underline">

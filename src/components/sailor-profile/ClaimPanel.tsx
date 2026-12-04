@@ -81,10 +81,13 @@ export function ClaimPanel({
   return (
     <div className={`${cardClass} p-4 space-y-3`}>
       <p className="text-sm font-medium text-white">
-        Verify link to this sailor
+        Request access to {sailorName}’s profile
       </p>
       <p className="text-[12px] text-neutral-500 leading-relaxed">
-        Your signup email is shown to admins. Confirm sail number / club.
+        Check that this is the right sailor, then explain your relationship and
+        confirm a sail number or club. Admins can see your account email and
+        verification note. Access is granted only after review; do not include
+        passwords, identity documents or private diary details.
       </p>
       <select
         aria-label="Relation to sailor"
@@ -118,9 +121,14 @@ export function ClaimPanel({
           onChange={(e) => setNote(e.target.value)}
           rows={3}
           maxLength={2000}
+          aria-describedby="claim-note-help"
           placeholder={`e.g. Parent of ${sailorName}. Sail ${sailNumber || "…"}`}
           className="w-full rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-xs text-white"
         />
+        <p id="claim-note-help" className="text-[12px] text-slate-400 mt-1">
+          Tell us whether you are the sailor, parent/guardian or coach. Include
+          enough context for an admin to check the match.
+        </p>
         {!isClaimNoteReady(note) && (
           <p className="text-[12px] text-slate-400 mt-1">
             Note needs at least {CLAIM_NOTE_MIN} characters.

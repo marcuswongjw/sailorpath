@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ClaimPanel } from "@/components/sailor-profile/ClaimPanel";
 import { trackClientUsage } from "@/lib/clientUsage";
+import { claimLoginPath, normalizeClaimRef } from "@/lib/claimJourney";
 import dynamic from "next/dynamic";
 import {
   type SailorRecordProps,
@@ -202,8 +203,8 @@ export function SailorProfileView(props: SailorProfileViewProps) {
 
   useEffect(() => {
     if (claimPanelOpen && canClaim && claimStatus !== "pending") {
-      document.getElementById("profile-claim-form")?.scrollIntoView({
-        behavior: "smooth",
+      document.getElementById("profile-claim-form")?.scrollIntoView?.({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start",
       });
     }
@@ -265,19 +266,26 @@ export function SailorProfileView(props: SailorProfileViewProps) {
         canClaim={canClaim}
         claimStatus={claimStatus}
         claimMsg={claimMsg}
+        claimRef={props.claimRef}
         claimPanelOpen={claimPanelOpen}
-        onToggleClaimPanel={() => setClaimPanelOpen((o) => !o)}
+        onToggleClaimPanel={() => {
+          if (!claimPanelOpen && !demoMode) {
+            trackClientUsage("claim_cta_click", null, {
+              ref: normalizeClaimRef(props.claimRef),
+            });
+          }
+          setClaimPanelOpen(!claimPanelOpen);
+        }}
         onRequestAccess={() => {
           if (demoMode) {
             onDemoClaim?.();
             return;
           }
+          trackClientUsage("claim_cta_click", null, {
+            ref: normalizeClaimRef(props.claimRef),
+          });
           if (!isLoggedIn) {
-            router.push(
-              `/login?next=${encodeURIComponent(
-                `/sailors/${displaySailor.handle || ""}`
-              )}`
-            );
+            router.push(claimLoginPath(displaySailor.handle || "", props.claimRef));
             return;
           }
           setClaimPanelOpen(true);

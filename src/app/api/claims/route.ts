@@ -18,8 +18,39 @@ import {
   rateLimitResponse,
 } from "@/lib/rateLimit";
 import { asBoundedText, asUuid } from "@/lib/validate";
+import { CLAIM_NOTE_MIN } from "@/lib/claimClient";
 
 const claimColumns = getTableColumns(sailorClaimsWithoutReferral);
+
+/** Correlate reviewed claims without logging verification notes or contact data. */
+function recordSubmission(
+  body: Record<string, unknown>,
+  role: string,
+  claimId: string,
+  relation: ClaimRelation,
+  created: boolean
+) {
+  const bounded = (value: unknown, max: number) =>
+    typeof value === "string" ? value.trim().slice(0, max) || null : null;
+  void trackUsage({
+    eventType: "claim_submit",
+    path: "/api/claims",
+    role,
+    sessionId: bounded(body.sessionId, 64),
+    meta: {
+      claimId,
+      created,
+      status: "pending",
+      relation,
+      source: bounded(body.source, 40)?.toLowerCase() || null,
+      device: body.device === "mobile" || body.device === "desktop" ? body.device : null,
+      vid: bounded(body.vid, 64),
+      ref: bounded(body.ref, 80),
+    },
+  }).catch(() => {
+    // Measurement failure must not turn a saved claim into an apparent failure.
+  });
+}
 
 /** Logged-in user requests to claim a sailor profile */
 async function handlePOST(req: Request) {
@@ -39,16 +70,19 @@ async function handlePOST(req: Request) {
     if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
 
     const body = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid claim request" }, { status: 400 });
+    }
     const sailorIdR = asUuid(body.sailorId, "sailorId");
     if (!sailorIdR.ok) {
       return NextResponse.json({ error: sailorIdR.error }, { status: 400 });
     }
     const sailorId = sailorIdR.value;
 
-    const relation: ClaimRelation =
-      parseClaimRelation(body.relation) ||
-      relationFromNote(body.note) ||
-      "parent";
+    const relation = parseClaimRelation(body.relation) || relationFromNote(body.note);
+    if (!relation) {
+      return NextResponse.json({ error: "Select your relation to the sailor" }, { status: 400 });
+    }
 
     const heardAboutR = asBoundedText(body.heardAbout, {
       max: 200,
@@ -57,9 +91,14 @@ async function handlePOST(req: Request) {
     const heardAbout =
       heardAboutR.ok && heardAboutR.value ? heardAboutR.value.trim() : null;
 
+    if (typeof body.note !== "string") {
+      return NextResponse.json({ error: "Verification note is required" }, { status: 400 });
+    }
     const noteR = asBoundedText(body.note, {
+      min: CLAIM_NOTE_MIN,
       max: 2000,
-      field: "note",
+      required: true,
+      field: "Verification note",
     });
     if (!noteR.ok) {
       return NextResponse.json({ error: noteR.error }, { status: 400 });
@@ -153,6 +192,7 @@ async function handlePOST(req: Request) {
         }
       }
 
+      recordSubmission(body, auth.role, reopened.id, relation, false);
       return NextResponse.json({
         ok: true,
         claim: reopened,
@@ -193,39 +233,7 @@ async function handlePOST(req: Request) {
       }
     }
 
-    // Optional client session + acquisition (for claim rate by source/device)
-    const sessionId =
-      body.sessionId != null
-        ? String(body.sessionId).trim().slice(0, 64)
-        : null;
-    const source =
-      body.source != null
-        ? String(body.source).trim().toLowerCase().slice(0, 40)
-        : null;
-    const device =
-      body.device === "mobile" || body.device === "desktop"
-        ? body.device
-        : null;
-    const vid =
-      body.vid != null ? String(body.vid).trim().slice(0, 64) : null;
-    const ref =
-      body.ref != null ? String(body.ref).trim().slice(0, 80) : null;
-
-    void trackUsage({
-      eventType: "claim_submit",
-      path: "/api/claims",
-      role: auth.role,
-      sessionId,
-      meta: {
-        status: "pending",
-        relation,
-        heardAbout: heardAbout || null,
-        source: source || null,
-        device: device || null,
-        vid: vid || null,
-        ref: ref || null,
-      },
-    });
+    recordSubmission(body, auth.role, claim.id, relation, true);
 
     return NextResponse.json({
       ok: true,

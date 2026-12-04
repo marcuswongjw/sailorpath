@@ -34,6 +34,7 @@ import { FollowSailorButton } from "@/components/FollowSailorButton";
 import { knownBirthYearLabel } from "@/lib/age";
 import { formatSailNumber } from "@/lib/countries";
 import type { SailorRecordProps, SeriesStandingProps } from "./types";
+import { claimLoginPath } from "@/lib/claimJourney";
 
 export interface HeroAthleteCardProps {
   displaySailor: SailorRecordProps;
@@ -73,6 +74,7 @@ export interface HeroAthleteCardProps {
   canClaim?: boolean;
   claimStatus?: string | null;
   claimMsg?: string | null;
+  claimRef?: string | null;
   claimPanelOpen?: boolean;
   onToggleClaimPanel?: () => void;
   onRequestAccess?: () => void;
@@ -146,6 +148,7 @@ export function HeroAthleteCard({
   canClaim = false,
   claimStatus = null,
   claimMsg = null,
+  claimRef = null,
   claimPanelOpen = false,
   onToggleClaimPanel,
   onRequestAccess,
@@ -726,9 +729,7 @@ export function HeroAthleteCard({
 
             {!showUnclaimedBanner && !demoMode && !isLoggedIn && !profileClaimed && (
               <Link
-                href={`/login?next=${encodeURIComponent(
-                  `/sailors/${displaySailor.handle || ""}`
-                )}`}
+                href={claimLoginPath(displaySailor.handle || "", claimRef)}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-harbour hover:bg-harbour-shadow px-4 py-1.5 text-[13px] font-bold text-white shadow-xs transition"
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden />
@@ -845,6 +846,7 @@ export function HeroAthleteCard({
         )}
         {claimMsg && (
           <p
+            role={claimStatus === "error" ? "alert" : "status"}
             className={`text-[13px] font-medium ${
               claimStatus === "error" ? "text-rose-600" : "text-emerald-600"
             }`}
@@ -855,6 +857,15 @@ export function HeroAthleteCard({
                 My account
               </Link>
             )}
+          </p>
+        )}
+        {claimStatus === "pending" && !demoMode && isLoggedIn && (
+          <p className="text-xs leading-5 text-slate-soft">
+            While your claim is reviewed, you can use{" "}
+            <Link href="/logbook" className="underline font-bold text-harbour">
+              your private logbook
+            </Link>
+            . It belongs to your account and does not require a profile claim.
           </p>
         )}
 

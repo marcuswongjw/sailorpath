@@ -155,4 +155,29 @@ describe("claim client helpers", () => {
     expect(result.status).toBe("error");
     expect(result.message.length).toBeGreaterThan(0);
   });
+
+  it.each([401, 500])("does not submit a claim when account setup fails with %s", async (status) => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response("{}", { status }));
+    const result = await submitClaimRequest({ sailorId: "s1", relation: "sailor", note: "I am the fixture sailor" }, fetchImpl);
+    expect(result.ok).toBe(false);
+    expect(fetchImpl).toHaveBeenCalledOnce();
+    expect(result.message).toMatch(status === 401 ? /sign in again/i : /prepare your account/i);
+  });
+
+  it.each(["{}", "null", "[]", "not json", '{"ok":false}', '{"ok":"true"}']) (
+    "does not pretend an unconfirmed response is a submitted claim: %s", async (body) => {
+      const fetchImpl = vi.fn().mockResolvedValueOnce(new Response("{}", { status: 200 }))
+        .mockResolvedValueOnce(new Response(body, { status: 200 }));
+      const result = await submitClaimRequest({ sailorId: "s1", relation: "sailor", note: "I am the fixture sailor" }, fetchImpl);
+      expect(result).toMatchObject({ ok: false, status: "error" });
+      expect(result.message).toMatch(/check my account/i);
+    }
+  );
+
+  it("does not propagate a non-text API error into the UI", async () => {
+    const fetchImpl = vi.fn().mockResolvedValueOnce(new Response("{}", { status: 200 }))
+      .mockResolvedValueOnce(Response.json({ error: { unexpected: true } }, { status: 400 }));
+    const result = await submitClaimRequest({ sailorId: "s1", relation: "sailor", note: "I am the fixture sailor" }, fetchImpl);
+    expect(result).toMatchObject({ ok: false, status: "error", message: "Claim failed. Please try again." });
+  });
 });

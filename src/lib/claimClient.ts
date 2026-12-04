@@ -96,32 +96,49 @@ export async function submitClaimRequest(
   }
 
   try {
-    await fetchImpl("/api/auth/ensure-profile", {
+    const accountResponse = await fetchImpl("/api/auth/ensure-profile", {
       method: "POST",
       credentials: "include",
     });
+    if (!accountResponse.ok) {
+      return {
+        ok: false,
+        status: "error",
+        message: accountResponse.status === 401
+          ? "Sign in again to submit your claim."
+          : "We couldn’t prepare your account. Please try again before submitting a claim.",
+      };
+    }
     const res = await fetchImpl("/api/claims", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
       body: JSON.stringify(body),
     });
-    const data = (await res.json().catch(() => ({}))) as {
-      error?: string;
-      message?: string;
-    };
+    const raw: unknown = await res.json().catch(() => null);
+    const data = raw && typeof raw === "object" && !Array.isArray(raw)
+      ? raw as { ok?: unknown; error?: unknown; message?: unknown }
+      : null;
     if (!res.ok) {
       return {
         ok: false,
         status: "error",
-        message: data.error || "Claim failed",
+        message: typeof data?.error === "string" && data.error
+          ? data.error : "Claim failed. Please try again.",
+      };
+    }
+    if (data?.ok !== true) {
+      return {
+        ok: false,
+        status: "error",
+        message: "We couldn’t confirm your claim was submitted. Check My account before trying again.",
       };
     }
     return {
       ok: true,
       status: "pending",
-      message:
-        data.message || "Claim submitted. Please wait for confirmation.",
+      message: typeof data.message === "string" && data.message
+        ? data.message : "Claim submitted. Please wait for confirmation.",
     };
   } catch (e) {
     return {

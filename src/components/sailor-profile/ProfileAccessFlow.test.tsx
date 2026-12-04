@@ -1,16 +1,19 @@
 /** @vitest-environment jsdom */
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-const {push} = vi.hoisted(() => ({push:vi.fn()}));
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+const {push, track} = vi.hoisted(() => ({push:vi.fn(), track:vi.fn()}));
 vi.mock("next/navigation",()=>({useRouter:()=>({push,replace:vi.fn(),refresh:vi.fn()})}));
 vi.mock("next/dynamic",()=>({default:()=>()=>null}));
 vi.mock("@/components/ui/FeedbackProvider",()=>({useFeedback:()=>({toast:{error:vi.fn()},confirm:vi.fn()})}));
 vi.mock("@/lib/supabase/browser",()=>({createBrowserSupabase:vi.fn()}));
+vi.mock("@/lib/clientUsage",()=>({trackClientUsage:track}));
 import { SailorProfileView } from "@/components/SailorProfileView";
 import { ProfileOwnerEditor, type ProfileOwnerForm } from "./ProfileOwnerEditor";
 
 describe("public profile access",()=>{
+  beforeEach(() => { push.mockClear(); track.mockClear(); });
+  afterEach(() => { vi.unstubAllGlobals(); });
   it("leads with the sailor and distinguishes following from reviewed profile access",async()=>{
     render(<SailorProfileView initialSailor={{id:"s1",name:"Public Sailor",handle:"public-sailor",nationality:"SGP"}} initialResults={[]} initialEquipment={{}} followControl={{sailorId:"s1",following:false,disabled:false}} />);
     const identity=screen.getByRole("heading",{name:"Public Sailor"});
@@ -20,7 +23,41 @@ describe("public profile access",()=>{
     expect(screen.getByText(/Follow to keep this sailor’s results in your Following feed/)).toBeVisible();
     expect(screen.getByRole("button",{name:"Follow"})).toBeEnabled();
     await userEvent.click(request);
-    expect(push).toHaveBeenCalledWith("/login?next=%2Fsailors%2Fpublic-sailor");
+    expect(push).toHaveBeenCalledWith("/login?next=%2Fsailors%2Fpublic-sailor%3Fclaim%3D1");
+    expect(track).toHaveBeenCalledWith("claim_cta_click", null, { ref: null });
+  });
+
+  it("preserves the selected profile and ref without making them an external redirect", async () => {
+    render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture sailor/one" }} initialResults={[]} initialEquipment={{}} claimRef="fixture-campaign" />);
+    await userEvent.click(screen.getByRole("button", { name: "Request profile access" }));
+    const destination = new URL(push.mock.calls[0][0], "https://sailorpath.com").searchParams.get("next");
+    expect(destination).toBe("/sailors/fixture%20sailor%2Fone?claim=1&ref=fixture-campaign");
+    expect(track).toHaveBeenCalledWith("claim_cta_click", null, { ref: "fixture-campaign" });
+  });
+
+  it("reopens the existing form for an eligible signed-in claim-intent return", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ claims: [] })));
+    render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} initialResults={[]} initialEquipment={{}} isLoggedIn canClaim initialClaimOpen claimRef="fixture-campaign" />);
+    expect(screen.getByRole("region", { name: "Claim sailor profile" })).toBeVisible();
+    expect(screen.getByLabelText("Verification note")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Submit claim" })).toBeDisabled();
+    expect(track).toHaveBeenCalledWith("claim_form_open", null, { ref: "fixture-campaign" });
+  });
+
+  it("does not open a claim form when server eligibility is absent", () => {
+    render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} initialResults={[]} initialEquipment={{}} isLoggedIn profileClaimed initialClaimOpen canClaim={false} />);
+    expect(screen.queryByRole("region", { name: "Claim sailor profile" })).not.toBeInTheDocument();
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it("keeps a pending request out of the form and offers only the current account's logbook", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ claims: [{ sailorId: "fixture", status: "pending" }] })));
+    render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} initialResults={[]} initialEquipment={{}} isLoggedIn canClaim />);
+    await waitFor(() => expect(screen.getByText("Claim pending review")).toBeVisible());
+    expect(screen.queryByRole("region", { name: "Claim sailor profile" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "your private logbook" })).toHaveAttribute("href", "/logbook");
+    expect(screen.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/account");
+    expect(screen.getByText(/It belongs to your account and does not require a profile claim/)).toBeVisible();
   });
 
   it("omits Add note on public regatta rows and renders unified Edit profile modal dialog", async () => {

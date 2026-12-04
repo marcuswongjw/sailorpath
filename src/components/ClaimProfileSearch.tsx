@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import { profileClaimPath } from "@/lib/claimJourney";
 
 type SailorHit = {
   id: string;
@@ -13,7 +14,7 @@ type SailorHit = {
   club?: string | null;
 };
 
-export function ClaimProfileSearch() {
+export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | null } = {}) {
   const [query, setQuery] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState<{
@@ -106,7 +107,7 @@ export function ClaimProfileSearch() {
             return (
               <li key={sailor.id}>
                 <Link
-                  href={`/sailors/${encodeURIComponent(sailor.handle)}`}
+                  href={profileClaimPath(sailor.handle, claimRef)}
                   className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-aqua-mist/50 transition-colors"
                 >
                   <div className="min-w-0">

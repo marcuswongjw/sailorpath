@@ -10,6 +10,23 @@ vi.mock("next/navigation", () => ({
 import { HeroAthleteCard } from "./HeroAthleteCard";
 
 describe("HeroAthleteCard", () => {
+  it("retains reviewed claim intent and campaign ref in the fallback sign-in link", () => {
+    render(<HeroAthleteCard activeStanding={null} standingIsIlca={false} displaySailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} claimRef="fixture-campaign" />);
+    const href = screen.getByRole("link", { name: "Claim this profile" }).getAttribute("href")!;
+    expect(new URL(href, "https://sailorpath.com").searchParams.get("next")).toBe("/sailors/fixture-sailor?claim=1&ref=fixture-campaign");
+  });
+
+  it("does not expose the private-logbook pending path in a demo or signed-out view", () => {
+    const props = { activeStanding: null, standingIsIlca: false, displaySailor: { id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }, claimStatus: "pending", claimMsg: "Pending fixture request" };
+    const { rerender } = render(<HeroAthleteCard {...props} />);
+    expect(screen.queryByRole("link", { name: "your private logbook" })).toBeNull();
+    rerender(<HeroAthleteCard {...props} isLoggedIn demoMode />);
+    expect(screen.queryByRole("link", { name: "your private logbook" })).toBeNull();
+    rerender(<HeroAthleteCard {...props} isLoggedIn />);
+    expect(screen.getByRole("link", { name: "your private logbook" })).toHaveAttribute("href", "/logbook");
+    expect(screen.getByRole("status")).toHaveTextContent("Pending fixture request");
+  });
+
   it("respects school visibility in public preview while keeping the owner view complete", () => {
     const props = { activeStanding: null, standingIsIlca: false, displaySailor: { id: "qa", handle: "qa-sailor", name: "QA Sailor", school: "Private school", showSchoolOnPublicProfile: false } };
     const { rerender } = render(<HeroAthleteCard {...props} previewPublic />);
