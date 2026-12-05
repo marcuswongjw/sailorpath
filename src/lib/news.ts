@@ -43,6 +43,27 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCreditUrl: string | null;
   }
 > = {
+  "all-japan-optimist-2026-hayama-championship-scorecard": {
+    imageUrl: "/news/hayama-optimist-2026-cover.webp",
+    imageAlt: "SailorPath conceptual illustration for All Japan Optimist 2026, showing Optimist dinghies on teal water; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
+  "queensland-optimist-2026-three-fleets-from-bowen": {
+    imageUrl: "/news/queensland-optimist-2026-cover.webp",
+    imageAlt: "SailorPath conceptual illustration for Queensland Optimist 2026, showing three Optimist dinghies on teal water; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
+  "sail-melbourne-2026-explore-class-scorecards": {
+    imageUrl: "/news/sail-melbourne-2026-cover.webp",
+    imageAlt: "SailorPath conceptual illustration for Sail Melbourne 2026, showing dinghies and a sailboard on teal water; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "a-better-way-to-share-a-sailing-result": {
     imageUrl: "/news/share-scorecard-cover.webp",
     imageAlt: "SailorPath illustration of a public scorecard and phone joined by an orange link symbol above a sailing dinghy.",
@@ -647,7 +668,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v10-share-scorecard"],
+  ["published-news-v11-event-retrospectives"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -657,7 +678,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v10-share-scorecard", slug],
+    ["published-news-article-v11-event-retrospectives", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],

@@ -47,3 +47,17 @@ it("attaches the approved sharing cover and preserves the requested archive date
   expect(formatNewsDate(article!.publishedAt)).toBe("18 November 2026");
   expect(existsSync(resolve("public", article!.imageUrl!.slice(1)))).toBe(true);
 });
+
+it.each([
+  ["all-japan-optimist-2026-hayama-championship-scorecard", "/news/hayama-optimist-2026-cover.webp", "2026-11-23", "23 November 2026"],
+  ["queensland-optimist-2026-three-fleets-from-bowen", "/news/queensland-optimist-2026-cover.webp", "2026-11-29", "29 November 2026"],
+  ["sail-melbourne-2026-explore-class-scorecards", "/news/sail-melbourne-2026-cover.webp", "2026-12-01", "1 December 2026"],
+])("attaches the approved event cover and archive date for %s", async (slug, imageUrl, date, label) => {
+  rows.published = [{ slug, title: "Approved event title", summary: "Event scorecard guide", body: "Approved event copy", kind: "result_report", authorDisplayName: "SailorPath", publishedAt: new Date(`${date}T00:00:00+08:00`), updatedAt: new Date("2026-12-05T02:30:00Z"), tags: ["scorecards"] }];
+  const article = (await listPublishedNews()).find((item) => item.slug === slug)!;
+  expect(article).toMatchObject({ imageUrl, imageCaption: "", imageCredit: "", imageCreditUrl: null, updatedAt: "2026-12-05T02:30:00.000Z" });
+  expect(article.imageAlt).toContain("conceptual illustration");
+  expect(article.imageAlt).toContain("not event photography");
+  expect(formatNewsDate(article.publishedAt)).toBe(label);
+  expect(existsSync(resolve("public", imageUrl.slice(1)))).toBe(true);
+});
