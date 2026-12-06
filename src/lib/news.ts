@@ -31,6 +31,7 @@ export type PublishedNewsArticle = {
   imageCaption?: string | null;
   imageCredit?: string | null;
   imageCreditUrl?: string | null;
+  imageUncropped?: boolean;
 };
 
 const ARTICLE_MEDIA_BY_SLUG: Record<
@@ -41,8 +42,33 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCaption: string;
     imageCredit: string;
     imageCreditUrl: string | null;
+    imageUncropped?: boolean;
   }
 > = {
+  "singapore-national-sailing-championships-2026-results": {
+    imageUrl: "/news/snsc-2026-ilca-fleet.webp",
+    imageAlt: "A line of ILCA dinghies beside a race committee boat on the water at SNSC 2026.",
+    imageCaption: "ILCA sailors on the water at the 2026 Singapore National Sailing Championships.",
+    imageCredit: "Source: Singapore Sailing Federation event album; photographer not stated.",
+    imageCreditUrl: "https://photos.app.goo.gl/74d8GzYT8Vr3RSca7",
+    imageUncropped: true,
+  },
+  "pesta-sukan-2026-regatta-results-published": {
+    imageUrl: "/news/pesta-sukan-2026-optimist.webp",
+    imageAlt: "An Optimist sailor standing in a dinghy on the water at Pesta Sukan 2026, with commercial vessels in the background.",
+    imageCaption: "An Optimist sailor on the water at Pesta Sukan 2026.",
+    imageCredit: "Source: Singapore Sailing Federation event album; photographer not stated.",
+    imageCreditUrl: "https://photos.app.goo.gl/Zxe1CUXJTEtrJJnZ9",
+    imageUncropped: true,
+  },
+  "cincapura-2026-regatta-results-published": {
+    imageUrl: "/news/cincapura-2026-optimist-fleet.webp",
+    imageAlt: "Optimist dinghies sailing together at Cincapura Regatta 2026, with box-shaped hulls, four-sided sails and class insignia.",
+    imageCaption: "Optimist fleet sailing at the Cincapura Regatta 2026.",
+    imageCredit: "Source: Singapore Sailing Federation event album; photographer not stated.",
+    imageCreditUrl: "https://photos.app.goo.gl/8fVXUkfmJUEHhmU96",
+    imageUncropped: true,
+  },
   "all-japan-optimist-2026-hayama-championship-scorecard": {
     imageUrl: "/news/hayama-optimist-2026-cover.webp",
     imageAlt: "SailorPath conceptual illustration for All Japan Optimist 2026, showing Optimist dinghies on teal water; not event photography.",
@@ -237,6 +263,7 @@ function withArticleMedia(article: PublishedNewsArticle): PublishedNewsArticle {
     imageCaption: article.imageCaption ?? media.imageCaption,
     imageCredit: article.imageCredit ?? media.imageCredit,
     imageCreditUrl: article.imageCreditUrl ?? media.imageCreditUrl,
+    imageUncropped: article.imageUncropped ?? media.imageUncropped,
   };
 }
 
@@ -668,7 +695,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v11-event-retrospectives"],
+  ["published-news-v12-singapore-event-recaps"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -678,7 +705,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v11-event-retrospectives", slug],
+    ["published-news-article-v12-singapore-event-recaps", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],

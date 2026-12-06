@@ -1,0 +1,94 @@
+{
+  "authorization": "Marcus, 6 December 2026: Do a final fact check. If all in order, publish these three posts",
+  "archive_dates_note": "Retrospective archive dates, not a representation of first publication. Actual publication/review/update timestamps retained separately.",
+  "photo_rights_note": "Official SSF album provenance confirmed. No public reuse licence or photographer identity found. Source attribution included without claiming permission, ownership, endorsement or a licence.",
+  "articles": [
+    {
+      "key": "snsc",
+      "id": "cc89603b-1307-4dbf-8b44-d144e7f54bba",
+      "slug": "singapore-national-sailing-championships-2026-results",
+      "title": "Singapore National Sailing Championships 2026: Optimist and ILCA 4 Recap",
+      "summary": "A look back at the Optimist Gold, Optimist Silver and ILCA 4 podiums from September’s championships at the National Sailing Centre.",
+      "body": "The Singapore National Sailing Championships 2026 took place at the National Sailing Centre across two racing blocks, 5–7 and 11–13 September. Optimist Silver competed in the first block, with Optimist Gold and ILCA 4 in the second. This recap looks back at those three fleets and their leading finishers.\n\n## Fleet highlights\n\n- Optimist Gold: Alyssa Li Lin Wong won with 28 nett points, ahead of Ashlyn Tham on 37 and Rahul Rajakanth on 40. The official final sheet records 83 entries and six races.\n- Optimist Silver: Muhammad Rehan Bin Mohamed Salim finished first with 21 nett points. Moyan Han was second on 23, followed by Bryan Thian Tsek Lee on 25. The fleet had 51 entries and sailed seven races.\n- ILCA 4: Ian Goh led the 46-entry fleet with 29 nett points after nine races. Zhi Tong Wai placed second on 34, with Teck Woon Pee third on 37.\n\nEach of these fleets had one discarded race score. That left five races counting in Optimist Gold, six in Optimist Silver and eight in ILCA 4; the podium figures above are nett totals after that exclusion.\n\n## Revisiting the scorecards\n\nThe organiser’s PDFs mark these results final. As of 6 December 2026, SailorPath’s Silver and ILCA 4 pages still display “Final status not confirmed”; consult the organiser’s documents for the final record.\n\nRevisit the SNSC 2026 scorecards on SailorPath to compare individual race scores and nett totals.",
+      "source_url": "https://sailorpath.com/regattas/singapore-national-sailing-championships-2026",
+      "source_label": "View SNSC 2026 scorecards",
+      "body_sha256": "f4e99ea03795e483a4d1ee1e848925a2ac53c0b5af8a69f03726fd7da02423d3",
+      "expected_updated_at": "2026-12-06 06:36:17.198226+00",
+      "archive_date_sgt": "2026-09-15",
+      "published_at": "2026-09-15T00:00:00+08:00",
+      "image_url": "/news/snsc-2026-ilca-fleet.webp",
+      "image_sha256": "dcfdc980be6fd44859ad62c0c10b70b5f6d505b16d8c76266507edf815db958b",
+      "image_bytes": 133822,
+      "image_dimensions": [
+        1600,
+        1067
+      ],
+      "source_dimensions": [
+        6000,
+        4000
+      ],
+      "image_source_url": "https://photos.google.com/share/AF1QipM60RWLd-pL5zv9xjS4Mn3L3OY1rGkmzzFn0BTO7LxsBlhbIx1DceO5w_3l2GH4pA/photo/AF1QipO_lRjdTuwGwZio0wbGEbaSJipwtOkaljQq30D1?key=d3FIa3dJWlF5cW14Skp2UnFxaGdRTFhObVlXU0FB",
+      "image_album_url": "https://photos.app.goo.gl/74d8GzYT8Vr3RSca7",
+      "image_rights_status": "Reuse licence/permission not established; attribution is not a claim of permission. Published at Marcus’s instruction with source attribution.",
+      "image_transformation": "Full-frame proportional downscale and WebP encoding only; no cropping or added content."
+    },
+    {
+      "key": "pesta-sukan",
+      "id": "e231412c-e684-427e-affb-3b82e83633c7",
+      "slug": "pesta-sukan-2026-regatta-results-published",
+      "title": "Pesta Sukan 2026: Optimist and ILCA Results from Singapore",
+      "summary": "A look back at the Optimist and ILCA podiums from Pesta Sukan 2026 at the National Sailing Centre, including Caleb Peck’s ILCA 4 win.",
+      "body": "Pesta Sukan 2026 brought sailors to the National Sailing Centre, Singapore, over two weekends: 25–26 July and 1–2 August. Looking back at the Optimist and ILCA series, the organiser’s final results show different race counts across the four fleets highlighted below.\n\n## Fleet highlights\n\n- Optimist Gold: The result sheet lists 77 entries and 6 races. Alyssa Li Lin Wong finished first on 15 nett points, followed by Kevin Jun Yi Ho on 20 and Ethan Zhi Ren Low on 21.\n- Optimist Silver: Bryan Thian Tsek Lee won on 4 nett points after 4 races in a 54-entry fleet. Muhammad Rehan Bin Mohamed Salim placed second on 17, with Jiaqian Wu third on 19.\n- ILCA 4: Caleb Peck won the 43-entry, 5-race series on 6 nett points. Lucas Zhihong Cao was second and Yuk Jun Lim third, both on 16.\n- ILCA 6: Kenan Kee Zen Tan was ranked first ahead of Austin Jia Yu Yeo, both on 7 nett points. Keira Carlyle finished third on 11 in the 21-entry, 5-race series.\n\nEach of these series had one discard, with the nett scores reflecting the counted results.\n\nThe organiser labels these result sheets final, but SailorPath’s event hub still displays “Final status not confirmed” as of 6 December 2026.\n\nView the Pesta Sukan 2026 scorecards on SailorPath.",
+      "source_url": "https://sailorpath.com/regattas/pesta-sukan-2026",
+      "source_label": "View Pesta Sukan 2026 scorecards",
+      "body_sha256": "72c804d7b11b5a666abc5f72a6e1b717ab7886b09c2fd8cc498a950f48cf57cc",
+      "expected_updated_at": "2026-12-06 06:36:17.20893+00",
+      "archive_date_sgt": "2026-08-03",
+      "published_at": "2026-08-03T00:00:00+08:00",
+      "image_url": "/news/pesta-sukan-2026-optimist.webp",
+      "image_sha256": "b93ff249f6adf6764b6b62f3176f612306a410827d4fe4d1b8914c3188f0c89f",
+      "image_bytes": 129208,
+      "image_dimensions": [
+        1600,
+        1067
+      ],
+      "source_dimensions": [
+        6000,
+        4000
+      ],
+      "image_source_url": "https://photos.google.com/share/AF1QipOgfknQ9NYAGtrvhybYl_FQhccbPfyBxfT9ZJ85G_5sGbK91avIp6kLPcTGTWTHUQ/photo/AF1QipMyDyfE5LN0_dFy3M0fZmLJU7P5u9vcVN3OOr8f?key=bjk4bzc1czlfMEMxMGRnc2gwWXJ6dWY4OXlrTmF3",
+      "image_album_url": "https://photos.app.goo.gl/Zxe1CUXJTEtrJJnZ9",
+      "image_rights_status": "Reuse licence/permission not established; attribution is not a claim of permission. Published at Marcus’s instruction with source attribution.",
+      "image_transformation": "Full-frame proportional downscale and WebP encoding only; no cropping or added content."
+    },
+    {
+      "key": "cincapura",
+      "id": "5cc1133c-be38-456b-b0a7-a403609b7926",
+      "slug": "cincapura-2026-regatta-results-published",
+      "title": "Cincapura Regatta 2026: Optimist and ILCA Results in Review",
+      "summary": "A look back at the Optimist and ILCA podiums from 18–19 July, with SailorPath scorecards also available for 29er and Techno 293.",
+      "body": "The Cincapura Regatta took place on 18–19 July 2026 at Singapore’s National Sailing Centre. SailorPath’s results hub brings together scorecards for Optimist Gold and Silver, ILCA 4 and 6, 29er and Techno 293.\n\n## Optimist and ILCA highlights\n\nThe organiser’s final sheets record the following podium finishes:\n\n- Optimist Gold: Kyle Jeremy Zhi Jun Soh won with 21 nett points in an 86-entry, three-race series. Alyssa Li Lin Wong finished second on 26, with Wangsun Chen third on the same nett total.\n- Optimist Silver: Adele Ziyi Chiang topped the 55-entry fleet with 11 nett points after four races and one discard. Bryan Thian Tsek Lee was second on 13 and Ryan Feiran Zheng third on 18.\n- ILCA 4: Mika Tew finished first with 7 nett points across two races in a 42-entry fleet. Lucas Zhihong Cao placed second and Zhi Tong Wai third, both on 10.\n- ILCA 6: Sarah Rui-En Yong won the 16-entry, three-race series on 6 nett points. Keira Carlyle followed on 7, ahead of Kenan Kee Zen Tan on 9.\n\n## Revisit the scorecards\n\nNett totals reflect the scores counted for the series. Optimist Silver allowed one discard; the other three highlighted fleets counted every race sailed.\n\nSailorPath’s hub still labels final status as unconfirmed, although the organiser’s Optimist and ILCA sheets are marked final. The official noticeboard linked from the hub remains the reference when comparing records.\n\nExplore the listed race scores on the Cincapura 2026 results hub.",
+      "source_url": "https://sailorpath.com/regattas/cincapura-regatta-2026",
+      "source_label": "Open Cincapura 2026 scorecards",
+      "body_sha256": "5b0f3074ea29a195cb64b80efc71a4a24f06f9c4ada3330388ca7ac977c35e31",
+      "expected_updated_at": "2026-12-06 06:36:17.212879+00",
+      "archive_date_sgt": "2026-07-21",
+      "published_at": "2026-07-21T00:00:00+08:00",
+      "image_url": "/news/cincapura-2026-optimist-fleet.webp",
+      "image_sha256": "1c88a92bcfa9e508e3238c3baaee187217e4323f3aecb150274a75e55d18a34d",
+      "image_bytes": 161752,
+      "image_dimensions": [
+        1600,
+        1067
+      ],
+      "source_dimensions": [
+        6000,
+        4000
+      ],
+      "image_source_url": "https://photos.google.com/share/AF1QipP48ASDE0O11j_7XSVxfjgHrSRsAo9YgSPI-AQmBt2eqTl4Er2kjcpe9Vfw29weDg/photo/AF1QipNzUmucMOgeczknSAUXWb9ps8OLx3rslpXKPQND?key=SER1QzZnRF9BQkRHX3c5NEx6alc1RTg4NGFxQUVR",
+      "image_album_url": "https://photos.app.goo.gl/8fVXUkfmJUEHhmU96",
+      "image_rights_status": "Reuse licence/permission not established; attribution is not a claim of permission. Published at Marcus’s instruction with source attribution.",
+      "image_transformation": "Full-frame proportional downscale and WebP encoding only; no cropping or added content."
+    }
+  ]
+}
