@@ -82,9 +82,6 @@ async function syncWeekendSelectionTrial(eventId: string | null | undefined) {
 export async function GET(req: Request) {
   try {
     await requireSuperadmin();
-    if (typeof ensureCoreSchema === "function") {
-      await ensureCoreSchema();
-    }
     const sp = new URL(req.url).searchParams;
     const all = sp.get("all") === "1" || !sp.has("limit");
     const limitRaw = Number(sp.get("limit"));

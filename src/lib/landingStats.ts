@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { count, eq, inArray } from "drizzle-orm";
+import { and, asc, count, eq, inArray, lte } from "drizzle-orm";
 import { db, withSequentialDatabaseReads } from "@/db";
 import { regattas, sailors, regattaResults } from "@/db/schema";
 import {
@@ -72,5 +72,44 @@ export const getLandingResultCounts = unstable_cache(
     return Object.fromEntries(rows.map((row) => [row.id, Number(row.value)]));
   },
   ["landing-result-counts-v1"],
+  { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_PUBLIC_REGATTAS] }
+);
+
+export type LandingTopFinisher = {
+  rank: number;
+  name: string;
+};
+
+/** Top 3 finishers per featured regatta card (cached). */
+export const getLandingTopFinishers = unstable_cache(
+  async (ids: string[]): Promise<Record<string, LandingTopFinisher[]>> => {
+    if (!ids.length) return {};
+    const rows = await db
+      .select({
+        regattaId: regattaResults.regattaId,
+        rank: regattaResults.rank,
+        name: sailors.name,
+        isDns: regattaResults.isDns,
+      })
+      .from(regattaResults)
+      .innerJoin(sailors, eq(regattaResults.sailorId, sailors.id))
+      .where(
+        and(
+          inArray(regattaResults.regattaId, ids),
+          lte(regattaResults.rank, 3),
+          eq(regattaResults.isDns, false)
+        )
+      )
+      .orderBy(asc(regattaResults.rank));
+    const out: Record<string, LandingTopFinisher[]> = {};
+    for (const row of rows) {
+      const list = (out[row.regattaId] ??= []);
+      if (list.length < 3) {
+        list.push({ rank: row.rank, name: row.name });
+      }
+    }
+    return out;
+  },
+  ["landing-top-finishers-v1"],
   { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_PUBLIC_REGATTAS] }
 );

@@ -2,6 +2,7 @@ import { withUserChangeTracking } from "@/lib/userChanges";
 import { NextResponse } from "next/server";
 import { and, eq, getTableColumns } from "drizzle-orm";
 import { getAuthContext, jsonError } from "@/lib/auth";
+import { parseJsonRecord } from "@/lib/validate";
 import { db } from "@/db";
 import { sailorClaims, sailors } from "@/db/schema";
 import { sailorClaimsWithoutReferral, isMissingReferralColumn } from "@/lib/sailorClaimStorage";
@@ -75,17 +76,18 @@ async function handlePOST(req: Request) {
     );
     if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
 
-    const body = await req.json();
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
-      return NextResponse.json({ error: "Invalid claim request" }, { status: 400 });
-    }
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const sailorIdR = asUuid(body.sailorId, "sailorId");
     if (!sailorIdR.ok) {
       return NextResponse.json({ error: sailorIdR.error }, { status: 400 });
     }
     const sailorId = sailorIdR.value;
 
-    const relation = parseClaimRelation(body.relation) || relationFromNote(body.note);
+    const relation =
+      parseClaimRelation(body.relation) ||
+      relationFromNote(typeof body.note === "string" ? body.note : null);
     if (!relation) {
       return NextResponse.json({ error: "Select your relation to the sailor" }, { status: 400 });
     }

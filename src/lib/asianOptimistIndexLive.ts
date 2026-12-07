@@ -33,7 +33,6 @@ import {
   type CandidateScoredResult,
 } from "@/lib/asianOptimistIndexScoring";
 import type { QualifierColumn } from "@/components/AsianOptimistIndexStandings";
-import { selectPowerPool } from "@/lib/asianOptimistIndexPool";
 import { annualSeriesKey, meetsRecordedIndexGates, selectActiveIndexEvents } from "@/lib/asianOptimistIndexRollover";
 
 const ASIAN_OCEANIA_MNAS = new Set<string>(
@@ -102,9 +101,6 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       .from(asianOptimistIndexEvents)
   );
   const events = eventRegister.filter((event) => event.isEligible);
-  const excludedSlugs = new Set(
-    eventRegister.filter((event) => !event.isEligible).flatMap((event) => event.regattaSlugs)
-  );
 
   if (events.length === 0) {
     return {
@@ -162,47 +158,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
         )
       : [];
 
-  // Fetch all published Optimist regattas within the rolling 12-month window
-  // so Elo Power Rating & 90-day Momentum treat every country symmetrically (K = 16 for domestic/club regattas).
-  const cutoff12Date = new Date(now);
-  cutoff12Date.setUTCFullYear(cutoff12Date.getUTCFullYear() - 1);
-  const cutoff12Str = cutoff12Date.toISOString().slice(0, 10);
-
-  const allOptiRows = await withDatabaseRetry(() =>
-    db
-      .select({
-        id: regattas.id,
-        eventId: regattas.eventId,
-        slug: regattas.slug,
-        name: regattas.name,
-        division: regattas.division,
-        raceCount: regattas.raceCount,
-        totalFleetSize: regattas.totalFleetSize,
-        endDate: regattas.endDate,
-        date: regattas.date,
-      })
-      .from(regattas)
-      .where(
-        and(
-          eq(regattas.boatClass, "Optimist"),
-          eq(regattas.status, "published")
-        )
-      )
-  );
-
-  const designatedSlugSet = new Set(allSlugs);
-  const recentAllOpti = selectPowerPool(allOptiRows, excludedSlugs, cutoff12Str);
-  const extraDomesticRegattas = recentAllOpti.filter((r) => !designatedSlugSet.has(r.slug));
-
-  const regattaRows = [
-    ...designatedRegattaRows.map((r) => ({
-      ...r,
-      eventId: null as string | null,
-      division: null as string | null,
-      raceCount: null as number | null,
-    })),
-    ...extraDomesticRegattas,
-  ];
+  const regattaRows = designatedRegattaRows;
   const regattaBySlug = new Map(regattaRows.map((r) => [r.slug, r]));
   const regattaIds = regattaRows.map((r) => r.id);
 
@@ -265,173 +221,6 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       (b.grade ?? 0) - (a.grade ?? 0) ||
       a.startDate.localeCompare(b.startDate)
   );
-
-  // Chronological Elo Power Rating + 90-day Momentum pass across all designated events
-  // plus all published Optimist regattas across all countries symmetrically (K = 16 for non-designated).
-  // Split fleets (Gold+Silver+Bronze, Open+Intermediate+Green, Class A+B+C) are paired into one field
-  // per eventId, while separate Boys/Girls divisions remain independent fields.
-  type EloEvent = {
-    id: string;
-    startDate: string;
-    endDate: string;
-    kFactor: number;
-    regattaSlugs: string[];
-  };
-
-  function divisionTierOrder(slug: string, division: string | null): number {
-    const s = `${slug} ${division ?? ""}`.toLowerCase();
-    if (/\b(gold|open|main|class[- ]?a|optimist-a)\b/.test(s)) return 0;
-    if (/\b(silver|intermediate|class[- ]?b|optimist-b)\b/.test(s)) return 1;
-    if (/\b(bronze|green|novice|class[- ]?c|optimist-c)\b/.test(s)) return 2;
-    return 0;
-  }
-
-  function isSexSplit(slug: string, division: string | null): "boys" | "girls" | null {
-    const s = `${slug} ${division ?? ""}`.toLowerCase();
-    if (/\b(boys|men)\b|-b-/.test(s)) return "boys";
-    if (/\b(girls|women)\b|-g-/.test(s)) return "girls";
-    return null;
-  }
-
-  const domesticByGroup = new Map<string, typeof recentAllOpti>();
-  for (const r of recentAllOpti) {
-    // Skip regattas already covered by a designated event (unless part of a Gold+Silver split with a designated Gold)
-    const sex = isSexSplit(r.slug, r.division);
-    const baseKey = r.slug.startsWith("rsyc-2026-") ? "rsyc-2026" : (r.eventId ?? r.slug);
-    const gKey = sex ? `${baseKey}:${sex}` : baseKey;
-    const list = domesticByGroup.get(gKey);
-    if (list) list.push(r);
-    else domesticByGroup.set(gKey, [r]);
-  }
-
-  // Map designated slugs to their event metadata so we preserve designated K-factors
-  const designatedEventBySlug = new Map<string, (typeof scoredEvents)[number]>();
-  for (const e of scoredEvents) {
-    for (const sl of e.regattaSlugs) designatedEventBySlug.set(sl, e);
-  }
-
-  const domesticEloEvents: EloEvent[] = [];
-  const handledDesignatedIds = new Set<string>();
-
-  for (const [gKey, grp] of domesticByGroup.entries()) {
-    // If an event has an Overall sheet alongside Gold/Silver (e.g. Thailand Series 3), prefer Overall only
-    const overallOnly = grp.filter((r) => /\boverall\b/i.test(r.slug) || /\boverall\b/i.test(r.division ?? ""));
-    const activeGrp = overallOnly.length > 0 && grp.length > overallOnly.length ? overallOnly : grp;
-
-    const ordered = [...activeGrp].sort(
-      (a, b) => divisionTierOrder(a.slug, a.division) - divisionTierOrder(b.slug, b.division) || a.date.localeCompare(b.date)
-    );
-    const slugs = ordered.map((r) => r.slug);
-
-    // Check if any slug in this group belongs to a designated event
-    let kFactor = 16;
-    for (const sl of slugs) {
-      const des = designatedEventBySlug.get(sl);
-      if (des) {
-        handledDesignatedIds.add(des.id);
-        const g = (des.grade ?? 75) as AsianIndexGrade;
-        const desK = g === 200 ? 48 : g === 150 ? 40 : g === 75 ? 32 : 24;
-        if (desK > kFactor) kFactor = desK;
-      }
-    }
-
-    const maxEnd = ordered.reduce((m, r) => ((r.endDate ?? r.date) > m ? (r.endDate ?? r.date) : m), "");
-    const minStart = ordered.reduce((m, r) => (r.date < m ? r.date : m), ordered[0].date);
-    domesticEloEvents.push({
-      id: `grp:${gKey}`,
-      startDate: minStart,
-      endDate: maxEnd,
-      kFactor,
-      regattaSlugs: slugs,
-    });
-  }
-
-  const chronoEvents: EloEvent[] = [
-    ...scoredEvents
-      .filter((e) => !handledDesignatedIds.has(e.id))
-      .map((e) => {
-        const g = (e.grade ?? 75) as AsianIndexGrade;
-        return {
-          id: e.id,
-          startDate: e.startDate,
-          endDate: e.endDate,
-          kFactor: g === 200 ? 48 : g === 150 ? 40 : g === 75 ? 32 : 24,
-          regattaSlugs: e.regattaSlugs,
-        };
-      }),
-    ...domesticEloEvents,
-  ].sort(
-    (a, b) => a.endDate.localeCompare(b.endDate) || a.startDate.localeCompare(b.startDate) || a.id.localeCompare(b.id)
-  );
-  const cutoff90Days = new Date(now);
-  cutoff90Days.setUTCDate(cutoff90Days.getUTCDate() - 90);
-  const cutoff90Str = cutoff90Days.toISOString().slice(0, 10);
-
-  const eloRatings = new Map<string, number>();
-  const eloBefore90 = new Map<string, number>();
-
-  for (const ev of chronoEvents) {
-    const linkedRegattas = ev.regattaSlugs
-      .map((slug) => regattaBySlug.get(slug))
-      .filter((r): r is NonNullable<typeof r> => Boolean(r));
-    if (linkedRegattas.length === 0) continue;
-
-    const kFactor = ev.kFactor;
-
-    // Combine split fleets of the same event (e.g. Gold + Silver) into one field,
-    // offsetting Silver ranks if the source sheet restarted numbering at 1.
-    const participants: { sailorId: string; rank: number }[] = [];
-    const seenInEvent = new Set<string>();
-    let eloFleetOffset = 0;
-    for (const reg of linkedRegattas) {
-      const regRows = resultsByRegattaId.get(reg.id) ?? [];
-      const minRank = regRows.reduce(
-        (m, r) => (r.rank != null && r.rank >= 1 && r.rank < m ? r.rank : m),
-        Infinity
-      );
-      const needsOffset = eloFleetOffset > 0 && minRank <= eloFleetOffset;
-      for (const row of regRows) {
-        if (row.rank == null || row.rank < 1 || seenInEvent.has(row.sailorId)) continue;
-        seenInEvent.add(row.sailorId);
-        participants.push({
-          sailorId: row.sailorId,
-          rank: needsOffset ? eloFleetOffset + row.rank : row.rank,
-        });
-      }
-      eloFleetOffset += Math.max(reg.totalFleetSize ?? 0, regRows.length);
-    }
-    const n = participants.length;
-    if (n < 2) continue;
-
-    // Snapshot ratings before this event
-    const snap = new Map<string, number>();
-    for (const p of participants) {
-      const cur = eloRatings.get(p.sailorId) ?? 1500;
-      snap.set(p.sailorId, cur);
-      if (ev.endDate >= cutoff90Str && !eloBefore90.has(p.sailorId)) {
-        eloBefore90.set(p.sailorId, cur);
-      }
-    }
-
-    for (let i = 0; i < n; i++) {
-      const pi = participants[i];
-      const ri = snap.get(pi.sailorId)!;
-      let deltaSum = 0;
-      for (let j = 0; j < n; j++) {
-        if (i === j) continue;
-        const pj = participants[j];
-        const rj = snap.get(pj.sailorId)!;
-        const expected = 1 / (1 + Math.pow(10, (rj - ri) / 400));
-        const actual = pi.rank < pj.rank ? 1 : pi.rank === pj.rank ? 0.5 : 0;
-        deltaSum += actual - expected;
-      }
-      const nextRating = ri + kFactor * (deltaSum / (n - 1));
-      eloRatings.set(pi.sailorId, nextRating);
-      if (ev.endDate < cutoff90Str) {
-        eloBefore90.set(pi.sailorId, nextRating);
-      }
-    }
-  }
 
   for (const ev of sortedScoredEvents) {
     const linkedRegattas = ev.regattaSlugs
@@ -607,10 +396,6 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       profileReview: null,
     };
 
-    const powerRating = Math.round(eloRatings.get(acc.sailorId) ?? 1500);
-    const prevElo = eloBefore90.get(acc.sailorId);
-    const momentumDelta = prevElo != null ? Math.round((eloRatings.get(acc.sailorId) ?? 1500) - prevElo) : 0;
-
     return {
       ...baseEntry,
       provisionalRank: 0,
@@ -623,22 +408,9 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       hostCountryCount,
       qualifierResults,
       scoredQualifiers: qualifierResults.filter((q) => q.counted),
-      powerRating,
-      powerRank: 0,
-      momentumDelta,
       preciseScore,
     };
   });
-
-  // Assign powerRank by Elo descending
-  const byPower = [...scoredEntries].sort(
-    (a, b) =>
-      (b.powerRating ?? 1500) - (a.powerRating ?? 1500) ||
-      b.preciseScore - a.preciseScore ||
-      a.name.localeCompare(b.name)
-  );
-  const powerRankById = new Map<string, number>();
-  byPower.forEach((e, idx) => powerRankById.set(e.identityKey, idx + 1));
 
   scoredEntries.sort(
     (a, b) =>
@@ -655,7 +427,6 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       return {
         ...rest,
         provisionalRank: idx + 1,
-        powerRank: powerRankById.get(entry.identityKey) ?? idx + 1,
       };
     }
   );

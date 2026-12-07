@@ -110,6 +110,7 @@ export function buildCareerTimeline(
     histRankingJun25?: number | null;
     histRankingDec25?: number | null;
     histRankingJun26?: number | null;
+    histRankingDec26?: number | null;
   },
   results: {
     id?: string;
@@ -211,6 +212,7 @@ export function buildCareerTimeline(
     { key: "histRankingJun25", label: "Jun 2025 ranking", sort: "2025-06" },
     { key: "histRankingDec25", label: "Dec 2025 ranking", sort: "2025-12" },
     { key: "histRankingJun26", label: "Jun 2026 ranking", sort: "2026-06" },
+    { key: "histRankingDec26", label: "Dec 2026 ranking", sort: "2026-12" },
   ];
   for (const h of hist) {
     const v = sailor[h.key];

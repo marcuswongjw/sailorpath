@@ -48,6 +48,21 @@ function formatMonth(dateStr: string): string {
   return months[m - 1] || "";
 }
 
+const FULL_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatMonthGroup(dateStr: string): { key: string; label: string } {
+  const ymd = String(dateStr || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return { key: "tba", label: "Dates TBA" };
+  const year = ymd.slice(0, 4);
+  const monthIdx = Number(ymd.slice(5, 7)) - 1;
+  const monthName = FULL_MONTHS[monthIdx];
+  if (!monthName) return { key: "tba", label: "Dates TBA" };
+  return { key: `${year}-${ymd.slice(5, 7)}`, label: `${monthName} ${year}` };
+}
+
 function formatDay(dateStr: string): string {
   const ymd = String(dateStr || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
@@ -414,11 +429,11 @@ export function RegattaCalendarClient({
         </div>
 
         <div className="flex flex-wrap gap-3 text-sm">
-          <label>Year <select value={selectedYear} onChange={(event) => setSelectedYear(event.target.value)} className="rounded-lg border p-2">
+          <label className="flex items-center gap-2 font-semibold text-[var(--sp-charcoal)]">Year <select value={selectedYear} onChange={(event) => setSelectedYear(event.target.value)} className="min-h-11 rounded-lg border border-[var(--sp-cool-veil)] bg-white px-2.5 text-base sm:text-sm">
             <option value="all">All years</option>
             {[...new Set([...regattas.map((event) => String(event.date).slice(0, 4)), ...pendingRegattas.map((event) => event.year)])].sort().reverse().map((year) => <option key={year} value={year}>{year}</option>)}
           </select></label>
-          {canFilterRanking && <label>Singapore national ranking <select value={rankingFilter} onChange={(event) => setRankingFilter(event.target.value)} className="rounded-lg border p-2">
+          {canFilterRanking && <label className="flex items-center gap-2 font-semibold text-[var(--sp-charcoal)]">Singapore national ranking <select value={rankingFilter} onChange={(event) => setRankingFilter(event.target.value)} className="min-h-11 rounded-lg border border-[var(--sp-cool-veil)] bg-white px-2.5 text-base sm:text-sm">
             <option value="all">All class results</option><option value="ranking">Counts for ranking</option><option value="excluded">Does not count</option>
           </select></label>}
         </div>
@@ -495,8 +510,32 @@ export function RegattaCalendarClient({
           </button>
         </div>
       ) : (
-        <div className="space-y-4">
-          {filteredRegattas.map((regatta) => {
+        <div className="space-y-6">
+          {(() => {
+            const groups: { key: string; label: string; items: (typeof filteredRegattas)[number][] }[] = [];
+            const indexByKey = new Map<string, number>();
+            for (const regatta of filteredRegattas) {
+              const { key, label } = formatMonthGroup(regatta.date);
+              const existingIdx = indexByKey.get(key);
+              if (existingIdx !== undefined) {
+                groups[existingIdx].items.push(regatta);
+              } else {
+                indexByKey.set(key, groups.length);
+                groups.push({ key, label, items: [regatta] });
+              }
+            }
+            return groups.map((group) => (
+              <section key={group.key} aria-label={group.label} className="space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--sp-cool-veil)] pb-2">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-[var(--sp-harbour-shadow)]">
+                    {group.label}
+                  </h2>
+                  <span className="rounded-full bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--sp-slate-soft)] tabular-nums">
+                    {group.items.length} {group.items.length === 1 ? "event" : "events"}
+                  </span>
+                </div>
+                <div className="space-y-4">
+                  {group.items.map((regatta) => {
             const countdown = getCountdownLabel(regatta.date, regatta.endDate);
             const dateRangeStr = formatDateRange(regatta.date, regatta.endDate);
             const cardKey = regatta.id || regatta.slug;
@@ -679,7 +718,11 @@ export function RegattaCalendarClient({
                 </div>
               </div>
             );
-          })}
+                  })}
+                </div>
+              </section>
+            ));
+          })()}
         </div>
       )}
 

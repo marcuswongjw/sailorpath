@@ -6,7 +6,7 @@ import { AdminSidebar } from "./AdminSidebar";
 const base = {
   sailorsView: "directory",
   inboxView: "claims",
-  insightsView: "optimist",
+  insightsView: "metrics",
   settingsView: "audit",
   eventsView: "card",
   inboxCount: 3,

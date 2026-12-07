@@ -1,7 +1,7 @@
 import { requireSuperadmin, jsonError } from "@/lib/auth";
 import { resultsMonitorHealth, resultsImportInventory, resultsImportReport, runResultsScan, saveResultsMonitor } from "@/lib/resultsWorkflow/storage";
 import { resultsUrl } from "@/lib/resultsWorkflow/fetchSource";
-import { asUuid } from "@/lib/validate";
+import { asUuid, parseJsonRecord } from "@/lib/validate";
 
 export const maxDuration = 300;
 export async function GET(request: Request) {
@@ -19,7 +19,9 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     await requireSuperadmin();
-    const body = await request.json();
+    const parsedBody = await parseJsonRecord(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const parsedId = asUuid(body.eventId);
     if (!parsedId.ok) return Response.json({ error: "Choose a regatta event." }, { status: 400 });
     const eventId = parsedId.value;

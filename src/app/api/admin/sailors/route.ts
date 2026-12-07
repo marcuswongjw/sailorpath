@@ -222,6 +222,7 @@ export async function POST(req: Request) {
       histRankingJun25: body.histRankingJun25,
       histRankingDec25: body.histRankingDec25,
       histRankingJun26: body.histRankingJun26,
+      histRankingDec26: body.histRankingDec26,
       worlds: normalizeYearsList(body.worlds),
       european: normalizeYearsList(body.european),
       asian: normalizeYearsList(body.asian),
@@ -473,6 +474,7 @@ export async function PATCH(req: Request) {
       "histRankingJun25",
       "histRankingDec25",
       "histRankingJun26",
+      "histRankingDec26",
     ] as const) {
       if (body[f] !== undefined) {
         patch[f] = body[f];

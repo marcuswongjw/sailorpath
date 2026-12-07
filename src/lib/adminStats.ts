@@ -138,7 +138,31 @@ export type FeatureAdoption = {
     sailorsWithEquipment: number;
     equipmentSessionsTotal: number;
     equipmentSessions30d: number;
+    sailingSessionsTotal?: number;
+    sailingSessions7d?: number;
+    sailingSessions30d?: number;
+    sailorsWithSailingSessions?: number;
   };
+};
+
+export type PeriodTrendBucket = {
+  periodStart: string;
+  label: string;
+  isPartial: boolean;
+  sessions: number;
+  uniqueVisitors: number;
+  rankingViews: number;
+  profileViews: number;
+  searches: number;
+  newAccounts: number;
+  claimSubmits: number;
+  claimApprovals: number;
+  logbookSessions: number;
+};
+
+export type StatsTrends = {
+  weekly: PeriodTrendBucket[];
+  monthly: PeriodTrendBucket[];
 };
 
 export type AdminStatsPayload = {
@@ -167,6 +191,7 @@ export type AdminStatsPayload = {
   };
   trafficBreakdown?: TrafficBreakdown;
   claimGrowth?: ClaimGrowth;
+  trends?: StatsTrends;
   dataTrust: {
     sailorsTotal: number;
     missingDob: number;
@@ -438,6 +463,157 @@ export async function getPlatformDemographics(): Promise<PlatformDemographics> {
       topNationalities: [],
       boatClasses: [],
     };
+  }
+}
+
+async function queryTrendBuckets(
+  unit: "week" | "month",
+  bucketCount: number
+): Promise<PeriodTrendBucket[]> {
+  const stepInterval = unit === "week" ? "1 week" : "1 month";
+  const lookback = `${bucketCount - 1} ${unit}s`;
+
+  // 1. Base series + sailor_claims (always present)
+  const baseRows = await withStatsQueryTimeout(pgSql`
+    with bounds as (
+      select date_trunc(${unit}, (now() AT TIME ZONE 'Asia/Singapore'))::date as cur_start
+    ),
+    buckets as (
+      select generate_series(
+        (select cur_start from bounds) - ${lookback}::interval,
+        (select cur_start from bounds),
+        ${stepInterval}::interval
+      )::date as period_start
+    ),
+    claims_agg as (
+      select
+        date_trunc(${unit}, (created_at AT TIME ZONE 'Asia/Singapore'))::date as period_start,
+        count(*)::int as submits,
+        count(*) filter (where status = 'approved')::int as approvals
+      from public.sailor_claims
+      where created_at >= ((select cur_start from bounds) - ${lookback}::interval) AT TIME ZONE 'Asia/Singapore'
+      group by 1
+    )
+    select
+      to_char(b.period_start, 'YYYY-MM-DD') as period_start,
+      (b.period_start = (select cur_start from bounds)) as is_partial,
+      coalesce(c.submits, 0)::int as claim_submits,
+      coalesce(c.approvals, 0)::int as claim_approvals
+    from buckets b
+    left join claims_agg c on c.period_start = b.period_start
+    order by b.period_start asc
+  `);
+
+  const byStart = new Map<string, PeriodTrendBucket>();
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  for (const r of baseRows) {
+    const start = String(r.period_start);
+    const [yy, mm, dd] = start.split("-").map(Number);
+    const mon = months[(mm || 1) - 1] || "";
+    const label = unit === "week" ? `${dd} ${mon}` : `${mon} ${yy}`;
+    byStart.set(start, {
+      periodStart: start,
+      label,
+      isPartial: Boolean(r.is_partial),
+      sessions: 0,
+      uniqueVisitors: 0,
+      rankingViews: 0,
+      profileViews: 0,
+      searches: 0,
+      newAccounts: 0,
+      claimSubmits: num(r.claim_submits),
+      claimApprovals: num(r.claim_approvals),
+      logbookSessions: 0,
+    });
+  }
+
+  // 2. usage_events (optional)
+  try {
+    const usageRows = await withStatsQueryTimeout(pgSql`
+      with bounds as (
+        select date_trunc(${unit}, (now() AT TIME ZONE 'Asia/Singapore'))::date as cur_start
+      )
+      select
+        to_char(date_trunc(${unit}, (created_at AT TIME ZONE 'Asia/Singapore'))::date, 'YYYY-MM-DD') as period_start,
+        count(distinct session_id)::int as sessions,
+        count(distinct coalesce(visitor_id, session_id))::int as visitors,
+        count(*) filter (where event_type = 'ranking_view')::int as ranking_views,
+        count(*) filter (where event_type = 'profile_view')::int as profile_views,
+        count(*) filter (where event_type = 'search')::int as searches
+      from public.usage_events
+      where created_at >= ((select cur_start from bounds) - ${lookback}::interval) AT TIME ZONE 'Asia/Singapore'
+      group by 1
+    `);
+    for (const r of usageRows) {
+      const b = byStart.get(String(r.period_start));
+      if (!b) continue;
+      b.sessions = num(r.sessions);
+      b.uniqueVisitors = num(r.visitors);
+      b.rankingViews = num(r.ranking_views);
+      b.profileViews = num(r.profile_views);
+      b.searches = num(r.searches);
+    }
+  } catch {
+    /* usage_events optional */
+  }
+
+  // 3. auth.users signups (optional)
+  try {
+    const authRows = await withStatsQueryTimeout(pgSql`
+      with bounds as (
+        select date_trunc(${unit}, (now() AT TIME ZONE 'Asia/Singapore'))::date as cur_start
+      )
+      select
+        to_char(date_trunc(${unit}, (created_at AT TIME ZONE 'Asia/Singapore'))::date, 'YYYY-MM-DD') as period_start,
+        count(*)::int as new_accounts
+      from auth.users
+      where created_at >= ((select cur_start from bounds) - ${lookback}::interval) AT TIME ZONE 'Asia/Singapore'
+      group by 1
+    `);
+    for (const r of authRows) {
+      const b = byStart.get(String(r.period_start));
+      if (!b) continue;
+      b.newAccounts = num(r.new_accounts);
+    }
+  } catch {
+    /* auth schema optional */
+  }
+
+  // 4. sailing_sessions (optional)
+  try {
+    const logRows = await withStatsQueryTimeout(pgSql`
+      with bounds as (
+        select date_trunc(${unit}, (now() AT TIME ZONE 'Asia/Singapore'))::date as cur_start
+      )
+      select
+        to_char(date_trunc(${unit}, (created_at AT TIME ZONE 'Asia/Singapore'))::date, 'YYYY-MM-DD') as period_start,
+        count(*)::int as logbook_sessions
+      from public.sailing_sessions
+      where status = 'saved'
+        and created_at >= ((select cur_start from bounds) - ${lookback}::interval) AT TIME ZONE 'Asia/Singapore'
+      group by 1
+    `);
+    for (const r of logRows) {
+      const b = byStart.get(String(r.period_start));
+      if (!b) continue;
+      b.logbookSessions = num(r.logbook_sessions);
+    }
+  } catch {
+    /* sailing_sessions optional */
+  }
+
+  return Array.from(byStart.values());
+}
+
+export async function getStatsTrends(): Promise<StatsTrends | undefined> {
+  try {
+    const [weekly, monthly] = await Promise.all([
+      queryTrendBuckets("week", 12),
+      queryTrendBuckets("month", 12),
+    ]);
+    return { weekly, monthly };
+  } catch {
+    return undefined;
   }
 }
 
@@ -1014,6 +1190,31 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
     /* optional in minimal test schemas */
   }
 
+  if (featureAdoption) {
+    try {
+      const ssRows = await withStatsQueryTimeout(pgSql`
+        select
+          count(*)::int as total,
+          count(*) filter (where created_at >= now() - interval '7 days')::int as d7,
+          count(*) filter (where created_at >= now() - interval '30 days')::int as d30,
+          count(distinct logbook_id)::int as logbooks
+        from public.sailing_sessions
+        where status = 'saved'
+      `);
+      const ss = ssRows[0];
+      if (ss) {
+        featureAdoption.logbookAndGear.sailingSessionsTotal = num(ss.total);
+        featureAdoption.logbookAndGear.sailingSessions7d = num(ss.d7);
+        featureAdoption.logbookAndGear.sailingSessions30d = num(ss.d30);
+        featureAdoption.logbookAndGear.sailorsWithSailingSessions = num(ss.logbooks);
+      }
+    } catch {
+      /* optional if private logbooks table is absent */
+    }
+  }
+
+  const trends = await getStatsTrends();
+
   const demographics = await getPlatformDemographics();
 
   return {
@@ -1042,6 +1243,7 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
     },
     trafficBreakdown,
     claimGrowth,
+    trends,
     dataTrust: {
       sailorsTotal: num(row.sailors_total),
       missingDob: num(row.missing_dob),

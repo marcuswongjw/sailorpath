@@ -13,7 +13,8 @@ import {
   sailors,
 } from "@/db/schema";
 import { getCachedFleetRankings } from "@/lib/queries";
-import { computeOptimistSelectionData } from "@/lib/selectionQueries";
+import { publicProfileRegattaCondition } from "@/lib/publicProfileResults";
+import { getCachedOptimistSelectionData } from "@/lib/selectionQueries";
 import { parseClaimRelation, relationFromNote } from "@/lib/claimRelation";
 import { mapEquipmentRow } from "@/lib/equipment";
 import { currentPeriodFromSgToday } from "@/lib/datesSg";
@@ -180,7 +181,12 @@ export async function GET() {
             })
             .from(regattaResults)
             .innerJoin(regattas, eq(regattaResults.regattaId, regattas.id))
-            .where(inArray(regattaResults.sailorId, ids))
+            .where(
+              and(
+                inArray(regattaResults.sailorId, ids),
+                publicProfileRegattaCondition()
+              )
+            )
             .orderBy(desc(regattas.date))
             .catch(() => [])
         : Promise.resolve([]),
@@ -204,7 +210,9 @@ export async function GET() {
             .orderBy(desc(parentNotes.createdAt))
             .catch(() => [])
         : Promise.resolve([]),
-      () => computeOptimistSelectionData().catch(() => null),
+      () => ids.length
+        ? getCachedOptimistSelectionData().catch(() => null)
+        : Promise.resolve(null),
       () => ids.length
         ? db
             .select({

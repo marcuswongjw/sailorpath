@@ -48,6 +48,7 @@ export const SailorCreateSchema = z.object({
   histRankingJun25: z.preprocess(optionalCount, z.number().optional().nullable()),
   histRankingDec25: z.preprocess(optionalCount, z.number().optional().nullable()),
   histRankingJun26: z.preprocess(optionalCount, z.number().optional().nullable()),
+  histRankingDec26: z.preprocess(optionalCount, z.number().optional().nullable()),
   worlds: z.string().optional().nullable(),
   european: z.string().optional().nullable(),
   asian: z.string().optional().nullable(),

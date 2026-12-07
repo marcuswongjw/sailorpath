@@ -582,6 +582,7 @@ export async function mergeSailors({
       "histRankingJun25",
       "histRankingDec25",
       "histRankingJun26",
+      "histRankingDec26",
     ] as const) {
       if (keepSailor[field] == null && mergeSailor[field] != null) {
         fill[field] = mergeSailor[field];

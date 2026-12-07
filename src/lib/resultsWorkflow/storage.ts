@@ -6,15 +6,44 @@ import { todayYmdSg } from "@/lib/datesSg";
 import { scanEventResults } from "./scan";
 import type { ResultsScan } from "./types";
 
+export const RESULTS_MONITOR_BATCH_LIMIT = 5;
+const ERROR_RETRY_COOLDOWN_MS = 2 * 60 * 60 * 1000;
+const NORMAL_RECHECK_COOLDOWN_MS = 20 * 60 * 60 * 1000;
+
 export async function resultsImportInventory() {
-  const [events, monitors, sheets] = await Promise.all([
-    db.select().from(regattaEvents), db.select({ eventId: resultImportMonitors.eventId, eventUrl: resultImportMonitors.eventUrl, enabled: resultImportMonitors.enabled, checkedAt: resultImportMonitors.checkedAt, lastStatus: sql<string | null>`${resultImportMonitors.report}->>'status'` }).from(resultImportMonitors),
-    db.select({ id: regattas.id, eventId: regattas.eventId, name: regattas.name, date: regattas.date, boatClass: regattas.boatClass, division: regattas.division, geography: regattas.geography, countsForRanking: regattas.countsForRanking }).from(regattas),
-  ]);
+  const events = await db.select().from(regattaEvents);
+  const monitors = await db
+    .select({
+      eventId: resultImportMonitors.eventId,
+      eventUrl: resultImportMonitors.eventUrl,
+      enabled: resultImportMonitors.enabled,
+      checkedAt: resultImportMonitors.checkedAt,
+      lastStatus: sql<string | null>`${resultImportMonitors.report}->>'status'`,
+    })
+    .from(resultImportMonitors);
+  const sheets = await db
+    .select({
+      id: regattas.id,
+      eventId: regattas.eventId,
+      name: regattas.name,
+      date: regattas.date,
+      boatClass: regattas.boatClass,
+      division: regattas.division,
+      geography: regattas.geography,
+      countsForRanking: regattas.countsForRanking,
+    })
+    .from(regattas);
   const byEvent = new Map(monitors.map((m) => [m.eventId, m]));
+  const sheetsByEvent = new Map<string, typeof sheets>();
+  for (const sheet of sheets) {
+    if (!sheet.eventId) continue;
+    const list = sheetsByEvent.get(sheet.eventId);
+    if (list) list.push(sheet);
+    else sheetsByEvent.set(sheet.eventId, [sheet]);
+  }
   return events.map((event) => {
     const monitor = byEvent.get(event.id);
-    return { ...event, eventUrl: monitor?.eventUrl || event.registrationUrl || event.norUrl || "", enabled: monitor?.enabled ?? true, checkedAt: monitor?.checkedAt ?? null, report: null as ResultsScan | null, lastStatus: monitor?.lastStatus ?? null, sheets: sheets.filter((s) => s.eventId === event.id) };
+    return { ...event, eventUrl: monitor?.eventUrl || event.registrationUrl || event.norUrl || "", enabled: monitor?.enabled ?? true, checkedAt: monitor?.checkedAt ?? null, report: null as ResultsScan | null, lastStatus: monitor?.lastStatus ?? null, sheets: sheetsByEvent.get(event.id) ?? [] };
   }).sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
@@ -31,9 +60,14 @@ async function scanResultsBatch(eventId?: string, dryRun = false) {
   const inventory = await resultsImportInventory();
   // A bounded rotating batch, including already reviewed events to discover revisions.
   const targets = eventId ? inventory.filter((e) => e.id === eventId) : inventory
-    .filter((e) => e.enabled && e.eventUrl && (e.endDate || e.startDate) < today && (e.endDate || e.startDate) >= lower && (!e.checkedAt || Date.now() - new Date(e.checkedAt).getTime() > 20 * 60 * 60 * 1000))
+    .filter((e) => {
+      if (!e.enabled || !e.eventUrl || (e.endDate || e.startDate) >= today || (e.endDate || e.startDate) < lower) return false;
+      if (!e.checkedAt) return true;
+      const cooldown = e.lastStatus === "error" ? ERROR_RETRY_COOLDOWN_MS : NORMAL_RECHECK_COOLDOWN_MS;
+      return Date.now() - new Date(e.checkedAt).getTime() > cooldown;
+    })
     .sort((a, b) => String(a.checkedAt || "").localeCompare(String(b.checkedAt || "")))
-    .slice(0, 3);
+    .slice(0, RESULTS_MONITOR_BATCH_LIMIT);
   if (eventId && !targets.length) throw new Error("Regatta event not found.");
   const outcomes = [];
   for (const event of targets) {
@@ -91,7 +125,7 @@ export async function resultsMonitorHealth() {
     enabled: process.env.RESULTS_MONITOR_ENABLED === "true",
     schedulerConfigured: Boolean(process.env.CRON_SECRET),
     schedule: "Daily at 09:00 Singapore time",
-    batchLimit: 3,
+    batchLimit: RESULTS_MONITOR_BATCH_LIMIT,
     lookbackDays: 45,
     publication: "admin_review" as const,
     recentRuns: recentRuns.map((run) => ({ ...run, status: run.status === "running" && Date.now() - run.startedAt.getTime() > 10 * 60 * 1000 ? "interrupted" : run.status })), lastSuccess: lastSuccess ?? null, lastFailure: lastFailure ?? null,

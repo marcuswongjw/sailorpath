@@ -85,7 +85,7 @@ export type AdminSailorsView =
   | "selection"
   | "ilca";
 export type AdminInboxView = "suggestions" | "claims" | "coaches" | "support";
-export type AdminInsightsView = "gold-form" | "optimist" | "ilca" | "wingfoil" | "techno293" | "metrics" | "user-changes";
+export type AdminInsightsView = "gold-form" | "ilca" | "wingfoil" | "techno293" | "metrics" | "user-changes";
 export type AdminSettingsView = "audit" | "changelog" | "tools";
 
 export type AdminAreaState = {
@@ -132,7 +132,6 @@ const INBOX_VIEWS: readonly AdminInboxView[] = [
 const INSIGHTS_VIEWS: readonly AdminInsightsView[] = [
   "gold-form",
   "user-changes",
-  "optimist",
   "ilca",
   "wingfoil",
   "techno293",
@@ -249,7 +248,7 @@ export function legacyToArea(state: AdminNavState): AdminAreaState {
       if (state.sub === "support") return blankArea("inbox", "support");
       return blankArea("inbox", "claims");
     case "analysis":
-      return blankArea("insights", "optimist");
+      return blankArea("insights", "metrics");
     case "gold-form":
       return blankArea("insights", "gold-form");
     case "ilca":
@@ -323,7 +322,7 @@ export function areaToLegacy(state: AdminAreaState): AdminNavState {
       if (state.view === "metrics") {
         return { tab: "stats", sub: "sailors", regattaId: null };
       }
-      return { tab: "analysis", sub: "sailors", regattaId: null };
+      return { tab: "stats", sub: "sailors", regattaId: null };
     case "settings":
       if (state.view === "changelog") {
         return { tab: "changelog", sub: "sailors", regattaId: null };

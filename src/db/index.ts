@@ -13,6 +13,8 @@ export {
   type DatabaseRetryOptions,
   getDatabaseUrlMeta,
   formatDbError,
+  extractDatabaseDiagnostic,
+  type DatabaseDiagnostic,
   isMissingDatabaseSchemaError,
   DbUnavailableError,
 } from "./client";

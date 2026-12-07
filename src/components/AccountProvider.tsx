@@ -35,6 +35,24 @@ type AccountState = {
 
 const AccountContext = createContext<AccountState | null>(null);
 
+function clearPrivateBrowserStorage() {
+  try {
+    localStorage.removeItem("sailorpath_race_checklist");
+    localStorage.removeItem("sailorpath_custom_checklist_items");
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (
+        key?.startsWith("sailorpath:private-logbook:v1:") ||
+        key?.startsWith("sailorpath:parent-checklist:v1:")
+      ) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch {
+    // Unavailable browser storage must never prevent session termination.
+  }
+}
+
 /**
  * Single shared /api/account fetch for header, footer, and any consumer.
  * Avoids double network on every page.
@@ -191,12 +209,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
             currentUserId.current = nextUserId;
             clearIdentityState();
             window.dispatchEvent(new Event("sailorpath:logbook-logout"));
-            try {
-              for (let i = localStorage.length - 1; i >= 0; i--) {
-                const key = localStorage.key(i);
-                if (key?.startsWith("sailorpath:private-logbook:v1:")) localStorage.removeItem(key);
-              }
-            } catch { /* Auth changes must not be blocked by unavailable storage. */ }
+            clearPrivateBrowserStorage();
           }
           setEmail(s?.user?.email || s?.user?.phone || (s?.user ? "Account" : null));
           if (s?.user) void loadAccount();
@@ -224,14 +237,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setEmail(null);
     clearIdentityState();
     window.dispatchEvent(new Event("sailorpath:logbook-logout"));
-    try {
-      for (let i = localStorage.length - 1; i >= 0; i--) {
-        const key = localStorage.key(i);
-        if (key?.startsWith("sailorpath:private-logbook:v1:")) localStorage.removeItem(key);
-      }
-    } catch {
-      // Unavailable browser storage must never prevent session termination.
-    }
+    clearPrivateBrowserStorage();
     try {
       const { createBrowserSupabase } = await import("@/lib/supabase/browser");
       await createBrowserSupabase().auth.signOut();
@@ -260,6 +266,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   return (
     <AccountContext.Provider value={value}>{children}</AccountContext.Provider>
   );
+}
+
+export function useOptionalAccount(): AccountState | null {
+  return useContext(AccountContext);
 }
 
 export function useAccount(): AccountState {

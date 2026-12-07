@@ -12,6 +12,10 @@ import {
 const PUBLIC_RANKING_PATHS = [
   "/",
   "/rankings",
+  "/results",
+  "/classes",
+  "/classes/x15",
+  "/countries",
   "/search",
   "/calendar",
   "/sg/optimist/gold",

@@ -17,6 +17,7 @@ import {
   asOptionalNumber,
   asString,
   asUuid,
+  parseJsonRecord,
 } from "@/lib/validate";
 
 function strOrNull(v: unknown, max: number) {
@@ -34,7 +35,9 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     }
 
-    const body = await req.json();
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const sailorIdR = asUuid(body.sailorId, "sailorId");
     if (!sailorIdR.ok) {
       return NextResponse.json({ error: sailorIdR.error }, { status: 400 });

@@ -1,0 +1,738 @@
+{
+  "officialSource": {
+    "url": "https://sailingresults.net/sa/results/overall.aspx?ID=82331.5",
+    "title": "Sail Melbourne 2026 — 420",
+    "type": "html",
+    "publicationStatus": "Final"
+  },
+  "event": {
+    "slug": "sail-melbourne-2026",
+    "name": "Sail Melbourne 2026",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-29",
+    "venue": "Royal Brighton Yacht Club, Port Phillip Bay, Victoria",
+    "organizer": "Royal Brighton Yacht Club on behalf of Australian Sailing",
+    "norUrl": null,
+    "noticeBoardUrl": "https://sailingresults.net/?ID=82331",
+    "classes": [
+      "ILCA 7",
+      "ILCA 6",
+      "ILCA 4",
+      "420",
+      "iQFOiL",
+      "470",
+      "49er",
+      "49erFX"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "sail-melbourne-2026-420",
+    "name": "Sail Melbourne 2026 — 420",
+    "boatClass": "420",
+    "division": "Open",
+    "raceCount": 2,
+    "totalFleetSize": 14,
+    "countsForRanking": false,
+    "entryType": "crew",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "William ROSE / Stewart ROSE",
+      "sailOrBoardNumber": "55232",
+      "club": "MSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 2.0,
+      "nettScore": 2.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "William ROSE",
+          "role": "helm",
+          "sailorId": "471b461c-5c75-57ae-b96d-5ecf09e15791",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Stewart ROSE",
+          "role": "crew",
+          "sailorId": "022a86b8-a184-5502-9c68-2cf0282e91fa",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "471b461c-5c75-57ae-b96d-5ecf09e15791"
+    },
+    {
+      "rank": 2,
+      "name": "Fraser BAKER / William GAYLARD",
+      "sailOrBoardNumber": "55167",
+      "club": "LBSC / CYCSA",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 5.0,
+      "nettScore": 5.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Fraser BAKER",
+          "role": "helm",
+          "sailorId": "5f3ccfc2-191c-5c24-bc07-d2f12f895671",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "William GAYLARD",
+          "role": "crew",
+          "sailorId": "bb92c9fb-2428-5f86-aa86-b64934d39765",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "5f3ccfc2-191c-5c24-bc07-d2f12f895671"
+    },
+    {
+      "rank": 3,
+      "name": "Rachael BENOY / Sam SMITH",
+      "sailOrBoardNumber": "55168/50101",
+      "club": "SYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 7.0,
+      "nettScore": 7.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Rachael BENOY",
+          "role": "helm",
+          "sailorId": "5ad82002-040c-4501-bad5-c7ebdd8c0fd3",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Sam SMITH",
+          "role": "crew",
+          "sailorId": "afc46d6b-0d5d-41bf-bf6f-43517d1d1faa",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "5ad82002-040c-4501-bad5-c7ebdd8c0fd3"
+    },
+    {
+      "rank": 4,
+      "name": "Charlie WHITE / Leo LOFTUS",
+      "sailOrBoardNumber": "56916",
+      "club": "RGYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 8.0,
+      "nettScore": 8.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Charlie WHITE",
+          "role": "helm",
+          "sailorId": "fd97615b-2e41-514c-9cde-97c79f2dfa4f",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "fd97615b-2e41-514c-9cde-97c79f2dfa4f",
+            "name": "Charlie WHITE",
+            "handle": "420-aus-charlie-white-56916",
+            "sailNumber": "56916",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "RGYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Leo LOFTUS",
+          "role": "crew",
+          "sailorId": "61eec7dd-f57d-5165-9134-1fcfd59358ce",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "61eec7dd-f57d-5165-9134-1fcfd59358ce",
+            "name": "Leo LOFTUS",
+            "handle": "420-aus-leo-loftus-56916",
+            "sailNumber": "56916",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "RGYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "fd97615b-2e41-514c-9cde-97c79f2dfa4f"
+    },
+    {
+      "rank": 5,
+      "name": "James JACKSON / Charlie CHIDLOW",
+      "sailOrBoardNumber": "54349",
+      "club": "SYC / MYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 10.0,
+      "nettScore": 10.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "participants": [
+        {
+          "name": "James JACKSON",
+          "role": "helm",
+          "sailorId": "cdc105d0-4b4f-5b2c-b435-e6bf48d839bb",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "cdc105d0-4b4f-5b2c-b435-e6bf48d839bb",
+            "name": "James JACKSON",
+            "handle": "420-aus-james-jackson-54349",
+            "sailNumber": "54349",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "SYC / MYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Charlie CHIDLOW",
+          "role": "crew",
+          "sailorId": "30933bfd-6976-5355-9cfb-f1cd37fa5b39",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "cdc105d0-4b4f-5b2c-b435-e6bf48d839bb"
+    },
+    {
+      "rank": 6,
+      "name": "Theresa MORTON / Michael ARNOLD",
+      "sailOrBoardNumber": "53154",
+      "club": "HBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 13.0,
+      "nettScore": 13.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Theresa MORTON",
+          "role": "helm",
+          "sailorId": "7f4a96e7-762f-5bb3-b698-a978d9afad2f",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "7f4a96e7-762f-5bb3-b698-a978d9afad2f",
+            "name": "Theresa MORTON",
+            "handle": "420-aus-theresa-morton-53154",
+            "sailNumber": "53154",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "HBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Michael ARNOLD",
+          "role": "crew",
+          "sailorId": "7f531b3f-fba6-5881-bbfc-ddd795eb3c6c",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "7f531b3f-fba6-5881-bbfc-ddd795eb3c6c",
+            "name": "Michael ARNOLD",
+            "handle": "420-aus-michael-arnold-53154",
+            "sailNumber": "53154",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "HBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "7f4a96e7-762f-5bb3-b698-a978d9afad2f"
+    },
+    {
+      "rank": 7,
+      "name": "Malawa HEALE / Raf HEALE",
+      "sailOrBoardNumber": "55151",
+      "club": "MYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 19.0,
+      "nettScore": 19.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Malawa HEALE",
+          "role": "helm",
+          "sailorId": "39fb5e0a-c7a4-4aea-8adc-e65325e66843",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Raf HEALE",
+          "role": "crew",
+          "sailorId": "baf921a9-abcb-502e-8b15-97e21f98b237",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "baf921a9-abcb-502e-8b15-97e21f98b237",
+            "name": "Raf HEALE",
+            "handle": "420-aus-raf-heale-55151",
+            "sailNumber": "55151",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "MYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "39fb5e0a-c7a4-4aea-8adc-e65325e66843"
+    },
+    {
+      "rank": 8,
+      "name": "Aaveer PATIL-CHAUDHARI / Olivia LEE",
+      "sailOrBoardNumber": "54351",
+      "club": "RPAYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Aaveer PATIL-CHAUDHARI",
+          "role": "helm",
+          "sailorId": "2763312e-4580-50b0-9dbc-d644916f8d75",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Olivia LEE",
+          "role": "crew",
+          "sailorId": "a30884c9-2fc8-5a8e-ae51-ccfe7cd7acaa",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "2763312e-4580-50b0-9dbc-d644916f8d75"
+    },
+    {
+      "rank": 8,
+      "name": "Zelie GOUSSARD / Zoe CHAMBERS",
+      "sailOrBoardNumber": "56917",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "15 DNF"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zelie GOUSSARD",
+          "role": "helm",
+          "sailorId": "688d9e84-e79f-5588-8d8e-d3d3a0d0f384",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "688d9e84-e79f-5588-8d8e-d3d3a0d0f384",
+            "name": "Zelie GOUSSARD",
+            "handle": "420-aus-zelie-goussard-56917",
+            "sailNumber": "56917",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "SYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Zoe CHAMBERS",
+          "role": "crew",
+          "sailorId": "ede3bb03-d882-5aa3-a78d-b11e7894b47f",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "ede3bb03-d882-5aa3-a78d-b11e7894b47f",
+            "name": "Zoe CHAMBERS",
+            "handle": "420-aus-zoe-chambers-56917",
+            "sailNumber": "56917",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "SYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "688d9e84-e79f-5588-8d8e-d3d3a0d0f384"
+    },
+    {
+      "rank": 8,
+      "name": "Gary ZHU / Darcy MILES",
+      "sailOrBoardNumber": "56348",
+      "club": "RPAYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Gary ZHU",
+          "role": "helm",
+          "sailorId": "88822835-4596-4a37-880c-ffe6e9b41169",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Darcy MILES",
+          "role": "crew",
+          "sailorId": "87dcb862-ca4e-5908-b0c3-65e5e1159be0",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "88822835-4596-4a37-880c-ffe6e9b41169"
+    },
+    {
+      "rank": 8,
+      "name": "Victoria LIN / Annabelle SAMPSON",
+      "sailOrBoardNumber": "56931",
+      "club": "RPAYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Victoria LIN",
+          "role": "helm",
+          "sailorId": "1366873d-9230-48ae-9dc3-6ef8e8355301",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Annabelle SAMPSON",
+          "role": "crew",
+          "sailorId": "fa4f83f1-7f42-5257-815c-ad62f803cd11",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "1366873d-9230-48ae-9dc3-6ef8e8355301"
+    },
+    {
+      "rank": 8,
+      "name": "Nate MACFARLANE / Daisy MARTIN",
+      "sailOrBoardNumber": "55152",
+      "club": "RBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "15 DNF"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Nate MACFARLANE",
+          "role": "helm",
+          "sailorId": "197bdb2a-da8d-5bfe-8230-d1e96a382352",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "197bdb2a-da8d-5bfe-8230-d1e96a382352",
+            "name": "Nate MACFARLANE",
+            "handle": "420-aus-nate-macfarlane-55152",
+            "sailNumber": "55152",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "RBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Daisy MARTIN",
+          "role": "crew",
+          "sailorId": "4f20aa39-63ce-5dd3-b657-404c8fd250db",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "4f20aa39-63ce-5dd3-b657-404c8fd250db",
+            "name": "Daisy MARTIN",
+            "handle": "420-aus-daisy-martin-55152",
+            "sailNumber": "55152",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "RBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "197bdb2a-da8d-5bfe-8230-d1e96a382352"
+    },
+    {
+      "rank": 8,
+      "name": "Jacqueline MICHELETTO / Nick MEIJER",
+      "sailOrBoardNumber": "52422/56542",
+      "club": "SBSC / SYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jacqueline MICHELETTO",
+          "role": "helm",
+          "sailorId": "0ff353b1-3d17-5cdc-b611-30da7a18a29f",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "0ff353b1-3d17-5cdc-b611-30da7a18a29f",
+            "name": "Jacqueline MICHELETTO",
+            "handle": "420-aus-jacqueline-micheletto-5242256542",
+            "sailNumber": "52422/56542",
+            "sailNumberIlca4": null,
+            "boardNumber": null,
+            "club": "SBSC / SYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        },
+        {
+          "name": "Nick MEIJER",
+          "role": "crew",
+          "sailorId": "591838c6-fb1c-542e-960b-c01eeecc8a47",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "0ff353b1-3d17-5cdc-b611-30da7a18a29f"
+    },
+    {
+      "rank": 8,
+      "name": "Lila DONNELLAN / Josephine LOTT",
+      "sailOrBoardNumber": "56388",
+      "club": "MYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 30.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "15 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lila DONNELLAN",
+          "role": "helm",
+          "sailorId": "c65ce173-0cc5-442a-bf14-66cb500ded2a",
+          "matchReason": "unique name match"
+        },
+        {
+          "name": "Josephine LOTT",
+          "role": "crew",
+          "sailorId": "1200ad90-ee72-5f03-be21-ce470e1e6af5",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "c65ce173-0cc5-442a-bf14-66cb500ded2a"
+    }
+  ]
+}

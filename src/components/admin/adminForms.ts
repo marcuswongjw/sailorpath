@@ -44,6 +44,7 @@ export type SailorFormState = {
   histRankingJun25: string;
   histRankingDec25: string;
   histRankingJun26: string;
+  histRankingDec26: string;
   worlds: string;
   european: string;
   asian: string;
@@ -85,6 +86,7 @@ export function emptySailorForm(): SailorFormState {
     histRankingJun25: "",
     histRankingDec25: "",
     histRankingJun26: "",
+    histRankingDec26: "",
     worlds: "",
     european: "",
     asian: "",
@@ -137,6 +139,8 @@ export function sailorFormFromAdmin(sailor: SailorAdmin): SailorFormState {
       sailor.histRankingDec25 != null ? String(sailor.histRankingDec25) : "",
     histRankingJun26:
       sailor.histRankingJun26 != null ? String(sailor.histRankingJun26) : "",
+    histRankingDec26:
+      sailor.histRankingDec26 != null ? String(sailor.histRankingDec26) : "",
     instagram: sailor.instagram || "",
     avatarUrl: sailor.avatarUrl || "",
     dob: date(sailor.dob),

@@ -1,0 +1,474 @@
+{
+  "officialSource": {
+    "url": "https://sailingresults.net/sa/results/overall.aspx?ID=82331.17",
+    "title": "Sail Melbourne 2026 — iQFOiL Youth Men",
+    "type": "html",
+    "publicationStatus": "Final"
+  },
+  "event": {
+    "slug": "sail-melbourne-2026",
+    "name": "Sail Melbourne 2026",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-29",
+    "venue": "Royal Brighton Yacht Club, Port Phillip Bay, Victoria",
+    "organizer": "Royal Brighton Yacht Club on behalf of Australian Sailing",
+    "norUrl": null,
+    "noticeBoardUrl": "https://sailingresults.net/?ID=82331",
+    "classes": [
+      "ILCA 7",
+      "ILCA 6",
+      "ILCA 4",
+      "420",
+      "iQFOiL",
+      "470",
+      "49er",
+      "49erFX"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "sail-melbourne-2026-iqfoil-youth-men",
+    "name": "Sail Melbourne 2026 — iQFOiL Youth Men",
+    "boatClass": "iQFOiL",
+    "division": "Youth Men",
+    "raceCount": 12,
+    "totalFleetSize": 4,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Jack BRAZIER",
+      "sailOrBoardNumber": "605",
+      "club": "FSC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 14.0,
+      "nettScore": 10.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(1)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 9,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 10,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 11,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 12,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jack BRAZIER",
+          "role": "solo",
+          "sailorId": "e53921cc-e729-5838-a2a9-a6b64a479d50",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "e53921cc-e729-5838-a2a9-a6b64a479d50",
+            "name": "Jack BRAZIER",
+            "handle": "iqfoil-aus-jack-brazier-605",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "605",
+            "club": "FSC",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "e53921cc-e729-5838-a2a9-a6b64a479d50"
+    },
+    {
+      "rank": 2,
+      "name": "Charles O'KANE",
+      "sailOrBoardNumber": "175",
+      "club": "Royal Queensland Yacht Club",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 22.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(4)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(4)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 9,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 10,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 11,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 12,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Charles O'KANE",
+          "role": "solo",
+          "sailorId": "b813abaf-48e2-5af9-b941-5088c73691b0",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "b813abaf-48e2-5af9-b941-5088c73691b0"
+    },
+    {
+      "rank": 3,
+      "name": "Darcy BRINKMANN-GRAY",
+      "sailOrBoardNumber": "062",
+      "club": "FSC/RFBYC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 24.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 9,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 10,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 11,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 12,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Darcy BRINKMANN-GRAY",
+          "role": "solo",
+          "sailorId": "5bbc268e-2f64-5021-94f3-1f7f668549c9",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "5bbc268e-2f64-5021-94f3-1f7f668549c9"
+    },
+    {
+      "rank": 4,
+      "name": "Zachary PATRICK",
+      "sailOrBoardNumber": "158",
+      "club": "Royal Queensland Yacht Squadron",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 49.0,
+      "nettScore": 39.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(5) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 5.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "(5) RET"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 8,
+          "score": 5.0,
+          "code": "BFD",
+          "discarded": false,
+          "raw": "5 BFD"
+        },
+        {
+          "raceNumber": 9,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 11,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 12,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zachary PATRICK",
+          "role": "solo",
+          "sailorId": "4964900e-be4b-5123-b515-6f123af03a66",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "4964900e-be4b-5123-b515-6f123af03a66"
+    }
+  ]
+}

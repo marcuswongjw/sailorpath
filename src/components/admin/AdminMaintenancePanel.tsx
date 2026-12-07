@@ -6,8 +6,10 @@ import { useFeedback } from "@/components/ui/FeedbackProvider";
 
 export function AdminMaintenancePanel({
   isSuperadmin,
+  onRepaired,
 }: {
   isSuperadmin: boolean;
+  onRepaired?: () => void;
 }) {
   const { toast } = useFeedback();
   const [seeding, setSeeding] = useState(false);
@@ -25,7 +27,7 @@ export function AdminMaintenancePanel({
       if (!res.ok)
         throw new Error(data.error || "Could not link the 2026 events");
       toast.success(data.message || "2026 events linked.");
-      window.location.reload();
+      onRepaired?.();
     } catch (err: unknown) {
       toast.error(
         err instanceof Error ? err.message : "Could not link the 2026 events",

@@ -173,13 +173,6 @@ const SupportInboxPanel = dynamic(
     ),
   { loading: () => <PanelLoading /> },
 );
-const AdminGoldAnalysisPanel = dynamic(
-  () =>
-    import("@/components/admin/AdminGoldAnalysisPanel").then(
-      (m) => m.AdminGoldAnalysisPanel,
-    ),
-  { loading: () => <PanelLoading /> },
-);
 const AdminGoldFormPanel = dynamic(
   () =>
     import("@/components/admin/AdminGoldFormPanel").then(
@@ -538,15 +531,15 @@ function AdminDashboardInner({
     if (authUnavailable) {
       return (
         <div className="mx-auto max-w-md w-full px-4 py-20 flex-1 flex flex-col justify-center">
-          <div className="glass-card rounded-3xl p-8 border border-white/5 text-center space-y-6">
-            <div className="h-12 w-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto text-amber-400">
+          <div className="rounded-3xl bg-white p-8 border border-slate-200 shadow-sm text-center space-y-6">
+            <div className="h-12 w-12 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-amber-600">
               <AlertTriangle className="h-6 w-6" />
             </div>
             <div className="space-y-2">
-              <h1 className="text-xl font-black text-white">
+              <h1 className="text-xl font-black text-slate-900">
                 Temporary Connection Issue
               </h1>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 Unable to verify administrative permissions with the server.
                 Please check your connection and retry.
               </p>
@@ -555,7 +548,7 @@ function AdminDashboardInner({
               type="button"
               onClick={() => void refreshAuth()}
               disabled={isRevalidating}
-              className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-amber-500 hover:bg-amber-400 disabled:opacity-50 px-6 py-3 text-[15px] font-semibold text-slate-950 transition-all shadow-lg shadow-amber-500/20 text-center cursor-pointer disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-amber-500 hover:bg-amber-400 disabled:opacity-50 px-6 py-3 text-[15px] font-semibold text-slate-950 transition-all shadow-sm text-center cursor-pointer disabled:cursor-not-allowed"
             >
               <RefreshCw
                 className={`h-4 w-4 ${isRevalidating ? "animate-spin" : ""}`}
@@ -574,26 +567,26 @@ function AdminDashboardInner({
 
     return (
       <div className="mx-auto max-w-md w-full px-4 py-20 flex-1 flex flex-col justify-center">
-        <div className="glass-card rounded-3xl p-8 border border-white/5 text-center space-y-6">
-          <div className="h-12 w-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto text-red-400">
+        <div className="rounded-3xl bg-white p-8 border border-slate-200 shadow-sm text-center space-y-6">
+          <div className="h-12 w-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-600">
             <Shield className="h-6 w-6" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-xl font-black text-white">
+            <h1 className="text-xl font-black text-slate-900">
               Admin Authentication Required
             </h1>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               To make persistent database updates on the SailorPath platform,
               you must log in with an authorized administrator account.
             </p>
           </div>
           <a
             href={loginHref}
-            className="block w-full rounded-full bg-orange-600 hover:bg-orange-500 px-6 py-3 text-[15px] font-semibold text-white transition-all shadow-lg shadow-orange-600/20 text-center"
+            className="block w-full rounded-full bg-orange-600 hover:bg-orange-500 px-6 py-3 text-[15px] font-semibold text-white transition-all shadow-sm text-center"
           >
             Sign In to Admin Portal
           </a>
-          <p className="text-[13px] text-slate-500 leading-relaxed">
+          <p className="text-[13px] text-slate-600 leading-relaxed">
             After signing in, you will return to the admin console.
           </p>
         </div>
@@ -668,7 +661,7 @@ function AdminDashboardInner({
         }
 
         {activeTab === "regattas" ||
-        activeTab === "edit" ||
+        (activeTab === "edit" && editSubTab === "selection") ||
         activeTab === "ilca" ||
         activeTab === "wingfoil" ||
         activeTab === "techno293" ? (
@@ -773,6 +766,7 @@ function AdminDashboardInner({
             <AdminOverviewPanel
               inboxQueueCounts={inboxQueueCounts}
               inboxQueueStates={inboxQueueStates}
+              inboxLandingView={inboxLandingView}
               onRetryInbox={retryInbox}
             />
           )}
@@ -844,13 +838,18 @@ function AdminDashboardInner({
                         {data.dataLoadError ? "Class results are unavailable. Use Retry workspace to try again." : "Loading class results…"}
                       </p>
                     )}
-                    readinessRevision={JSON.stringify({
-                      sheet: selectedRegatta,
-                      results: data.resultsList.filter(
-                        (row) =>
-                          row.regattaId === data.selectedRegattaIdForResultEdit,
-                      ),
-                    })}
+                    readinessRevision={
+                      eventsView === "readiness"
+                        ? JSON.stringify({
+                            sheet: selectedRegatta,
+                            results: data.resultsList.filter(
+                              (row) =>
+                                row.regattaId ===
+                                data.selectedRegattaIdForResultEdit,
+                            ),
+                          })
+                        : undefined
+                    }
                     {...regattas.panelProps}
                   />
                 </>
@@ -902,6 +901,12 @@ function AdminDashboardInner({
               onOpenResults={(regattaId) => {
                 setImportSheetId(null);
                 setEventsView("results");
+                setSelectedRegattaIdForResultEdit(regattaId);
+                setActiveTab("regattas");
+              }}
+              onOpenCheck={(regattaId) => {
+                setImportSheetId(null);
+                setEventsView("readiness");
                 setSelectedRegattaIdForResultEdit(regattaId);
                 setActiveTab("regattas");
               }}
@@ -999,7 +1004,7 @@ function AdminDashboardInner({
                   />
                 )}
 
-                <div hidden={editSubTab !== "selection"}>
+                {editSubTab === "selection" && (
                   <AdminSelectionPanel
                     sailors={data.sailorList}
                     regattas={data.regattaList}
@@ -1007,7 +1012,7 @@ function AdminDashboardInner({
                     onSailorsChange={data.setSailorList}
                     onOpenSailor={openSailorInDirectory}
                   />
-                </div>
+                )}
               </div>
             </div>
           )}
@@ -1035,20 +1040,16 @@ function AdminDashboardInner({
                 )}
                 {areaState.area === "settings" && editSubTab === "tools" && (
                   <div className="w-full min-w-0">
-                    <AdminMaintenancePanel isSuperadmin={isSuperadmin} />
+                    <AdminMaintenancePanel
+                      isSuperadmin={isSuperadmin}
+                      onRepaired={() => {
+                        data.invalidateRegattas();
+                        data.invalidateResults();
+                      }}
+                    />
                   </div>
                 )}
               </div>
-            </div>
-          )}
-
-          {activeTab === "analysis" && (
-            <div className="w-full min-w-0">
-              <AdminGoldAnalysisPanel
-                sailors={data.sailorList}
-                regattas={data.regattaList}
-                results={data.resultsList}
-              />
             </div>
           )}
 

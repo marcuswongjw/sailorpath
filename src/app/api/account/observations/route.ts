@@ -2,6 +2,7 @@ import { withUserChangeTracking } from "@/lib/userChanges";
 import { NextResponse } from "next/server";
 import { and, asc, eq } from "drizzle-orm";
 import { getAuthContext, jsonError } from "@/lib/auth";
+import { asUuid, parseJsonRecord } from "@/lib/validate";
 import { canManageSailor } from "@/lib/claimAccess";
 import { db } from "@/db";
 import { raceObservations, sailors } from "@/db/schema";
@@ -69,16 +70,20 @@ async function handlePOST(req: Request) {
     if (!auth) {
       return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     }
-    const body = await req.json();
-    const sailorId = String(body.sailorId || "").trim();
-    const regattaId = String(body.regattaId || "").trim();
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
+    const sailorIdR = asUuid(body.sailorId, "sailorId");
+    const regattaIdR = asUuid(body.regattaId, "regattaId");
     const raceNumber = Number(body.raceNumber);
-    if (!sailorId || !regattaId || !Number.isFinite(raceNumber) || raceNumber < 1) {
+    if (!sailorIdR.ok || !regattaIdR.ok || !Number.isFinite(raceNumber) || raceNumber < 1) {
       return NextResponse.json(
-        { error: "sailorId, regattaId, and raceNumber (>=1) required" },
+        { error: "Valid sailorId, regattaId, and raceNumber (>=1) required" },
         { status: 400 }
       );
     }
+    const sailorId = sailorIdR.value;
+    const regattaId = regattaIdR.value;
 
     const gate = await assertOwner(
       sailorId,
@@ -147,11 +152,13 @@ async function handleDELETE(req: Request) {
     if (!auth) {
       return NextResponse.json({ error: "Sign in required" }, { status: 401 });
     }
-    const body = await req.json();
-    const id = String(body.id || "").trim();
-    if (!id) {
-      return NextResponse.json({ error: "id required" }, { status: 400 });
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const idR = asUuid(parsedBody.data.id, "id");
+    if (!idR.ok) {
+      return NextResponse.json({ error: idR.error }, { status: 400 });
     }
+    const id = idR.value;
 
     const [existing] = await db
       .select()

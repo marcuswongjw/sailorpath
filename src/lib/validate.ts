@@ -3,6 +3,32 @@
  * Prefer these over ad-hoc Number()/String() across admin + public writes.
  */
 
+export async function parseJsonRecord(
+  request: Request
+): Promise<
+  { ok: true; data: Record<string, unknown> } | { ok: false; response: Response }
+> {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return {
+      ok: false,
+      response: Response.json({ error: "Invalid JSON body" }, { status: 400 }),
+    };
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {
+      ok: false,
+      response: Response.json(
+        { error: "JSON body must be an object" },
+        { status: 400 }
+      ),
+    };
+  }
+  return { ok: true, data: raw as Record<string, unknown> };
+}
+
 export function asString(
   v: unknown,
   max: number

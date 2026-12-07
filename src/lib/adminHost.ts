@@ -2,13 +2,22 @@
  * Admin portal host / URL helpers (server + client safe).
  */
 
+function normalizeHostname(host: string): string {
+  return host.trim().split(":")[0]?.toLowerCase() ?? "";
+}
+
 export function isAdminHost(host: string): boolean {
-  return (
-    host.includes("admin.sailorpath.com") ||
-    host.includes("localhost") ||
-    host.includes("127.0.0.1") ||
-    host.includes("vercel.app")
-  );
+  const hostname = normalizeHostname(host);
+  if (!hostname) return false;
+  if (hostname === "admin.sailorpath.com") return true;
+  if (hostname === "localhost" || hostname === "127.0.0.1") return true;
+  if (
+    process.env.ALLOW_PREVIEW_ADMIN !== "false" &&
+    hostname.endsWith(".vercel.app")
+  ) {
+    return true;
+  }
+  return false;
 }
 
 /** The public demo is not part of the authenticated admin workspace and is hidden for logged-in accounts. */

@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import {
   Activity,
-  ArrowLeft,
   Database,
   HeartPulse,
   Shield,
@@ -11,6 +10,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
 type MetricRow = {
   metric: string;
@@ -31,16 +31,16 @@ function Section({
   rows: MetricRow[];
 }) {
   return (
-    <section className="glass-panel rounded-2xl border border-white/5 overflow-hidden">
-      <div className="px-4 sm:px-5 py-4 border-b border-white/5 flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 border border-orange-500/20">
-          <Icon className="h-4 w-4 text-orange-400" />
+    <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="px-4 sm:px-5 py-4 border-b border-slate-200 flex items-start gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 border border-orange-200">
+          <Icon className="h-4 w-4 text-orange-600" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-sm font-black text-white tracking-tight">
+          <h2 className="text-sm font-black text-slate-900 tracking-tight">
             {title}
           </h2>
-          <p className="text-[12px] text-slate-400 mt-0.5 leading-relaxed">
+          <p className="text-[12px] text-slate-600 mt-0.5 leading-relaxed">
             {intro}
           </p>
         </div>
@@ -48,27 +48,27 @@ function Section({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs min-w-[640px]">
           <thead>
-            <tr className="text-[12px] font-bold uppercase tracking-wider text-slate-500 border-b border-white/5 bg-white/[0.02]">
+            <tr className="text-[12px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-slate-50">
               <th className="px-4 py-2.5 w-[22%]">Metric</th>
               <th className="px-4 py-2.5 w-[38%]">Definition</th>
               <th className="px-4 py-2.5">Why it matters</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04]">
+          <tbody className="divide-y divide-slate-100">
             {rows.map((r) => (
-              <tr key={r.metric} className="align-top hover:bg-white/[0.02]">
+              <tr key={r.metric} className="align-top hover:bg-slate-50/70">
                 <td className="px-4 py-3">
-                  <p className="font-bold text-white leading-snug">{r.metric}</p>
+                  <p className="font-bold text-slate-900 leading-snug">{r.metric}</p>
                   {r.source && (
-                    <p className="text-[13px] text-slate-600 mt-1 font-mono">
+                    <p className="text-[13px] text-slate-500 mt-1 font-mono">
                       {r.source}
                     </p>
                   )}
                 </td>
-                <td className="px-4 py-3 text-slate-300 leading-relaxed">
+                <td className="px-4 py-3 text-slate-700 leading-relaxed">
                   {r.definition}
                 </td>
-                <td className="px-4 py-3 text-slate-400 leading-relaxed">
+                <td className="px-4 py-3 text-slate-600 leading-relaxed">
                   {r.why}
                 </td>
               </tr>
@@ -224,50 +224,56 @@ const SUPPORT: MetricRow[] = [
 
 export function AdminMetricsGuide() {
   return (
-    <div className="mx-auto max-w-5xl w-full min-w-0 px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 overflow-x-clip">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-slate-400 hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to admin
-        </Link>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/25 bg-orange-500/10 px-2.5 py-1 text-[12px] font-black uppercase tracking-wide text-orange-300">
-          <Shield className="h-3 w-3" />
-          Superadmin
-        </span>
-      </div>
+    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
+      <nav
+        aria-label="Admin"
+        className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
+      >
+        <AdminSidebar activeArea="insights" insightsView="metrics" />
+      </nav>
+      <main className="min-w-0 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/admin?area=insights&view=metrics"
+            className="text-sm font-semibold text-[var(--sp-harbour-teal)] hover:underline"
+          >
+            Platform metrics
+          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[12px] font-black uppercase tracking-wide text-orange-800">
+            <Shield className="h-3 w-3" />
+            Superadmin
+          </span>
+        </div>
 
-      <header className="glass-panel rounded-2xl border border-white/5 p-5 sm:p-6 space-y-3">
-        <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-500/15 border border-orange-500/25">
-            <Target className="h-5 w-5 text-orange-400" />
-          </span>
-          <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-              Key metrics to track
-            </h1>
-            <p className="text-[13px] text-slate-400 mt-1.5 leading-relaxed max-w-2xl">
-              A playbook for SailorPath — what to measure, how to define it, and
-              why it matters. This page is documentation only (no heavy live
-              queries). Prefer privacy-light aggregates; never store emails or
-              names in traffic events.
-            </p>
+        <header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3">
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-50 border border-orange-200">
+              <Target className="h-5 w-5 text-orange-600" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Key metrics to track
+              </h1>
+              <p className="text-[13px] text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
+                A playbook for SailorPath — what to measure, how to define it, and
+                why it matters. This page is documentation only (no heavy live
+                queries). Prefer privacy-light aggregates; never store emails or
+                names in traffic events.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-2 text-[13px]">
-          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300">
-            North stars weekly
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300">
-            Funnels for growth
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300">
-            Ops for trust
-          </span>
-        </div>
-      </header>
+          <div className="flex flex-wrap gap-2 text-[13px]">
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700">
+              North stars weekly
+            </span>
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700">
+              Funnels for growth
+            </span>
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700">
+              Ops for trust
+            </span>
+          </div>
+        </header>
 
       <Section
         icon={TrendingUp}
@@ -306,29 +312,30 @@ export function AdminMetricsGuide() {
         rows={SUPPORT}
       />
 
-      <section className="glass-panel rounded-2xl border border-white/5 p-5 space-y-3">
-        <h2 className="text-sm font-black text-white">Do not prioritize yet</h2>
-        <ul className="text-[12px] text-slate-400 space-y-1.5 list-disc pl-5 leading-relaxed">
-          <li>
-            Full Stripe / payment funnels — not instrumented; waitlist is enough
-            for now.
-          </li>
-          <li>
-            Individual sailor stalking or PII in analytics — keep usage events
-            privacy-light.
-          </li>
-          <li>
-            Heavy real-time dashboards that scan all results (removed from the
-            admin Stats tab for load time).
-          </li>
-        </ul>
-        <p className="text-[13px] text-slate-500 leading-relaxed pt-1">
-          Instrumentation already exists for many of these via{" "}
-          <code className="text-slate-400">usage_events</code>, claims, support,
-          and inventory tables. Live numbers can be added later as small, cached
-          cards — not another full-table dashboard.
-        </p>
-      </section>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+          <h2 className="text-sm font-black text-slate-900">Do not prioritize yet</h2>
+          <ul className="text-[12px] text-slate-600 space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>
+              Full Stripe / payment funnels — not instrumented; waitlist is enough
+              for now.
+            </li>
+            <li>
+              Individual sailor stalking or PII in analytics — keep usage events
+              privacy-light.
+            </li>
+            <li>
+              Heavy real-time dashboards that scan all results (removed from the
+              admin Stats tab for load time).
+            </li>
+          </ul>
+          <p className="text-[13px] text-slate-600 leading-relaxed pt-1">
+            Instrumentation already exists for many of these via{" "}
+            <code className="text-slate-800">usage_events</code>, claims, support,
+            and inventory tables. Live numbers can be added later as small, cached
+            cards — not another full-table dashboard.
+          </p>
+        </section>
+      </main>
     </div>
   );
 }

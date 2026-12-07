@@ -9,6 +9,7 @@ import type {
   AdminInboxQueueCounts,
   AdminInboxQueueStates,
 } from "@/lib/admin/adminInboxCounts";
+import type { AdminInboxView } from "@/components/admin/adminNav";
 import {
   inboxIsComplete,
   totalPendingAdminInboxItems,
@@ -104,6 +105,7 @@ export function AdminOverviewPanel({
   duplicateCount,
   inboxQueueCounts,
   inboxQueueStates,
+  inboxLandingView = "claims",
   onRetryInbox,
 }: {
   regattas?: RegattaAdmin[];
@@ -111,6 +113,7 @@ export function AdminOverviewPanel({
   duplicateCount?: number;
   inboxQueueCounts: AdminInboxQueueCounts;
   inboxQueueStates?: AdminInboxQueueStates;
+  inboxLandingView?: AdminInboxView;
   onRetryInbox?: () => void;
 }) {
   const remote = !regattas || !results;
@@ -170,7 +173,7 @@ export function AdminOverviewPanel({
               ? "Requests waiting for a decision"
               : "Some queues are loading or unavailable"
           }
-          href="/admin?area=inbox&view=claims"
+          href={`/admin?area=inbox&view=${inboxLandingView}`}
         />
         <SummaryLink
           title="Missing results"

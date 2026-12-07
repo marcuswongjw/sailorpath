@@ -48,6 +48,7 @@ export interface SailorRecord {
   histRankingJun25?: number | null;
   histRankingDec25?: number | null;
   histRankingJun26?: number | null;
+  histRankingDec26?: number | null;
   /** One or more years, e.g. "2023, 2025" (or legacy single number) */
   worlds?: string | number | null;
   european?: string | number | null;
@@ -72,6 +73,8 @@ export interface RegattaRecord {
   classes?: string[] | null;
   /** false = personal / overseas logbook only — not in Best 3 of 5 */
   countsForRanking?: boolean | null;
+  /** Scheduled upcoming ranking regatta without uploaded results yet */
+  isUpcomingPlaceholder?: boolean;
   /** Host venue / club */
   venue?: string | null;
   /** Conclusion date for multi-day regattas */
@@ -965,10 +968,28 @@ export function calculateRankings(
 
   const rankedSailors: RankedSailor[] = activeSailors.map((sailor) => {
     const slots = (sailor.fleet === "Gold" ? goldSlots : silverSlots).filter(
-      (slot) => sheetStatsByRegattaId.has(slot.regatta.id)
+      (slot) =>
+        sheetStatsByRegattaId.has(slot.regatta.id) ||
+        Boolean(slot.regatta.isUpcomingPlaceholder)
     );
 
     const regattaScores: RegattaScoreSlot[] = slots.flatMap((slot) => {
+      if (!sheetStatsByRegattaId.has(slot.regatta.id)) {
+        return [
+          {
+            regattaId: slot.regatta.id,
+            regattaName: slot.regatta.name,
+            score: null as unknown as number,
+            isDNS: false,
+            isOverseasCommitment: false,
+            isCarryForward: false,
+            periodLabel: slot.periodLabel,
+            regattaDate: slot.regatta.date
+              ? String(slot.regatta.date).slice(0, 10)
+              : null,
+          },
+        ];
+      }
       const scored = scoreForResult(
         sailor.id,
         slot.regatta,
@@ -1001,7 +1022,9 @@ export function calculateRankings(
       regattaScores,
       bestThreeScores,
       overallScore,
-      periodSquadStatus: squadStatusForPeriod(sailor, period),
+      periodSquadStatus: squadStatusForPeriod(sailor, period, {
+        fallbackNational: period.year < 2027,
+      }),
       nextPeriodSquadStatus: squadStatusForPeriod(
         sailor,
         nextPeriod(period),

@@ -1,0 +1,496 @@
+{
+  "officialSource": {
+    "url": "https://www.sportspage.com.au/yacht_clubs/rfbyc/ICR/Windfoil_International_Classes_Regatta_2026.htm",
+    "title": "2026 International Classes Regatta (RFBYC) \u2014 Windfoil",
+    "type": "html",
+    "publicationStatus": "Final (confirmed by user post prize presentation)",
+    "pdfCorroboration": "No official final PDF found; checked rfbyc.asn.au/icr-dinghy-regatta, /web/pages/results, /web/pages/results1, /web/pages/icr-official-notice-board, and sportspage.com.au."
+  },
+  "event": {
+    "slug": "rfbyc-international-classes-regatta-2026",
+    "name": "2026 International Classes Regatta (RFBYC)",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-06",
+    "venue": "Royal Freshwater Bay Yacht Club, Peppermint Grove, WA",
+    "organizer": "Royal Freshwater Bay Yacht Club (RFBYC)",
+    "norUrl": "https://rfbyc.asn.au/web/pages/icr-official-notice-board",
+    "noticeBoardUrl": "https://www.sportspage.com.au/yacht_clubs/rfbyc/ICR/progresultspage.htm",
+    "classes": [
+      "Optimist",
+      "ILCA 4",
+      "ILCA 6",
+      "29er",
+      "Windfoil"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "rfbyc-international-classes-regatta-2026-windfoil",
+    "name": "2026 International Classes Regatta (RFBYC) \u2014 Windfoil",
+    "boatClass": "Windfoil",
+    "division": "Open",
+    "raceCount": 10,
+    "totalFleetSize": 5,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Darcy Brinkmann-Gray",
+      "sailOrBoardNumber": "62",
+      "club": "RFBYC/FSC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 10.0,
+      "nettScore": 8.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 1]( 1)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 1]( 1)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Darcy Brinkmann-Gray",
+          "role": "helm",
+          "sailorId": "5bbc268e-2f64-5021-94f3-1f7f668549c9",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "5bbc268e-2f64-5021-94f3-1f7f668549c9"
+    },
+    {
+      "rank": 2,
+      "name": "Sophie Brazier",
+      "sailOrBoardNumber": "606",
+      "club": "FSC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 24.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Sophie Brazier",
+          "role": "helm",
+          "sailorId": "a40240ca-39bb-5fa6-b5ff-f798ed556877",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "a40240ca-39bb-5fa6-b5ff-f798ed556877"
+    },
+    {
+      "rank": 3,
+      "name": "Hannes Moeller",
+      "sailOrBoardNumber": "167",
+      "club": "N/A",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 41.0,
+      "nettScore": 29.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "[ 6](RET)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "[ 6](RET)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": "TLE",
+          "discarded": false,
+          "raw": "4(TLE)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Hannes Moeller",
+          "role": "helm",
+          "sailorId": "df7126ea-d7b8-40a9-bf0c-0df8ee83cf77",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "df7126ea-d7b8-40a9-bf0c-0df8ee83cf77"
+    },
+    {
+      "rank": 4,
+      "name": "Piers Brinkmann-Gray",
+      "sailOrBoardNumber": "60",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 48.0,
+      "nettScore": 36.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 6](DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 6](DNC)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": "TLE",
+          "discarded": false,
+          "raw": "4(TLE)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Piers Brinkmann-Gray",
+          "role": "helm",
+          "sailorId": "9c3ef892-6375-5dae-80a2-c339960c790a",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "9c3ef892-6375-5dae-80a2-c339960c790a"
+    },
+    {
+      "rank": 5,
+      "name": "Fabio Moeller",
+      "sailOrBoardNumber": "081",
+      "club": "N/A",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 53.0,
+      "nettScore": 41.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "[ 6](RET)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "[ 6](RET)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6(DNC)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 6.0,
+          "code": "TLE",
+          "discarded": false,
+          "raw": "6(TLE)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": "TLE",
+          "discarded": false,
+          "raw": "4(TLE)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Fabio Moeller",
+          "role": "helm",
+          "sailorId": "59816f93-32b5-5b51-b7c5-f5f17533aeaa",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "59816f93-32b5-5b51-b7c5-f5f17533aeaa"
+    }
+  ]
+}

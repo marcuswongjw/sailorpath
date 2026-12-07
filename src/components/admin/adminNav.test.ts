@@ -225,7 +225,7 @@ describe("canonical admin areas", () => {
       "promotions"
     );
     expect(parseAdminArea(new URLSearchParams("tab=import")).view).toBe("import");
-    expect(parseAdminArea(new URLSearchParams("tab=analysis")).view).toBe("optimist");
+    expect(parseAdminArea(new URLSearchParams("tab=analysis")).view).toBe("metrics");
     expect(parseAdminArea(new URLSearchParams("tab=changelog"))).toEqual({
       area: "settings",
       view: "changelog",

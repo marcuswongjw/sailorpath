@@ -45,6 +45,7 @@ const ALLOWED = new Set([
   "histRankingJun25",
   "histRankingDec25",
   "histRankingJun26",
+  "histRankingDec26",
   "worlds",
   "european",
   "asian",
@@ -64,6 +65,7 @@ const NUMERIC = new Set([
   "histRankingJun25",
   "histRankingDec25",
   "histRankingJun26",
+  "histRankingDec26",
 ]);
 
 const YEARS_LIST = new Set(["worlds", "european", "asian", "seaGames"]);

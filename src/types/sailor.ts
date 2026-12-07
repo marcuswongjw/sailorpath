@@ -42,6 +42,7 @@ export type SailorAdmin = {
   histRankingJun25?: number | null;
   histRankingDec25?: number | null;
   histRankingJun26?: number | null;
+  histRankingDec26?: number | null;
   worlds?: string | number | null;
   european?: string | number | null;
   asian?: string | number | null;

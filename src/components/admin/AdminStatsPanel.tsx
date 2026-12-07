@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
-import type { AdminStatsPayload } from "@/lib/adminStats";
+import type { AdminStatsPayload, PeriodTrendBucket } from "@/lib/adminStats";
 import { adminQueryKeys } from "./adminQueryKeys";
 import { adminJson } from "./adminFetch";
 
@@ -11,6 +12,59 @@ const number = (value: number | null | undefined) =>
   value == null ? "—" : value.toLocaleString();
 const pctFormat = (numVal: number, denVal: number) =>
   denVal <= 0 ? "0%" : `${Math.round((numVal / denVal) * 1000) / 10}%`;
+
+type TrendMetricKey =
+  | "sessions"
+  | "uniqueVisitors"
+  | "rankingViews"
+  | "profileViews"
+  | "searches"
+  | "newAccounts"
+  | "claimSubmits"
+  | "logbookSessions";
+
+const TREND_METRICS: { key: TrendMetricKey; label: string }[] = [
+  { key: "sessions", label: "Sessions" },
+  { key: "uniqueVisitors", label: "Visitors" },
+  { key: "rankingViews", label: "Ranking views" },
+  { key: "profileViews", label: "Profile views" },
+  { key: "searches", label: "Searches" },
+  { key: "newAccounts", label: "Signups" },
+  { key: "claimSubmits", label: "Claims" },
+  { key: "logbookSessions", label: "Logbook" },
+];
+
+function formatDeltaPct(current: number, previous: number): {
+  text: string;
+  tone: "up" | "down" | "flat";
+} {
+  if (previous <= 0) {
+    if (current <= 0) return { text: "0%", tone: "flat" };
+    return { text: `+${current.toLocaleString()}`, tone: "up" };
+  }
+  const delta = ((current - previous) / previous) * 100;
+  const rounded = Math.round(delta * 10) / 10;
+  if (rounded > 0) return { text: `+${rounded}%`, tone: "up" };
+  if (rounded < 0) return { text: `${rounded}%`, tone: "down" };
+  return { text: "0%", tone: "flat" };
+}
+
+function DeltaPill({ current, previous }: { current: number; previous: number }) {
+  const { text, tone } = formatDeltaPct(current, previous);
+  const cls =
+    tone === "up"
+      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+      : tone === "down"
+        ? "bg-rose-50 text-rose-700 border-rose-200"
+        : "bg-slate-100 text-slate-600 border-slate-200";
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold tabular-nums ${cls}`}
+    >
+      {text}
+    </span>
+  );
+}
 
 function Metric({
   label,
@@ -33,6 +87,8 @@ function Metric({
 }
 
 export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
+  const [trendGranularity, setTrendGranularity] = useState<"weekly" | "monthly">("weekly");
+  const [trendMetric, setTrendMetric] = useState<TrendMetricKey>("sessions");
   const query = useQuery({
     queryKey: adminQueryKeys.stats(),
     queryFn: ({ signal }) =>
@@ -100,6 +156,317 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
       ) : null}
       {stats ? (
         <>
+          <nav
+            aria-label="Insights sections"
+            className="flex flex-wrap gap-1.5 text-xs"
+          >
+            {[
+              ["#north-stars-heading", "North Stars"],
+              ...(stats.trends ? [["#trends-heading", "Weekly & Monthly"]] : []),
+              ["#usage-heading", "Usage"],
+              ...(tb ? [["#traffic-breakdown-heading", "Traffic"]] : []),
+              ["#demographics-heading", "Demographics"],
+              ["#adoption-heading", "Adoption"],
+              ["#insights-actions-heading", "Actions"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <section aria-labelledby="north-stars-heading">
+            <h2
+              id="north-stars-heading"
+              className="mb-3 text-base font-bold text-slate-900"
+            >
+              North Stars
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <Metric
+                label="SG Series roster claimed"
+                value={
+                  stats.northStars.rosterClaimedPct == null
+                    ? "—"
+                    : `${stats.northStars.rosterClaimedPct}%`
+                }
+                hint={`${number(stats.northStars.claimedSeriesSailors)} / ${number(stats.northStars.seriesSailors)} active series sailors claimed`}
+              />
+              <Metric
+                label="Weekly active sessions"
+                value={number(
+                  stats.usageEventsOk
+                    ? stats.northStars.weeklyActiveSessions
+                    : null,
+                )}
+                hint={
+                  stats.trends && stats.trends.weekly.length >= 3
+                    ? (() => {
+                        const completed = stats.trends.weekly.filter((b) => !b.isPartial);
+                        const last = completed[completed.length - 1];
+                        const prev = completed[completed.length - 2];
+                        if (last && prev) {
+                          return `Last full week (${last.label}): ${last.sessions.toLocaleString()} (${formatDeltaPct(last.sessions, prev.sessions).text} WoW)`;
+                        }
+                        return "Distinct session IDs over last 7 days";
+                      })()
+                    : "Distinct session IDs over last 7 days"
+                }
+              />
+              <Metric
+                label="30d claim funnel"
+                value={
+                  stats.claimGrowth
+                    ? `${number(stats.claimGrowth.funnel30d.claimApproved)} / ${number(stats.claimGrowth.funnel30d.claimSubmits)}`
+                    : "—"
+                }
+                hint="Approved vs submitted claims in the last 30 days"
+              />
+              <Metric
+                label="Admin action queue"
+                value={`${number(stats.northStars.claimsPending)} / ${number(stats.ops.supportNew)}`}
+                hint="Pending claims / new support messages"
+              />
+            </div>
+          </section>
+
+          {stats.trends ? (() => {
+            const buckets: PeriodTrendBucket[] =
+              trendGranularity === "weekly"
+                ? stats.trends.weekly
+                : stats.trends.monthly;
+            const completed = buckets.filter((b) => !b.isPartial);
+            const currentPartial = buckets.find((b) => b.isPartial) ?? null;
+            const lastCompleted = completed[completed.length - 1] ?? null;
+            const prevCompleted = completed[completed.length - 2] ?? null;
+            const metricLabel =
+              TREND_METRICS.find((m) => m.key === trendMetric)?.label || "Sessions";
+            const maxVal = Math.max(
+              1,
+              ...buckets.map((b) => b[trendMetric]),
+            );
+            const unitLabel = trendGranularity === "weekly" ? "week" : "month";
+            const partialTag = trendGranularity === "weekly" ? "WTD" : "MTD";
+
+            return (
+              <section
+                aria-labelledby="trends-heading"
+                className="rounded-xl border border-slate-200 bg-white p-4 space-y-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2
+                      id="trends-heading"
+                      className="text-base font-bold text-slate-900"
+                    >
+                      Weekly &amp; monthly trends
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Singapore calendar {trendGranularity === "weekly" ? "weeks (Mon–Sun)" : "months"}. Current in-progress {unitLabel} is marked {partialTag}.
+                    </p>
+                  </div>
+                  <div
+                    role="group"
+                    aria-label="Trend granularity"
+                    className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={trendGranularity === "weekly"}
+                      onClick={() => setTrendGranularity("weekly")}
+                      className={`rounded-md px-3 py-1.5 transition-colors ${
+                        trendGranularity === "weekly"
+                          ? "bg-white text-slate-900 shadow-2xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      Weekly
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={trendGranularity === "monthly"}
+                      onClick={() => setTrendGranularity("monthly")}
+                      className={`rounded-md px-3 py-1.5 transition-colors ${
+                        trendGranularity === "monthly"
+                          ? "bg-white text-slate-900 shadow-2xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      Monthly
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {TREND_METRICS.map((m) => (
+                    <button
+                      key={m.key}
+                      type="button"
+                      aria-pressed={trendMetric === m.key}
+                      onClick={() => setTrendMetric(m.key)}
+                      className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                        trendMetric === m.key
+                          ? "border-sky-600 bg-sky-50 text-sky-900"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-lg bg-slate-50 p-3">
+                    <p className="text-[11px] font-medium text-slate-500">
+                      Last completed {unitLabel} ({lastCompleted?.label ?? "—"})
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span className="text-xl font-bold tabular-nums text-slate-900">
+                        {lastCompleted ? number(lastCompleted[trendMetric]) : "—"}
+                      </span>
+                      {lastCompleted && prevCompleted ? (
+                        <DeltaPill
+                          current={lastCompleted[trendMetric]}
+                          previous={prevCompleted[trendMetric]}
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-3">
+                    <p className="text-[11px] font-medium text-slate-500">
+                      Prior completed {unitLabel} ({prevCompleted?.label ?? "—"})
+                    </p>
+                    <p className="mt-1 text-xl font-bold tabular-nums text-slate-900">
+                      {prevCompleted ? number(prevCompleted[trendMetric]) : "—"}
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-3">
+                    <p className="text-[11px] font-medium text-slate-500">
+                      Current {unitLabel} ({currentPartial?.label ?? "—"} · {partialTag})
+                    </p>
+                    <p className="mt-1 text-xl font-bold tabular-nums text-slate-900">
+                      {currentPartial ? number(currentPartial[trendMetric]) : "—"}
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-xs font-semibold text-slate-700">
+                    {metricLabel} · last {buckets.length} {unitLabel}s
+                  </p>
+                  <div className="grid grid-cols-12 items-end gap-1.5 h-32 pt-4 border-b border-slate-200 pb-1">
+                    {buckets.map((b) => {
+                      const val = b[trendMetric];
+                      const heightPct = Math.max(4, Math.round((val / maxVal) * 100));
+                      return (
+                        <div
+                          key={b.periodStart}
+                          className="flex h-full flex-col items-center justify-end gap-1"
+                          title={`${b.label}${b.isPartial ? ` (${partialTag})` : ""}: ${val.toLocaleString()} ${metricLabel.toLowerCase()}`}
+                        >
+                          <span className="text-[10px] font-mono tabular-nums text-slate-600">
+                            {val > 0 ? val.toLocaleString() : ""}
+                          </span>
+                          <div
+                            className={`w-full rounded-t ${
+                              b.isPartial
+                                ? "bg-sky-400/70 border border-dashed border-sky-700"
+                                : "bg-sky-600"
+                            }`}
+                            style={{ height: `${heightPct}%` }}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-1 grid grid-cols-12 gap-1.5 text-center text-[10px] text-slate-500">
+                    {buckets.map((b) => (
+                      <span key={b.periodStart} className="truncate">
+                        {b.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-slate-500">
+                        <th className="py-2 pr-3 font-semibold">Period</th>
+                        <th className="py-2 px-2 text-right font-semibold">Sessions</th>
+                        <th className="py-2 px-2 text-right font-semibold">Δ%</th>
+                        <th className="py-2 px-2 text-right font-semibold">Visitors</th>
+                        <th className="py-2 px-2 text-right font-semibold">Ranking</th>
+                        <th className="py-2 px-2 text-right font-semibold">Profile</th>
+                        <th className="py-2 px-2 text-right font-semibold">Searches</th>
+                        <th className="py-2 px-2 text-right font-semibold">Signups</th>
+                        <th className="py-2 px-2 text-right font-semibold">Claims</th>
+                        <th className="py-2 pl-2 text-right font-semibold">Logbook</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {[...buckets].reverse().map((b, revIdx, arr) => {
+                        const prev = arr[revIdx + 1];
+                        return (
+                          <tr key={b.periodStart} className="text-slate-700">
+                            <td className="py-2 pr-3 font-semibold text-slate-900 whitespace-nowrap">
+                              {b.label}{" "}
+                              {b.isPartial ? (
+                                <span className="ml-1 rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700">
+                                  {partialTag}
+                                </span>
+                              ) : null}
+                            </td>
+                            <td className="py-2 px-2 text-right font-bold tabular-nums">
+                              {number(b.sessions)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {prev && !b.isPartial ? (
+                                <DeltaPill current={b.sessions} previous={prev.sessions} />
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.uniqueVisitors)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.rankingViews)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.profileViews)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.searches)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.newAccounts)}
+                            </td>
+                            <td className="py-2 px-2 text-right tabular-nums">
+                              {number(b.claimSubmits)}
+                              {b.claimApprovals > 0 ? (
+                                <span className="text-slate-400">
+                                  {" "}({b.claimApprovals}✓)
+                                </span>
+                              ) : null}
+                            </td>
+                            <td className="py-2 pl-2 text-right tabular-nums">
+                              {number(b.logbookSessions)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            );
+          })() : null}
+
           {!stats.usageEventsOk ? (
             <p
               role="status"
@@ -738,7 +1105,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="text-slate-600">
-                        Gear sessions & parent notes
+                        Gear sessions &amp; parent notes
                       </dt>
                       <dd className="font-bold tabular-nums text-slate-900">
                         {number(fa.logbookAndGear.equipmentSessionsTotal)}{" "}
@@ -746,6 +1113,20 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                         30d) · {number(fa.logbookAndGear.parentNotes)} notes
                       </dd>
                     </div>
+                    {fa.logbookAndGear.sailingSessionsTotal != null ? (
+                      <div className="flex items-center justify-between">
+                        <dt className="text-slate-600">
+                          Private logbook sessions
+                        </dt>
+                        <dd className="font-bold tabular-nums text-slate-900">
+                          {number(fa.logbookAndGear.sailingSessionsTotal)} saved (
+                          {number(fa.logbookAndGear.sailingSessions7d)} 7d ·{" "}
+                          {number(fa.logbookAndGear.sailingSessions30d)} 30d ·{" "}
+                          {number(fa.logbookAndGear.sailorsWithSailingSessions)}{" "}
+                          logbooks)
+                        </dd>
+                      </div>
+                    ) : null}
                   </dl>
                 </div>
               </div>

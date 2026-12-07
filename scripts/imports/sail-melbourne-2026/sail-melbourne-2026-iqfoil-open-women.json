@@ -1,0 +1,623 @@
+{
+  "officialSource": {
+    "url": "https://sailingresults.net/sa/results/overall.aspx?ID=82331.16",
+    "title": "Sail Melbourne 2026 — iQFOiL Open Women",
+    "type": "html",
+    "publicationStatus": "Final"
+  },
+  "event": {
+    "slug": "sail-melbourne-2026",
+    "name": "Sail Melbourne 2026",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-29",
+    "venue": "Royal Brighton Yacht Club, Port Phillip Bay, Victoria",
+    "organizer": "Royal Brighton Yacht Club on behalf of Australian Sailing",
+    "norUrl": null,
+    "noticeBoardUrl": "https://sailingresults.net/?ID=82331",
+    "classes": [
+      "ILCA 7",
+      "ILCA 6",
+      "ILCA 4",
+      "420",
+      "iQFOiL",
+      "470",
+      "49er",
+      "49erFX"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "sail-melbourne-2026-iqfoil-open-women",
+    "name": "Sail Melbourne 2026 — iQFOiL Open Women",
+    "boatClass": "iQFOiL",
+    "division": "Open Women",
+    "raceCount": 12,
+    "totalFleetSize": 5,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Stella BILGER.",
+      "sailOrBoardNumber": "50",
+      "club": "Middle Harbour",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 20.0,
+      "nettScore": 14.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 9,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 10,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 11,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 12,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Stella BILGER.",
+          "role": "solo",
+          "sailorId": "151a306b-ed19-5c3c-88d2-122b592ea9fe",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "151a306b-ed19-5c3c-88d2-122b592ea9fe",
+            "name": "Stella BILGER.",
+            "handle": "iqfoil-aus-stella-bilger-50",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "50",
+            "club": "Middle Harbour",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "151a306b-ed19-5c3c-88d2-122b592ea9fe"
+    },
+    {
+      "rank": 2,
+      "name": "Maya GYSLER",
+      "sailOrBoardNumber": "21",
+      "club": "Royal Norwegian Yacht Club",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 28.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 6,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(6) DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 8,
+          "score": 6.0,
+          "code": "DNS",
+          "discarded": true,
+          "raw": "(6) DNS"
+        },
+        {
+          "raceNumber": 9,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 10,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 11,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 12,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Maya GYSLER",
+          "role": "solo",
+          "sailorId": "55b38ea8-c397-50c9-ad23-baf4b77cfa70",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "55b38ea8-c397-50c9-ad23-baf4b77cfa70",
+            "name": "Maya GYSLER",
+            "handle": "iqfoil-aus-maya-gysler-21",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "21",
+            "club": "Royal Norwegian Yacht Club",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "55b38ea8-c397-50c9-ad23-baf4b77cfa70"
+    },
+    {
+      "rank": 3,
+      "name": "Veerle TEN HAVE",
+      "sailOrBoardNumber": "NZL1",
+      "club": "TYPBC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 30.0,
+      "nettScore": 24.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(3)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 9,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 10,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 11,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 12,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Veerle TEN HAVE",
+          "role": "solo",
+          "sailorId": "2eb21263-c15b-5b9a-b059-7b4a7fcf0c80",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "2eb21263-c15b-5b9a-b059-7b4a7fcf0c80",
+            "name": "Veerle TEN HAVE",
+            "handle": "iqfoil-aus-veerle-ten-have-nzl1",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "NZL1",
+            "club": "TYPBC",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "2eb21263-c15b-5b9a-b059-7b4a7fcf0c80"
+    },
+    {
+      "rank": 4,
+      "name": "Amelia WILSON",
+      "sailOrBoardNumber": "959",
+      "club": "RSYS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 52.0,
+      "nettScore": 41.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(6) DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 5,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 8,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 9,
+          "score": 5.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(5)"
+        },
+        {
+          "raceNumber": 10,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 11,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 12,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Amelia WILSON",
+          "role": "solo",
+          "sailorId": "7a0851a1-c535-5cff-b763-3be7593e2b65",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "7a0851a1-c535-5cff-b763-3be7593e2b65",
+            "name": "Amelia WILSON",
+            "handle": "iqfoil-aus-amelia-wilson-959",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "959",
+            "club": "RSYS",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "7a0851a1-c535-5cff-b763-3be7593e2b65"
+    },
+    {
+      "rank": 5,
+      "name": "Brianna ORAMS",
+      "sailOrBoardNumber": "33",
+      "club": "ABYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 57.0,
+      "nettScore": 45.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(6) DNF"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 6,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(6) DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 9,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 11,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 12,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Brianna ORAMS",
+          "role": "solo",
+          "sailorId": "7bfbc8d0-9644-58f8-9555-f2acc153a871",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "7bfbc8d0-9644-58f8-9555-f2acc153a871",
+            "name": "Brianna ORAMS",
+            "handle": "iqfoil-aus-brianna-orams-33",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "33",
+            "club": "ABYC",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "7bfbc8d0-9644-58f8-9555-f2acc153a871"
+    }
+  ]
+}

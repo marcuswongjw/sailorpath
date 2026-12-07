@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, type Dispatch, type SetStateAction } from "react";
+import { useState, useEffect, useMemo, type Dispatch, type SetStateAction } from "react";
+import { setAdminLeaveGuard } from "@/components/admin/adminLeaveGuard";
 import Link from "next/link";
 import {
   Columns3,
@@ -360,6 +361,24 @@ export function AdminSailorsPanel(p: AdminSailorsPanelProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);
   const [prevFilters, setPrevFilters] = useState({ dbSearch, dbFleetFilter, dbSquadFilter });
+
+  useEffect(() => {
+    if (!editingSailorId) {
+      setAdminLeaveGuard(null);
+      return;
+    }
+    setAdminLeaveGuard(() =>
+      window.confirm("Discard unsaved changes to this sailor?"),
+    );
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      setAdminLeaveGuard(null);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, [editingSailorId]);
 
   if (
     prevFilters.dbSearch !== dbSearch ||
@@ -811,6 +830,7 @@ export function AdminSailorsPanel(p: AdminSailorsPanelProps) {
                             ["histRankingJun25", "Jun 25"],
                             ["histRankingDec25", "Dec 25"],
                             ["histRankingJun26", "Jun 26"],
+                            ["histRankingDec26", "Dec 26"],
                           ] as const
                         ).map(([key, label]) => (
                           <div key={key}>
@@ -1076,13 +1096,6 @@ export function AdminSailorsPanel(p: AdminSailorsPanelProps) {
                                 ) : null}
                               </span>
                             ),
-                            natFromSail: s.nationalityFromSail ? (
-                              <span className="inline-flex rounded-full bg-[var(--sp-racing-mist)] border border-[var(--sp-racing-deep)] px-2 py-0.5 text-[11px] font-bold text-[var(--sp-charcoal)]">
-                                From sail #
-                              </span>
-                            ) : (
-                              <span className="text-slate-600">—</span>
-                            ),
                             ilca4List: (
                               <span className="flex flex-wrap gap-1">
                                 {s.ilca4NationalList ? (
@@ -1171,6 +1184,7 @@ export function AdminSailorsPanel(p: AdminSailorsPanelProps) {
                             histJun25: s.histRankingJun25 ?? "—",
                             histDec25: s.histRankingDec25 ?? "—",
                             histJun26: s.histRankingJun26 ?? "—",
+                            histDec26: s.histRankingDec26 ?? "—",
                             worlds: s.worlds != null && s.worlds !== "" ? String(s.worlds) : "—",
                             european: s.european != null && s.european !== "" ? String(s.european) : "—",
                             asian: s.asian != null && s.asian !== "" ? String(s.asian) : "—",

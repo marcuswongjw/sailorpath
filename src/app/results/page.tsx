@@ -75,7 +75,13 @@ export default async function ResultsPage({ searchParams }: Props) {
 
   const page = pageNumber(filters.page, visible.length);
   const pageRows = visible.slice((page - 1) * 30, page * 30);
-  const controlClassName = "w-full rounded-xl border border-cool-veil bg-white px-3 py-2 text-sm text-charcoal focus-visible:outline-2 focus-visible:outline-harbour";
+  const controlClassName = "min-h-11 w-full rounded-xl border border-cool-veil bg-white px-3 py-2 text-base sm:text-sm text-charcoal focus-visible:outline-2 focus-visible:outline-harbour";
+  const hasSecondaryFilters = Boolean(
+    selectedCountry !== "all" ||
+      selectedYear !== "all" ||
+      (filters.region && filters.region !== "all")
+  );
+  const hasAnyFilter = Boolean(q || selectedClass !== "all" || hasSecondaryFilters);
 
   return (
     <main className="mx-auto max-w-6xl space-y-7 px-4 py-10 sm:px-6 sm:py-14">
@@ -84,34 +90,50 @@ export default async function ResultsPage({ searchParams }: Props) {
         <h1 className="mt-2 text-3xl font-black tracking-tight text-harbour-shadow sm:text-4xl">Published scorecards</h1>
         <p className="mt-3 text-base leading-7 text-slate-soft">Completed event scorecards. Every row keeps its event, fleet and source context together.</p>
       </header>
-      <form action="/results" method="get" className="grid items-end gap-3 rounded-2xl border border-cool-veil bg-warm-white p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="space-y-1 text-sm font-semibold text-charcoal">
-          <span>Search</span>
-          <input type="search" name="q" defaultValue={filters.q} placeholder="Event or venue" className={controlClassName} />
-        </label>
-        <label className="space-y-1 text-sm font-semibold text-charcoal">
-          <span>Country</span>
-          <select name="country" defaultValue={selectedCountry} className={controlClassName}>
-            <option value="all">All countries</option>
-            {countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}
-          </select>
-        </label>
-        <label className="space-y-1 text-sm font-semibold text-charcoal">
-          <span>Class</span>
-          <select name="class" defaultValue={selectedClass} className={controlClassName}>
-            <option value="all">All classes</option>
-            {classes.map((boatClass) => <option key={boatClass} value={boatClass}>{boatClass === "ILCA" ? "ILCA (all)" : boatClass}</option>)}
-          </select>
-        </label>
-        <label className="space-y-1 text-sm font-semibold text-charcoal">
-          <span>Year</span>
-          <select name="year" defaultValue={selectedYear} className={controlClassName}>
-            <option value="all">All years</option>
-            {years.map((year) => <option key={year} value={year}>{year}</option>)}
-          </select>
-        </label>
+      <form action="/results" method="get" className="space-y-3 rounded-2xl border border-cool-veil bg-warm-white p-4">
+        <div className="grid items-end gap-3 sm:grid-cols-[1fr_12rem_auto]">
+          <label className="space-y-1 text-sm font-semibold text-charcoal">
+            <span>Search</span>
+            <input type="search" name="q" defaultValue={filters.q} placeholder="Event or venue" className={controlClassName} />
+          </label>
+          <label className="space-y-1 text-sm font-semibold text-charcoal">
+            <span>Class</span>
+            <select name="class" defaultValue={selectedClass} className={controlClassName}>
+              <option value="all">All classes</option>
+              {classes.map((boatClass) => <option key={boatClass} value={boatClass}>{boatClass === "ILCA" ? "ILCA (all)" : boatClass}</option>)}
+            </select>
+          </label>
+          <div className="flex items-center gap-2">
+            <button type="submit" className="sp-primary min-h-11 flex-1 sm:flex-none rounded-xl px-5 py-2 text-sm font-bold text-white">Filter results</button>
+            {hasAnyFilter && (
+              <Link href="/results" className="inline-flex min-h-11 items-center rounded-xl border border-cool-veil bg-white px-3 text-xs font-semibold text-harbour hover:bg-sailcloth">
+                Clear
+              </Link>
+            )}
+          </div>
+        </div>
+        <details open={hasSecondaryFilters} className="border-t border-cool-veil pt-3">
+          <summary className="w-fit cursor-pointer rounded py-1 text-sm font-semibold text-harbour focus-visible:outline-2 focus-visible:outline-harbour">
+            More filters{hasSecondaryFilters ? " · active" : ""}
+          </summary>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className="space-y-1 text-sm font-semibold text-charcoal">
+              <span>Country</span>
+              <select name="country" defaultValue={selectedCountry} className={controlClassName}>
+                <option value="all">All countries</option>
+                {countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}
+              </select>
+            </label>
+            <label className="space-y-1 text-sm font-semibold text-charcoal">
+              <span>Year</span>
+              <select name="year" defaultValue={selectedYear} className={controlClassName}>
+                <option value="all">All years</option>
+                {years.map((year) => <option key={year} value={year}>{year}</option>)}
+              </select>
+            </label>
+          </div>
+        </details>
         {filters.region && filters.region !== "all" && <input type="hidden" name="region" value={filters.region} />}
-        <button type="submit" className="sp-primary rounded-xl px-4 py-2 text-sm font-bold text-white">Filter results</button>
       </form>
       <section aria-label="Published scorecards" className="space-y-3">
         {visible.length ? pageRows.map((row) => (

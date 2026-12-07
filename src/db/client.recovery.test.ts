@@ -46,7 +46,7 @@ describe("scoped database recovery", () => {
       return "ok";
     }, 500);
     await vi.advanceTimersByTimeAsync(50);
-    expect(await timeout).toMatchObject({ message: "DB_OPERATION_TIMEOUT", databasePhase: "executing" });
+    expect(await timeout).toMatchObject({ message: "DB_OPERATION_TIMEOUT", databasePhase: "leased" });
     expect(releases[0]).toHaveBeenCalledExactlyOnceWith(true);
     expect(releases[1]).not.toHaveBeenCalled();
     first!.release();

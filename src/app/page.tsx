@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationWebsiteJsonLd } from "@/lib/publicSeo";
 import { getLandingTotals, getLandingResultCounts } from "@/lib/landingStats";
 import { getCachedPublicRegattas } from "@/lib/queries";
+import { getPublicCalendarData } from "@/lib/calendar/publicCalendar";
 import { findEventSliceForRegattaSlug } from "@/lib/regattaEvents";
 import { groupedHubForSlug, savedEventHubForSlug } from "@/lib/regattaEventGroups";
 import { todayYmdSg } from "@/lib/datesSg";
@@ -25,7 +26,6 @@ import { HomeSailorSearch } from "@/components/home/HomeSailorSearch";
 import {
   ArrowRight,
   ChartNoAxesColumnIncreasing,
-  Globe,
   Newspaper,
   Trophy,
   UserRound,
@@ -79,12 +79,20 @@ export default async function HomePage() {
   const candidates = recentLandingResults(publicRegattas, today);
   let counts: Record<string, number> | undefined;
   let latestUpdates: PublishedNewsArticle[] = [];
-  const [countResult, newsResult] = await Promise.allSettled([
+  let upcomingEvents: RegattaRecord[] = [];
+  const [countResult, newsResult, calendarResult] = await Promise.allSettled([
     getLandingResultCounts(candidates.map((row) => row.id)),
     listPublishedNews(),
+    getPublicCalendarData(),
   ]);
   if (countResult.status === "fulfilled") counts = countResult.value;
   if (newsResult.status === "fulfilled") latestUpdates = newsResult.value.slice(0, 3);
+  if (calendarResult.status === "fulfilled") {
+    upcomingEvents = calendarResult.value.allRegattas
+      .filter((ev) => String(ev.endDate || ev.date || "").slice(0, 10) >= today)
+      .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")))
+      .slice(0, 3);
+  }
   const scoredResults = recentLandingResults(publicRegattas, today, counts);
   const latestResults = distinctRecentLandingResults(publicRegattas, today, counts, 3);
   const countryCount = new Set(publicRegattas.map(landingCountry).filter(Boolean)).size;
@@ -101,40 +109,38 @@ export default async function HomePage() {
 
       {/* ── Hero ────────────────────────────────────────────────────────── */}
       <section className="border-b border-cool-veil">
-        <div className="mx-auto max-w-5xl px-4 py-7 text-center sm:px-6 sm:py-14 lg:py-16">
-          <div className="mx-auto mb-4 inline-block max-w-full rounded-full border border-cool-veil bg-warm-white px-3.5 py-1.5 text-xs font-medium text-balance text-harbour-shadow shadow-xs">
-            Sailing results, class standings &amp; sailor profiles
-          </div>
-
-          <h1 className="mx-auto max-w-3xl text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.75rem] font-bold leading-[1.12] text-harbour-shadow tracking-tight">
+        <div className="mx-auto max-w-5xl px-4 py-6 text-center sm:px-6 sm:py-10 lg:py-12">
+          <h1 className="mx-auto max-w-3xl text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] text-harbour-shadow tracking-tight">
             Sailing results and rankings,{" "}
             <span className="sm:whitespace-nowrap inline-block">
               <span className="text-racing-orange">race by race.</span>
             </span>
           </h1>
 
-          <p className="mx-auto mt-3 max-w-xl text-[15px] sm:text-lg leading-relaxed text-slate-soft">
+          <p className="mx-auto mt-2.5 max-w-xl text-[15px] sm:text-base leading-relaxed text-slate-soft">
             Asia-Oceania and international race results, Singapore standings, and your sailing
             record in one place. Find your next regatta and follow every finish.
           </p>
 
-          <search className="mx-auto mt-5 max-w-xl rounded-2xl border border-cool-veil bg-warm-white p-4 text-left shadow-xs sm:p-5">
+          <search className="mx-auto mt-4 max-w-xl rounded-2xl border border-cool-veil bg-warm-white p-3.5 text-left shadow-xs sm:p-4">
             <HomeSailorSearch />
           </search>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-0 text-sm font-semibold text-harbour">
-            <Link href="/results" className="inline-flex min-h-11 items-center gap-2 hover:underline"><Trophy className="h-4 w-4" aria-hidden="true" />Browse published results<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            <Link href="/optimist/asian-index" className="inline-flex min-h-11 items-center gap-2 hover:underline"><Globe className="h-4 w-4" aria-hidden="true" />Asian &amp; Oceania Index<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            <Link href="/rankings" className="inline-flex min-h-11 items-center gap-2 hover:underline">View rankings<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold">
+            <Link href="/rankings" className="sp-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
+              <Trophy className="h-4 w-4" aria-hidden="true" />
+              View SG rankings
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          <dl className="mt-6 grid grid-cols-2 gap-2 text-left sm:mt-10 sm:gap-4 lg:grid-cols-4">
+          <dl className="mt-5 grid grid-cols-2 gap-2.5 text-left sm:mt-6 sm:grid-cols-4 sm:gap-3">
             {stats.map(({ value, label }) => (
-              <div key={label} className="sp-card px-3 py-2 sm:px-5 sm:py-5">
-                <dt className="text-2xl font-bold tabular-nums text-harbour-shadow sm:text-3xl">
+              <div key={label} className="sp-card flex items-baseline gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                <dt className="text-lg font-bold tabular-nums text-harbour-shadow sm:text-xl">
                   {value}
                 </dt>
-                <dd className="mt-1 text-xs sm:text-sm text-slate-soft leading-snug">{label}</dd>
+                <dd className="text-xs text-slate-soft leading-snug">{label}</dd>
               </div>
             ))}
           </dl>
@@ -146,8 +152,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Across the fleets</p>
-              <h2 id="latest-results-heading" className="mt-2 text-2xl font-semibold text-harbour-shadow">Recent regatta results</h2>
+              <h2 id="latest-results-heading" className="text-2xl font-semibold text-harbour-shadow">Recent regatta results</h2>
               <p className="mt-2 text-sm leading-6 text-slate-soft">Published scorecards from recent events. Source status is shown on each card.</p>
             </div>
             <Link href="/results" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
@@ -165,22 +170,23 @@ export default async function HomePage() {
                     className="group flex h-full flex-col justify-between rounded-xl border border-cool-veil bg-sailcloth p-5 transition-all hover:border-reef-line hover:bg-aqua-mist hover:shadow-xs"
                   >
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide text-harbour">{formatLandingDate(row.endDate || row.date)}</p>
-                      <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                        <span className="rounded-full bg-aqua-mist px-2.5 py-1 text-harbour">{landingResultStatus(row)}</span>
-                        {counts && (counts[row.id] || 0) < row.totalFleetSize && <span className="rounded-full bg-orange-50 px-2.5 py-1 text-orange-900">Partial import</span>}
-                        {landingCountry(row) && <span className="rounded-full border border-cool-veil bg-warm-white/70 px-2.5 py-1 text-harbour">{landingCountry(row)}</span>}
-                        {extraFleets > 0 && (
-                          <span className="rounded-full border border-cool-veil bg-warm-white px-2.5 py-1 text-harbour">
-                            +{extraFleets} more {extraFleets === 1 ? "fleet" : "fleets"}
-                          </span>
-                        )}
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-bold uppercase tracking-wide text-harbour">
+                          {formatLandingDate(row.endDate || row.date)}
+                          {landingCountry(row) ? ` · ${landingCountry(row)}` : ""}
+                        </p>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${counts && (counts[row.id] || 0) < row.totalFleetSize ? "bg-orange-50 text-orange-900" : "bg-aqua-mist text-harbour"}`}>
+                          {counts && (counts[row.id] || 0) < row.totalFleetSize ? "Partial import" : landingResultStatus(row)}
+                        </span>
                       </div>
-                      <h3 className="mt-3 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">{landingRegattaName(row)}</h3>
+                      <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">{landingRegattaName(row)}</h3>
                       <p className="mt-1.5 text-sm leading-5 text-slate-soft">{row.venue || "Venue details"}</p>
                     </div>
                     <div className="mt-5 border-t border-cool-veil/80 pt-3.5">
-                      <p className="text-sm font-medium text-charcoal">{counts && counts[row.id] < row.totalFleetSize ? `${counts[row.id]} of ${row.totalFleetSize} entries imported` : `${row.totalFleetSize} entries`} · {row.raceCount} races</p>
+                      <p className="text-sm font-medium text-charcoal">
+                        {counts && counts[row.id] < row.totalFleetSize ? `${counts[row.id]} of ${row.totalFleetSize} entries imported` : `${row.totalFleetSize} entries`} · {row.raceCount} races
+                        {extraFleets > 0 ? <span className="text-slate-soft"> · +{extraFleets} more {extraFleets === 1 ? "fleet" : "fleets"}</span> : null}
+                      </p>
                       <span className="mt-2.5 inline-flex items-center gap-2 text-sm font-semibold text-harbour">
                         Open scorecard <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </span>
@@ -198,12 +204,58 @@ export default async function HomePage() {
       </section>
 
 
+      {upcomingEvents.length > 0 && (
+        <section className="border-b border-cool-veil bg-sailcloth py-10 sm:py-12" aria-labelledby="upcoming-regattas-heading">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="upcoming-regattas-heading" className="text-2xl font-semibold text-harbour-shadow">Upcoming regattas</h2>
+              </div>
+              <Link href="/calendar" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
+                Full calendar <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
+              {upcomingEvents.map((ev) => (
+                <Link
+                  key={ev.id}
+                  href={`/regattas/${encodeURIComponent(ev.slug)}`}
+                  className="group flex flex-col justify-between rounded-xl border border-cool-veil bg-warm-white p-5 transition-all hover:border-reef-line hover:bg-aqua-mist/40 hover:shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-bold uppercase tracking-wide text-harbour">
+                        {formatLandingDate(ev.date)}
+                      </p>
+                      {ev.countsForRanking !== false ? (
+                        <span className="rounded-full bg-aqua-mist px-2.5 py-0.5 text-[11px] font-semibold text-harbour">
+                          Ranking
+                        </span>
+                      ) : null}
+                    </div>
+                    <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">
+                      {ev.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-soft line-clamp-1">{ev.venue || ev.organizer || "Singapore"}</p>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-cool-veil/70 pt-3 text-xs font-semibold text-harbour">
+                    <span>{Array.isArray(ev.classes) && ev.classes.length ? ev.classes.slice(0, 3).join(" · ") : "Open"}</span>
+                    <span className="inline-flex items-center gap-1">
+                      Event details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Built for the fleet: Sailors, Parents, Coaches ──────────────── */}
       <section className="border-b border-cool-veil bg-sailcloth py-12 sm:py-16" aria-labelledby="role-segmentation-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Built for the fleet</p>
-            <h2 id="role-segmentation-heading" className="mt-2 text-2xl font-semibold leading-8 text-harbour-shadow">
+            <h2 id="role-segmentation-heading" className="text-2xl font-semibold leading-8 text-harbour-shadow">
               Whether you race, parent, or coach
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-soft">
@@ -219,12 +271,9 @@ export default async function HomePage() {
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour">
                   <UserRound className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-base font-semibold text-charcoal">For sailors</h3>
-                <span className="mt-2 inline-block w-fit rounded-full bg-sailcloth px-2.5 py-1 text-[11px] font-bold text-harbour">Public profile · optional claim</span>
-                <p className="mt-2 text-sm font-medium text-harbour">
-                  Own your sailing journey
-                </p>
-                <p className="mt-2 text-sm leading-6 text-slate-soft">
+                <h3 className="mt-4 text-base font-semibold text-charcoal">For sailors</h3>
+                <span className="mt-1.5 inline-block w-fit rounded-full bg-sailcloth px-2.5 py-1 text-[11px] font-bold text-harbour">Public profile · optional claim</span>
+                <p className="mt-2.5 text-sm leading-6 text-slate-soft">
                   Bring your published results, ranking history, and milestones together on your profile.
                 </p>
 
@@ -240,6 +289,11 @@ export default async function HomePage() {
                   <p className="mt-2.5 text-[11px] leading-relaxed text-slate-soft">
                     Includes race-by-race finishes, discards, scoring codes, and private notes.
                   </p>
+                  <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold">
+                    <div className="rounded-lg bg-warm-white px-2 py-1 text-harbour">R1 · 2</div>
+                    <div className="rounded-lg bg-warm-white px-2 py-1 text-slate-soft line-through">R2 · (14)</div>
+                    <div className="rounded-lg bg-aqua-mist px-2 py-1 text-harbour">R3 · 1</div>
+                  </div>
                 </div>
               </div>
 
@@ -265,12 +319,9 @@ export default async function HomePage() {
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour">
                   <UsersRound className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-base font-semibold text-charcoal">For parents</h3>
-                <span className="mt-2 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
-                <p className="mt-2 text-sm font-medium text-harbour">
-                  Keep progress in one view
-                </p>
-                <p className="mt-2 text-sm leading-6 text-slate-soft">
+                <h3 className="mt-4 text-base font-semibold text-charcoal">For parents</h3>
+                <span className="mt-1.5 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
+                <p className="mt-2.5 text-sm leading-6 text-slate-soft">
                   Selection trials, national ranking, upcoming races, equipment logs, and coach debriefs in one place.
                 </p>
 
@@ -279,6 +330,11 @@ export default async function HomePage() {
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-soft">
                     Request access to your sailor&apos;s profile. We verify family connections before approving private logbook tools.
                   </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
+                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Best 3 of 5</span>
+                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Selection trials</span>
+                    <span className="rounded-full bg-aqua-mist px-2 py-0.5 text-harbour">Gear log</span>
+                  </div>
                 </div>
               </div>
 
@@ -305,12 +361,9 @@ export default async function HomePage() {
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour">
                   <ChartNoAxesColumnIncreasing className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 text-base font-semibold text-charcoal">For coaches</h3>
-                <span className="mt-2 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
-                <p className="mt-2 text-sm font-medium text-harbour">
-                  Keep your squad in one view
-                </p>
-                <p className="mt-2 text-sm leading-6 text-slate-soft">
+                <h3 className="mt-4 text-base font-semibold text-charcoal">For coaches</h3>
+                <span className="mt-1.5 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
+                <p className="mt-2.5 text-sm leading-6 text-slate-soft">
                   Private squad roster, pulse trend indicators, fleet scoring distributions, and head-to-head comparisons.
                 </p>
 
@@ -319,6 +372,10 @@ export default async function HomePage() {
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-soft">
                     Review your squad across all regattas with synchronized finish positions and debrief notes.
                   </p>
+                  <div className="mt-2.5 flex items-center justify-between rounded-lg bg-warm-white px-2.5 py-1.5 text-[11px] font-semibold text-harbour">
+                    <span>Gold Squad · 12 sailors</span>
+                    <span className="text-emerald-700">▲ 3 rising</span>
+                  </div>
                 </div>
               </div>
 
@@ -348,10 +405,9 @@ export default async function HomePage() {
       <section className="border-b border-cool-veil bg-warm-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="asian-index-heading">
         <div className="mx-auto grid max-w-7xl gap-6 rounded-2xl border border-cool-veil bg-sailcloth p-6 shadow-xs sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Independent index · V1.1 (Beta)</p>
-            <h2 id="asian-index-heading" className="mt-2 text-2xl font-semibold text-harbour-shadow">Asian &amp; Oceania Optimist Index</h2>
+            <h2 id="asian-index-heading" className="text-2xl font-semibold text-harbour-shadow">Asian &amp; Oceania Optimist Index</h2>
             <p className="mt-3 text-sm leading-6 text-slate-soft">
-              Explore an independent beta index built from published results, featuring Season Points, Power Rating (Elo), and U13 standings. It is not an official IODA or national-federation ranking.
+              Explore an independent beta index built from published results using Season Points across four designated event tiers. It is not an official IODA or national-federation ranking.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/optimist/asian-index" className="sp-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
@@ -389,8 +445,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">SailorPath updates</p>
-                <h2 id="latest-updates-heading" className="mt-2 text-2xl font-semibold text-harbour-shadow">Latest coverage &amp; release notes</h2>
+                <h2 id="latest-updates-heading" className="text-2xl font-semibold text-harbour-shadow">Latest coverage &amp; release notes</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-soft">New championship scorecards, methodology notes and privacy updates.</p>
               </div>
               <Link href="/news" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
@@ -428,7 +483,11 @@ export default async function HomePage() {
                         </figcaption>
                       ) : null}
                     </figure>
-                  ) : null}
+                  ) : (
+                    <div className="flex aspect-video items-center justify-center border-b border-cool-veil bg-aqua-mist/40 text-harbour">
+                      <Newspaper className="h-8 w-8 opacity-60" aria-hidden="true" />
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-harbour">
                       <Newspaper className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -459,6 +518,29 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ── Closing CTA ─────────────────────────────────────────────────── */}
+      <section className="border-t border-cool-veil bg-warm-white px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl border border-cool-veil bg-sailcloth p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+          <div>
+            <h2 className="text-xl font-semibold text-harbour-shadow sm:text-2xl">
+              Ready for the upcoming season?
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-soft">
+              Claim your sailor profile to track rankings, selection trials, and private logbooks.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link href="/sailors" className="sp-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold">
+              Find &amp; claim profile
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/demo/parent" className="sp-secondary inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold">
+              Try parent demo
+            </Link>
+          </div>
+        </div>
+      </section>
 
     </div>
     </>

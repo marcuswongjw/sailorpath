@@ -35,6 +35,7 @@ import {
   type ResultFormState,
 } from "@/components/admin/adminForms";
 import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
+import { setAdminLeaveGuard } from "@/components/admin/adminLeaveGuard";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
 import { blankNettWouldShowAsWin } from "@/lib/restoreFinisherRank";
 
@@ -132,6 +133,25 @@ export function AdminResultsPanel({
     value: string;
   } | null>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const dirty = editingResultId !== null || inlineEditing !== null;
+    if (!dirty) {
+      setAdminLeaveGuard(null);
+      return;
+    }
+    setAdminLeaveGuard(() =>
+      window.confirm("Discard unsaved changes to this result?"),
+    );
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      setAdminLeaveGuard(null);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, [editingResultId, inlineEditing]);
 
   const selectedRegatta = useMemo(
     () => regattaList.find((r) => r.id === selectedRegattaIdForResultEdit),

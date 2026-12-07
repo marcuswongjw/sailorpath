@@ -415,7 +415,7 @@ export function PublicRegattaResults({
                       )}
                     </Link>
                     {result.profileClaimed === true && (
-                      <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                      <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                         <BadgeCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
                         Claimed
                       </span>
@@ -439,9 +439,9 @@ export function PublicRegattaResults({
                           <Link prefetch={false}
                             key={member.id || member.handle}
                             href={`/sailors/${member.handle}`}
-                            className="inline-flex items-center gap-1 rounded bg-[var(--sp-sailcloth)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-cool-veil)] transition-colors border border-[var(--sp-cool-veil)]"
+                            className="inline-flex items-center gap-1 rounded bg-[var(--sp-sailcloth)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-cool-veil)] transition-colors border border-[var(--sp-cool-veil)]"
                           >
-                            <span className="text-[9px] uppercase font-bold text-[var(--sp-charcoal)] opacity-75">{member.role}:</span>
+                            <span className="text-[10px] uppercase font-bold text-[var(--sp-charcoal)] opacity-75">{member.role}:</span>
                             <span className="hover:underline">{member.sailorName || member.sourceName}</span>
                           </Link>
                         ) : null
@@ -486,16 +486,16 @@ export function PublicRegattaResults({
                 <td className="sp-col-badge px-3 py-3">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {overseas && (
-                      <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">
+                      <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-800">
                         Overseas
                       </span>
                     )}
                     {dns && (
-                      <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-800">
+                      <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-800">
                         DNS
                       </span>
                     )}
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badge.className}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${badge.className}`}>
                       {badge.label}
                     </span>
                     <button
@@ -503,7 +503,7 @@ export function PublicRegattaResults({
                       onClick={() => void handleShareRow(result)}
                       aria-label={`Share ${result.sailorName}'s result`}
                       title="Share result"
-                      className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-cool-veil bg-warm-white px-2 py-0.5 text-[10px] font-semibold text-harbour hover:bg-aqua-mist transition-colors cursor-pointer touch-manipulation"
+                      className="inline-flex min-h-9 min-w-9 sm:min-h-8 sm:min-w-8 items-center justify-center rounded-full border border-cool-veil bg-warm-white px-2 py-0.5 text-[11px] font-semibold text-harbour hover:bg-aqua-mist transition-colors cursor-pointer touch-manipulation"
                     >
                       {copiedRowKey === `${result.sailorId}-${result.regattaId}` ? (
                         <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />

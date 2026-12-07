@@ -36,7 +36,7 @@ export function AdminTechno293Panel({
 }: {
   isSuperadmin?: boolean;
 }) {
-  const { toast } = useFeedback();
+  const { toast, confirm } = useFeedback();
 
   const [regattas, setRegattas] = useState<Techno293Regatta[]>(
     SINGAPORE_TECHNO293_REGATTAS
@@ -179,7 +179,11 @@ export function AdminTechno293Panel({
   };
 
   const handleDeleteRegatta = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this Techno 293 regatta?")) {
+    const ok = await confirm({
+      title: "Delete Techno 293 regatta?",
+      message: "Are you sure you want to delete this Techno 293 regatta?",
+    });
+    if (!ok) {
       return;
     }
     const next = regattas.filter((r) => r.id !== id);
@@ -347,8 +351,12 @@ export function AdminTechno293Panel({
     setIsEditingSailor(false);
   };
 
-  const handleDeleteSailor = (index: number) => {
-    if (!window.confirm("Remove this sailor from the regatta?")) return;
+  const handleDeleteSailor = async (index: number) => {
+    const ok = await confirm({
+      title: "Remove sailor?",
+      message: "Remove this sailor from the regatta?",
+    });
+    if (!ok) return;
     const currentResults = (activeRegatta.results || []).filter((_, i) => i !== index);
     currentResults.sort((a, b) => a.nettScore - b.nettScore);
     currentResults.forEach((s, idx) => {

@@ -48,6 +48,7 @@ export function useAdminNotifications(isSuperadmin: boolean) {
     queryKey: adminQueryKeys.claims(),
     enabled: isSuperadmin,
     refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
     queryFn: async ({ signal }) => {
       const data = await adminJson<{ claims?: ClaimNotification[] }>(
         "/api/admin/claims",
@@ -61,6 +62,7 @@ export function useAdminNotifications(isSuperadmin: boolean) {
     queryKey: adminQueryKeys.support("new"),
     enabled: isSuperadmin,
     refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
     queryFn: async ({ signal }) => {
       const data = await adminJson<{ messages?: DatedRow[] }>(
         "/api/support?status=new",
@@ -74,6 +76,7 @@ export function useAdminNotifications(isSuperadmin: boolean) {
     queryKey: adminQueryKeys.coachAccess(),
     enabled: isSuperadmin,
     refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
     queryFn: async ({ signal }) => {
       const data = await adminJson<{
         requests?: Array<ClaimNotification & DatedRow>;
@@ -92,6 +95,7 @@ export function useAdminNotifications(isSuperadmin: boolean) {
     queryKey: adminQueryKeys.regattaSuggestions(),
     enabled: isSuperadmin,
     refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
     queryFn: async ({ signal }) => {
       return adminJson<{ count?: number; suggestions?: unknown[] }>(
         "/api/admin/regatta-suggestions",

@@ -16,25 +16,13 @@ function eventTypeForPath(path: string): string {
     return "ranking_view";
   }
   if (path.startsWith("/rankings")) return "ranking_view";
-  if (path.startsWith("/sample") || path.startsWith("/demo-profile")) {
+  if (path.startsWith("/sample") || path.startsWith("/demo")) {
     return "sample_view";
   }
   if (path.startsWith("/search")) return "search";
   if (path.startsWith("/admin")) return "admin_open";
-  if (path.startsWith("/support")) return "page_view";
-  // Public sailor profiles: /handle (not reserved)
-  if (
-    path.length > 1 &&
-    !path.startsWith("/api") &&
-    !path.startsWith("/sg/") &&
-    !path.startsWith("/login") &&
-    !path.startsWith("/register") &&
-    !path.startsWith("/account") &&
-    !path.startsWith("/claim-profile") &&
-    !path.startsWith("/coach-tools") &&
-    !path.startsWith("/how-rankings") &&
-    path !== "/"
-  ) {
+  const segments = path.split("/").filter(Boolean);
+  if (segments[0] === "sailors" && segments.length >= 2) {
     return "profile_view";
   }
   return "page_view";
@@ -58,9 +46,9 @@ export function UsageBeacon() {
     if (last.current === pathname) return;
     last.current = pathname;
 
-    const handle = pathname.startsWith("/")
-      ? pathname.slice(1).split("/")[0]
-      : "";
+    const segments = pathname.split("/").filter(Boolean);
+    const handle =
+      segments[0] === "sailors" && segments.length >= 2 ? segments[1] : "";
     const isOwn =
       eventType === "profile_view" &&
       owned.some((o) => o.handle === handle);

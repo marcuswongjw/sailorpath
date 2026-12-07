@@ -2,7 +2,7 @@ import { getSeparateSailorPairs } from "@/lib/sailorDuplicateDecisionStore";
 import { duplicatePairKey } from "@/lib/sailorDuplicateDecisions";
 import { NextResponse } from "next/server";
 import { requireSuperadmin, jsonError } from "@/lib/auth";
-import { db, ensureCoreSchema, withSequentialDatabaseReads } from "@/db";
+import { db, withSequentialDatabaseReads } from "@/db";
 import { regattas, regattaResults, sailors } from "@/db/schema";
 import { desc, sql } from "drizzle-orm";
 import { buildAdminOverview } from "@/lib/admin/adminOverview";
@@ -40,9 +40,6 @@ async function duplicateCount(signal?: AbortSignal) {
 export async function GET(request: Request) {
   try {
     await requireSuperadmin(request?.signal);
-    if (typeof ensureCoreSchema === "function") {
-      await ensureCoreSchema();
-    }
     const section = new URL(request.url).searchParams.get("section");
     if (section === "duplicates") {
       return NextResponse.json(
@@ -105,7 +102,8 @@ export async function GET(request: Request) {
     }
 
     const overview = buildAdminOverview(regattaRows, resultCounts);
-    const demographics = await getPlatformDemographics();
+    const demographics =
+      section === "events" ? null : await getPlatformDemographics();
     // Existing consumers retain the combined response. Daily event checks do
     // not wait for the independent identity scan.
     const duplicates =

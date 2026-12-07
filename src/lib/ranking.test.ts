@@ -825,5 +825,51 @@ describe("regattaCountsForRanking", () => {
     expect(active.map((r) => r.slug)).toEqual(["full-regatta", "pesta-sukan"]);
     expect(active.some((r) => r.slug === "shortened-regatta")).toBe(false);
   });
+
+  it("populates an upcoming 2027 Gold placeholder alongside the last 4 of 2026 without inventing DNS", () => {
+    const period = { year: 2027, half: "Jan-Jun" as const };
+    const sailor: SailorRecord = {
+      id: "s1",
+      name: "Gold Sailor",
+      handle: "gold-sailor",
+      sailNumber: "100",
+      club: "NSC",
+      school: null,
+      nationality: "SGP",
+      goldEntryDate: "2026-01-01",
+      silverEntryDate: null,
+      dropDate: null,
+      currentFleet: "Series",
+    };
+    const regattas: RegattaRecord[] = [
+      { id: "r26-1", name: "2nd SAFYC", slug: "r26-1", date: "2026-07-04", totalFleetSize: 50, boatClass: "Optimist", division: "Gold", countsForRanking: true },
+      { id: "r26-2", name: "Cincapura", slug: "r26-2", date: "2026-07-20", totalFleetSize: 50, boatClass: "Optimist", division: "Gold", countsForRanking: true },
+      { id: "r26-3", name: "Pesta Sukan", slug: "r26-3", date: "2026-07-25", totalFleetSize: 50, boatClass: "Optimist", division: "Gold", countsForRanking: true },
+      { id: "r26-4", name: "SNSC", slug: "r26-4", date: "2026-09-11", totalFleetSize: 50, boatClass: "Optimist", division: "Gold", countsForRanking: true },
+      { id: "r26-5", name: "RSYC", slug: "r26-5", date: "2026-10-03", totalFleetSize: 50, boatClass: "Optimist", division: "Gold", countsForRanking: true },
+      { id: "r27-1", name: "CSC Optimist Championship 2027 (Gold Fleet)", slug: "csc-2027-gold", date: "2027-01-23", totalFleetSize: 0, boatClass: "Optimist", division: "Gold", countsForRanking: true, isUpcomingPlaceholder: true },
+    ];
+    const results: RegattaResultRecord[] = [
+      { sailorId: "s1", regattaId: "r26-1", rank: 1, nettScore: 1, totalScore: 1 },
+      { sailorId: "s1", regattaId: "r26-2", rank: 4, nettScore: 4, totalScore: 4 },
+      { sailorId: "s1", regattaId: "r26-3", rank: 2, nettScore: 2, totalScore: 2 },
+      { sailorId: "s1", regattaId: "r26-4", rank: 3, nettScore: 3, totalScore: 3 },
+      { sailorId: "s1", regattaId: "r26-5", rank: 5, nettScore: 5, totalScore: 5 },
+    ];
+
+    const ranked = calculateRankings(period, [sailor], regattas, results);
+    expect(ranked).toHaveLength(1);
+    expect(ranked[0].regattaScores.map((s) => s.regattaId)).toEqual([
+      "r26-2",
+      "r26-3",
+      "r26-4",
+      "r26-5",
+      "r27-1",
+    ]);
+    expect(ranked[0].regattaScores[4].score).toBeNull();
+    expect(ranked[0].regattaScores[4].isDNS).toBe(false);
+    expect(ranked[0].bestThreeScores).toEqual([2, 3, 4]);
+    expect(ranked[0].overallScore).toBe(9);
+  });
 });
 

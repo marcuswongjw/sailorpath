@@ -1,5 +1,3 @@
-"use client";
-
 type Props = {
   q: string;
   boatClass: string;

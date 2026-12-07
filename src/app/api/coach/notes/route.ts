@@ -4,16 +4,23 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { coachSailorNotes } from "@/db/schema";
 import { jsonError, requireCoach } from "@/lib/auth";
+import { asUuid, parseJsonRecord } from "@/lib/validate";
 import { canAccessCoachSailor } from "@/lib/coachDashboard";
 
 async function handlePUT(request: Request) {
   try {
     const auth = await requireCoach();
-    const body = await request.json();
-    const sailorId = String(body.sailorId || "").trim();
+    const parsedBody = await parseJsonRecord(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
+    const sailorIdR = asUuid(body.sailorId, "sailorId");
+    if (!sailorIdR.ok) {
+      return NextResponse.json({ error: sailorIdR.error }, { status: 400 });
+    }
+    const sailorId = sailorIdR.value;
     const note = String(body.note || "").trim();
     const visibility = body.visibility === "shared" ? "shared" : "coach_only";
-    if (!sailorId || note.length > 4000) {
+    if (note.length > 4000) {
       return NextResponse.json({ error: "Note must be 4,000 characters or fewer" }, { status: 400 });
     }
     const allowed = await canAccessCoachSailor(auth.userId, sailorId);

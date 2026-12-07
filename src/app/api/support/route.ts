@@ -11,7 +11,7 @@ import {
   rateLimitAsync,
   rateLimitResponse,
 } from "@/lib/rateLimit";
-import { asBoundedText, asEmail, asHttpUrl, asString } from "@/lib/validate";
+import { asBoundedText, asEmail, asHttpUrl, asString, asUuid, parseJsonRecord } from "@/lib/validate";
 
 export const maxDuration = 60;
 
@@ -38,7 +38,9 @@ async function handlePOST(req: Request) {
     const rl = await rateLimitAsync(`support:${ip}`, 5, 15 * 60 * 1000);
     if (!rl.ok) return rateLimitResponse(rl.retryAfterSec);
 
-    const body = await req.json();
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
     const emailR = asEmail(body.email);
     if (!emailR.ok) {
       return NextResponse.json({ error: emailR.error }, { status: 400 });
@@ -167,15 +169,18 @@ export async function GET(req: Request) {
 export async function PATCH(req: Request) {
   try {
     await requireSuperadmin();
-    const body = await req.json();
-    const id = String(body.id || "").trim();
+    const parsedBody = await parseJsonRecord(req);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
+    const idR = asUuid(body.id, "id");
     const status = String(body.status || "").trim();
-    if (!id || !["new", "read", "resolved"].includes(status)) {
+    if (!idR.ok || !["new", "read", "resolved"].includes(status)) {
       return NextResponse.json(
         { error: "id and status (new|read|resolved) required" },
         { status: 400 }
       );
     }
+    const id = idR.value;
     const [updated] = await db
       .update(supportMessages)
       .set({

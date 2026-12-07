@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useOptionalAccount } from "@/components/AccountProvider";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
 import {
   toSimplifiedCondition,
@@ -62,6 +63,11 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
   const initialData = options?.initialData;
 
   const router = useRouter();
+  const account = useOptionalAccount();
+  const [loadedEmail, setLoadedEmail] = useState<string | null>(null);
+  const checklistScope = demoMode ? "demo" : account?.email || loadedEmail || "anon";
+  const checklistStateKey = `sailorpath:parent-checklist:v1:state:${checklistScope}`;
+  const customChecklistKey = `sailorpath:parent-checklist:v1:custom:${checklistScope}`;
   const { toast, confirm } = useFeedback();
   const [athletes, setAthletes] = useState<Athlete[]>(() => initialData?.athletes ?? []);
   const [upcomingRegattas, setUpcomingRegattas] = useState<UpcomingRegatta[]>(() => initialData?.upcomingRegattas ?? []);
@@ -84,28 +90,42 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
   const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
   const [noteBusy, setNoteBusy] = useState<string | null>(null);
 
-  // Pre-race checklist state persisted per athlete (lazy initialized from localStorage)
-  const [checklistState, setChecklistState] = useState<Record<string, Record<string, boolean>>>(() => {
-    if (typeof window === "undefined") return {};
-    try {
-      const raw = localStorage.getItem("sailorpath_race_checklist");
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
-  });
-
+  // Pre-race checklist state persisted per account + athlete
+  const [checklistState, setChecklistState] = useState<Record<string, Record<string, boolean>>>({});
   const [customChecklistItems, setCustomChecklistItems] = useState<
     Record<string, Array<{ id: string; label: string }>>
-  >(() => {
-    if (typeof window === "undefined") return {};
-    try {
-      const raw = localStorage.getItem("sailorpath_custom_checklist_items");
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
-  });
+  >({});
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled || typeof window === "undefined") return;
+      try {
+        const rawState = localStorage.getItem(checklistStateKey);
+        setChecklistState(rawState ? JSON.parse(rawState) : {});
+      } catch {
+        setChecklistState({});
+      }
+      try {
+        const rawCustom = localStorage.getItem(customChecklistKey);
+        setCustomChecklistItems(rawCustom ? JSON.parse(rawCustom) : {});
+      } catch {
+        setCustomChecklistItems({});
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [checklistStateKey, customChecklistKey]);
+
+  useEffect(() => {
+    const onLogout = () => {
+      setChecklistState({});
+      setCustomChecklistItems({});
+    };
+    window.addEventListener("sailorpath:logbook-logout", onLogout);
+    return () => window.removeEventListener("sailorpath:logbook-logout", onLogout);
+  }, []);
   const [newChecklistText, setNewChecklistText] = useState("");
 
   // Equipment in-place management state
@@ -143,6 +163,9 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
       }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not load dashboard");
+      if (typeof data.email === "string" && data.email) {
+        setLoadedEmail(data.email);
+      }
       const athleteList: Athlete[] = data.athletes || [];
       setAthletes(athleteList);
       setUpcomingRegattas(data.upcomingRegattas || []);
@@ -200,7 +223,7 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
         },
       };
       try {
-        localStorage.setItem("sailorpath_race_checklist", JSON.stringify(updated));
+        localStorage.setItem(checklistStateKey, JSON.stringify(updated));
       } catch {
         // storage quota
       }
@@ -223,7 +246,7 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
       };
       try {
         localStorage.setItem(
-          "sailorpath_custom_checklist_items",
+          customChecklistKey,
           JSON.stringify(updated)
         );
       } catch {
@@ -244,7 +267,7 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
       };
       try {
         localStorage.setItem(
-          "sailorpath_custom_checklist_items",
+          customChecklistKey,
           JSON.stringify(updated)
         );
       } catch {
@@ -257,7 +280,7 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
       delete athleteState[itemId];
       const updated = { ...prev, [athleteId]: athleteState };
       try {
-        localStorage.setItem("sailorpath_race_checklist", JSON.stringify(updated));
+        localStorage.setItem(checklistStateKey, JSON.stringify(updated));
       } catch {
         // ignore
       }
@@ -269,7 +292,7 @@ export function useFamilyDashboard(options?: UseFamilyDashboardOptions) {
     setChecklistState((prev) => {
       const updated = { ...prev, [athleteId]: {} };
       try {
-        localStorage.setItem("sailorpath_race_checklist", JSON.stringify(updated));
+        localStorage.setItem(checklistStateKey, JSON.stringify(updated));
       } catch {
         // ignore
       }

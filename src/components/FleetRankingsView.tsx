@@ -5,7 +5,11 @@ import { RankingScenarioNotice } from "@/components/RankingScenarioNotice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { RankedSailor, Period } from "@/lib/ranking";
-import { reRankWithExcluded, sharedOverallRanks } from "@/lib/ranking";
+import {
+  natSquadFieldForPeriod,
+  reRankWithExcluded,
+  sharedOverallRanks,
+} from "@/lib/ranking";
 import {
   currentPeriodFromSgToday,
   formatRankingMonthYear,
@@ -164,9 +168,25 @@ export function FleetRankingsView({
   initialError?: string | null;
 }) {
   const ssrPeriod = initialPeriod || currentPeriodFromSgToday();
-  const { email, ready: accountReady } = useAccount();
+  const { email, ready: accountReady, isSuperadmin } = useAccount();
   const isLoggedIn = Boolean(email);
-  const PERIODS = useMemo(() => rankingPeriodOptions(6), []);
+  const [savingSquadId, setSavingSquadId] = useState<string | null>(null);
+  const [squadSaveError, setSquadSaveError] = useState<string | null>(null);
+  const PERIODS = useMemo(() => {
+    const base = rankingPeriodOptions(6);
+    const cur = base[0]?.period;
+    if (cur && cur.year === 2026 && cur.half === "Jul-Dec") {
+      return [
+        {
+          period: { year: 2027, half: "Jan-Jun" as const },
+          label: "Jan – Jun 2027 (Upcoming)",
+          isCurrent: false,
+        },
+        ...base,
+      ];
+    }
+    return base;
+  }, []);
   const [period, setPeriod] = useState<Period>(ssrPeriod);
   const [ranked, setRanked] = useState<RankedSailor[]>(initialRanked ?? []);
   const [error, setError] = useState<string | null>(initialError ?? null);
@@ -178,6 +198,7 @@ export function FleetRankingsView({
     "all" | "M" | "F" | "unknown"
   >("all");
   const [squadFilter, setSquadFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   /** Skip client fetch once for the SSR period (then always fetch on change). */
   const skipSsrKey = useRef(
     initialRanked !== undefined
@@ -200,6 +221,7 @@ export function FleetRankingsView({
       setExcluded(new Set());
       setGenderFilter("all");
       setSquadFilter("all");
+      setSearchQuery("");
       try {
         const res = await fetch(
           `/api/rankings?fleet=${fleet}&year=${period.year}&half=${encodeURIComponent(period.half)}`
@@ -242,7 +264,11 @@ export function FleetRankingsView({
 
   /** Period squad only (natSquadStatus* for selected half via API periodSquadStatus) */
   const squadForFilter = (s: RankedSailor) =>
-    String(s.periodSquadStatus || s.nationalSquadStatus || "").trim();
+    String(
+      s.periodSquadStatus ||
+        (period.year < 2027 ? s.nationalSquadStatus : "") ||
+        ""
+    ).trim();
 
   const nextSquadFor = (s: RankedSailor) =>
     String(s.nextPeriodSquadStatus || "").trim() || null;
@@ -334,6 +360,24 @@ export function FleetRankingsView({
     [displayRanked, excluded]
   );
 
+  const rankById = useMemo(() => {
+    const map = new Map<string, number>();
+    displayRanked.forEach((s, idx) => {
+      map.set(s.id, displayRanks[idx] ?? idx + 1);
+    });
+    return map;
+  }, [displayRanked, displayRanks]);
+
+  const visibleRanked = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return displayRanked;
+    return displayRanked.filter(
+      (s) =>
+        s.name.toLowerCase().includes(q) ||
+        String(s.sailNumber || "").toLowerCase().includes(q)
+    );
+  }, [displayRanked, searchQuery]);
+
   const carryCount = eventSlots.filter((s) => s.isCarryForward && s.regattaName).length;
   const currentCount = eventSlots.filter((s) => !s.isCarryForward && s.regattaName).length;
 
@@ -360,6 +404,16 @@ export function FleetRankingsView({
     return scores.slice(0, 5);
   };
 
+  const isUpcoming = Boolean(
+    (() => {
+      const cur = currentPeriodFromSgToday();
+      return (
+        period.year > cur.year ||
+        (period.year === cur.year && cur.half === "Jan-Jun" && period.half === "Jul-Dec")
+      );
+    })()
+  );
+
   const isCurrent = Boolean(
     PERIODS.find(
       (p) =>
@@ -374,7 +428,49 @@ export function FleetRankingsView({
     )?.label || `${period.half} ${period.year}`;
 
   const squadFor = (s: RankedSailor) =>
-    s.periodSquadStatus || s.nationalSquadStatus || null;
+    s.periodSquadStatus ||
+    (period.year < 2027 ? s.nationalSquadStatus : null) ||
+    null;
+
+  const editableSquadField = isSuperadmin ? natSquadFieldForPeriod(period) : null;
+
+  const handleSquadChange = async (sailorId: string, nextValue: string) => {
+    if (!editableSquadField) return;
+    const normalized = nextValue.trim() || null;
+    setSavingSquadId(sailorId);
+    setSquadSaveError(null);
+    try {
+      const res = await fetch("/api/admin/sailors", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: sailorId,
+          [editableSquadField]: normalized,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update squad status");
+      }
+      setRanked((prev) =>
+        prev.map((row) =>
+          row.id === sailorId
+            ? {
+                ...row,
+                [editableSquadField]: normalized,
+                periodSquadStatus: normalized,
+              }
+            : row
+        )
+      );
+    } catch (e) {
+      setSquadSaveError(
+        e instanceof Error ? e.message : "Failed to update squad status"
+      );
+    } finally {
+      setSavingSquadId(null);
+    }
+  };
 
   return (
     <div className="print-rankings mx-auto w-full max-w-7xl min-w-0 px-3 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-10 space-y-4 sm:space-y-6">
@@ -439,7 +535,7 @@ export function FleetRankingsView({
               )}
               {!isCurrent && (
                 <span className="ml-1.5 text-amber-400/90 font-semibold">
-                  · Archive
+                  · {isUpcoming ? "Upcoming" : "Archive"}
                 </span>
               )}
             </p>
@@ -476,7 +572,7 @@ export function FleetRankingsView({
                 });
                 setPeriod(next);
               }}
-              className="flex-1 sm:flex-none min-w-0 w-full sm:w-auto max-w-full rounded-xl bg-warm-white border border-cool-veil px-3 sm:px-4 py-2.5 text-sm text-charcoal font-semibold"
+              className="flex-1 sm:flex-none min-w-0 w-full sm:w-auto max-w-full min-h-11 rounded-xl bg-warm-white border border-cool-veil px-3 sm:px-4 py-2 text-base sm:text-sm text-charcoal font-semibold"
             >
               {PERIODS.map(({ period: p, label }) => (
                 <option key={`${p.year}-${p.half}`} value={`${p.year}|${p.half}`}>
@@ -493,7 +589,7 @@ export function FleetRankingsView({
                   e.target.value as "all" | "M" | "F" | "unknown"
                 )
               }
-              className="min-w-0 w-full rounded-xl bg-warm-white border border-cool-veil px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm text-charcoal font-semibold"
+              className="min-w-0 w-full min-h-11 rounded-xl bg-warm-white border border-cool-veil px-2.5 sm:px-3 py-2 text-base sm:text-sm text-charcoal font-semibold"
               aria-label="Filter by gender"
             >
               <option value="all">All genders</option>
@@ -505,7 +601,7 @@ export function FleetRankingsView({
               <select
                 value={squadFilter}
                 onChange={(e) => setSquadFilter(e.target.value)}
-                className="min-w-0 w-full rounded-xl bg-warm-white border border-cool-veil px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm text-charcoal font-semibold"
+                className="min-w-0 w-full min-h-11 rounded-xl bg-warm-white border border-cool-veil px-2.5 sm:px-3 py-2 text-base sm:text-sm text-charcoal font-semibold"
                 aria-label="Filter by squad"
               >
                 <option value="all">All squads</option>
@@ -518,12 +614,20 @@ export function FleetRankingsView({
               </select>
             )}
           </div>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Find sailor or sail #…"
+            aria-label="Find sailor or sail number"
+            className="min-h-11 w-full sm:w-48 rounded-xl bg-warm-white border border-cool-veil px-3 py-2 text-base sm:text-sm text-charcoal font-medium placeholder:text-slate-soft"
+          />
         </div>
       </div>
 
-      {(genderFilter !== "all" || squadFilter !== "all") && !loading && (
-        <p className="text-[11px] text-harbour-shadow font-semibold no-print">
-          Showing {displayRanked.length} of {ranked.length} sailors
+      {(genderFilter !== "all" || squadFilter !== "all" || searchQuery.trim() !== "") && !loading && (
+        <p className="text-xs text-harbour-shadow font-semibold no-print">
+          Showing {visibleRanked.length} of {ranked.length} sailors
           {genderFilter !== "all"
             ? ` · ${
                 genderFilter === "M"
@@ -613,6 +717,11 @@ export function FleetRankingsView({
                 );
               })}
             </div>
+            {squadSaveError && (
+              <p className="mt-2 text-xs font-semibold text-red-600" role="alert">
+                {squadSaveError}
+              </p>
+            )}
             </div>
           </div>
       )}
@@ -692,6 +801,11 @@ export function FleetRankingsView({
                 );
               })}
             </div>
+            {squadSaveError && (
+              <p className="mt-2 text-xs font-semibold text-red-600" role="alert">
+                {squadSaveError}
+              </p>
+            )}
 
           </div>
       )}
@@ -731,7 +845,7 @@ export function FleetRankingsView({
 
       {/* Mobile cards — compact: rank · name · Best 3 · score strip */}
       <div className="md:hidden space-y-2 no-print w-full max-w-full min-w-0">
-        {displayRanked.map((s, i) => {
+        {visibleRanked.map((s, i) => {
           const scores = padScores(s, i);
           const excludedIndexes = new Set(
             scores.flatMap((score, index) =>
@@ -750,7 +864,7 @@ export function FleetRankingsView({
               <div className="flex items-center justify-between gap-2 min-w-0">
                 <div className="min-w-0 flex-1 flex items-center gap-2">
                   <RankMedalBadge
-                    rank={displayRanks[i] ?? i + 1}
+                    rank={rankById.get(s.id) ?? i + 1}
                     className="w-6 shrink-0"
                     nonPodiumClassName="text-[var(--sp-racing-deep)] font-black text-sm shrink-0 tabular-nums w-6 text-center"
                   />
@@ -907,7 +1021,7 @@ export function FleetRankingsView({
               </tr>
             </thead>
             <tbody>
-              {displayRanked.map((s, i) => {
+              {visibleRanked.map((s, i) => {
                 const scores = padScores(s, i);
                 const excludedIndexes = new Set(
                   scores.flatMap((score, index) =>
@@ -925,7 +1039,7 @@ export function FleetRankingsView({
                   >
                     <td className="sticky left-0 z-10 px-4 lg:px-5 py-3.5 bg-warm-white">
                       <RankMedalBadge
-                        rank={displayRanks[i] ?? i + 1}
+                        rank={rankById.get(s.id) ?? i + 1}
                         nonPodiumClassName="font-bold text-[var(--sp-racing-deep)] font-mono"
                       />
                     </td>
@@ -946,7 +1060,22 @@ export function FleetRankingsView({
                     </td>
                     {showSquad && (
                       <td className="px-4 lg:px-5 py-3.5">
-                        {squadFor(s) ? (
+                        {editableSquadField ? (
+                          <select
+                            aria-label={`${squadColumnLabel} for ${s.name}`}
+                            value={squadFor(s) || ""}
+                            disabled={savingSquadId === s.id}
+                            onChange={(e) =>
+                              void handleSquadChange(s.id, e.target.value)
+                            }
+                            className="rounded-lg border border-cool-veil bg-white px-2 py-1 text-[11px] font-bold text-charcoal focus:border-[var(--sp-harbour-teal)] focus:outline-none disabled:opacity-50"
+                          >
+                            <option value="">—</option>
+                            <option value="Nat A">Nat A</option>
+                            <option value="Nat B">Nat B</option>
+                            <option value="DS">DS</option>
+                          </select>
+                        ) : squadFor(s) ? (
                           <SquadBadge label={squadFor(s)!} />
                         ) : (
                           <span className="text-slate-soft/50">—</span>

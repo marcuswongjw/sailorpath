@@ -34,6 +34,7 @@ type GoldSailor = {
   histRankingJun25?: number | null;
   histRankingDec25?: number | null;
   histRankingJun26?: number | null;
+  histRankingDec26?: number | null;
   worlds?: string | number | null;
   european?: string | number | null;
   asian?: string | number | null;
@@ -55,6 +56,7 @@ type SortKey =
   | "histRankingJun25"
   | "histRankingDec25"
   | "histRankingJun26"
+  | "histRankingDec26"
   | "worlds"
   | "european"
   | "asian"
@@ -122,6 +124,7 @@ const CELL = {
 export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
   const [sortKey, setSortKey] = useState<SortKey>("name");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const onSort = (k: SortKey) => {
     if (sortKey === k) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
@@ -132,7 +135,14 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
   };
 
   const sorted = useMemo(() => {
-    const rows = [...sailors];
+    const q = searchQuery.trim().toLowerCase();
+    const rows = q
+      ? sailors.filter(
+          (s) =>
+            s.name.toLowerCase().includes(q) ||
+            (s.sailNumber || "").toLowerCase().includes(q)
+        )
+      : [...sailors];
     const dir = sortDir === "asc" ? 1 : -1;
     rows.sort((a, b) => {
       const av = (() => {
@@ -165,7 +175,7 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
       return a.name.localeCompare(b.name);
     });
     return rows;
-  }, [sailors, sortKey, sortDir]);
+  }, [sailors, sortKey, sortDir, searchQuery]);
 
   return (
     <div className="flex-1 bg-[#090a0f] py-6 sm:py-10 lg:py-12 overflow-x-clip">
@@ -199,7 +209,176 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
           </div>
         </div>
 
-        <div className="glass-panel rounded-3xl border border-white/5 overflow-hidden shadow-2xl">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-1 items-center gap-2 min-w-0">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search sailor or sail #…"
+              aria-label="Search Gold Fleet sailors"
+              className="min-h-11 w-full sm:max-w-xs rounded-xl border border-white/10 bg-[#131520] px-3 text-base sm:text-sm text-white placeholder:text-slate-500 outline-none focus:border-[var(--sp-racing-orange)]"
+            />
+            {searchQuery.trim() && (
+              <span className="shrink-0 text-xs font-semibold text-slate-400">
+                {sorted.length} of {sailors.length}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2 md:hidden">
+            <select
+              aria-label="Sort Gold Fleet sailors"
+              value={sortKey}
+              onChange={(e) => {
+                setSortKey(e.target.value as SortKey);
+                setSortDir("asc");
+              }}
+              className="min-h-11 flex-1 rounded-xl border border-white/10 bg-[#131520] px-3 text-base text-white outline-none focus:border-[var(--sp-racing-orange)]"
+            >
+              <option value="name">Sort: Name</option>
+              <option value="sailNumber">Sort: Sail #</option>
+              <option value="birthYear">Sort: Birth year</option>
+              <option value="histRankingDec26">Sort: Dec 26 rank</option>
+              <option value="histRankingJun26">Sort: Jun 26 rank</option>
+              <option value="natSquadStatusJan27">Sort: Jan 27 squad</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+              className="min-h-11 shrink-0 rounded-xl border border-white/10 bg-[#131520] px-3 text-sm font-semibold text-slate-200"
+            >
+              {sortDir === "asc" ? "Asc" : "Desc"}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile card list */}
+        <div className="md:hidden space-y-3">
+          {sorted.map((sailor) => {
+            const by = birthYearOf(sailor.dob);
+            const isDropped = sailor.dropDate != null;
+            const squadEntries = [
+              { label: "Jan 25", value: sailor.natSquadStatusJan25 },
+              { label: "Jul 25", value: sailor.natSquadStatusJul25 },
+              { label: "Jan 26", value: sailor.natSquadStatusJan26 },
+              { label: "Jul 26", value: sailor.natSquadStatusJul26 },
+              { label: "Jan 27", value: sailor.natSquadStatusJan27 },
+              { label: "Jul 27", value: sailor.natSquadStatusJul27 },
+            ].filter((e) => e.value);
+            const rankEntries = [
+              { label: "Jun 24", value: sailor.histRankingJun24 },
+              { label: "Dec 24", value: sailor.histRankingDec24 },
+              { label: "Jun 25", value: sailor.histRankingJun25 },
+              { label: "Dec 25", value: sailor.histRankingDec25 },
+              { label: "Jun 26", value: sailor.histRankingJun26 },
+              { label: "Dec 26", value: sailor.histRankingDec26 },
+            ];
+            const overseasEntries = [
+              { label: "Worlds", value: formatYearsDisplay(sailor.worlds) },
+              { label: "Euro", value: formatYearsDisplay(sailor.european) },
+              { label: "Asian", value: formatYearsDisplay(sailor.asian) },
+              { label: "SEA", value: formatYearsDisplay(sailor.seaGames) },
+            ].filter((e) => e.value && e.value !== "—");
+
+            return (
+              <div
+                key={sailor.id}
+                className={`rounded-2xl border border-white/10 bg-[#131520] p-4 space-y-3 ${
+                  isDropped ? "opacity-65" : ""
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <Link
+                      href={`/sailors/${sailor.handle}`}
+                      className="text-base font-bold text-white hover:text-[var(--sp-racing-orange)] transition-colors break-words"
+                    >
+                      {sailor.name}
+                    </Link>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <span className="font-mono">{sailor.sailNumber || "—"}</span>
+                      <span>·</span>
+                      <span>
+                        {by ?? "—"} / {sailor.gender === "F" || sailor.gender === "M" ? sailor.gender : "—"}
+                      </span>
+                      {isDropped && (
+                        <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-semibold text-slate-300">
+                          Dropped
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/sailors/${sailor.handle}`}
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-bold text-slate-200 hover:border-[var(--sp-racing-orange)]/40"
+                  >
+                    Profile
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                {squadEntries.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Squad history
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {squadEntries.map((e) => (
+                        <span
+                          key={e.label}
+                          className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-200"
+                        >
+                          <span className="text-slate-400">{e.label}:</span>{" "}
+                          <span className="font-bold">{e.value}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Historical rankings
+                  </p>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {rankEntries.map((r) => (
+                      <div
+                        key={r.label}
+                        className="rounded-lg border border-white/10 bg-[#090a0f]/60 px-2 py-1.5 text-center"
+                      >
+                        <div className="text-[11px] text-slate-400">{r.label}</div>
+                        <div className="font-mono text-xs font-bold text-white">
+                          {r.value ?? "—"}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {overseasEntries.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1 border-t border-white/5">
+                    {overseasEntries.map((o) => (
+                      <span
+                        key={o.label}
+                        className="rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-300"
+                      >
+                        <span className="text-slate-400">{o.label}:</span>{" "}
+                        <span className="font-mono font-semibold text-white">{o.value}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {sorted.length === 0 && (
+            <p className="rounded-2xl border border-white/10 bg-[#131520] px-4 py-8 text-center text-sm text-slate-400">
+              No sailors match “{searchQuery.trim()}”.
+            </p>
+          )}
+        </div>
+
+        <div className="hidden md:block glass-panel rounded-3xl border border-white/5 overflow-hidden shadow-2xl">
           <div className="overflow-x-auto max-h-[min(80vh,920px)] overflow-y-auto">
             {/*
               Fixed column widths + correct group colspans keep headers and
@@ -237,7 +416,7 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
                     National Squad History
                   </th>
                   <th
-                    colSpan={5}
+                    colSpan={6}
                     className="sticky top-0 z-30 py-2 px-2 border-b border-r border-white/10 bg-[var(--sp-aqua-mist)]/60 text-[var(--sp-harbour-teal)] shadow-[0_1px_0_0_rgba(255,255,255,0.06)]"
                   >
                     Historical Rankings
@@ -368,6 +547,14 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
                     current={sortKey}
                     dir={sortDir}
                     onSort={onSort}
+                    className="sticky top-7 z-20 py-2.5 px-1 text-center bg-[var(--sp-aqua-mist)]/50 border-b border-white/10"
+                  />
+                  <Th
+                    label="Dec 26"
+                    sortKey="histRankingDec26"
+                    current={sortKey}
+                    dir={sortDir}
+                    onSort={onSort}
                     className="sticky top-7 z-20 py-2.5 px-1 text-center border-r border-white/10 bg-[var(--sp-aqua-mist)]/50 border-b"
                   />
 
@@ -474,8 +661,11 @@ export function GoldSailorsRegister({ sailors }: { sailors: GoldSailor[] }) {
                       <td className="py-3 px-1 bg-[var(--sp-aqua-mist)]/30 font-mono text-slate-500">
                         {sailor.histRankingDec25 ?? "—"}
                       </td>
-                      <td className="py-3 px-1 border-r border-white/5 bg-[var(--sp-aqua-mist)]/30 font-mono font-bold text-charcoal">
+                      <td className="py-3 px-1 bg-[var(--sp-aqua-mist)]/30 font-mono text-slate-500">
                         {sailor.histRankingJun26 ?? "—"}
+                      </td>
+                      <td className="py-3 px-1 border-r border-white/5 bg-[var(--sp-aqua-mist)]/30 font-mono font-bold text-charcoal">
+                        {sailor.histRankingDec26 ?? "—"}
                       </td>
 
                       <td className="py-3 px-1 bg-[var(--sp-sailcloth)] font-mono text-[var(--sp-harbour-teal)] text-[13px]">

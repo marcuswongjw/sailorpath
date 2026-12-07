@@ -1,10 +1,27 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/queries", () => ({
+  defaultIlcaIntake: () => ({ kind: "June", year: 2026 }),
+  getCachedFleetRankings: vi.fn().mockResolvedValue([]),
+  getCachedIlcaRankings: vi.fn().mockResolvedValue({
+    ranked: [],
+    intakeKind: "June",
+    intakeYear: 2026,
+    label: "June 2026 Intake",
+    asOf: "2026-12-01",
+  }),
+}));
+
+vi.mock("@/lib/asianOptimistIndexLive", () => ({
+  getLiveAsianOptimistIndexData: vi.fn().mockResolvedValue({ entries: [] }),
+}));
+
 import RankingsHubPage from "./page";
 
 describe("rankings hub", () => {
-  it("links Optimist to its class hub and leaves the standing cards in place", () => {
-    const html = renderToStaticMarkup(<RankingsHubPage />);
+  it("links Optimist to its class hub and leaves the standing cards in place", async () => {
+    const html = renderToStaticMarkup(await RankingsHubPage());
 
     expect(html).toContain('href="/classes/optimist"');
     expect(html).toContain('href="/sg/optimist/gold"');

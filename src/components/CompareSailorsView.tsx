@@ -94,18 +94,18 @@ export function CompareSailorsView({
       </div>
 
       <div className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 shadow-xs">
-        <label className="text-[10px] font-bold text-[var(--sp-slate-soft)] uppercase">
+        <label className="text-[11px] font-bold text-[var(--sp-slate-soft)] uppercase">
           Fleet
           <select
             value={fleet}
             onChange={(e) => setFleet(e.target.value as "Gold" | "Silver")}
-            className="mt-1 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-xs text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
+            className="mt-1 min-h-11 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
           >
             <option value="Gold">Gold</option>
             <option value="Silver">Silver</option>
           </select>
         </label>
-        <label className="text-[10px] font-bold text-[var(--sp-slate-soft)] uppercase">
+        <label className="text-[11px] font-bold text-[var(--sp-slate-soft)] uppercase">
           Period
           <select
             value={`${period.year}|${period.half}`}
@@ -113,7 +113,7 @@ export function CompareSailorsView({
               const [year, half] = e.target.value.split("|");
               setPeriod({ year: Number(year), half: half as Period["half"] });
             }}
-            className="mt-1 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-xs text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
+            className="mt-1 min-h-11 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
           >
             {PERIODS.map(({ period: p, label }) => (
               <option key={`${p.year}-${p.half}`} value={`${p.year}|${p.half}`}>
@@ -122,12 +122,12 @@ export function CompareSailorsView({
             ))}
           </select>
         </label>
-        <label className="text-[10px] font-bold text-[var(--sp-slate-soft)] uppercase">
+        <label className="text-[11px] font-bold text-[var(--sp-slate-soft)] uppercase">
           Sailor A
           <select
             value={aId}
             onChange={(e) => setAId(e.target.value)}
-            className="mt-1 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-xs text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
+            className="mt-1 min-h-11 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
           >
             <option value="">—</option>
             {ranked.map((s) => (
@@ -137,12 +137,12 @@ export function CompareSailorsView({
             ))}
           </select>
         </label>
-        <label className="text-[10px] font-bold text-[var(--sp-slate-soft)] uppercase">
+        <label className="text-[11px] font-bold text-[var(--sp-slate-soft)] uppercase">
           Sailor B
           <select
             value={bId}
             onChange={(e) => setBId(e.target.value)}
-            className="mt-1 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-xs text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
+            className="mt-1 min-h-11 w-full rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-2 text-base sm:text-sm text-[var(--sp-harbour-shadow)] font-medium outline-none focus:border-[var(--sp-harbour-teal)]"
           >
             <option value="">—</option>
             {ranked.map((s) => (
@@ -158,7 +158,85 @@ export function CompareSailorsView({
       {error && <p className="text-sm text-rose-600 font-medium">{error}</p>}
 
       {!loading && a && b && (
-        <div className="min-w-0 max-w-full overflow-x-auto rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs">
+        <>
+          {/* Mobile comparison cards */}
+          <div className="md:hidden space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              {[a, b].map((sailor, idx) => (
+                <div
+                  key={sailor.id}
+                  className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-3.5 shadow-xs space-y-2 min-w-0"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase text-[var(--sp-slate-soft)]">
+                      {idx === 0 ? "Sailor A" : "Sailor B"}
+                    </span>
+                    <span className="text-xs font-black text-[var(--sp-racing-orange)]">
+                      #{overallRankOnBoard(ranked, sailor.id) ?? "—"}
+                    </span>
+                  </div>
+                  <Link
+                    href={`/sailors/${sailor.handle}`}
+                    className="block text-sm font-bold text-[var(--sp-harbour-shadow)] hover:text-[var(--sp-racing-orange)] leading-snug break-words"
+                  >
+                    {sailor.name}
+                  </Link>
+                  <div className="pt-1 border-t border-[var(--sp-cool-veil)] flex items-baseline justify-between gap-1">
+                    <span className="text-[11px] font-semibold uppercase text-[var(--sp-slate-soft)]">
+                      Best 3/5
+                    </span>
+                    <span className="text-lg font-black text-[var(--sp-harbour-shadow)] tabular-nums">
+                      {sailor.overallScore}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[var(--sp-charcoal-slate)] truncate">
+                    {sailor.fleet}
+                    {sailor.nationalSquadStatus ? ` · ${sailor.nationalSquadStatus}` : ""}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] divide-y divide-[var(--sp-cool-veil)] shadow-xs overflow-hidden">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="p-3.5 space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-bold uppercase text-[var(--sp-slate-soft)]">
+                      R{i + 1}
+                    </span>
+                    <span className="text-[11px] font-semibold text-[var(--sp-slate-soft)] truncate max-w-[75%] text-right">
+                      {a.regattaScores?.[i]?.regattaName ||
+                        b.regattaScores?.[i]?.regattaName ||
+                        "—"}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-[var(--sp-sailcloth)] px-3 py-2 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-[var(--sp-slate-soft)] truncate max-w-[60%]">
+                        {a.name.split(" ")[0]}
+                      </span>
+                      <span className="font-mono text-sm font-bold text-[var(--sp-harbour-shadow)]">
+                        {scoreCell(a.regattaScores?.[i])}
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-[var(--sp-sailcloth)] px-3 py-2 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-[var(--sp-slate-soft)] truncate max-w-[60%]">
+                        {b.name.split(" ")[0]}
+                      </span>
+                      <span className="font-mono text-sm font-bold text-[var(--sp-harbour-shadow)]">
+                        {scoreCell(b.regattaScores?.[i])}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              <p className="px-3.5 py-2.5 text-[11px] text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30">
+                * DNS · † Overseas commitment
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden md:block min-w-0 max-w-full overflow-x-auto rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs">
           <table className="w-full text-sm text-left min-w-[560px]">
             <thead className="bg-[var(--sp-sailcloth)] text-[10px] uppercase text-[var(--sp-slate-soft)] font-semibold border-b border-[var(--sp-cool-veil)]">
               <tr>
@@ -221,10 +299,11 @@ export function CompareSailorsView({
               ))}
             </tbody>
           </table>
-          <p className="px-4 py-2 text-[10px] text-[var(--sp-slate-soft)] border-t border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/30">
+          <p className="px-4 py-2 text-[11px] text-[var(--sp-slate-soft)] border-t border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/30">
             * DNS · † Overseas commitment
           </p>
-        </div>
+          </div>
+        </>
       )}
 
       {!loading && (!a || !b) && ranked.length > 0 && (

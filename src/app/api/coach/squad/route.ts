@@ -4,6 +4,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { coachFollowedSailors, coachSquadMembers, coachSquads, sailors } from "@/db/schema";
 import { jsonError, requireCoach } from "@/lib/auth";
+import { asUuid, parseJsonRecord } from "@/lib/validate";
 import {
   ensureCoachSquad,
   getCoachSquadDashboard,
@@ -23,11 +24,13 @@ export async function GET() {
 async function handlePOST(request: Request) {
   try {
     const auth = await requireCoach();
-    const body = await request.json();
-    const sailorId = String(body.sailorId || "").trim();
-    if (!sailorId) {
-      return NextResponse.json({ error: "Choose a sailor to add" }, { status: 400 });
+    const parsedBody = await parseJsonRecord(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const sailorIdR = asUuid(parsedBody.data.sailorId, "sailorId");
+    if (!sailorIdR.ok) {
+      return NextResponse.json({ error: "Choose a valid sailor to add" }, { status: 400 });
     }
+    const sailorId = sailorIdR.value;
     const [sailor] = await db
       .select({ id: sailors.id })
       .from(sailors)
@@ -54,8 +57,9 @@ async function handlePOST(request: Request) {
 async function handlePATCH(request: Request) {
   try {
     const auth = await requireCoach();
-    const body = await request.json();
-    const name = String(body.name || "").trim();
+    const parsedBody = await parseJsonRecord(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const name = String(parsedBody.data.name || "").trim();
     if (!name || name.length > 80) {
       return NextResponse.json(
         { error: "Squad name must be between 1 and 80 characters" },

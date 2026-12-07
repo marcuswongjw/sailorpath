@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AdminStatsPanel } from "./AdminStatsPanel";
 import type { AdminStatsPayload } from "@/lib/adminStats";
@@ -147,5 +147,35 @@ describe("Admin insights", () => {
       screen.getByRole("region", { name: "Feature & community adoption" }),
     ).toBeInTheDocument();
     expect(screen.getByText("4 coaches · 6 squads")).toBeInTheDocument();
+  });
+
+  it("renders weekly and monthly trends with WoW/MoM deltas and toggles granularity", async () => {
+    const trendStats: AdminStatsPayload = {
+      ...stats,
+      usageEventsOk: true,
+      northStars: { ...stats.northStars, weeklyActiveSessions: 55 },
+      trends: {
+        weekly: [
+          { periodStart: "2026-11-16", label: "16 Nov", isPartial: false, sessions: 100, uniqueVisitors: 80, rankingViews: 200, profileViews: 90, searches: 20, newAccounts: 4, claimSubmits: 2, claimApprovals: 1, logbookSessions: 5 },
+          { periodStart: "2026-11-23", label: "23 Nov", isPartial: false, sessions: 125, uniqueVisitors: 95, rankingViews: 240, profileViews: 110, searches: 30, newAccounts: 6, claimSubmits: 3, claimApprovals: 2, logbookSessions: 8 },
+          { periodStart: "2026-11-30", label: "30 Nov", isPartial: true, sessions: 40, uniqueVisitors: 35, rankingViews: 75, profileViews: 30, searches: 10, newAccounts: 2, claimSubmits: 1, claimApprovals: 1, logbookSessions: 3 },
+        ],
+        monthly: [
+          { periodStart: "2026-10-01", label: "Oct 2026", isPartial: false, sessions: 400, uniqueVisitors: 260, rankingViews: 900, profileViews: 400, searches: 100, newAccounts: 15, claimSubmits: 8, claimApprovals: 6, logbookSessions: 10 },
+          { periodStart: "2026-11-01", label: "Nov 2026", isPartial: false, sessions: 500, uniqueVisitors: 310, rankingViews: 1100, profileViews: 480, searches: 120, newAccounts: 20, claimSubmits: 10, claimApprovals: 8, logbookSessions: 22 },
+          { periodStart: "2026-12-01", label: "Dec 2026", isPartial: true, sessions: 90, uniqueVisitors: 70, rankingViews: 210, profileViews: 80, searches: 25, newAccounts: 3, claimSubmits: 2, claimApprovals: 1, logbookSessions: 6 },
+        ],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(trendStats)));
+    mount();
+
+    const trends = await screen.findByRole("region", { name: "Weekly & monthly trends" });
+    expect(within(trends).getAllByText("+25%").length).toBeGreaterThanOrEqual(1);
+    expect(within(trends).getByText("WTD")).toBeInTheDocument();
+
+    fireEvent.click(within(trends).getByRole("button", { name: "Monthly" }));
+    expect(within(trends).getByText("MTD")).toBeInTheDocument();
+    expect(within(trends).getAllByText("Nov 2026").length).toBeGreaterThanOrEqual(1);
   });
 });

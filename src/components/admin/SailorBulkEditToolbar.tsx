@@ -68,9 +68,9 @@ export function SailorBulkEditToolbar({
             <option value="">-- Select property --</option>
             <optgroup label="SG Series & Dates">
               <option value="currentFleet">SG Optimist (Guest / tagged)</option>
-              <option value="goldEntryDate">Gold Fleet Entry Date</option>
-              <option value="silverEntryDate">Silver Fleet Entry Date</option>
-              <option value="dropDate">Optimist Drop Date</option>
+              <option value="goldEntryDate">OP Gold Entry</option>
+              <option value="silverEntryDate">OP Silver Entry</option>
+              <option value="dropDate">OP Drop Date</option>
             </optgroup>
             <optgroup label="Profile">
               <option value="club">Club</option>
@@ -105,6 +105,7 @@ export function SailorBulkEditToolbar({
               <option value="histRankingJun25">Hist Jun 25</option>
               <option value="histRankingDec25">Hist Dec 25</option>
               <option value="histRankingJun26">Hist Jun 26</option>
+              <option value="histRankingDec26">Hist Dec 26</option>
             </optgroup>
             <optgroup label="Overseas Representation">
               <option value="worlds">Worlds years (e.g. 2023, 2025)</option>
@@ -190,6 +191,7 @@ export function SailorBulkEditToolbar({
               "histRankingJun25",
               "histRankingDec25",
               "histRankingJun26",
+              "histRankingDec26",
               "weight",
             ].includes(bulkField) ? (
             <input

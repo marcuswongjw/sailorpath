@@ -1,0 +1,3409 @@
+{
+  "officialSource": {
+    "url": "https://sailingresults.net/sa/results/overall.aspx?ID=82331.3",
+    "title": "Sail Melbourne 2026 — ILCA 4",
+    "type": "html",
+    "publicationStatus": "Final"
+  },
+  "event": {
+    "slug": "sail-melbourne-2026",
+    "name": "Sail Melbourne 2026",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-29",
+    "venue": "Royal Brighton Yacht Club, Port Phillip Bay, Victoria",
+    "organizer": "Royal Brighton Yacht Club on behalf of Australian Sailing",
+    "norUrl": null,
+    "noticeBoardUrl": "https://sailingresults.net/?ID=82331",
+    "classes": [
+      "ILCA 7",
+      "ILCA 6",
+      "ILCA 4",
+      "420",
+      "iQFOiL",
+      "470",
+      "49er",
+      "49erFX"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "sail-melbourne-2026-ilca-4",
+    "name": "Sail Melbourne 2026 — ILCA 4",
+    "boatClass": "ILCA 4",
+    "division": "Open",
+    "raceCount": 8,
+    "totalFleetSize": 43,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Seb BEHRENS",
+      "sailOrBoardNumber": "204601",
+      "club": "RQYS / BSS",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 76.0,
+      "nettScore": 32.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 3,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Seb BEHRENS",
+          "role": "solo",
+          "sailorId": "9aa94500-7b7a-dae6-54e6-70d409e0f2fe",
+          "matchReason": "explicit verified match"
+        }
+      ],
+      "sailorId": "9aa94500-7b7a-dae6-54e6-70d409e0f2fe"
+    },
+    {
+      "rank": 2,
+      "name": "Monte MORSE",
+      "sailOrBoardNumber": "226568",
+      "club": "RQYS",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 54.0,
+      "nettScore": 35.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 3,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(19)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 7,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Monte MORSE",
+          "role": "solo",
+          "sailorId": "9e62a08a-2633-87a2-43f7-0ec2a0f7b83b",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "9e62a08a-2633-87a2-43f7-0ec2a0f7b83b"
+    },
+    {
+      "rank": 3,
+      "name": "Zeph WAN",
+      "sailOrBoardNumber": "226650",
+      "club": "Passion Wave",
+      "gender": null,
+      "nationality": "SGP",
+      "grossScore": 55.0,
+      "nettScore": 39.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 5,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 6,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 7,
+          "score": 16.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(16)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zeph WAN",
+          "role": "solo",
+          "sailorId": "e178e8d4-02b8-470f-9235-4a451f5eb31a",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "e178e8d4-02b8-470f-9235-4a451f5eb31a"
+    },
+    {
+      "rank": 4,
+      "name": "Joshua DALE",
+      "sailOrBoardNumber": "226523",
+      "club": "RQYS",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 56.0,
+      "nettScore": 44.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 12.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(12)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 3,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 6,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 7,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Joshua DALE",
+          "role": "solo",
+          "sailorId": "b6eb51a6-5190-41d7-a8c5-be1f4817428d",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "b6eb51a6-5190-41d7-a8c5-be1f4817428d"
+    },
+    {
+      "rank": 5,
+      "name": "Murray DUTHIE",
+      "sailOrBoardNumber": "224252",
+      "club": "SoPYC / FSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 61.0,
+      "nettScore": 45.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(16)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 6,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 7,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 8,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Murray DUTHIE",
+          "role": "solo",
+          "sailorId": "52cb6720-a4d6-0ad1-0a79-2b04ddba1da3",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "52cb6720-a4d6-0ad1-0a79-2b04ddba1da3"
+    },
+    {
+      "rank": 6,
+      "name": "Ruby CARTER",
+      "sailOrBoardNumber": "225733",
+      "club": "RQYS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 73.0,
+      "nettScore": 52.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 2,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 3,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 4,
+          "score": 21.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(21)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 6,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 8,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ruby CARTER",
+          "role": "solo",
+          "sailorId": "ff06770a-d0e1-53d5-415c-ca42dd65e12e",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "ff06770a-d0e1-53d5-415c-ca42dd65e12e"
+    },
+    {
+      "rank": 7,
+      "name": "Oskar BROMBERGER",
+      "sailOrBoardNumber": "207188",
+      "club": "SoPYC / FSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 84.0,
+      "nettScore": 64.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 20.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(20)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 4,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 6,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 7,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 8,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Oskar BROMBERGER",
+          "role": "solo",
+          "sailorId": "f2512712-39ec-5aac-9284-087252628007",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "f2512712-39ec-5aac-9284-087252628007"
+    },
+    {
+      "rank": 8,
+      "name": "Teck Woon PEE",
+      "sailOrBoardNumber": "228472",
+      "club": "Singapore sailing federation",
+      "gender": null,
+      "nationality": "SGP",
+      "grossScore": 82.0,
+      "nettScore": 65.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 2,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 5,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 6,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 7,
+          "score": 17.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(17)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Teck Woon PEE",
+          "role": "solo",
+          "sailorId": "4c24ef37-0d0c-4d89-aba8-b60b619eabf0",
+          "matchReason": "explicit verified match"
+        }
+      ],
+      "sailorId": "4c24ef37-0d0c-4d89-aba8-b60b619eabf0"
+    },
+    {
+      "rank": 9,
+      "name": "Mika TEW",
+      "sailOrBoardNumber": "227461",
+      "club": "Passion Wave",
+      "gender": "F",
+      "nationality": "SGP",
+      "grossScore": 86.0,
+      "nettScore": 70.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 2,
+          "score": 16.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(16)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 4,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 5,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 6,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 7,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 8,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Mika TEW",
+          "role": "solo",
+          "sailorId": "bf1de4cb-9dd4-426d-a9e1-a669f7e091d9",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "bf1de4cb-9dd4-426d-a9e1-a669f7e091d9"
+    },
+    {
+      "rank": 10,
+      "name": "Jemima CHANG",
+      "sailOrBoardNumber": "227464",
+      "club": "SSF",
+      "gender": "F",
+      "nationality": "SGP",
+      "grossScore": 99.0,
+      "nettScore": 73.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 5,
+          "score": 26.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(26)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 7,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 8,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jemima CHANG",
+          "role": "solo",
+          "sailorId": "1ba65410-fa86-472d-ad75-bc510bffd07b",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "1ba65410-fa86-472d-ad75-bc510bffd07b"
+    },
+    {
+      "rank": 11,
+      "name": "Zhi Tong WAI",
+      "sailOrBoardNumber": "225226",
+      "club": "SAF Yacht Club",
+      "gender": "F",
+      "nationality": "SGP",
+      "grossScore": 108.0,
+      "nettScore": 79.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 5,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 6,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 7,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 8,
+          "score": 29.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(29)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Zhi Tong WAI",
+          "role": "solo",
+          "sailorId": "903d2cf9-2099-4411-8cf0-e6074ac2c369",
+          "matchReason": "explicit verified match"
+        }
+      ],
+      "sailorId": "903d2cf9-2099-4411-8cf0-e6074ac2c369"
+    },
+    {
+      "rank": 12,
+      "name": "Lucas CAO",
+      "sailOrBoardNumber": "229272",
+      "club": "SAFYC",
+      "gender": null,
+      "nationality": "SGP",
+      "grossScore": 108.0,
+      "nettScore": 81.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 5,
+          "score": 27.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(27)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 7,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        },
+        {
+          "raceNumber": 8,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lucas CAO",
+          "role": "solo",
+          "sailorId": "537e3303-85f9-4b8f-81f3-90999f53cc95",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "537e3303-85f9-4b8f-81f3-90999f53cc95"
+    },
+    {
+      "rank": 13,
+      "name": "Sofia TURNER",
+      "sailOrBoardNumber": "223091",
+      "club": "MBSC",
+      "gender": "F",
+      "nationality": "NZL",
+      "grossScore": 138.0,
+      "nettScore": 94.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 2,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        },
+        {
+          "raceNumber": 3,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16"
+        },
+        {
+          "raceNumber": 4,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 7,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 8,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Sofia TURNER",
+          "role": "solo",
+          "sailorId": "7aa0f4c7-67af-2714-c589-48b2a28d9259",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "7aa0f4c7-67af-2714-c589-48b2a28d9259"
+    },
+    {
+      "rank": 14,
+      "name": "Harriet BEHRENS",
+      "sailOrBoardNumber": "20460",
+      "club": "RQYS / BSS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 128.0,
+      "nettScore": 97.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 5,
+          "score": 31.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(31)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        },
+        {
+          "raceNumber": 7,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 8,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Harriet BEHRENS",
+          "role": "solo",
+          "sailorId": "3e8649b1-935e-436e-b72a-510dba915078",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "3e8649b1-935e-436e-b72a-510dba915078"
+    },
+    {
+      "rank": 15,
+      "name": "Louis COATES",
+      "sailOrBoardNumber": "226563",
+      "club": "MYC / SSCBC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 126.0,
+      "nettScore": 100.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 26.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "(26) SCP"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 4,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 5,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 6,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 7,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 8,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Louis COATES",
+          "role": "solo",
+          "sailorId": "c53693fc-922e-5457-ae79-c429839b765f",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "c53693fc-922e-5457-ae79-c429839b765f"
+    },
+    {
+      "rank": 16,
+      "name": "Ethan WILKINSON",
+      "sailOrBoardNumber": "192263",
+      "club": "HHSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 128.0,
+      "nettScore": 104.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        },
+        {
+          "raceNumber": 2,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 3,
+          "score": 24.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(24)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 5,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 6,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 8,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ethan WILKINSON",
+          "role": "solo",
+          "sailorId": "75d11452-5b81-5de3-9776-14179aa88951",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "75d11452-5b81-5de3-9776-14179aa88951"
+    },
+    {
+      "rank": 17,
+      "name": "Hiro JACOBSEN",
+      "sailOrBoardNumber": "226077",
+      "club": "WSC / DBSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 133.0,
+      "nettScore": 106.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16"
+        },
+        {
+          "raceNumber": 2,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 3,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 5,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 6,
+          "score": 27.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(27)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 8,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Hiro JACOBSEN",
+          "role": "solo",
+          "sailorId": "07344ea1-1ecc-552c-bbf8-9e2f502e579f",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "07344ea1-1ecc-552c-bbf8-9e2f502e579f"
+    },
+    {
+      "rank": 18,
+      "name": "Titouan CHRISTODOULOU LE GAC",
+      "sailOrBoardNumber": "216777",
+      "club": "HHSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 145.0,
+      "nettScore": 110.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33"
+        },
+        {
+          "raceNumber": 2,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 3,
+          "score": 30.0,
+          "code": "SCP",
+          "discarded": false,
+          "raw": "30 SCP"
+        },
+        {
+          "raceNumber": 4,
+          "score": 35.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(35)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 8,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Titouan CHRISTODOULOU LE GAC",
+          "role": "solo",
+          "sailorId": "1c8df48c-96f7-50cb-a0a2-41ba005bb4ce",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "1c8df48c-96f7-50cb-a0a2-41ba005bb4ce",
+            "name": "Titouan CHRISTODOULOU LE GAC",
+            "handle": "ilca4-aus-titouan-christodoulou-le-gac-216777",
+            "sailNumber": "216777",
+            "sailNumberIlca4": "216777",
+            "boardNumber": null,
+            "club": "HHSC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "1c8df48c-96f7-50cb-a0a2-41ba005bb4ce"
+    },
+    {
+      "rank": 19,
+      "name": "Addie GREENWOOD",
+      "sailOrBoardNumber": "206018",
+      "club": "SYC RQYS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 154.0,
+      "nettScore": 128.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 2,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 3,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 4,
+          "score": 26.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(26)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 6,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 7,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 8,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Addie GREENWOOD",
+          "role": "solo",
+          "sailorId": "c6799062-b644-bf9b-cd0c-6f0c43ee8812",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "c6799062-b644-bf9b-cd0c-6f0c43ee8812"
+    },
+    {
+      "rank": 20,
+      "name": "Yuk Jun LIM",
+      "sailOrBoardNumber": "225182",
+      "club": "SAF Yacht Club",
+      "gender": null,
+      "nationality": "SGP",
+      "grossScore": 151.0,
+      "nettScore": 128.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 2,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 3,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 4,
+          "score": 23.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(23)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 6,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        },
+        {
+          "raceNumber": 7,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        },
+        {
+          "raceNumber": 8,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Yuk Jun LIM",
+          "role": "solo",
+          "sailorId": "26414c39-ffe4-417d-aabc-a577d6355fd5",
+          "matchReason": "explicit verified match"
+        }
+      ],
+      "sailorId": "26414c39-ffe4-417d-aabc-a577d6355fd5"
+    },
+    {
+      "rank": 21,
+      "name": "Stirling MARSHALL",
+      "sailOrBoardNumber": "225890",
+      "club": "SYC / AWSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 158.0,
+      "nettScore": 131.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 2,
+          "score": 27.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(27)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        },
+        {
+          "raceNumber": 4,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 5,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        },
+        {
+          "raceNumber": 6,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 7,
+          "score": 20.0,
+          "code": null,
+          "discarded": false,
+          "raw": "20"
+        },
+        {
+          "raceNumber": 8,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Stirling MARSHALL",
+          "role": "solo",
+          "sailorId": "a08688e8-35e4-4ca6-9574-bd909c551806",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "a08688e8-35e4-4ca6-9574-bd909c551806"
+    },
+    {
+      "rank": 22,
+      "name": "Wil SAYERS",
+      "sailOrBoardNumber": "222408",
+      "club": "BSYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 167.0,
+      "nettScore": 137.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        },
+        {
+          "raceNumber": 2,
+          "score": 30.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(30)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 4,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 5,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 6,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 7,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 8,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Wil SAYERS",
+          "role": "solo",
+          "sailorId": "a49e5558-99b8-4a74-8016-3df73ceb47cb",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "a49e5558-99b8-4a74-8016-3df73ceb47cb"
+    },
+    {
+      "rank": 23,
+      "name": "Frances GIBSON",
+      "sailOrBoardNumber": "226561",
+      "club": "SYC / WSC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 179.0,
+      "nettScore": 149.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 2,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 3,
+          "score": 30.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(30)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 5,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        },
+        {
+          "raceNumber": 6,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        },
+        {
+          "raceNumber": 7,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        },
+        {
+          "raceNumber": 8,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Frances GIBSON",
+          "role": "solo",
+          "sailorId": "46e12d7c-229a-5cf9-8654-bc400609fc13",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "46e12d7c-229a-5cf9-8654-bc400609fc13"
+    },
+    {
+      "rank": 24,
+      "name": "Sijia DENG",
+      "sailOrBoardNumber": "193385",
+      "club": "HHSC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 180.0,
+      "nettScore": 153.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 2,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 3,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 4,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 5,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 6,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 7,
+          "score": 27.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(27)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 21.0,
+          "code": null,
+          "discarded": false,
+          "raw": "21"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Sijia DENG",
+          "role": "solo",
+          "sailorId": "9f1d45de-707d-5b7e-a92c-e88596d5233d",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "9f1d45de-707d-5b7e-a92c-e88596d5233d"
+    },
+    {
+      "rank": 25,
+      "name": "Caspar THOMPSON",
+      "sailOrBoardNumber": "223022",
+      "club": "SYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 190.0,
+      "nettScore": 155.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 35.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(35)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        },
+        {
+          "raceNumber": 3,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33"
+        },
+        {
+          "raceNumber": 4,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 5,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 6,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16"
+        },
+        {
+          "raceNumber": 7,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 8,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Caspar THOMPSON",
+          "role": "solo",
+          "sailorId": "267e2a41-67e1-582b-83e2-753fb97ea1c7",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "267e2a41-67e1-582b-83e2-753fb97ea1c7"
+    },
+    {
+      "rank": 26,
+      "name": "Rory MILLER",
+      "sailOrBoardNumber": "227920",
+      "club": "RSYS / WSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 205.0,
+      "nettScore": 161.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 41.0,
+          "code": null,
+          "discarded": false,
+          "raw": "41"
+        },
+        {
+          "raceNumber": 2,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39"
+        },
+        {
+          "raceNumber": 4,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 5,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 6,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 7,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 8,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Rory MILLER",
+          "role": "solo",
+          "sailorId": "a86c63a2-a425-58e9-a700-ee411b641df5",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "a86c63a2-a425-58e9-a700-ee411b641df5"
+    },
+    {
+      "rank": 27,
+      "name": "Ashlea TAN",
+      "sailOrBoardNumber": "223509",
+      "club": "SYC / SSCBC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 230.0,
+      "nettScore": 186.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 4,
+          "score": 17.0,
+          "code": null,
+          "discarded": false,
+          "raw": "17"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ashlea TAN",
+          "role": "solo",
+          "sailorId": "7444930d-cadc-56aa-8674-8a72fc595fc0",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "7444930d-cadc-56aa-8674-8a72fc595fc0"
+    },
+    {
+      "rank": 28,
+      "name": "Eliska VAN DER VEEN",
+      "sailOrBoardNumber": "224231",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 219.0,
+      "nettScore": 189.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 2,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 3,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 4,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27"
+        },
+        {
+          "raceNumber": 5,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 6,
+          "score": 30.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(30)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 8,
+          "score": 26.0,
+          "code": null,
+          "discarded": false,
+          "raw": "26"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Eliska VAN DER VEEN",
+          "role": "solo",
+          "sailorId": "7e4d9798-8cca-57e8-bf4b-4da631568fa1",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "7e4d9798-8cca-57e8-bf4b-4da631568fa1"
+    },
+    {
+      "rank": 29,
+      "name": "Ruben STEEL",
+      "sailOrBoardNumber": "226569",
+      "club": "RPAYC WSC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 231.0,
+      "nettScore": 194.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 2,
+          "score": 37.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(37)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35"
+        },
+        {
+          "raceNumber": 4,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30"
+        },
+        {
+          "raceNumber": 5,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 6,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 7,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 8,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ruben STEEL",
+          "role": "solo",
+          "sailorId": "59556a86-6d0f-4500-8a46-4ab111fe1479",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "59556a86-6d0f-4500-8a46-4ab111fe1479"
+    },
+    {
+      "rank": 30,
+      "name": "Lottie GRIFFITH",
+      "sailOrBoardNumber": "224639",
+      "club": "SYC / SSCBC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 239.0,
+      "nettScore": 195.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15"
+        },
+        {
+          "raceNumber": 2,
+          "score": 19.0,
+          "code": null,
+          "discarded": false,
+          "raw": "19"
+        },
+        {
+          "raceNumber": 3,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 4,
+          "score": 18.0,
+          "code": null,
+          "discarded": false,
+          "raw": "18"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lottie GRIFFITH",
+          "role": "solo",
+          "sailorId": "bbce7b4a-de0a-50e3-96df-b0fb914848e3",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "bbce7b4a-de0a-50e3-96df-b0fb914848e3"
+    },
+    {
+      "rank": 31,
+      "name": "Lily CANTWELL",
+      "sailOrBoardNumber": "224748",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 252.0,
+      "nettScore": 208.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30"
+        },
+        {
+          "raceNumber": 2,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31"
+        },
+        {
+          "raceNumber": 3,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 4,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14"
+        },
+        {
+          "raceNumber": 5,
+          "score": 30.0,
+          "code": null,
+          "discarded": false,
+          "raw": "30"
+        },
+        {
+          "raceNumber": 6,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lily CANTWELL",
+          "role": "solo",
+          "sailorId": "0774b01e-2dd0-5a3d-81d2-62386d3e7e68",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "0774b01e-2dd0-5a3d-81d2-62386d3e7e68"
+    },
+    {
+      "rank": 32,
+      "name": "Olivia BARR",
+      "sailOrBoardNumber": "225735",
+      "club": "RQYS / MSC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 256.0,
+      "nettScore": 212.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        },
+        {
+          "raceNumber": 2,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38"
+        },
+        {
+          "raceNumber": 3,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        },
+        {
+          "raceNumber": 4,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32"
+        },
+        {
+          "raceNumber": 5,
+          "score": 22.0,
+          "code": null,
+          "discarded": false,
+          "raw": "22"
+        },
+        {
+          "raceNumber": 6,
+          "score": 28.0,
+          "code": null,
+          "discarded": false,
+          "raw": "28"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Olivia BARR",
+          "role": "solo",
+          "sailorId": "f0e4a9b7-53f2-5673-9852-b9b882846b62",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "f0e4a9b7-53f2-5673-9852-b9b882846b62"
+    },
+    {
+      "rank": 33,
+      "name": "Bibi STIGTER",
+      "sailOrBoardNumber": "202955",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 279.0,
+      "nettScore": 235.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32"
+        },
+        {
+          "raceNumber": 2,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 3,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34"
+        },
+        {
+          "raceNumber": 4,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Bibi STIGTER",
+          "role": "solo",
+          "sailorId": "a20a9c8a-a4a9-5523-a08f-46e75fab4812",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "a20a9c8a-a4a9-5523-a08f-46e75fab4812"
+    },
+    {
+      "rank": 34,
+      "name": "Allegra JONES",
+      "sailOrBoardNumber": "218347",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 280.0,
+      "nettScore": 236.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38"
+        },
+        {
+          "raceNumber": 2,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39"
+        },
+        {
+          "raceNumber": 3,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32"
+        },
+        {
+          "raceNumber": 4,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 8,
+          "score": 25.0,
+          "code": null,
+          "discarded": false,
+          "raw": "25"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Allegra JONES",
+          "role": "solo",
+          "sailorId": "f9487b04-c458-5f55-9fa4-452a2712c587",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "f9487b04-c458-5f55-9fa4-452a2712c587"
+    },
+    {
+      "rank": 35,
+      "name": "Lyn SAVAGE",
+      "sailOrBoardNumber": "228388",
+      "club": "MHASC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 292.0,
+      "nettScore": 248.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40"
+        },
+        {
+          "raceNumber": 2,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36"
+        },
+        {
+          "raceNumber": 3,
+          "score": 44.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "(44) SCP"
+        },
+        {
+          "raceNumber": 4,
+          "score": 31.0,
+          "code": null,
+          "discarded": false,
+          "raw": "31"
+        },
+        {
+          "raceNumber": 5,
+          "score": 29.0,
+          "code": null,
+          "discarded": false,
+          "raw": "29"
+        },
+        {
+          "raceNumber": 6,
+          "score": 24.0,
+          "code": null,
+          "discarded": false,
+          "raw": "24"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lyn SAVAGE",
+          "role": "solo",
+          "sailorId": "adeb4480-eb76-5f71-8e59-f02bdc901968",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "adeb4480-eb76-5f71-8e59-f02bdc901968",
+            "name": "Lyn SAVAGE",
+            "handle": "ilca4-aus-lyn-savage-228388",
+            "sailNumber": "228388",
+            "sailNumberIlca4": "228388",
+            "boardNumber": null,
+            "club": "MHASC",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "adeb4480-eb76-5f71-8e59-f02bdc901968"
+    },
+    {
+      "rank": 36,
+      "name": "Ali KERNAGHAN",
+      "sailOrBoardNumber": "212892",
+      "club": "RSYS",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 304.0,
+      "nettScore": 260.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37"
+        },
+        {
+          "raceNumber": 2,
+          "score": 23.0,
+          "code": null,
+          "discarded": false,
+          "raw": "23"
+        },
+        {
+          "raceNumber": 3,
+          "score": 24.0,
+          "code": "SCP",
+          "discarded": false,
+          "raw": "24 SCP"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Ali KERNAGHAN",
+          "role": "solo",
+          "sailorId": "9276bce6-0f5f-5bdf-82ef-f0befc16c3f9",
+          "matchReason": "registered alias match"
+        }
+      ],
+      "sailorId": "9276bce6-0f5f-5bdf-82ef-f0befc16c3f9"
+    },
+    {
+      "rank": 37,
+      "name": "Lily ZAHAB",
+      "sailOrBoardNumber": "227917",
+      "club": "RSYS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 306.0,
+      "nettScore": 262.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 27.0,
+          "code": null,
+          "discarded": false,
+          "raw": "27"
+        },
+        {
+          "raceNumber": 2,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34"
+        },
+        {
+          "raceNumber": 3,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36"
+        },
+        {
+          "raceNumber": 4,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lily ZAHAB",
+          "role": "solo",
+          "sailorId": "79d6d1fe-2427-4b45-ab45-6cd4658e5571",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "79d6d1fe-2427-4b45-ab45-6cd4658e5571"
+    },
+    {
+      "rank": 38,
+      "name": "Elise EDWARDS",
+      "sailOrBoardNumber": "180037",
+      "club": "BSYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 307.0,
+      "nettScore": 263.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 42.0,
+          "code": null,
+          "discarded": false,
+          "raw": "42"
+        },
+        {
+          "raceNumber": 2,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40"
+        },
+        {
+          "raceNumber": 3,
+          "score": 40.0,
+          "code": null,
+          "discarded": false,
+          "raw": "40"
+        },
+        {
+          "raceNumber": 4,
+          "score": 37.0,
+          "code": null,
+          "discarded": false,
+          "raw": "37"
+        },
+        {
+          "raceNumber": 5,
+          "score": 16.0,
+          "code": null,
+          "discarded": false,
+          "raw": "16"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Elise EDWARDS",
+          "role": "solo",
+          "sailorId": "4835c1ea-52a2-53eb-ae16-a4ecb4124137",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "4835c1ea-52a2-53eb-ae16-a4ecb4124137",
+            "name": "Elise EDWARDS",
+            "handle": "ilca4-aus-elise-edwards-180037",
+            "sailNumber": "180037",
+            "sailNumberIlca4": "180037",
+            "boardNumber": null,
+            "club": "BSYC",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "4835c1ea-52a2-53eb-ae16-a4ecb4124137"
+    },
+    {
+      "rank": 39,
+      "name": "Daisy CUNNINGHAM",
+      "sailOrBoardNumber": "216149",
+      "club": "SSCBC / BYS",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 317.0,
+      "nettScore": 273.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 34.0,
+          "code": null,
+          "discarded": false,
+          "raw": "34"
+        },
+        {
+          "raceNumber": 2,
+          "score": 33.0,
+          "code": null,
+          "discarded": false,
+          "raw": "33"
+        },
+        {
+          "raceNumber": 3,
+          "score": 38.0,
+          "code": null,
+          "discarded": false,
+          "raw": "38"
+        },
+        {
+          "raceNumber": 4,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Daisy CUNNINGHAM",
+          "role": "solo",
+          "sailorId": "5ccbaba1-c14b-5201-886b-98c2ca0086a7",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "5ccbaba1-c14b-5201-886b-98c2ca0086a7",
+            "name": "Daisy CUNNINGHAM",
+            "handle": "ilca4-aus-daisy-cunningham-216149",
+            "sailNumber": "216149",
+            "sailNumberIlca4": "216149",
+            "boardNumber": null,
+            "club": "SSCBC / BYS",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "5ccbaba1-c14b-5201-886b-98c2ca0086a7"
+    },
+    {
+      "rank": 40,
+      "name": "Maya CANTWELL",
+      "sailOrBoardNumber": "224746",
+      "club": "SYC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 330.0,
+      "nettScore": 286.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 34.0,
+          "code": "SCP",
+          "discarded": false,
+          "raw": "34 SCP"
+        },
+        {
+          "raceNumber": 2,
+          "score": 32.0,
+          "code": null,
+          "discarded": false,
+          "raw": "32"
+        },
+        {
+          "raceNumber": 3,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Maya CANTWELL",
+          "role": "solo",
+          "sailorId": "c6023ffb-498a-485f-bc39-ce179b6f026a",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "c6023ffb-498a-485f-bc39-ce179b6f026a"
+    },
+    {
+      "rank": 41,
+      "name": "Jacqui WINSHIP",
+      "sailOrBoardNumber": "213238",
+      "club": "MHASC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 334.0,
+      "nettScore": 290.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 39.0,
+          "code": null,
+          "discarded": false,
+          "raw": "39"
+        },
+        {
+          "raceNumber": 2,
+          "score": 35.0,
+          "code": null,
+          "discarded": false,
+          "raw": "35"
+        },
+        {
+          "raceNumber": 3,
+          "score": 40.0,
+          "code": "SCP",
+          "discarded": false,
+          "raw": "40 SCP"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jacqui WINSHIP",
+          "role": "solo",
+          "sailorId": "6c15c324-b254-5b0f-a8ca-de9a99d841b9",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "6c15c324-b254-5b0f-a8ca-de9a99d841b9",
+            "name": "Jacqui WINSHIP",
+            "handle": "ilca4-aus-jacqui-winship-213238",
+            "sailNumber": "213238",
+            "sailNumberIlca4": "213238",
+            "boardNumber": null,
+            "club": "MHASC",
+            "nationality": "AUS",
+            "gender": "F"
+          }
+        }
+      ],
+      "sailorId": "6c15c324-b254-5b0f-a8ca-de9a99d841b9"
+    },
+    {
+      "rank": 42,
+      "name": "Atticus TAN",
+      "sailOrBoardNumber": "206388",
+      "club": "SYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 344.0,
+      "nettScore": 300.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 36.0,
+          "code": null,
+          "discarded": false,
+          "raw": "36"
+        },
+        {
+          "raceNumber": 2,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Atticus TAN",
+          "role": "solo",
+          "sailorId": "63f933e0-6a60-55fb-b4af-22655d5c18e6",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "63f933e0-6a60-55fb-b4af-22655d5c18e6"
+    },
+    {
+      "rank": 43,
+      "name": "Tate CANTWELL",
+      "sailOrBoardNumber": "197270",
+      "club": "Sscbc",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 352.0,
+      "nettScore": 308.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(44) DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 5,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 44.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "44 DNC"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Tate CANTWELL",
+          "role": "solo",
+          "sailorId": "d710b7c6-5d97-462d-8a9b-ae37b0379f46",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "d710b7c6-5d97-462d-8a9b-ae37b0379f46"
+    }
+  ]
+}

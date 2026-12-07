@@ -1,0 +1,1435 @@
+{
+  "officialSource": {
+    "url": "https://sailingresults.net/sa/results/overall.aspx?ID=82331.15",
+    "title": "Sail Melbourne 2026 — iQFOiL Open Men",
+    "type": "html",
+    "publicationStatus": "Final"
+  },
+  "event": {
+    "slug": "sail-melbourne-2026",
+    "name": "Sail Melbourne 2026",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-29",
+    "venue": "Royal Brighton Yacht Club, Port Phillip Bay, Victoria",
+    "organizer": "Royal Brighton Yacht Club on behalf of Australian Sailing",
+    "norUrl": null,
+    "noticeBoardUrl": "https://sailingresults.net/?ID=82331",
+    "classes": [
+      "ILCA 7",
+      "ILCA 6",
+      "ILCA 4",
+      "420",
+      "iQFOiL",
+      "470",
+      "49er",
+      "49erFX"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "sail-melbourne-2026-iqfoil-open-men",
+    "name": "Sail Melbourne 2026 — iQFOiL Open Men",
+    "boatClass": "iQFOiL",
+    "division": "Open Men",
+    "raceCount": 12,
+    "totalFleetSize": 12,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Grae MORRIS",
+      "sailOrBoardNumber": "AUS8",
+      "club": "WSC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 25.0,
+      "nettScore": 17.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 8,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(4)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 10,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 11,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 12,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(4)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Grae MORRIS",
+          "role": "solo",
+          "sailorId": "6aa58c39-8296-5de0-870f-5fdc7cc127ea",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "6aa58c39-8296-5de0-870f-5fdc7cc127ea",
+            "name": "Grae MORRIS",
+            "handle": "iqfoil-aus-grae-morris-aus8",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "AUS8",
+            "club": "WSC",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "6aa58c39-8296-5de0-870f-5fdc7cc127ea"
+    },
+    {
+      "rank": 2,
+      "name": "Josh ARMIT",
+      "sailOrBoardNumber": "59",
+      "club": "Wakatere Boating Club",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 38.0,
+      "nettScore": 24.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(5)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 6,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 9,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 10,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 11,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 12,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Josh ARMIT",
+          "role": "solo",
+          "sailorId": "6144934a-5a43-5eeb-94ad-4b5727c2ca6f",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "6144934a-5a43-5eeb-94ad-4b5727c2ca6f",
+            "name": "Josh ARMIT",
+            "handle": "iqfoil-aus-josh-armit-59",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "59",
+            "club": "Wakatere Boating Club",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "6144934a-5a43-5eeb-94ad-4b5727c2ca6f"
+    },
+    {
+      "rank": 3,
+      "name": "Rory MEEHAN",
+      "sailOrBoardNumber": "03",
+      "club": "RQYS",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 51.5,
+      "nettScore": 31.5,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(7)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "BFD",
+          "discarded": true,
+          "raw": "(13) BFD"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 7,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 9,
+          "score": 6.5,
+          "code": null,
+          "discarded": false,
+          "raw": "6.50"
+        },
+        {
+          "raceNumber": 10,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 11,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 12,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Rory MEEHAN",
+          "role": "solo",
+          "sailorId": "506a5037-f208-5b92-a489-b74fd9d7bea5",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "506a5037-f208-5b92-a489-b74fd9d7bea5",
+            "name": "Rory MEEHAN",
+            "handle": "iqfoil-aus-rory-meehan-03",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "03",
+            "club": "RQYS",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "506a5037-f208-5b92-a489-b74fd9d7bea5"
+    },
+    {
+      "rank": 4,
+      "name": "Will MCMILLAN",
+      "sailOrBoardNumber": "THA1",
+      "club": "WATH",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 61.0,
+      "nettScore": 39.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "BFD",
+          "discarded": true,
+          "raw": "(13) BFD"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 5,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 6,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 8,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 9,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 10,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 11,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 12,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Will MCMILLAN",
+          "role": "solo",
+          "sailorId": "2bb9cc42-8cbe-5857-ab92-a8a87d17968e",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "2bb9cc42-8cbe-5857-ab92-a8a87d17968e",
+            "name": "Will MCMILLAN",
+            "handle": "iqfoil-aus-will-mcmillan-tha1",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "THA1",
+            "club": "WATH",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "2bb9cc42-8cbe-5857-ab92-a8a87d17968e"
+    },
+    {
+      "rank": 5,
+      "name": "Eli LIEFTING",
+      "sailOrBoardNumber": "13",
+      "club": "RAYC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 60.0,
+      "nettScore": 39.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "BFD",
+          "discarded": true,
+          "raw": "(13) BFD"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(8)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 5,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 9,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 10,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 11,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 12,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Eli LIEFTING",
+          "role": "solo",
+          "sailorId": "25e4beae-f507-57c5-aed2-411c19a50214",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "25e4beae-f507-57c5-aed2-411c19a50214",
+            "name": "Eli LIEFTING",
+            "handle": "iqfoil-aus-eli-liefting-13",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "13",
+            "club": "RAYC",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "25e4beae-f507-57c5-aed2-411c19a50214"
+    },
+    {
+      "rank": 6,
+      "name": "Philip CRIPSEY",
+      "sailOrBoardNumber": "4444",
+      "club": "Royal Queensland Yacht Squadron",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 53.0,
+      "nettScore": 41.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(5)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 6,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 7,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 8,
+          "score": 7.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(7)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 10,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 11,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 12,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Philip CRIPSEY",
+          "role": "solo",
+          "sailorId": "3c19f5ab-6c37-5bc6-945a-e08c9cb8c3fe",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "3c19f5ab-6c37-5bc6-945a-e08c9cb8c3fe",
+            "name": "Philip CRIPSEY",
+            "handle": "iqfoil-aus-philip-cripsey-4444",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "4444",
+            "club": "Royal Queensland Yacht Squadron",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "3c19f5ab-6c37-5bc6-945a-e08c9cb8c3fe"
+    },
+    {
+      "rank": 7,
+      "name": "Jarrod JONES",
+      "sailOrBoardNumber": "66",
+      "club": "Royal Queensland Yacht Squadron",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 83.5,
+      "nettScore": 67.5,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(8)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 3,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 5,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(8)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 7,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 8,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 9,
+          "score": 6.5,
+          "code": null,
+          "discarded": false,
+          "raw": "6.50"
+        },
+        {
+          "raceNumber": 10,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 11,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 12,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jarrod JONES",
+          "role": "solo",
+          "sailorId": "93972b31-1489-57d3-bc34-373b55543a27",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "93972b31-1489-57d3-bc34-373b55543a27",
+            "name": "Jarrod JONES",
+            "handle": "iqfoil-aus-jarrod-jones-66",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "66",
+            "club": "Royal Queensland Yacht Squadron",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "93972b31-1489-57d3-bc34-373b55543a27"
+    },
+    {
+      "rank": 8,
+      "name": "Vlad MISESCU",
+      "sailOrBoardNumber": "9",
+      "club": "BOIYC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 91.0,
+      "nettScore": 73.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 5,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 6,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 7,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 9,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 10,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 11,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 12,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Vlad MISESCU",
+          "role": "solo",
+          "sailorId": "c1ca929f-72eb-5dd8-a500-b8dcaf2c19ea",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "c1ca929f-72eb-5dd8-a500-b8dcaf2c19ea",
+            "name": "Vlad MISESCU",
+            "handle": "iqfoil-aus-vlad-misescu-9",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "9",
+            "club": "BOIYC",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "c1ca929f-72eb-5dd8-a500-b8dcaf2c19ea"
+    },
+    {
+      "rank": 9,
+      "name": "Joshua TUCK",
+      "sailOrBoardNumber": "421",
+      "club": "Wakatere",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 92.0,
+      "nettScore": 74.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "(9)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 7,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 8,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 9,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 10,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 11,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 12,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Joshua TUCK",
+          "role": "solo",
+          "sailorId": "f13fd801-4e57-5083-bf91-b170d7ddd07d",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "f13fd801-4e57-5083-bf91-b170d7ddd07d",
+            "name": "Joshua TUCK",
+            "handle": "iqfoil-aus-joshua-tuck-421",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "421",
+            "club": "Wakatere",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "f13fd801-4e57-5083-bf91-b170d7ddd07d"
+    },
+    {
+      "rank": 10,
+      "name": "Jack MARQUARDT",
+      "sailOrBoardNumber": "5225",
+      "club": "Black Rock Yacht Club",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 127.0,
+      "nettScore": 101.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(13) DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 3,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12"
+        },
+        {
+          "raceNumber": 4,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 5,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 6,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 7,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 8,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 9,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 10,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 11,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 12,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(13) DNF"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Jack MARQUARDT",
+          "role": "solo",
+          "sailorId": "a1e01ff5-b62d-5283-b926-1cabd7e47b66",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "a1e01ff5-b62d-5283-b926-1cabd7e47b66",
+            "name": "Jack MARQUARDT",
+            "handle": "iqfoil-aus-jack-marquardt-5225",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "5225",
+            "club": "Black Rock Yacht Club",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "a1e01ff5-b62d-5283-b926-1cabd7e47b66"
+    },
+    {
+      "rank": 11,
+      "name": "Lachlan VIZE",
+      "sailOrBoardNumber": "463",
+      "club": "McCrae Yacht Club",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 135.0,
+      "nettScore": 109.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 3,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        },
+        {
+          "raceNumber": 4,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 5,
+          "score": 13.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "(13) RET"
+        },
+        {
+          "raceNumber": 6,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(13) DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 9,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 10,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 11,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 12,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lachlan VIZE",
+          "role": "solo",
+          "sailorId": "fcf87cb0-355d-582b-81bf-9aa3abd145d4",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "fcf87cb0-355d-582b-81bf-9aa3abd145d4",
+            "name": "Lachlan VIZE",
+            "handle": "iqfoil-aus-lachlan-vize-463",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "463",
+            "club": "McCrae Yacht Club",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "fcf87cb0-355d-582b-81bf-9aa3abd145d4"
+    },
+    {
+      "rank": 12,
+      "name": "Carter BAKER",
+      "sailOrBoardNumber": "1114",
+      "club": "Largs bay sailing club",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 147.0,
+      "nettScore": 121.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 3,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11"
+        },
+        {
+          "raceNumber": 4,
+          "score": 13.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "(13) RET"
+        },
+        {
+          "raceNumber": 5,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(13) DNC"
+        },
+        {
+          "raceNumber": 6,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 7,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 8,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 9,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 10,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 11,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13 DNC"
+        },
+        {
+          "raceNumber": 12,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "13 DNF"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Carter BAKER",
+          "role": "solo",
+          "sailorId": "59f0e67b-4bab-5b0d-a3ab-9940ed14ac67",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "59f0e67b-4bab-5b0d-a3ab-9940ed14ac67",
+            "name": "Carter BAKER",
+            "handle": "iqfoil-aus-carter-baker-1114",
+            "sailNumber": "",
+            "sailNumberIlca4": null,
+            "boardNumber": "1114",
+            "club": "Largs bay sailing club",
+            "nationality": "AUS",
+            "gender": "M"
+          }
+        }
+      ],
+      "sailorId": "59f0e67b-4bab-5b0d-a3ab-9940ed14ac67"
+    }
+  ]
+}

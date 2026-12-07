@@ -331,6 +331,8 @@ export function useAdminSailors({
           return s.histRankingDec25 ?? 99999;
         case "histJun26":
           return s.histRankingJun26 ?? 99999;
+        case "histDec26":
+          return s.histRankingDec26 ?? 99999;
         case "worlds":
           return s.worlds != null ? String(s.worlds) : "";
         case "european":
@@ -427,6 +429,7 @@ export function useAdminSailors({
             "histRankingJun25",
             "histRankingDec25",
             "histRankingJun26",
+            "histRankingDec26",
             "weight",
           ].includes(bulkField);
           if (isNumeric)
@@ -726,6 +729,7 @@ export function useAdminSailors({
       histRankingJun25: sailorForm.histRankingJun25 || null,
       histRankingDec25: sailorForm.histRankingDec25 || null,
       histRankingJun26: sailorForm.histRankingJun26 || null,
+      histRankingDec26: sailorForm.histRankingDec26 || null,
       worlds: sailorForm.worlds || null,
       european: sailorForm.european || null,
       asian: sailorForm.asian || null,

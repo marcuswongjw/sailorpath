@@ -4,14 +4,17 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { coachFollowedSailors, coachSquadMembers, coachSquads, sailors } from "@/db/schema";
 import { jsonError, requireCoach } from "@/lib/auth";
+import { asUuid, parseJsonRecord } from "@/lib/validate";
 import { getCoachSquadDashboard } from "@/lib/coachDashboard";
 
 async function handlePOST(request: Request) {
   try {
     const auth = await requireCoach();
-    const body = await request.json();
-    const sailorId = String(body.sailorId || "").trim();
-    if (!sailorId) return NextResponse.json({ error: "Choose a sailor to follow" }, { status: 400 });
+    const parsedBody = await parseJsonRecord(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const sailorIdR = asUuid(parsedBody.data.sailorId, "sailorId");
+    if (!sailorIdR.ok) return NextResponse.json({ error: "Choose a sailor to follow" }, { status: 400 });
+    const sailorId = sailorIdR.value;
     const [sailor] = await db.select({ id: sailors.id }).from(sailors).where(eq(sailors.id, sailorId)).limit(1);
     if (!sailor) return NextResponse.json({ error: "Sailor not found" }, { status: 404 });
     const [managed] = await db.select({ id: coachSquadMembers.id })
@@ -30,8 +33,9 @@ async function handlePOST(request: Request) {
 async function handleDELETE(request: Request) {
   try {
     const auth = await requireCoach();
-    const sailorId = new URL(request.url).searchParams.get("sailorId")?.trim();
-    if (!sailorId) return NextResponse.json({ error: "sailorId required" }, { status: 400 });
+    const sailorIdR = asUuid(new URL(request.url).searchParams.get("sailorId"), "sailorId");
+    if (!sailorIdR.ok) return NextResponse.json({ error: sailorIdR.error }, { status: 400 });
+    const sailorId = sailorIdR.value;
     await db.delete(coachFollowedSailors).where(and(
       eq(coachFollowedSailors.coachId, auth.userId),
       eq(coachFollowedSailors.sailorId, sailorId)

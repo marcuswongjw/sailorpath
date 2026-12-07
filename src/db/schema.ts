@@ -250,6 +250,7 @@ export const sailors = pgTable("sailors", {
   histRankingJun25: integer("hist_ranking_jun_25"),
   histRankingDec25: integer("hist_ranking_dec_25"),
   histRankingJun26: integer("hist_ranking_jun_26"),
+  histRankingDec26: integer("hist_ranking_dec_26"),
   /**
    * Overseas representation years — text so multiple years are allowed
    * e.g. "2023, 2025". Migrated from single integer columns.
@@ -298,6 +299,8 @@ export const sailors = pgTable("sailors", {
 },
   (table) => ({
     parentIdIdx: index("sailors_parent_id_idx").on(table.parentId),
+    nameIdx: index("sailors_name_idx").on(table.name),
+    sailNumberIdx: index("sailors_sail_number_idx").on(table.sailNumber),
   })
 ).enableRLS();
 
@@ -817,7 +820,6 @@ export const regattaRaceResults = pgTable(
   },
   (table) => ({
     unq: unique().on(table.regattaResultId, table.raceNumber),
-    resultIdIdx: index("regatta_race_results_result_id_idx").on(table.regattaResultId),
   })
 ).enableRLS();
 
@@ -1004,14 +1006,20 @@ export const asianOptimistIndexResults = pgTable(
   })
 ).enableRLS();
 
-export const sailorAliases = pgTable("sailor_aliases", {
-  id: uuid("id").primaryKey().defaultRandom().notNull(),
-  sailorId: uuid("sailor_id")
-    .references(() => sailors.id, { onDelete: "cascade" })
-    .notNull(),
-  aliasName: text("alias_name").unique().notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-}).enableRLS();
+export const sailorAliases = pgTable(
+  "sailor_aliases",
+  {
+    id: uuid("id").primaryKey().defaultRandom().notNull(),
+    sailorId: uuid("sailor_id")
+      .references(() => sailors.id, { onDelete: "cascade" })
+      .notNull(),
+    aliasName: text("alias_name").unique().notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => ({
+    sailorIdIdx: index("sailor_aliases_sailor_id_idx").on(table.sailorId),
+  })
+).enableRLS();
 
 /** Parent/sailor requests to claim a public athlete profile */
 export const sailorClaims = pgTable("sailor_claims", {

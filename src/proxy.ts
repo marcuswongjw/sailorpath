@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminHost } from "@/lib/adminHost";
 import { getAuthCookieOptions } from "@/lib/supabase/cookie-options";
 
 const PUBLIC_SINGLE_SEGMENT_PATHS = new Set([
@@ -140,8 +141,26 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/athlete-portraits/")) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
   }
+  if (pathname === "/api/admin" || pathname.startsWith("/api/admin/")) {
+    if (!isAdminHost(host)) {
+      return NextResponse.json(
+        { error: "Not found" },
+        { status: 404, headers: { "Cache-Control": "private, no-store" } }
+      );
+    }
+  }
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (!isAdminHost(host)) {
+      const hostname = host.trim().split(":")[0]?.toLowerCase() ?? "";
+      if (hostname === "sailorpath.com" || hostname === "www.sailorpath.com") {
+        const target = new URL(pathname + request.nextUrl.search, "https://admin.sailorpath.com");
+        return NextResponse.redirect(target);
+      }
+      return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
+    }
+  }
   const isAdminRoot =
-    host.includes("admin.sailorpath.com") && pathname === "/";
+    host.trim().split(":")[0]?.toLowerCase() === "admin.sailorpath.com" && pathname === "/";
 
   let response = isAdminRoot
     ? NextResponse.rewrite(new URL("/admin", request.url))
@@ -227,6 +246,7 @@ export const config = {
     "/_next/image",
     "/athlete-portraits/:path*",
     "/admin/:path*",
+    "/api/admin/:path*",
     "/account/:path*",
     "/logbook/:path*",
     "/parent/:path*",

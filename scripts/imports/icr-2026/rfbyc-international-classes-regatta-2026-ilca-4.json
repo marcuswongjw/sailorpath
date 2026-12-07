@@ -1,0 +1,1575 @@
+{
+  "officialSource": {
+    "url": "https://www.sportspage.com.au/yacht_clubs/rfbyc/ICR/ILCA_4_International_Classes_Regatta_2026.htm",
+    "title": "2026 International Classes Regatta (RFBYC) \u2014 ILCA 4",
+    "type": "html",
+    "publicationStatus": "Final (confirmed by user post prize presentation)",
+    "pdfCorroboration": "No official final PDF found; checked rfbyc.asn.au/icr-dinghy-regatta, /web/pages/results, /web/pages/results1, /web/pages/icr-official-notice-board, and sportspage.com.au."
+  },
+  "event": {
+    "slug": "rfbyc-international-classes-regatta-2026",
+    "name": "2026 International Classes Regatta (RFBYC)",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-06",
+    "venue": "Royal Freshwater Bay Yacht Club, Peppermint Grove, WA",
+    "organizer": "Royal Freshwater Bay Yacht Club (RFBYC)",
+    "norUrl": "https://rfbyc.asn.au/web/pages/icr-official-notice-board",
+    "noticeBoardUrl": "https://www.sportspage.com.au/yacht_clubs/rfbyc/ICR/progresultspage.htm",
+    "classes": [
+      "Optimist",
+      "ILCA 4",
+      "ILCA 6",
+      "29er",
+      "Windfoil"
+    ],
+    "geography": "AUS",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "rfbyc-international-classes-regatta-2026-ilca-4",
+    "name": "2026 International Classes Regatta (RFBYC) \u2014 ILCA 4",
+    "boatClass": "ILCA 4",
+    "division": "Open",
+    "raceCount": 9,
+    "totalFleetSize": 18,
+    "countsForRanking": false,
+    "entryType": "individual",
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Seth Till",
+      "sailOrBoardNumber": "216151",
+      "club": "SoPYC/FSC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 21.0,
+      "nettScore": 13.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Seth Till",
+          "role": "helm",
+          "sailorId": "3d70aa98-88dc-5a10-ada6-0a123739d648",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "3d70aa98-88dc-5a10-ada6-0a123739d648"
+    },
+    {
+      "rank": 2,
+      "name": "Kai Nakayama",
+      "sailOrBoardNumber": "11",
+      "club": "FSC/SoPYC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 23.0,
+      "nettScore": 15.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Kai Nakayama",
+          "role": "helm",
+          "sailorId": "f5fbefd7-6dec-5dc9-85bb-6e844cf0ffcc",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "f5fbefd7-6dec-5dc9-85bb-6e844cf0ffcc"
+    },
+    {
+      "rank": 3,
+      "name": "Nicholas Cooper",
+      "sailOrBoardNumber": "225577",
+      "club": "RFBYC, FSC",
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 23.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 3]( 3)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 4]( 4)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Nicholas Cooper",
+          "role": "helm",
+          "sailorId": "63cff499-1b7e-4eea-9311-163e9716097b",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "63cff499-1b7e-4eea-9311-163e9716097b"
+    },
+    {
+      "rank": 4,
+      "name": "Murray Duthie",
+      "sailOrBoardNumber": "224252",
+      "club": "SoPYC, FSC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 41.0,
+      "nettScore": 17.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3( 3)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 5]( 5)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1( 1)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 19.0,
+          "code": "UFD",
+          "discarded": true,
+          "raw": "[ 19](UFD)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Murray Duthie",
+          "role": "helm",
+          "sailorId": "52cb6720-a4d6-0ad1-0a79-2b04ddba1da3",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "52cb6720-a4d6-0ad1-0a79-2b04ddba1da3"
+    },
+    {
+      "rank": 5,
+      "name": "Seraphina Townson",
+      "sailOrBoardNumber": "196900",
+      "club": "RFBYC/FSC",
+      "gender": "F",
+      "nationality": "AUS",
+      "grossScore": 57.0,
+      "nettScore": 36.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2( 2)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 8]( 8)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 13.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 13]( 13)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4( 4)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Seraphina Townson",
+          "role": "helm",
+          "sailorId": "e373706e-da5f-59e8-add0-a53e1dd4797f",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "e373706e-da5f-59e8-add0-a53e1dd4797f"
+    },
+    {
+      "rank": 6,
+      "name": "Celina Trinh",
+      "sailOrBoardNumber": "224208",
+      "club": "RPYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 63.0,
+      "nettScore": 46.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 8]( 8)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 9]( 9)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Celina Trinh",
+          "role": "helm",
+          "sailorId": "6e259f62-b106-565f-8e3a-1676eee7c5f4",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "6e259f62-b106-565f-8e3a-1676eee7c5f4"
+    },
+    {
+      "rank": 7,
+      "name": "Emanuele Taranto",
+      "sailOrBoardNumber": "221960",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 78.0,
+      "nettScore": 47.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 12.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 12](SCP)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Emanuele Taranto",
+          "role": "helm",
+          "sailorId": "42077c72-4cc5-53cc-aec7-83682ebed47c",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "42077c72-4cc5-53cc-aec7-83682ebed47c"
+    },
+    {
+      "rank": 8,
+      "name": "Sebastian Hobson",
+      "sailOrBoardNumber": "219891",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 74.0,
+      "nettScore": 53.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 10.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 10]( 10)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 11.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 11]( 11)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Sebastian Hobson",
+          "role": "helm",
+          "sailorId": "3457a3fd-e25c-524c-8612-cc6faec4086f",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "3457a3fd-e25c-524c-8612-cc6faec4086f"
+    },
+    {
+      "rank": 9,
+      "name": "Yuhuai Chen",
+      "sailOrBoardNumber": "207486",
+      "club": "RPYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 77.0,
+      "nettScore": 53.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 10.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 10]( 10)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 14.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 14]( 14)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Yuhuai Chen",
+          "role": "helm",
+          "sailorId": "7003ce93-aa82-5d44-9964-ef031c2a9125",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "7003ce93-aa82-5d44-9964-ef031c2a9125"
+    },
+    {
+      "rank": 10,
+      "name": "Lucas Carter",
+      "sailOrBoardNumber": "192566",
+      "club": "RPYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 98.0,
+      "nettScore": 68.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 11.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 11]( 11)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7( 7)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Lucas Carter",
+          "role": "helm",
+          "sailorId": "66fca9e1-2eff-543a-8c9a-c5bc15876d96",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "66fca9e1-2eff-543a-8c9a-c5bc15876d96"
+    },
+    {
+      "rank": 11,
+      "name": "Leonardo Brinis",
+      "sailOrBoardNumber": "202716",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 106.0,
+      "nettScore": 72.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": "UFD",
+          "discarded": true,
+          "raw": "[ 19](UFD)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 15.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 15](SCP)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6( 6)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Leonardo Brinis",
+          "role": "helm",
+          "sailorId": "d324b464-4fdb-54cc-91fb-9fdefccc4472",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "d324b464-4fdb-54cc-91fb-9fdefccc4472"
+    },
+    {
+      "rank": 12,
+      "name": "Mia Brown",
+      "sailOrBoardNumber": "170560",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 99.0,
+      "nettScore": 73.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 14]( 14)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 12.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 12]( 12)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5( 5)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Mia Brown",
+          "role": "helm",
+          "sailorId": "2675c7da-fe21-52fd-a828-87a6dc721982",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "2675c7da-fe21-52fd-a828-87a6dc721982"
+    },
+    {
+      "rank": 13,
+      "name": "Felix Valentine",
+      "sailOrBoardNumber": "208787",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 121.0,
+      "nettScore": 84.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14( 14)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 18.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 18](SCP)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 19](SCP)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15( 15)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 15.0,
+          "code": "TLE",
+          "discarded": false,
+          "raw": "15(TLE)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8( 8)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9( 9)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 11.0,
+          "code": null,
+          "discarded": false,
+          "raw": "11( 11)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Felix Valentine",
+          "role": "helm",
+          "sailorId": "0c62b70f-402b-5f26-b9af-7427148c97c5",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "0c62b70f-402b-5f26-b9af-7427148c97c5"
+    },
+    {
+      "rank": 14,
+      "name": "Toby Foreman",
+      "sailOrBoardNumber": "189023",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 123.0,
+      "nettScore": 89.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14( 14)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 15.0,
+          "code": null,
+          "discarded": true,
+          "raw": "[ 15]( 15)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 19](SCP)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14( 14)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10( 10)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14( 14)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Toby Foreman",
+          "role": "helm",
+          "sailorId": "699538b4-b65f-58ce-bb99-33d6670950e5",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "699538b4-b65f-58ce-bb99-33d6670950e5",
+            "name": "Toby Foreman",
+            "handle": "icr26-ilca-4-toby-foreman-189023",
+            "sailNumber": "189023",
+            "sailNumberIlca4": "189023",
+            "boardNumber": null,
+            "club": "RFBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "699538b4-b65f-58ce-bb99-33d6670950e5"
+    },
+    {
+      "rank": 15,
+      "name": "Hunter Lauder",
+      "sailOrBoardNumber": "180838",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 130.0,
+      "nettScore": 92.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": "SCP",
+          "discarded": true,
+          "raw": "[ 19](SCP)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 15.0,
+          "code": null,
+          "discarded": false,
+          "raw": "15( 15)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 19.0,
+          "code": "RET",
+          "discarded": true,
+          "raw": "[ 19](RET)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 14.0,
+          "code": null,
+          "discarded": false,
+          "raw": "14( 14)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 12.0,
+          "code": null,
+          "discarded": false,
+          "raw": "12( 12)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 13.0,
+          "code": null,
+          "discarded": false,
+          "raw": "13( 13)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Hunter Lauder",
+          "role": "helm",
+          "sailorId": "0db3eb41-547e-5a79-aee6-3292bb58e25d",
+          "matchReason": "new profile",
+          "newProfile": {
+            "id": "0db3eb41-547e-5a79-aee6-3292bb58e25d",
+            "name": "Hunter Lauder",
+            "handle": "icr26-ilca-4-hunter-lauder-180838",
+            "sailNumber": "180838",
+            "sailNumberIlca4": "180838",
+            "boardNumber": null,
+            "club": "RFBYC",
+            "nationality": "AUS",
+            "gender": null
+          }
+        }
+      ],
+      "sailorId": "0db3eb41-547e-5a79-aee6-3292bb58e25d"
+    },
+    {
+      "rank": 16,
+      "name": "Oscar Davis",
+      "sailOrBoardNumber": "149809",
+      "club": "NYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 171.0,
+      "nettScore": 133.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Oscar Davis",
+          "role": "helm",
+          "sailorId": "1d3d2d3e-f2c5-54e5-8f67-ef71f91c430f",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "1d3d2d3e-f2c5-54e5-8f67-ef71f91c430f"
+    },
+    {
+      "rank": 16,
+      "name": "Oskar Bromberger",
+      "sailOrBoardNumber": "207188",
+      "club": "SOPYC/SDC",
+      "gender": "M",
+      "nationality": "AUS",
+      "grossScore": 171.0,
+      "nettScore": 133.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Oskar Bromberger",
+          "role": "helm",
+          "sailorId": "f2512712-39ec-5aac-9284-087252628007",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "f2512712-39ec-5aac-9284-087252628007"
+    },
+    {
+      "rank": 16,
+      "name": "William Whitehead",
+      "sailOrBoardNumber": "21154",
+      "club": "RFBYC",
+      "gender": null,
+      "nationality": "AUS",
+      "grossScore": 171.0,
+      "nettScore": 133.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "[ 19](DNC)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 5,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 6,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 7,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 8,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        },
+        {
+          "raceNumber": 9,
+          "score": 19.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "19(DNC)"
+        }
+      ],
+      "participants": [
+        {
+          "name": "William Whitehead",
+          "role": "helm",
+          "sailorId": "82e71b4f-ebf4-5a48-83c0-3688bfb37f32",
+          "matchReason": "unique name match"
+        }
+      ],
+      "sailorId": "82e71b4f-ebf4-5a48-83c0-3688bfb37f32"
+    }
+  ]
+}

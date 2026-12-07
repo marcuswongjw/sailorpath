@@ -1,4 +1,6 @@
+import { headers } from "next/headers";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { isAdminHost } from "@/lib/adminHost";
 import {
   db,
   DbUnavailableError,
@@ -250,6 +252,17 @@ async function getAuthContextWithinDeadline(): Promise<AuthContext | null> {
 }
 
 export async function requireSuperadmin(signal?: AbortSignal): Promise<AuthContext> {
+  try {
+    const host = (await headers()).get("host") || "";
+    if (host && !isAdminHost(host)) {
+      const err = new Error("FORBIDDEN");
+      (err as Error & { status: number }).status = 403;
+      throw err;
+    }
+  } catch (error) {
+    if (error instanceof Error && error.message === "FORBIDDEN") throw error;
+    // Outside a Next.js request scope (e.g., direct unit tests): skip host header check.
+  }
   return requireRoles(["superadmin"], signal);
 }
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import type { ResultsScan, ResultsSource, ExtractedResultTable } from "@/lib/resultsWorkflow/types";
 
 type Sheet = { id: string; name: string; date: string; boatClass: string; division: string; geography: string; countsForRanking: boolean };
@@ -76,9 +77,16 @@ export function ResultsImportInbox() {
 
   }
 
-  return <main className="mx-auto max-w-6xl space-y-6 p-6 text-slate-900">
-    <Link href="/admin" className="text-sm underline">← Admin dashboard</Link>
-    <h1 className="text-2xl font-bold">Results import inbox</h1>
+  return (
+    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
+      <nav
+        aria-label="Admin"
+        className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
+      >
+        <AdminSidebar activeArea="events" eventsView="result-imports" />
+      </nav>
+      <main className="min-w-0 space-y-6 text-slate-900">
+        <h1 className="text-2xl font-black text-slate-900">Results import inbox</h1>
     <p>Check event websites after racing ends, extract result tables, then review and import into the correct class sheet. Publication stays under your control during the pilot.</p>
     <p className="text-sm text-slate-600">Scheduled checks cover events that ended in the past 45 days. PDFs and sites that load results dynamically need source review. An event link is a discovery starting point; it does not establish that results are final.</p>
     {health && <section aria-label="Results monitor status" className="space-y-2 rounded-xl border bg-white p-4">
@@ -135,5 +143,7 @@ export function ResultsImportInbox() {
       </section>}
     </>}
     {message && <p role="status" className="rounded border p-3">{message}</p>}
-  </main>;
+      </main>
+    </div>
+  );
 }

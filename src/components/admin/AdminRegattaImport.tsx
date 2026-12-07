@@ -62,6 +62,7 @@ type Props = {
   /** Refetch all admin lists after a successful import. */
   onImportComplete?: () => void;
   onOpenResults?: (regattaId: string) => void;
+  onOpenCheck?: (regattaId: string) => void;
   onSwitchToWingfoil?: () => void;
   /** When set, the server may write only this class. */
   targetSheetId?: string | null;
@@ -174,6 +175,7 @@ export function AdminRegattaImport({
   onResultsUpdated,
   onImportComplete,
   onOpenResults,
+  onOpenCheck,
   onSwitchToWingfoil,
   targetSheetId,
   targetEventSlug,
@@ -1030,6 +1032,16 @@ export function AdminRegattaImport({
 
             {!importBusy && lastImportedRegatta && (
               <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
+                {onOpenCheck && lastImportedRegatta.id && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCheck(lastImportedRegatta.id!)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sp-harbour-teal)] hover:bg-[var(--sp-harbour-shadow)] px-4 py-2 text-[15px] font-semibold text-white shadow-sm transition-all"
+                  >
+                    <CheckCircle className="h-3.5 w-3.5" />
+                    Review readiness &amp; publish
+                  </button>
+                )}
                 {onOpenResults && lastImportedRegatta.id && (
                   <button
                     type="button"

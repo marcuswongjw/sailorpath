@@ -15,6 +15,7 @@ import { PUBLIC_RANKING_REGATTA_STATUS } from "@/lib/regattaStatus";
 import {
   db,
   DbUnavailableError,
+  extractDatabaseDiagnostic,
   formatDbError,
   isMissingDatabaseSchemaError,
   ensureCoreSchema,
@@ -211,6 +212,7 @@ function mapSailor(row: typeof sailors.$inferSelect): SailorMapped {
     histRankingJun25: row.histRankingJun25,
     histRankingDec25: row.histRankingDec25,
     histRankingJun26: row.histRankingJun26,
+    histRankingDec26: row.histRankingDec26,
     worlds: row.worlds,
     european: row.european,
     asian: row.asian,
@@ -279,7 +281,6 @@ async function withDb<T>(fn: () => Promise<T>, label = "public.read"): Promise<T
   try {
     return await withDatabaseRetry(fn, { label });
   } catch (e) {
-    const errStr = formatDbError(e);
     if (isMissingDatabaseSchemaError(e)) {
       try {
         if (typeof ensureCoreSchema === "function") {
@@ -287,10 +288,10 @@ async function withDb<T>(fn: () => Promise<T>, label = "public.read"): Promise<T
         }
         return await withDatabaseRetry(fn, { label });
       } catch (retryErr) {
-        throw new DbUnavailableError(formatDbError(retryErr));
+        throw new DbUnavailableError("Database unavailable", extractDatabaseDiagnostic(retryErr));
       }
     }
-    throw new DbUnavailableError(errStr);
+    throw new DbUnavailableError("Database unavailable", extractDatabaseDiagnostic(e));
   }
 }
 
@@ -298,7 +299,7 @@ export async function listSailors() {
   return withDb(async () => {
     const rows = await db.select().from(sailors).orderBy(asc(sailors.name));
     return rows.map(mapSailor);
-  });
+  }, "public.sailors.list");
 }
 
 export async function getSailorByHandle(handle: string) {
@@ -327,7 +328,7 @@ export async function getSailorByHandle(handle: string) {
       .where(eq(sailors.id, alias.sailorId))
       .limit(1);
     return viaAlias ? mapSailor(viaAlias) : null;
-  });
+  }, "public.sailor.lookup");
 }
 
 /** Public profile lookup. Owners and admins bypass this and read fresh. */
@@ -401,7 +402,7 @@ export async function listRegattas(options?: { includeAll?: boolean }) {
     mapped.push(...missingFallbackSheets(mapped, ILCA6_STATIC_REGATTAS));
     mapped.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     return mapped;
-  });
+  }, "public.regattas.list");
 }
 
 export async function getRegattaBySlug(slug: string, options?: { allowUnpublished?: boolean }) {
@@ -831,7 +832,7 @@ export async function getResultsForSailor(sailorId: string) {
       }
       throw error;
     }
-  });
+  }, "public.sailor.results");
 }
 
 export const getCachedResultsForSailor = unstable_cache(
@@ -1463,7 +1464,23 @@ async function queryPublishedOptimistSnapshot(): Promise<OptimistRankingSnapshot
           natSquadStatusJul27: sailors.natSquadStatusJul27,
           nationalSquadStatus: sailors.nationalSquadStatus,
         })
-        .from(sailors), "public.optimist.sailorRows");
+        .from(sailors)
+        .where(
+          and(
+            sql`lower(btrim(coalesce(${sailors.currentFleet}, ''))) not in ('guest', 'n/a', 'none')`,
+            or(
+              sql`${sailors.goldEntryDate} is not null`,
+              sql`${sailors.silverEntryDate} is not null`,
+              sql`exists (
+                select 1 from ${regattaResults} rr
+                join ${regattas} r on rr.regatta_id = r.id
+                where rr.sailor_id = ${sailors.id}
+                  and r.status = ${PUBLIC_RANKING_REGATTA_STATUS}
+                  and lower(btrim(coalesce(r.boat_class, ''))) in ('', 'optimist')
+              )`
+            )
+          )
+        ), "public.optimist.sailorRows");
     const regattaRows = await withDb(async () => await db
         .select({
           id: regattas.id,
@@ -1542,9 +1559,9 @@ async function queryPublishedOptimistSnapshot(): Promise<OptimistRankingSnapshot
 }
 
 /**
- * One published-Optimist snapshot for every Gold/Silver board in the
- * revalidation window. Rankings are computed from this payload, not by
- * scanning sailors + results again per fleet or per request.
+ * Standalone computeFleetRankings callers retain the six-hour snapshot cache.
+ * Public cached boards below use a direct source read, not this nested cache:
+ * Next 16 unstable_cache bypasses lookups inside another cache callback.
  */
 const getCachedPublishedOptimistSnapshot = unstable_cache(
   async () => encodeServerSnapshot(await queryPublishedOptimistSnapshot()),
@@ -1568,7 +1585,17 @@ export async function computeFleetRankings(
   period: Period,
   excludeLatestEvent = false
 ) {
-  const { sailors: s, regattas: r, results: res } = await loadPublishedOptimistSnapshot();
+  return calculateFleetRankingsFromSnapshot(
+    await loadPublishedOptimistSnapshot(), fleet, period, excludeLatestEvent
+  );
+}
+
+function calculateFleetRankingsFromSnapshot(
+  { sailors: s, regattas: r, results: res }: OptimistRankingSnapshot,
+  fleet: "Gold" | "Silver",
+  period: Period,
+  excludeLatestEvent = false
+): RankedSailor[] {
 
   // Silver inactivity drops: detect/persist only via admin action
   // `applySilverInactivityDrops` — never write drop_date on this public
@@ -1601,29 +1628,128 @@ export async function computeFleetRankings(
   );
 }
 
-/**
- * Shared 60s cache for Gold/Silver boards — used by API, SSR pages, and profile standing.
- * Warm after visiting rankings so profile open reuses the same payload.
- */
-export const getCachedFleetRankings = unstable_cache(
-  async (
-    fleet: "Gold" | "Silver",
-    year: number,
-    half: Period["half"]
-  ): Promise<RankedSailor[]> => {
-    return computeFleetRankings(fleet, { year, half });
-  },
-  ["fleet-rankings-v9"],
+type OptimistRankingBoards = {
+  current: Record<"Gold" | "Silver", RankedSailor[]>;
+  previous: Record<"Gold" | "Silver", RankedSailor[]>;
+};
+
+const getCachedOptimistRankingBoards = unstable_cache(
+  async (year: number, half: Period["half"]): Promise<string> =>
+    singleFlight(`optimist-ranking-boards-v1:${year}:${half}`, async () => {
+      // One direct published read; no unstable_cache is called inside this scope.
+      const snapshot = await queryPublishedOptimistSnapshot();
+      const period = { year, half };
+      let effectiveSnapshot = snapshot;
+      if (year === 2027 && half === "Jan-Jun") {
+        const hasJanJun2027Gold = snapshot.regattas.some((r) => {
+          const d = String(r.date || "").slice(0, 10);
+          const div = String(r.division || "Gold");
+          return (
+            r.countsForRanking !== false &&
+            d >= "2027-01-01" &&
+            d <= "2027-06-30" &&
+            (div === "Gold" || div === "Both")
+          );
+        });
+        if (!hasJanJun2027Gold) {
+          const upcomingEvents = await withDb(
+            async () =>
+              await db
+                .select({
+                  id: regattaEvents.id,
+                  name: regattaEvents.name,
+                  slug: regattaEvents.slug,
+                  startDate: regattaEvents.startDate,
+                  classes: regattaEvents.classes,
+                })
+                .from(regattaEvents)
+                .where(eq(regattaEvents.countsForRanking, true)),
+            "public.optimist.upcomingEvents"
+          );
+          const first2027Gold = upcomingEvents
+            .filter((ev) => {
+              const d = String(ev.startDate || "").slice(0, 10);
+              if (d < "2027-01-01" || d > "2027-06-30") return false;
+              const cls = Array.isArray(ev.classes) ? ev.classes : [];
+              const hasOpti = cls.some((c) =>
+                String(c).toLowerCase().includes("optimist")
+              );
+              const isSilverOnly =
+                ev.slug.includes("silver") ||
+                ev.name.toLowerCase().includes("silver fleet");
+              return hasOpti && !isSilverOnly;
+            })
+            .sort((a, b) =>
+              String(a.startDate).localeCompare(String(b.startDate))
+            )[0];
+          if (first2027Gold) {
+            effectiveSnapshot = {
+              ...snapshot,
+              regattas: [
+                ...snapshot.regattas,
+                {
+                  id: first2027Gold.id,
+                  name: first2027Gold.name,
+                  slug: first2027Gold.slug,
+                  date: String(first2027Gold.startDate).slice(0, 10),
+                  totalFleetSize: 0,
+                  division: "Gold",
+                  raceCount: null,
+                  geography: "SG",
+                  boatClass: "Optimist",
+                  countsForRanking: true,
+                  isUpcomingPlaceholder: true,
+                },
+              ],
+            };
+          }
+        }
+      }
+      const boards: OptimistRankingBoards = {
+        current: {
+          Gold: calculateFleetRankingsFromSnapshot(effectiveSnapshot, "Gold", period),
+          Silver: calculateFleetRankingsFromSnapshot(effectiveSnapshot, "Silver", period),
+        },
+        previous: {
+          Gold: calculateFleetRankingsFromSnapshot(effectiveSnapshot, "Gold", period, true),
+          Silver: calculateFleetRankingsFromSnapshot(effectiveSnapshot, "Silver", period, true),
+        },
+      };
+      const encoded = await encodeServerSnapshot(boards);
+      // Leave envelope headroom under Next's 2MiB FETCH entry limit. Fail rather
+      // than store incomplete boards; stale refresh failures retain old content.
+      if (Buffer.byteLength(JSON.stringify(encoded), "utf8") > 2 * 1024 * 1024 - 1024) {
+        throw new Error("Optimist ranking boards exceed the cache payload limit");
+      }
+      return encoded;
+    }),
+  ["optimist-ranking-boards-v2-compressed"],
   { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_FLEET_RANKINGS] }
 );
 
+/**
+ * One 3600s aggregate per period for Gold/Silver current and previous boards.
+ * Fleet selection and decoding stay outside the cache, so sequential warm calls
+ * share the same entry without passing source rows into cache keys.
+ */
+export const getCachedFleetRankings = async (
+  fleet: "Gold" | "Silver", year: number, half: Period["half"]
+): Promise<RankedSailor[]> => {
+  const boards = await decodeServerSnapshot<OptimistRankingBoards>(
+    await getCachedOptimistRankingBoards(year, half)
+  );
+  return boards.current[fleet];
+};
+
 /** Previous published series shape: recompute the board before its latest ranking event. */
-export const getCachedPreviousFleetRankings = unstable_cache(
-  async (fleet: "Gold" | "Silver", year: number, half: Period["half"]): Promise<RankedSailor[]> =>
-    computeFleetRankings(fleet, { year, half }, true),
-  ["previous-fleet-rankings-v4"],
-  { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_FLEET_RANKINGS] }
-);
+export const getCachedPreviousFleetRankings = async (
+  fleet: "Gold" | "Silver", year: number, half: Period["half"]
+): Promise<RankedSailor[]> => {
+  const boards = await decodeServerSnapshot<OptimistRankingBoards>(
+    await getCachedOptimistRankingBoards(year, half)
+  );
+  return boards.previous[fleet];
+};
 
 export function latestRankingRegattaIdForFleet(
   rows: RegattaRecord[], fleet: "Gold" | "Silver", period: Period
@@ -1742,7 +1868,7 @@ export async function ensureProfileForUser(user: {
     }
 
     return { profile: row, created: true };
-  });
+  }, "auth.ensure-profile");
 }
 
 export async function dbPing() {

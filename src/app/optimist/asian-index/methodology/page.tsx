@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "SailorPath Asian and Oceania Optimist Index Methodology | SailorPath",
   description:
-    "Methodology for the SailorPath Asian and Oceania Optimist Index: eligibility, 200/150/75/40 event grades, Season Points, selection limits, Power Rating (Elo), and U13 Next-Gen.",
+    "Methodology for the SailorPath Asian and Oceania Optimist Index: eligibility, 200/150/75/40 event grades, Season Points, and selection limits.",
   alternates: { canonical: "/optimist/asian-index/methodology" },
 };
 
@@ -25,8 +25,7 @@ const SECTIONS = [
   ["points", "3. Season Points & rolling window"],
   ["selection", "4. Selection limits & ties"],
   ["examples", "5. Worked examples"],
-  ["power-rating", "6. Power Rating (Elo), Form & U13 Next-Gen"],
-  ["revisions", "7. Governance & revision log"],
+  ["revisions", "6. Governance & revision log"],
 ] as const;
 
 function Section({
@@ -270,61 +269,9 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
         </Section>
 
-        <Section id="power-rating" title="6. Power Rating (Elo), Form & U13 Next-Gen">
+        <Section id="revisions" title="6. Governance & revision log">
           <p>
-            Alongside <strong>Season Points</strong>, the Index hub provides two complementary views calculated live
-            across designated events and other published Optimist regattas with at least 3 completed races in the
-            rolling 12-month window. Events explicitly excluded in the Index register are omitted. Retained designated
-            annual events are also included:
-          </p>
-
-          <Sub title="Power Rating (Elo)" />
-          <p>
-            Estimates head-to-head performance across the available results, taking opponents&apos; ratings into
-            account. Participation opportunities and the coverage of results can still affect the rating. Every sailor starts at <strong>1500</strong>, and events are processed
-            chronologically by end date:
-          </p>
-          <Bullets
-            items={[
-              <>
-                <strong>Symmetric regatta pool:</strong> Includes both designated Index events and all published
-                national/regional regattas available in SailorPath across countries. Split fleets (Gold + Silver + Bronze, Open +
-                Intermediate, Class A + B) sharing an event can be combined into one ordered field, placing the higher
-                division ahead of the lower one. This is a calculation assumption and is not necessarily an official
-                combined classification.
-              </>,
-              <>
-                <strong>Pairwise update:</strong> For each event of <code>N</code> finishers, expected score{" "}
-                <code>E_ij = 1 / (1 + 10^((R_j − R_i) / 400))</code> and update{" "}
-                <code>R&apos;_i = R_i + K × (Σ(S_ij − E_ij) / (N − 1))</code>.
-              </>,
-              <>
-                <strong>Tier sensitivity (K):</strong> <strong>48</strong> (Grade 200 Worlds), <strong>40</strong>{" "}
-                (Grade 150 Continentals &amp; R.O.C.), <strong>32</strong> (Grade 75 Opens), <strong>24</strong>{" "}
-                (Grade 40 Nationals), and <strong>16</strong> (other published domestic/regional regattas).
-              </>,
-            ]}
-          />
-
-          <Sub title="90-Day Momentum (Form)" />
-          <p>
-            Tracks the net change in a sailor&apos;s Elo rating over the trailing 90 days (
-            <code>Δ_90 = round(R_current − R_90_days_ago)</code>), highlighting rising form (<code>≥ +5</code>) and
-            cooling form (<code>≤ −5</code>).
-          </p>
-
-          <Sub title="U13 / Next-Gen" />
-          <p>
-            Filters Index sailors with a recorded birth year to those aged{" "}
-            <strong>under 13 in the current calendar year</strong> (for 2026: recorded birth year{" "}
-            <strong>2014 or later</strong>; for 2027: 2015 or later) and ranks them by <strong>Power Rating (Elo)</strong> descending. Sailors
-            without a recorded birth year are excluded from this view until a year is recorded.
-          </p>
-        </Section>
-
-        <Section id="revisions" title="7. Governance & revision log">
-          <p>
-            Standings, event registers, and Elo ratings recompute from SailorPath&apos;s published regatta records.
+            Standings and event registers recompute from SailorPath&apos;s published regatta records.
             Corrections to results or sailor birth years/MNAs can update the live Index on a subsequent revalidation
             cycle. Event gates, starter counts, identity matching and source evidence remain under review; the Index
             should not be used for team selection.

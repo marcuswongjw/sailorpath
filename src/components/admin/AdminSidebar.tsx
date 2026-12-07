@@ -160,6 +160,20 @@ export function AdminSidebar({
     activeArea === "events"
       ? [
           {
+            key: "card",
+            href: areaHref({
+              area: "events",
+              view: "card",
+              event: null,
+              sheet: null,
+            }),
+            label: "All events",
+            current:
+              eventsView === "card" ||
+              eventsView === "results" ||
+              eventsView === "readiness",
+          },
+          {
             key: "board",
             href: areaHref({
               area: "events",
@@ -214,6 +228,12 @@ export function AdminSidebar({
             label: "Import",
             current: eventsView === "import",
           },
+          {
+            key: "result-imports",
+            href: "/admin/result-imports",
+            label: "Source inbox",
+            current: eventsView === "result-imports",
+          },
         ]
       : activeArea === "sailors"
         ? (
@@ -250,7 +270,6 @@ export function AdminSidebar({
                 [
                   ["metrics", "Platform metrics"],
                   ["gold-form", "Gold form & watchlist"],
-                  ["optimist", "Gold post-promo"],
                   ["user-changes", "User changes"],
                 ] as const
               ).map(([view, label]) => ({
