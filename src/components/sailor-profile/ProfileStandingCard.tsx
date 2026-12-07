@@ -30,6 +30,26 @@ export function ProfileStandingCard({
     boatClass: standingIsIlca ? ilcaClass : "optimist",
   });
 
+  // Determine which 3 of the 5 regattas count toward Best 3 of 5
+  const validIndices: { index: number; score: number }[] = [];
+  for (let i = 0; i < 5; i++) {
+    const r = standing.rScores[i];
+    if (!r || !r.regattaName || r.regattaName === "—") continue;
+    if (standingIsIlca) {
+      if (r.score > 0 && !r.isDNS) validIndices.push({ index: i, score: r.score });
+    } else {
+      const optEmpty = Boolean(r.isDNS && r.score === 0 && !r.isOverseasCommitment);
+      if (!optEmpty) validIndices.push({ index: i, score: r.score });
+    }
+  }
+  const showCountedBadges = validIndices.length > 3;
+  const countedSet = new Set(
+    [...validIndices]
+      .sort((a, b) => (standingIsIlca ? b.score - a.score : a.score - b.score))
+      .slice(0, 3)
+      .map((item) => item.index)
+  );
+
   return (
     <section
       id="profile-standing"
@@ -96,19 +116,41 @@ export function ProfileStandingCard({
             );
           const empty = slotEmpty || optimistEmpty;
           const showIlcaScore = standingIsIlca && r && !slotEmpty;
+          const isCounted = showCountedBadges && countedSet.has(i);
+          const isDropped = showCountedBadges && !empty && !countedSet.has(i);
           return (
             <div
               key={i}
-              className="rounded-xl border border-cool-veil bg-sailcloth/60 px-2 py-3 text-center min-h-[5.5rem] flex flex-col"
+              className={`rounded-xl border px-2 py-3 text-center min-h-[5.5rem] flex flex-col transition-opacity ${
+                isCounted
+                  ? standingIsIlca
+                    ? "border-harbour/40 bg-aqua-mist/35"
+                    : "border-racing-orange/35 bg-racing-mist/15"
+                  : isDropped
+                    ? "border-cool-veil bg-sailcloth/40 opacity-65"
+                    : "border-cool-veil bg-sailcloth/60"
+              }`}
               title={r?.regattaName}
             >
-              <p
-                className={`text-[13px] font-bold tracking-wide ${
-                  standingIsIlca ? "text-harbour" : "text-racing-orange"
-                }`}
-              >
-                R{i + 1}
-              </p>
+              <div className="flex items-center justify-center gap-1">
+                <p
+                  className={`text-[13px] font-bold tracking-wide ${
+                    standingIsIlca ? "text-harbour" : "text-racing-orange"
+                  }`}
+                >
+                  R{i + 1}
+                </p>
+                {isCounted && (
+                  <span className="rounded bg-harbour/10 px-1 py-0.5 text-[9px] font-bold uppercase tracking-wider text-harbour">
+                    In
+                  </span>
+                )}
+                {isDropped && (
+                  <span className="rounded bg-cool-veil/70 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-soft">
+                    Drop
+                  </span>
+                )}
+              </div>
               <p className="text-[12px] sm:text-[13px] font-medium text-charcoal leading-snug mt-1.5 line-clamp-2 flex-1 px-0.5">
                 {empty && !showIlcaScore ? "—" : shortName || "—"}
               </p>
@@ -152,10 +194,20 @@ export function ProfileStandingCard({
             r &&
             (r.finishPlace == null || r.finishPlace <= 0) &&
             (r.isDNS || r.score === 0);
+          const isCounted = showCountedBadges && countedSet.has(i);
+          const isDropped = showCountedBadges && !empty && !countedSet.has(i);
           return (
             <li
               key={i}
-              className="flex items-center justify-between gap-3 px-3.5 py-3"
+              className={`flex items-center justify-between gap-3 px-3.5 py-3 ${
+                isCounted
+                  ? standingIsIlca
+                    ? "bg-aqua-mist/25"
+                    : "bg-racing-mist/10"
+                  : isDropped
+                    ? "opacity-65"
+                    : ""
+              }`}
             >
               <div className="min-w-0 flex items-center gap-2.5">
                 <span
@@ -172,6 +224,11 @@ export function ProfileStandingCard({
                       ? r.regattaName
                       : "—"}
                 </span>
+                {isDropped && (
+                  <span className="shrink-0 rounded bg-cool-veil/70 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-soft">
+                    Drop
+                  </span>
+                )}
               </div>
               {standingIsIlca && r && r.regattaName !== "—" ? (
                 <span className="shrink-0 text-right">

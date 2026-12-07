@@ -72,24 +72,26 @@ export function ProfileOverviewTab({
 
   return (
     <div className="space-y-4">
-      <section aria-label={`${classLabel} results summary`} className={`${cardClass} p-3.5 sm:px-5 sm:py-3.5`}>
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-soft">
-          {classLabel} results at a glance
-        </h2>
-        <dl className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div>
-            <dt className="text-[12px] text-slate-soft">Recorded finishes</dt>
-            <dd className="mt-0.5 text-lg sm:text-xl font-bold tabular-nums text-harbour-shadow">{finishes.length}</dd>
+      <section aria-label={`${classLabel} results summary`} className={`${cardClass} px-4 py-3 sm:px-5`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-soft">
+            {classLabel} results at a glance
+          </h2>
+        </div>
+        <dl className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:divide-x sm:divide-cool-veil">
+          <div className="sm:pr-3">
+            <dt className="text-[11px] font-medium text-slate-soft">Recorded finishes</dt>
+            <dd className="mt-0.5 text-base sm:text-lg font-black tabular-nums text-harbour-shadow">{finishes.length}</dd>
           </div>
-          <div>
-            <dt className="text-[12px] text-slate-soft">Did not start (DNS)</dt>
-            <dd className="mt-0.5 text-lg sm:text-xl font-bold tabular-nums text-harbour-shadow">{dnsCount}</dd>
+          <div className="sm:px-3">
+            <dt className="text-[11px] font-medium text-slate-soft">Did not start (DNS)</dt>
+            <dd className="mt-0.5 text-base sm:text-lg font-black tabular-nums text-harbour-shadow">{dnsCount}</dd>
           </div>
-          <div className="col-span-2 sm:col-span-1 min-w-0">
-            <dt className="text-[12px] text-slate-soft">Latest recorded finish</dt>
-            <dd className="mt-0.5 text-lg sm:text-xl font-bold text-harbour-shadow">{latestPlace}</dd>
+          <div className="col-span-2 sm:col-span-1 min-w-0 sm:pl-3">
+            <dt className="text-[11px] font-medium text-slate-soft">Latest recorded finish</dt>
+            <dd className="mt-0.5 text-base sm:text-lg font-black text-harbour-shadow">{latestPlace}</dd>
             {latestFinish && (
-              <p className="mt-0.5 break-words text-xs leading-4 text-slate-soft">
+              <p className="mt-0.5 break-words text-[11px] leading-4 text-slate-soft">
                 {latestFinish.regattaName}
                 {latestFinish.regattaDate ? ` · ${formatEventWhen(latestFinish.regattaDate)}` : ""}
               </p>

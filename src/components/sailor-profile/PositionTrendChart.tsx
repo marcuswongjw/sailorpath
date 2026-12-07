@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { ordinal, type TrendPoint } from "@/lib/profileAnalytics";
 
 export type PositionTrendChartProps = {
@@ -19,6 +19,7 @@ export function PositionTrendChart({
   goldEntryDate,
   classLabel = "Open fleet",
 }: PositionTrendChartProps) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const trendSvg = useMemo(() => {
     const pts = points;
     if (pts.length < 2) return null;
@@ -112,13 +113,36 @@ export function PositionTrendChart({
     );
   }
 
+  const activePoint =
+    activeIndex != null && trendSvg.pts[activeIndex]
+      ? trendSvg.pts[activeIndex]
+      : null;
+
   return (
     <div className="relative w-full overflow-hidden">
+      <div className="mb-1.5 min-h-6 flex items-center justify-between gap-2 text-xs">
+        {activePoint ? (
+          <p className="font-semibold text-harbour-shadow truncate">
+            {activePoint.name} ·{" "}
+            <span className="font-bold">
+              {activePoint.isDns ? `DNS (${activePoint.rank}*)` : ordinal(activePoint.rank)}
+            </span>{" "}
+            <span className="text-slate-soft font-normal">
+              ({activePoint.date} · {activePoint.fleet})
+            </span>
+          </p>
+        ) : (
+          <p className="text-[11px] text-slate-soft">
+            Hover or tap a point for regatta details
+          </p>
+        )}
+      </div>
       <svg
         viewBox={`0 0 ${trendSvg.w} ${trendSvg.h}`}
         className="w-full h-auto"
         role="img"
         aria-label="Position trend chart"
+        onMouseLeave={() => setActiveIndex(null)}
       >
         {trendSvg.gridRanks.map((r) => (
           <g key={r}>
@@ -243,22 +267,25 @@ export function PositionTrendChart({
                 ? "#0A5557"
                 : "#4B5563";
           const dns = Boolean(p.isDns);
+          const isActive = activeIndex === i;
+          const titleText = `${p.name}: ${dns ? `DNS ${p.rank}*` : ordinal(p.rank)} (${p.date}) · ${p.fleet}`;
           return (
-            <g key={i}>
+            <g
+              key={i}
+              className="cursor-pointer"
+              onMouseEnter={() => setActiveIndex(i)}
+              onClick={() => setActiveIndex(isActive ? null : i)}
+            >
               <circle
                 cx={cx}
                 cy={cy}
-                r={5}
+                r={isActive ? 7 : 5}
                 fill={dns ? "#FFFCF8" : fill}
                 stroke={fill}
-                strokeWidth={2}
+                strokeWidth={isActive ? 2.5 : 2}
                 strokeDasharray={dns ? "2 2" : undefined}
               >
-                <title>
-                  {p.name}:{" "}
-                  {dns ? `DNS ${p.rank}*` : ordinal(p.rank)} ({p.date}) ·{" "}
-                  {p.fleet}
-                </title>
+                <title>{titleText}</title>
               </circle>
               <text
                 x={cx}

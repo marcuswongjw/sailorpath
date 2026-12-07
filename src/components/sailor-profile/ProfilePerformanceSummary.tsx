@@ -145,9 +145,22 @@ export function ProfilePerformanceSummary({
 
       {showSummary && (
         <section className={`${cardClass} p-4 sm:p-5`}>
-          <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-soft">
-            Position trend
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-soft">
+              Position trend
+            </h2>
+            {trendPoints.length >= 2 && (() => {
+              const ranked = trendPoints.filter((p) => !p.isDns && p.rank > 0);
+              if (ranked.length === 0) return null;
+              const best = Math.min(...ranked.map((p) => p.rank));
+              return (
+                <span className="rounded-full bg-aqua-mist border border-cool-veil px-2.5 py-0.5 text-[11px] font-bold text-harbour tabular-nums">
+                  Best: #{best}
+                </span>
+              );
+            })()}
+          </div>
+          {trendCountryOptions.length > 1 && (
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-charcoal">
             <label htmlFor={countrySelectId} className="font-medium text-charcoal">
               Regatta country
@@ -163,6 +176,7 @@ export function ProfilePerformanceSummary({
               ))}
             </select>
           </div>
+          )}
           <p className="text-[12px] text-slate-soft mt-1.5 mb-4 font-medium">
             Finishing position by regatta
             {trendCaption}

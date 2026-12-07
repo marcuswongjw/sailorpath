@@ -460,7 +460,7 @@ describe("HeroAthleteCard", () => {
     expect(screen.queryByRole("button", { name: "Remove photo" })).toBeNull();
   });
 
-  it("always renders the Bio section and lets owners edit bio inline", async () => {
+  it("hides empty Bio for visitors and lets owners add or edit bio inline", async () => {
     const onSaveBio = vi.fn().mockResolvedValue(true);
     const { rerender } = render(
       <HeroAthleteCard
@@ -469,8 +469,7 @@ describe("HeroAthleteCard", () => {
       />
     );
 
-    const bioRegion = screen.getByRole("region", { name: "Bio" });
-    expect(within(bioRegion).getByText("No bio added yet.")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Bio" })).toBeNull();
 
     rerender(
       <HeroAthleteCard
@@ -481,6 +480,9 @@ describe("HeroAthleteCard", () => {
         onSaveBio={onSaveBio}
       />
     );
+
+    const bioRegion = screen.getByRole("region", { name: "Bio" });
+    expect(within(bioRegion).getByText("No bio added yet.")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Add bio" }));
     const input = screen.getByLabelText("Edit bio");

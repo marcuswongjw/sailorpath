@@ -93,83 +93,6 @@ export function ProfileAwardsCabinet({ awards, sailorName }: Props) {
         </div>
       </div>
 
-      <div role="group" aria-label="Award filters" className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label htmlFor={`${formId}-search`} className="text-xs font-bold text-slate-soft">
-            Search awards
-            <input id={`${formId}-search`} type="search" value={filters.query}
-              onChange={(event) => updateFilter("query", event.target.value)}
-              placeholder="Event, category or location" className={controlClass} />
-          </label>
-          <label htmlFor={`${formId}-sort`} className="text-xs font-bold text-slate-soft">
-            Sort awards
-            <select id={`${formId}-sort`} value={sort} onChange={(event) => setSort(event.target.value as AwardSort)} className={controlClass}>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="placing">Best placing</option>
-              <option value="event">Event name</option>
-              <option value="location">Location</option>
-            </select>
-          </label>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <label htmlFor={`${formId}-year`} className="text-xs font-bold text-slate-soft">
-            Year
-            <select id={`${formId}-year`} value={filters.year} onChange={(event) => updateFilter("year", event.target.value)} className={controlClass}>
-              <option value="all">All years</option>
-              {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
-            </select>
-          </label>
-          <label htmlFor={`${formId}-location`} className="text-xs font-bold text-slate-soft">
-            Location
-            <select id={`${formId}-location`} value={filters.location} onChange={(event) => updateFilter("location", event.target.value)} className={controlClass}>
-              <option value="all">All locations</option>
-              {availableLocations.map((location) => <option key={location} value={location}>{location}</option>)}
-            </select>
-          </label>
-          <label htmlFor={`${formId}-class`} className="text-xs font-bold text-slate-soft">
-            Boat class
-            <select id={`${formId}-class`} value={filters.boatClass} onChange={(event) => updateFilter("boatClass", event.target.value)} className={controlClass}>
-              <option value="all">All classes</option>
-              {availableClasses.map((boatClass) => <option key={boatClass} value={boatClass}>{sailingClassDisplayLabel(boatClass)}</option>)}
-            </select>
-          </label>
-          <label htmlFor={`${formId}-medal`} className="text-xs font-bold text-slate-soft">
-            Medal or honour
-            <select id={`${formId}-medal`} value={filters.medal} onChange={(event) => updateFilter("medal", event.target.value)} className={controlClass}>
-              <option value="all">All honours</option>
-              <option value="gold">Gold</option>
-              <option value="silver">Silver</option>
-              <option value="bronze">Bronze</option>
-              <option value="other">Other honours</option>
-            </select>
-          </label>
-        </div>
-        <details className="rounded-lg border border-cool-veil px-3 py-2 text-sm">
-          <summary className="cursor-pointer font-bold text-harbour">Custom date range</summary>
-          <p className="mt-2 text-xs text-slate-soft">Uses the event end date where recorded, otherwise the event date. Awards without a recorded date are excluded from a date range.</p>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <label htmlFor={`${formId}-from`} className="text-xs font-bold text-slate-soft">
-              From date
-              <input id={`${formId}-from`} type="date" value={filters.from} max={filters.to || undefined}
-                onChange={(event) => updateFilter("from", event.target.value)} className={controlClass} aria-invalid={invalidRange}
-                aria-describedby={invalidRange ? `${formId}-range-error` : undefined} />
-            </label>
-            <label htmlFor={`${formId}-to`} className="text-xs font-bold text-slate-soft">
-              To date
-              <input id={`${formId}-to`} type="date" value={filters.to} min={filters.from || undefined}
-                onChange={(event) => updateFilter("to", event.target.value)} className={controlClass} aria-invalid={invalidRange}
-                aria-describedby={invalidRange ? `${formId}-range-error` : undefined} />
-            </label>
-          </div>
-          {invalidRange && <p id={`${formId}-range-error`} role="alert" className="mt-2 text-sm text-red-700">Choose a To date on or after the From date.</p>}
-        </details>
-        <div className="flex items-center justify-between gap-3 text-xs text-slate-soft">
-          <p role="status">Showing {filteredAwards.length} of {awards.length} honours · medal counts reflect this view</p>
-          {hasFilters && <button type="button" onClick={() => setFilters(EMPTY_AWARD_FILTERS)} className="shrink-0 font-bold text-harbour underline">Clear filters</button>}
-        </div>
-      </div>
-
       {/* ── Medal Counts Strip ─────────────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div className="rounded-xl border border-amber-300/80 bg-[#FFFDF0] p-3 text-center shadow-xs">
@@ -203,6 +126,86 @@ export function ProfileAwardsCabinet({ awards, sailorName }: Props) {
           <p className="text-2xl font-black text-charcoal mt-0.5 tabular-nums">
             {counts.podiums}
           </p>
+        </div>
+      </div>
+
+      <div role="group" aria-label="Award filters" className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label htmlFor={`${formId}-search`} className="text-xs font-bold text-slate-soft">
+            Search awards
+            <input id={`${formId}-search`} type="search" value={filters.query}
+              onChange={(event) => updateFilter("query", event.target.value)}
+              placeholder="Event, category or location" className={controlClass} />
+          </label>
+          <label htmlFor={`${formId}-sort`} className="text-xs font-bold text-slate-soft">
+            Sort awards
+            <select id={`${formId}-sort`} value={sort} onChange={(event) => setSort(event.target.value as AwardSort)} className={controlClass}>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="placing">Best placing</option>
+              <option value="event">Event name</option>
+              <option value="location">Location</option>
+            </select>
+          </label>
+        </div>
+        <details open={awards.length > 6} className="rounded-lg border border-cool-veil px-3 py-2 text-sm">
+          <summary className="cursor-pointer text-xs font-bold text-harbour">Filter by year, location, class or medal</summary>
+          <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <label htmlFor={`${formId}-year`} className="text-xs font-bold text-slate-soft">
+              Year
+              <select id={`${formId}-year`} value={filters.year} onChange={(event) => updateFilter("year", event.target.value)} className={controlClass}>
+                <option value="all">All years</option>
+                {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
+              </select>
+            </label>
+            <label htmlFor={`${formId}-location`} className="text-xs font-bold text-slate-soft">
+              Location
+              <select id={`${formId}-location`} value={filters.location} onChange={(event) => updateFilter("location", event.target.value)} className={controlClass}>
+                <option value="all">All locations</option>
+                {availableLocations.map((location) => <option key={location} value={location}>{location}</option>)}
+              </select>
+            </label>
+            <label htmlFor={`${formId}-class`} className="text-xs font-bold text-slate-soft">
+              Boat class
+              <select id={`${formId}-class`} value={filters.boatClass} onChange={(event) => updateFilter("boatClass", event.target.value)} className={controlClass}>
+                <option value="all">All classes</option>
+                {availableClasses.map((boatClass) => <option key={boatClass} value={boatClass}>{sailingClassDisplayLabel(boatClass)}</option>)}
+              </select>
+            </label>
+            <label htmlFor={`${formId}-medal`} className="text-xs font-bold text-slate-soft">
+              Medal or honour
+              <select id={`${formId}-medal`} value={filters.medal} onChange={(event) => updateFilter("medal", event.target.value)} className={controlClass}>
+                <option value="all">All honours</option>
+                <option value="gold">Gold</option>
+                <option value="silver">Silver</option>
+                <option value="bronze">Bronze</option>
+                <option value="other">Other honours</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <details className="rounded-lg border border-cool-veil px-3 py-2 text-sm">
+          <summary className="cursor-pointer font-bold text-harbour">Custom date range</summary>
+          <p className="mt-2 text-xs text-slate-soft">Uses the event end date where recorded, otherwise the event date. Awards without a recorded date are excluded from a date range.</p>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <label htmlFor={`${formId}-from`} className="text-xs font-bold text-slate-soft">
+              From date
+              <input id={`${formId}-from`} type="date" value={filters.from} max={filters.to || undefined}
+                onChange={(event) => updateFilter("from", event.target.value)} className={controlClass} aria-invalid={invalidRange}
+                aria-describedby={invalidRange ? `${formId}-range-error` : undefined} />
+            </label>
+            <label htmlFor={`${formId}-to`} className="text-xs font-bold text-slate-soft">
+              To date
+              <input id={`${formId}-to`} type="date" value={filters.to} min={filters.from || undefined}
+                onChange={(event) => updateFilter("to", event.target.value)} className={controlClass} aria-invalid={invalidRange}
+                aria-describedby={invalidRange ? `${formId}-range-error` : undefined} />
+            </label>
+          </div>
+          {invalidRange && <p id={`${formId}-range-error`} role="alert" className="mt-2 text-sm text-red-700">Choose a To date on or after the From date.</p>}
+        </details>
+        <div className="flex items-center justify-between gap-3 text-xs text-slate-soft">
+          <p role="status">Showing {filteredAwards.length} of {awards.length} honours · medal counts reflect this view</p>
+          {hasFilters && <button type="button" onClick={() => setFilters(EMPTY_AWARD_FILTERS)} className="shrink-0 font-bold text-harbour underline">Clear filters</button>}
         </div>
       </div>
 

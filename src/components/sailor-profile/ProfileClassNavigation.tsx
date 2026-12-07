@@ -22,6 +22,8 @@ type Props = {
   showEquipment: boolean;
   /** Keep Milestones reachable when an owner has none yet. */
   showMilestones?: boolean;
+  /** Current class label shown as a subtle context chip in the sticky bar. */
+  classLabel?: string;
   onTabChange: (tab: ProfileClassTab) => void;
   onSectionTabChange?: (tab: ProfileSectionTab) => void;
 };
@@ -46,6 +48,7 @@ export function ProfileClassNavigation({
   showStanding,
   showEquipment,
   showMilestones,
+  classLabel,
   onSectionTabChange,
 }: Props) {
   const resultsCount =
@@ -202,6 +205,12 @@ export function ProfileClassNavigation({
               Equipment
             </a>
           </>
+        )}
+
+        {classLabel && (
+          <span className="hidden sm:inline-flex ml-auto shrink-0 items-center rounded-full bg-aqua-mist/70 border border-cool-veil px-3 py-1 text-[11px] font-bold text-harbour">
+            {classLabel}
+          </span>
         )}
       </nav>
     </>

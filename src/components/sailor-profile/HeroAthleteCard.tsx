@@ -21,6 +21,7 @@ import {
   Medal,
   Loader2,
   Download,
+  ArrowLeftRight,
 } from "lucide-react";
 import { generateSailorStoryCardBlob } from "@/lib/storyCard";
 import {
@@ -342,8 +343,8 @@ export function HeroAthleteCard({
   );
 
   return (
-    <header className={`${cardClass} p-5 sm:p-6 overflow-hidden relative shadow-xs`}>
-      <div className="relative z-10 flex flex-col gap-4">
+    <header className={`${cardClass} p-4 sm:p-5 overflow-hidden relative shadow-xs`}>
+      <div className="relative z-10 flex flex-col gap-3">
         {/* Compact Instagram-inspired header: larger circular avatar + identity/class beside it */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
@@ -449,8 +450,8 @@ export function HeroAthleteCard({
                     Claimed
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                    <ShieldAlert className="h-3 w-3 text-amber-600" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sailcloth border border-cool-veil px-2.5 py-0.5 text-[11px] font-semibold text-slate-soft">
+                    <ShieldAlert className="h-3 w-3 text-slate-soft" />
                     Unclaimed
                   </span>
                 )}
@@ -688,7 +689,7 @@ export function HeroAthleteCard({
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-4 py-1.5 text-[13px] font-bold text-charcoal hover:bg-sailcloth transition touch-manipulation cursor-pointer shadow-2xs"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-3 py-1.5 text-xs font-semibold text-charcoal hover:bg-sailcloth transition touch-manipulation cursor-pointer shadow-2xs"
             >
               {copied ? (
                 <>
@@ -707,7 +708,7 @@ export function HeroAthleteCard({
               type="button"
               onClick={() => void handleDownloadStoryCard()}
               disabled={storyBusy}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-4 py-1.5 text-[13px] font-bold text-charcoal hover:bg-sailcloth transition touch-manipulation cursor-pointer shadow-2xs disabled:opacity-60"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-3 py-1.5 text-xs font-semibold text-charcoal hover:bg-sailcloth transition touch-manipulation cursor-pointer shadow-2xs disabled:opacity-60"
             >
               {storyBusy ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-harbour" aria-hidden="true" />
@@ -716,6 +717,16 @@ export function HeroAthleteCard({
               )}
               <span>Story card</span>
             </button>
+
+            {(displaySailor.handle || displaySailor.id) && (
+              <Link
+                href={`/compare?sailor=${encodeURIComponent(displaySailor.handle || displaySailor.id)}`}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-3 py-1.5 text-xs font-semibold text-charcoal hover:bg-sailcloth transition touch-manipulation shadow-2xs"
+              >
+                <ArrowLeftRight className="h-3.5 w-3.5 text-harbour" aria-hidden="true" />
+                <span>Compare</span>
+              </Link>
+            )}
 
             {showUnclaimedBanner && onRequestAccess && (
               <button
@@ -871,9 +882,10 @@ export function HeroAthleteCard({
           </p>
         )}
 
+        {(bioParagraph || ownerView) && (
         <section
           aria-label="Bio"
-          className="border-t border-cool-veil pt-4"
+          className="border-t border-cool-veil pt-3"
         >
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-soft">
@@ -941,17 +953,18 @@ export function HeroAthleteCard({
               </div>
             </div>
           ) : bioParagraph ? (
-            <p className="mt-1.5 text-[13px] sm:text-sm leading-relaxed text-charcoal max-w-3xl">
+            <p className="mt-1 text-[13px] sm:text-sm leading-relaxed text-charcoal max-w-3xl">
               {bioParagraph}
             </p>
           ) : (
-            <p className="mt-1.5 text-[13px] text-slate-soft">
+            <p className="mt-1 text-[13px] text-slate-soft">
               No bio added yet.
             </p>
           )}
         </section>
+        )}
 
-        <div className="space-y-2.5 pt-1">
+        <div className="space-y-2.5 pt-0.5">
           {boardSummary ? (
             <BoardSummaryCards
               summary={boardSummary}
@@ -960,10 +973,10 @@ export function HeroAthleteCard({
               onViewAwards={onViewAwards}
             />
           ) : (
-          <>
+          <div className={showRankSection ? "grid gap-2.5 lg:grid-cols-[1.15fr_1fr] lg:items-stretch" : ""}>
           {showRankSection && (
-          <div className="rounded-2xl border border-cool-veil bg-sailcloth/70 p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-3 text-slate-soft text-[12px] font-bold uppercase tracking-wider">
+          <div className="rounded-2xl border border-cool-veil bg-sailcloth/70 p-3.5 sm:p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-3 text-slate-soft text-[11px] font-bold uppercase tracking-wider">
               <span>
                 {`${activeClassLabel} rank`}
               </span>
@@ -977,27 +990,27 @@ export function HeroAthleteCard({
             </div>
             {rank.hasRank ? (
               <p
-                className="mt-2 text-harbour-shadow"
+                className="mt-1.5 text-harbour-shadow"
                 aria-label={rank.rankLabel}
               >
-                <span className="text-4xl sm:text-5xl font-black tabular-nums tracking-tight">
+                <span className="text-3xl sm:text-4xl font-black tabular-nums tracking-tight">
                   {rank.rank}
                 </span>
-                <span className="mx-1.5 text-2xl font-bold text-slate-soft">
+                <span className="mx-1.5 text-xl font-bold text-slate-soft">
                   of
                 </span>
-                <span className="text-4xl sm:text-5xl font-black tabular-nums tracking-tight">
+                <span className="text-3xl sm:text-4xl font-black tabular-nums tracking-tight">
                   {rank.fleetSize}
                 </span>
               </p>
             ) : (
-              <p className="mt-3 text-[15px] font-semibold text-charcoal leading-snug">
+              <p className="mt-2 text-[14px] font-semibold text-charcoal leading-snug">
                 {rank.emptyMessage}
               </p>
             )}
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               {rank.hasRank && (
-              <p className="text-[13px] text-slate-soft font-medium">
+              <p className="text-[12px] text-slate-soft font-medium">
                 <span className="font-bold text-charcoal">
                   {rank.basisLabel}
                 </span>
@@ -1007,7 +1020,7 @@ export function HeroAthleteCard({
               )}
             </div>
             {rank.hasRank && rank.basisDetail && (
-              <p className="mt-2 text-[13px] leading-relaxed text-charcoal">{rank.basisDetail}</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-charcoal">{rank.basisDetail}</p>
             )}
           </div>
           )}
@@ -1022,43 +1035,47 @@ export function HeroAthleteCard({
               aria-label={`${classRegattaCount} ${
                 activeClassLabel
               } regattas`}
-              className="rounded-xl border border-cool-veil bg-warm-white p-3.5"
+              className="rounded-xl border border-cool-veil bg-warm-white p-3.5 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between text-slate-soft text-[11px] font-bold uppercase tracking-wider">
                 <span>Regattas</span>
                 <Trophy className="h-3.5 w-3.5 text-slate-soft" />
               </div>
-              <p className="mt-1.5 text-base font-black text-harbour-shadow tabular-nums leading-tight">
-                {classRegattaCount}
-              </p>
-              <p className="mt-1 text-[13px] font-medium text-slate-soft truncate">
-                {activeClassLabel} {activeIsIlca ? "logged" : "regattas logged"}
-              </p>
+              <div>
+                <p className="mt-1.5 text-2xl font-black text-harbour-shadow tabular-nums leading-tight">
+                  {classRegattaCount}
+                </p>
+                <p className="mt-1 text-[12px] font-medium text-slate-soft truncate">
+                  {activeClassLabel} {activeIsIlca ? "logged" : "regattas logged"}
+                </p>
+              </div>
             </div>
 
             {hasMedals && medals && awardTotal > 0 && (
               <button
                 type="button"
                 onClick={() => onViewAwards?.()}
-                className="rounded-xl border border-cool-veil bg-warm-white p-3.5 text-left hover:border-harbour/30 hover:bg-aqua-mist/40 transition-colors"
+                className="rounded-xl border border-cool-veil bg-warm-white p-3.5 text-left hover:border-harbour/30 hover:bg-aqua-mist/40 transition-colors flex flex-col justify-between cursor-pointer"
               >
                 <div className="flex items-center justify-between text-slate-soft text-[11px] font-bold uppercase tracking-wider">
                   <span>Career awards</span>
                   <Medal className="h-3.5 w-3.5 text-racing-orange" />
                 </div>
-                <p className="mt-1.5 text-base font-black text-harbour-shadow tabular-nums leading-tight">
-                  {awardTotal} {awardTotal === 1 ? "award" : "awards"}
-                </p>
-                <p className="mt-1 text-[13px] font-medium text-slate-soft truncate">
-                  {awardParts.join(" · ")}
-                </p>
-                <p className="mt-1 text-[12px] font-bold text-racing-orange">
-                  View awards
-                </p>
+                <div>
+                  <p className="mt-1.5 text-2xl font-black text-harbour-shadow tabular-nums leading-tight">
+                    {awardTotal} {awardTotal === 1 ? "award" : "awards"}
+                  </p>
+                  <p className="mt-1 text-[12px] font-medium text-slate-soft truncate">
+                    {awardParts.join(" · ")}
+                  </p>
+                  <p className="mt-1 text-[12px] font-bold text-racing-orange">
+                    View awards
+                  </p>
+                </div>
               </button>
             )}
           </div>
-          </>
+          </div>
           )}
         </div>
       </div>

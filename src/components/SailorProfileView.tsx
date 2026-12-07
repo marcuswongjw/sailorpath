@@ -384,6 +384,7 @@ export function SailorProfileView(props: SailorProfileViewProps) {
             : showEquipmentSection || !isOwner
         }
         showMilestones={displayJourney.length > 0 || ownerView}
+        classLabel={selectedClassLabel}
         onTabChange={(tab) => {
           setResultsTab(tab);
           if (tab === "journey") {
