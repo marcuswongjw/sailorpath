@@ -1049,8 +1049,101 @@ const NE_MONSOON_2025_EVENTS: RegattaEventDef[] = [
   },
 ];
 
+const MAS_MILO_2025_EVENT: RegattaEventDef = {
+  slug: "39th-msa-nsc-milo-national-open-championship-2025",
+  name: "39th MSA-NSC-MILO National Open Championship 2025",
+  shortName: "39th MSA-NSC-MILO 2025",
+  datesText: "18–22 November 2025",
+  venue: "National Sailing Centre, Langkawi, Kedah",
+  organizer: "Kedah Sailing Association / Malaysian Sailing Association",
+  officialNoticeBoardUrl: "https://www.racingrulesofsailing.org/documents/13126/event",
+  publicationStatus: "published",
+  schedules: [
+    {
+      sessionId: "championship",
+      label: "Championship Period",
+      startDate: "2025-11-18",
+      endDate: "2025-11-22",
+      venue: "National Sailing Centre, Langkawi, Kedah",
+    },
+  ],
+  slices: [
+    {
+      key: "gold",
+      label: "Optimist Gold",
+      series: "optimist",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-optimist-gold"],
+      resultStatus: "final",
+    },
+    {
+      key: "silver",
+      label: "Optimist Silver",
+      series: "optimist",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-optimist-silver"],
+      resultStatus: "final",
+    },
+    {
+      key: "ilca4-men",
+      label: "ILCA 4 Men",
+      series: "ilca4",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-ilca-4-men"],
+      resultStatus: "final",
+    },
+    {
+      key: "ilca4-women",
+      label: "ILCA 4 Women",
+      series: "ilca4",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-ilca-4-women"],
+      resultStatus: "final",
+    },
+    {
+      key: "ilca6-men",
+      label: "ILCA 6 Men",
+      series: "ilca6",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-ilca-6-men"],
+      resultStatus: "final",
+    },
+    {
+      key: "ilca6-women",
+      label: "ILCA 6 Women",
+      series: "ilca6",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-ilca-6-women"],
+      resultStatus: "final",
+    },
+    {
+      key: "ilca7",
+      label: "ILCA 7",
+      series: "ilca7",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-ilca-7"],
+      resultStatus: "final",
+    },
+    {
+      key: "420-boys",
+      label: "Int 420 Boys",
+      series: "420",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-420-boys"],
+      resultStatus: "final",
+    },
+    {
+      key: "420-girls",
+      label: "Int 420 Girls",
+      series: "420",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-420-girls"],
+      resultStatus: "final",
+    },
+    {
+      key: "29er",
+      label: "29er Open",
+      series: "29er",
+      slugIncludes: ["39th-msa-nsc-milo-national-open-championship-2025-29er-open"],
+      resultStatus: "final",
+    },
+  ],
+};
+
 export const REGATTA_EVENTS: RegattaEventDef[] = [
   ...NE_MONSOON_2025_EVENTS,
+  MAS_MILO_2025_EVENT,
   RSYC_OPTIMIST_2026_EVENT,
   RSYC_OPTIMIST_GOLD_2026_EVENT,
   RSYC_OPTIMIST_2025_EVENT,
