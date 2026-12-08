@@ -16,6 +16,8 @@ const qualifyingEntrants: Record<string, number> = {
   "2026-ilca-oceania-australian-open-youth-championships-ilca4-silver": 77,
   "2026-ilca-oceania-australian-open-youth-championships-ilca6-gold": 74,
   "2026-ilca-oceania-australian-open-youth-championships-ilca6-silver": 74,
+  "39th-msa-nsc-milo-national-open-championship-2025-optimist-gold": 83,
+  "39th-msa-nsc-milo-national-open-championship-2025-optimist-silver": 83,
 };
 
 export function qualifyingParticipation(slug: string | null | undefined): number | null {
