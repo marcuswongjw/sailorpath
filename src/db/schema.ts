@@ -301,6 +301,7 @@ export const sailors = pgTable("sailors", {
     parentIdIdx: index("sailors_parent_id_idx").on(table.parentId),
     nameIdx: index("sailors_name_idx").on(table.name),
     sailNumberIdx: index("sailors_sail_number_idx").on(table.sailNumber),
+    sailNumberIlca4Idx: index("sailors_sail_number_ilca4_idx").on(table.sailNumberIlca4),
   })
 ).enableRLS();
 

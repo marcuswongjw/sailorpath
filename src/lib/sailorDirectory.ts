@@ -10,7 +10,7 @@ export function directoryFilters(params: SailorDirectoryParams) {
   const fleet = first(params.fleet).toLowerCase();
   return {
     query: first(params.q) || first(params.query),
-    fleet: fleet === "ilca4" ? "ilca" : ["gold", "silver", "ilca", "guest"].includes(fleet) ? fleet : "all",
+    fleet: fleet === "ilca" ? "ilca4" : ["gold", "silver", "ilca4", "guest"].includes(fleet) ? fleet : "all",
     club: first(params.club),
     nationality: first(params.nationality),
     type: "sailors" as const,

@@ -46,7 +46,7 @@ export default async function SailorsPage({ searchParams }: { searchParams: Prom
               <option value="all">All fleets</option>
               <option value="gold">Optimist Gold</option>
               <option value="silver">Optimist Silver</option>
-              <option value="ilca">ILCA</option>
+              <option value="ilca4">ILCA 4</option>
               <option value="guest">Outside Singapore fleets</option>
             </select>
           </label>

@@ -13,7 +13,8 @@ describe("directory page links", () => {
     expect(directoryHref(filters, 2)).toBe("/sailors?q=Ana+%26+Lee&club=A%2FB&page=2");
   });
   it("accepts legacy fleet links and repeated query parameters", () => {
-    expect(directoryFilters({ q: [" Ana ", "Lee"], fleet: "ilca4" })).toMatchObject({ query: "Ana", fleet: "ilca" });
+    expect(directoryFilters({ q: [" Ana ", "Lee"], fleet: "ilca4" })).toMatchObject({ query: "Ana", fleet: "ilca4" });
+    expect(directoryFilters({ fleet: "ilca" }).fleet).toBe("ilca4");
     expect(directoryFilters({ fleet: "guest" }).fleet).toBe("guest");
     expect(directoryPage(Array.from({ length: 65 }), ["2", "3"]).page).toBe(2);
   });
