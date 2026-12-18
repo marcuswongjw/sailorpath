@@ -24,6 +24,12 @@ const hubs = [
     status: "Class",
     note: "The one-design pram for young sailors, with class history and links to Singapore standings and the Asian & Oceania Optimist Index.",
   },
+  {
+    href: "/classes/ilca4",
+    name: "ILCA 4",
+    status: "Class",
+    note: "The youth single-handed dinghy pathway class, with links to Singapore standings, squad selection, and Youth Worlds scorecards.",
+  },
 ] as const;
 
 export default async function ClassesIndexPage() {
