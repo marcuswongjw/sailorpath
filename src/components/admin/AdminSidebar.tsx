@@ -6,6 +6,7 @@ import { confirmAdminLeave } from "./adminLeaveGuard";
 import {
   BarChart3,
   Calendar,
+  Compass,
   Gauge,
   Inbox,
   Megaphone,
@@ -21,7 +22,7 @@ import {
 } from "@/components/admin/adminNav";
 
 type Item = {
-  area: AdminArea | "editorial" | "messages";
+  area: AdminArea | "editorial" | "messages" | "pathway";
   label: string;
   href: string;
   active: boolean;
@@ -50,7 +51,7 @@ export function AdminSidebar({
   inboxIncomplete = false,
   onNavigate = confirmAdminLeave,
 }: {
-  activeArea: AdminArea | "editorial" | "messages";
+  activeArea: AdminArea | "editorial" | "messages" | "pathway";
   sailorsView?: string;
   inboxView?: string;
   insightsView?: string;
@@ -142,6 +143,12 @@ export function AdminSidebar({
         sheet: null,
       }),
       active: activeArea === "settings",
+    },
+    {
+      area: "pathway",
+      label: "Pathway",
+      href: "/admin/pathway",
+      active: activeArea === "pathway",
     },
   ];
 
@@ -355,6 +362,9 @@ export function AdminSidebar({
                   )}
                   {item.area === "messages" && (
                     <Megaphone className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {item.area === "pathway" && (
+                    <Compass className="h-4 w-4" aria-hidden="true" />
                   )}
                   {item.area === "overview" && (
                     <Gauge className="h-4 w-4" aria-hidden="true" />

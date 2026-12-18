@@ -1445,3 +1445,48 @@ export const sailingSessionPersonalResults = pgTable("sailing_session_personal_r
   diaryCheck("sailing_session_personal_results_fleet_size_check", sql`${t.fleetSize} is null or ${t.fleetSize} >= 1`),
   diaryCheck("sailing_session_personal_results_finish_fleet_check", sql`${t.fleetSize} is null or ${t.finishPosition} <= ${t.fleetSize}`),
 ]).enableRLS();
+
+/** Private superadmin athlete pathway planner (Optimist -> Olympics). */
+export const adminPathwayPlans = pgTable("admin_pathway_plans", {
+  id: uuid("id").primaryKey().defaultRandom().notNull(),
+  ownerUserId: uuid("owner_user_id").references(() => profiles.id, { onDelete: "cascade" }).notNull(),
+  sailorId: uuid("sailor_id").references(() => sailors.id, { onDelete: "set null" }),
+  title: text("title").default("Sailing Pathway Plan").notNull(),
+  nearTermGoal: text("near_term_goal").default("Represent Singapore in Optimist").notNull(),
+  longTermGoal: text("long_term_goal").default("Olympic Sailing Campaign").notNull(),
+  currentStage: text("current_stage", {
+    enum: ["optimist_sgp", "ilca4_transition", "ilca6_youth", "ilca6_senior_olympic", "other"],
+  }).default("optimist_sgp").notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  unique("admin_pathway_plans_owner_unq").on(t.ownerUserId),
+]).enableRLS();
+
+export const adminPathwayItems = pgTable("admin_pathway_items", {
+  id: uuid("id").primaryKey().defaultRandom().notNull(),
+  planId: uuid("plan_id").references(() => adminPathwayPlans.id, { onDelete: "cascade" }).notNull(),
+  stage: text("stage", {
+    enum: ["optimist_sgp", "ilca4_transition", "ilca6_youth", "ilca6_senior_olympic", "other"],
+  }).notNull(),
+  kind: text("kind", {
+    enum: ["milestone", "regatta", "training_block", "checkpoint"],
+  }).notNull(),
+  title: text("title").notNull(),
+  targetDate: date("target_date"),
+  status: text("status", {
+    enum: ["planned", "in_progress", "completed", "paused"],
+  }).default("planned").notNull(),
+  priority: text("priority", {
+    enum: ["primary", "secondary", "stretch"],
+  }).default("primary").notNull(),
+  regattaEventId: uuid("regatta_event_id").references(() => regattaEvents.id, { onDelete: "set null" }),
+  metricTarget: text("metric_target"),
+  notes: text("notes"),
+  sortOrder: integer("sort_order").default(0).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  index("admin_pathway_items_plan_stage_idx").on(t.planId, t.stage, t.sortOrder, t.targetDate),
+]).enableRLS();
