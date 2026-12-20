@@ -93,6 +93,7 @@ export function SiteHeader() {
                 <Link
                   key={href}
                   href={href}
+                  prefetch={false}
                   className="text-sm font-semibold text-sailcloth hover:text-white hover:underline underline-offset-4"
                 >
                   {label}
@@ -137,6 +138,7 @@ export function SiteHeader() {
                     </p>
                     <Link
                       href="/account"
+                      prefetch={false}
                       onClick={() => setAccountOpen(false)}
                       className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
                     >
@@ -144,6 +146,7 @@ export function SiteHeader() {
                     </Link>
                     <Link
                       href="/logbook"
+                      prefetch={false}
                       onClick={() => setAccountOpen(false)}
                       className="block min-h-11 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
                     >
@@ -152,6 +155,7 @@ export function SiteHeader() {
                     {primaryProfile && (
                       <Link
                         href={`/sailors/${primaryProfile.handle}`}
+                        prefetch={false}
                         onClick={() => setAccountOpen(false)}
                         className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
                       >
@@ -160,6 +164,7 @@ export function SiteHeader() {
                     )}
                     {showParentWorkspace && <Link
                       href="/account/parent"
+                      prefetch={false}
                       onClick={() => setAccountOpen(false)}
                       className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
                     >
@@ -167,6 +172,7 @@ export function SiteHeader() {
                     </Link>}
                     {showCoachWorkspace && <Link
                       href="/account/coach"
+                      prefetch={false}
                       onClick={() => setAccountOpen(false)}
                       className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-sailcloth"
                     >
@@ -190,6 +196,7 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/login"
+              prefetch={false}
               className="rounded-lg border border-soft-aqua/50 px-3 py-1.5 text-sm font-semibold text-sailcloth hover:bg-harbour-mid hover:text-white"
             >
               Log in or sign up
@@ -232,6 +239,7 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
+                prefetch={false}
                 onClick={closeMobile}
                 className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
               >
@@ -244,6 +252,7 @@ export function SiteHeader() {
               <div className="grid gap-1">
                 <Link
                   href="/account"
+                  prefetch={false}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
@@ -251,6 +260,7 @@ export function SiteHeader() {
                 </Link>
                 <Link
                   href="/logbook"
+                  prefetch={false}
                   onClick={closeMobile}
                   className="min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
@@ -258,6 +268,7 @@ export function SiteHeader() {
                 </Link>
                 {primaryProfile && <Link
                   href={`/sailors/${primaryProfile.handle}`}
+                  prefetch={false}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
@@ -265,6 +276,7 @@ export function SiteHeader() {
                 </Link>}
                 {showParentWorkspace && <Link
                   href="/account/parent"
+                  prefetch={false}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
@@ -272,6 +284,7 @@ export function SiteHeader() {
                 </Link>}
                 {showCoachWorkspace && <Link
                   href="/account/coach"
+                  prefetch={false}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
                 >
@@ -292,6 +305,7 @@ export function SiteHeader() {
             ) : (
               <Link
                 href="/login"
+                prefetch={false}
                 onClick={closeMobile}
                 className="block rounded-lg bg-racing-orange px-3 py-2.5 text-center text-sm font-semibold text-white"
               >

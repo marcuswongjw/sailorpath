@@ -58,9 +58,14 @@ export function CompareSailorsView({
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed");
         if (!cancelled) {
-          setRanked(data.ranked || []);
-          if (!aId && data.ranked?.[0]) setAId(data.ranked[0].id);
-          if (!bId && data.ranked?.[1]) setBId(data.ranked[1].id);
+          const list: RankedSailor[] = data.ranked || [];
+          setRanked(list);
+          const matchedA = aId
+            ? list.find((s) => s.id === aId || s.handle === aId)
+            : undefined;
+          if (matchedA && matchedA.id !== aId) setAId(matchedA.id);
+          else if (!aId && list[0]) setAId(list[0].id);
+          if (!bId && list[1]) setBId(list[1].id);
         }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : "Error");

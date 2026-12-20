@@ -50,54 +50,63 @@ export function SiteFooter() {
         >
           <Link
             href="/results"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Results
           </Link>
           <Link
             href="/sailors"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Sailors
           </Link>
           <Link
             href="/classes"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Classes
           </Link>
           <Link
             href="/countries"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Countries
           </Link>
           <Link
             href="/news"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Updates
           </Link>
           <Link
             href="/about"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             About
           </Link>
           <Link
             href="/support"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Help &amp; support
           </Link>
           <Link
             href="/privacy"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Privacy
           </Link>
           <Link
             href="/terms"
+            prefetch={false}
             className="hover:text-white hover:underline transition-colors"
           >
             Terms
@@ -105,6 +114,7 @@ export function SiteFooter() {
           {showDemo && (
             <Link
               href="/sample"
+              prefetch={false}
               className="hover:text-white hover:underline transition-colors"
             >
               Explore demo

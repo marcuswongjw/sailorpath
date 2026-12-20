@@ -94,6 +94,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/compare",
+        destination: "/sg/optimist/compare",
+        permanent: false,
+      },
+      {
         source: "/classes/x-15",
         destination: "/classes/x15",
         permanent: true,

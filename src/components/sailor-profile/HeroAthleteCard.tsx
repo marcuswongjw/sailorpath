@@ -718,9 +718,10 @@ export function HeroAthleteCard({
               <span>Story card</span>
             </button>
 
-            {(displaySailor.handle || displaySailor.id) && (
+            {(displaySailor.id || displaySailor.handle) && (
               <Link
-                href={`/compare?sailor=${encodeURIComponent(displaySailor.handle || displaySailor.id)}`}
+                href={`/sg/optimist/compare?a=${encodeURIComponent(displaySailor.id || displaySailor.handle || "")}`}
+                prefetch={false}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-3 py-1.5 text-xs font-semibold text-charcoal hover:bg-sailcloth transition touch-manipulation shadow-2xs"
               >
                 <ArrowLeftRight className="h-3.5 w-3.5 text-harbour" aria-hidden="true" />
@@ -742,6 +743,7 @@ export function HeroAthleteCard({
             {!showUnclaimedBanner && !demoMode && !isLoggedIn && !profileClaimed && (
               <Link
                 href={claimLoginPath(displaySailor.handle || "", claimRef)}
+                prefetch={false}
                 onClick={() => trackClientUsage("claim_cta_click", "/claim-flow", { ref: claimRef || null })}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-harbour hover:bg-harbour-shadow px-4 py-1.5 text-[13px] font-bold text-white shadow-xs transition"
               >

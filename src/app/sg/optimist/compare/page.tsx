@@ -18,6 +18,7 @@ export default async function ComparePage({
     half?: string;
     a?: string;
     b?: string;
+    sailor?: string;
   }>;
 }) {
   const sp = await searchParams;
@@ -30,7 +31,7 @@ export default async function ComparePage({
       initialFleet={fleet}
       initialYear={year}
       initialHalf={half}
-      initialA={sp.a}
+      initialA={sp.a ?? sp.sailor}
       initialB={sp.b}
     />
   );
