@@ -37,8 +37,8 @@ type Event = { name: string; indexRole: string; isWorlds: boolean; endDate: stri
 export function meetsRecordedIndexGates(event: { grade: number | null; fleetSize: number | null; raceCount: number | null; verifiedMnas: number | null }): boolean {
   const races = event.raceCount ?? 0;
   if (event.grade === 200 || event.grade === 150) return races >= 5;
-  if (event.grade === 75) return (event.fleetSize ?? 0) >= 40 && (event.verifiedMnas ?? 0) >= 4 && races >= 4;
-  if (event.grade === 40) return (event.fleetSize ?? 0) >= 25 && races >= 4;
+  if (event.grade === 75) return (event.fleetSize ?? 0) >= 40 && (event.verifiedMnas ?? 0) >= 4 && races >= 3;
+  if (event.grade === 40) return (event.fleetSize ?? 0) >= 25 && races >= 3;
   return false;
 }
 

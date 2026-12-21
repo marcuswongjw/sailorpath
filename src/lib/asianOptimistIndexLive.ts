@@ -14,7 +14,8 @@ import {
 } from "@/lib/asianOptimistIndex";
 import {
   ASIAN_INDEX_MNA_REGIONS,
-  asianIndexPoints,
+  asianIndexEventCeiling,
+  asianIndexPointsV2,
   type AsianIndexGrade,
 } from "@/lib/asianOptimistIndexBeta";
 import {
@@ -26,7 +27,7 @@ import {
   ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE,
   createAsianOptimistIndexProvisionalEntries,
   roundScore,
-  selectOptimalResults,
+  selectOptimalResultsV2,
   type AsianOptimistIndexProvisionalEntry,
   type AsianOptimistIndexQualifierScore,
   type AsianOptimistIndexQualifierTier,
@@ -276,7 +277,24 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
         const birthYear = birthYearFromSailor(row.sailorDob, row.resultBirthYear);
         if (!isOptimistAgeEligible(birthYear, rankingYear)) continue;
 
-        const points = asianIndexPoints(grade, starters, effectiveRank);
+        const isInviteOnlyElite =
+          /regatta[- ]of[- ]champions/i.test(ev.id) ||
+          /regatta of champions/i.test(ev.name);
+        const isSplitSmallFleet = /\b(boys|girls)\b/i.test(ev.id) || /\b(boys|girls)\b/i.test(ev.name);
+        const points = asianIndexPointsV2({
+          grade,
+          starters,
+          place: effectiveRank,
+          verifiedMnas: ev.verifiedMnas,
+          raceCount: ev.raceCount,
+          endDate: ev.endDate,
+          now,
+          isInviteOnlyElite,
+          isSplitSmallFleet,
+        });
+        const eventCeiling = Math.round(
+          asianIndexEventCeiling(grade, starters, ev.verifiedMnas, isSplitSmallFleet) * 100
+        ) / 100;
         const gender = normalizeGender(row.resultGender ?? row.sailorGender);
         const sailNumber =
           (row.entrySailNumber ?? row.sailorSailNumber ?? "").trim() || mna;
@@ -319,7 +337,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
                   year,
                   tier: tierForGrade(grade),
                   isWorlds: ev.isWorlds,
-                  scoreCap: grade,
+                  scoreCap: eventCeiling,
                 },
                 rank: effectiveRank,
                 regattaSlug: reg.slug,
@@ -350,7 +368,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
   }
 
   const scoredEntries = [...sailorMap.values()].map((acc) => {
-    const optimalSubset = selectOptimalResults(acc.candidates);
+    const optimalSubset = selectOptimalResultsV2(acc.candidates);
     const optimalIds = new Set(optimalSubset.map((r) => r.id));
 
     const qualifierResults: AsianOptimistIndexQualifierScore[] = acc.candidates
@@ -364,7 +382,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
           pointsContribution: isCounted ? q.points : 0,
           dropReason: isCounted
             ? undefined
-            : "Dropped by V1.1 (Beta) selection limits (host cap or 5-result cap)",
+            : "Dropped by V2 (Beta) selection limits (host cap, 1-national cap, or Best 3 limit)",
         };
       })
       .sort((a, b) => a.qualifier.id.localeCompare(b.qualifier.id) || a.rank - b.rank);
@@ -464,7 +482,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v1"],
+  ["asian-optimist-index-live-v2"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],

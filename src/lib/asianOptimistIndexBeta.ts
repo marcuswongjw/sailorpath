@@ -7,11 +7,14 @@
  * unless a note says otherwise.
  */
 
-export const ASIAN_INDEX_BETA_VERSION = "V1.1 (Beta)";
-export const ASIAN_INDEX_BETA_DRAFT_DATE = "16 November 2026";
+export const ASIAN_INDEX_BETA_VERSION = "V2 (Beta)";
+export const ASIAN_INDEX_BETA_DRAFT_DATE = "21 December 2026";
 export const ASIAN_INDEX_NAME = "SailorPath Asian and Oceania Optimist Index";
 export const ASIAN_INDEX_PATH = "/optimist/asian-index";
 export const ASIAN_INDEX_METHODOLOGY_PATH = `${ASIAN_INDEX_PATH}/methodology`;
+
+export const ASIAN_INDEX_V2_EXPONENT = 1.65;
+export const ASIAN_INDEX_V2_ROC_EFFECTIVE_STARTERS = 150;
 
 /** Birth years for sailors who are under 13 at the end of the ranking year. */
 export function asianIndexUnder13BirthYear(rankingYear: number): number {
@@ -23,6 +26,7 @@ export type AsianIndexGrade = 200 | 150 | 75 | 40;
 export const ASIAN_INDEX_GRADES: readonly {
   grade: AsianIndexGrade;
   label: string;
+  ceilingRange: string;
   events: string;
   host: string;
   gates: string;
@@ -30,6 +34,7 @@ export const ASIAN_INDEX_GRADES: readonly {
   {
     grade: 200,
     label: "World Championship",
+    ceilingRange: "200",
     events: "IODA Optimist World Championship",
     host: "Anywhere",
     gates: "Official final individual classification; at least 5 completed races",
@@ -37,40 +42,42 @@ export const ASIAN_INDEX_GRADES: readonly {
   {
     grade: 150,
     label: "Continental & Invitational Championship",
-    events: "Official IODA continental fleet-racing championships and designated invite-only championships (e.g. Regatta of Champions)",
+    ceilingRange: "150",
+    events: "Official IODA continental fleet-racing championships and designated invite-only championships (e.g. Regatta of Champions, scored on an effective elite field of 150)",
     host: "Anywhere",
     gates: "Official final individual classification; at least 5 completed races",
   },
   {
     grade: 75,
     label: "Major international open",
-    events: "Designated major international Optimist opens that meet the published criteria",
+    ceilingRange: "75–100",
+    events: "Designated major international Optimist opens, scaled smoothly from 75 to 100 by fleet size and verified MNAs",
     host: "Asia & Oceania by default; a few designated non-regional exceptions",
-    gates: "At least 40 valid starters from at least 4 MNAs; at least 4 completed races",
+    gates: "At least 40 valid starters from at least 4 MNAs; 4+ completed races at 1.00× (3 races at 0.85×)",
   },
   {
     grade: 40,
     label: "National championship",
-    events: "Designated national championships recognised by the national class association or sailing authority",
+    ceilingRange: "50–70",
+    events: "Designated national championships recognised by the national class association or sailing authority, scaled from 50 to 70 by fleet size",
     host: "Asia & Oceania, and the host MNA's own championship",
-    gates: "At least 25 valid starters; at least 4 completed races",
+    gates: "At least 25 valid starters; 4+ completed races at 1.00× (3 races at 0.85×)",
   },
 ] as const;
 
 export const ASIAN_INDEX_SELECTION_LIMITS: readonly string[] = [
-  "At most five results overall.",
+  "At most three results overall (Best 3).",
   "At most one Grade 200 (World Championship) result.",
-  "At most two Grade 150 results.",
-  "At most four Grade 200, Grade 150, and Grade 75 results combined.",
-  "At most one Grade 75 result per host MNA jurisdiction.",
-  "At most one Grade 40 result per host MNA jurisdiction per calendar year.",
+  "At most two Grade 150 (Continental / Invitational Championship) results.",
+  "At most one Regional International Open result per host MNA jurisdiction.",
+  "At most one National Championship result overall.",
 ];
 
 export const ASIAN_INDEX_GRADE_75_CRITERIA = {
   registeredSailors: 50,
   verifiedMnas: 4,
   starters: 40,
-  completedRaces: 4,
+  completedRaces: 3,
 } as const;
 
 export const ASIAN_INDEX_MNA_REGIONS: readonly { region: string; codes: readonly string[] }[] = [
@@ -92,8 +99,8 @@ export const ASIAN_INDEX_MNA_REGIONS: readonly { region: string; codes: readonly
 ];
 
 /**
- * Index points for one result: E × (N − P + 1) / N.
- * `place` may be fractional where an official tie is averaged.
+ * Legacy V1 linear points for one result: E × (N − P + 1) / N.
+ * Retained for historical fixture regression tests.
  */
 export function asianIndexPoints(grade: AsianIndexGrade, starters: number, place: number): number {
   if (!Number.isFinite(starters) || starters < 1) throw new Error("starters must be at least 1");
@@ -101,6 +108,89 @@ export function asianIndexPoints(grade: AsianIndexGrade, starters: number, place
     throw new Error("place must be between 1 and the number of starters");
   }
   return (grade * (starters - place + 1)) / starters;
+}
+
+/**
+ * Depth-adjusted V2 maximum points ceiling for an event.
+ */
+export function asianIndexEventCeiling(
+  grade: AsianIndexGrade,
+  starters: number,
+  verifiedMnas: number | null = null,
+  isSplitSmallFleet = false
+): number {
+  if (grade === 200) return 200;
+  if (grade === 150) return 150;
+  if (grade === 75) {
+    const mnas = verifiedMnas ?? 4;
+    const raw = Math.min(
+      100,
+      75 + 15 * Math.min(1, starters / 100) + 10 * Math.min(1, mnas / 10)
+    );
+    return isSplitSmallFleet && starters < 40 ? raw * 0.9 : raw;
+  }
+  return Math.min(70, 50 + 20 * Math.min(1, starters / 80));
+}
+
+/**
+ * V2 race-count reliability weight: 4+ races = 1.00×, 3 races = 0.85×, < 3 races = 0.
+ */
+export function asianIndexRaceWeight(raceCount: number | null | undefined): number {
+  const races = raceCount ?? 0;
+  if (races >= 4) return 1.0;
+  if (races === 3) return 0.85;
+  return 0;
+}
+
+/**
+ * V2 smooth recency taper: 100% for 0–180 days, tapering linearly to 80% at 365+ days.
+ */
+export function asianIndexRecencyWeight(endDate: string, now: Date): number {
+  const endMs = Date.parse(`${endDate}T00:00:00Z`);
+  if (!Number.isFinite(endMs)) return 1.0;
+  const ageDays = Math.max(0, (now.getTime() - endMs) / 86_400_000);
+  if (ageDays <= 180) return 1.0;
+  return Math.max(0.8, 1.0 - (0.2 * (ageDays - 180)) / 185);
+}
+
+/**
+ * V2 Index points for one result:
+ *   Ceiling × ((N_eff − P + 1) / N_eff)^1.65 × RaceWeight × RecencyWeight
+ */
+export function asianIndexPointsV2(params: {
+  grade: AsianIndexGrade;
+  starters: number;
+  place: number;
+  verifiedMnas?: number | null;
+  raceCount?: number | null;
+  endDate?: string;
+  now?: Date;
+  isInviteOnlyElite?: boolean;
+  isSplitSmallFleet?: boolean;
+}): number {
+  const {
+    grade,
+    starters,
+    place,
+    verifiedMnas = null,
+    raceCount = 4,
+    endDate,
+    now,
+    isInviteOnlyElite = false,
+    isSplitSmallFleet = false,
+  } = params;
+  if (!Number.isFinite(starters) || starters < 1) throw new Error("starters must be at least 1");
+  if (!Number.isFinite(place) || place < 1 || place > starters) {
+    throw new Error("place must be between 1 and the number of starters");
+  }
+  const effectiveStarters = isInviteOnlyElite
+    ? Math.max(starters, ASIAN_INDEX_V2_ROC_EFFECTIVE_STARTERS)
+    : starters;
+  const pct = (effectiveStarters - place + 1) / effectiveStarters;
+  const ceiling = asianIndexEventCeiling(grade, starters, verifiedMnas, isSplitSmallFleet);
+  const raceWeight = asianIndexRaceWeight(raceCount);
+  const recencyWeight = endDate && now ? asianIndexRecencyWeight(endDate, now) : 1.0;
+  return ceiling * Math.pow(pct, ASIAN_INDEX_V2_EXPONENT) * raceWeight * recencyWeight;
 }
 
 export type RegisterCheck = "meets" | "meets_pending_verification" | "unverified" | "open";

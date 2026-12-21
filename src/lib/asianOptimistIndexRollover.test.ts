@@ -31,7 +31,8 @@ describe("annual Index rollover", () => {
     expect(selectActiveIndexEvents([event("One-off invitational", "2025-01-01")], now)).toEqual([]);
   });
   it("enforces grade-specific fleet, race and MNA gates", () => {
-    expect(meetsRecordedIndexGates({ grade: 40, fleetSize: 58, raceCount: 3, verifiedMnas: 1 })).toBe(false);
+    expect(meetsRecordedIndexGates({ grade: 40, fleetSize: 58, raceCount: 2, verifiedMnas: 1 })).toBe(false);
+    expect(meetsRecordedIndexGates({ grade: 40, fleetSize: 58, raceCount: 3, verifiedMnas: 1 })).toBe(true);
     expect(meetsRecordedIndexGates({ grade: 40, fleetSize: 25, raceCount: 4, verifiedMnas: 1 })).toBe(true);
     expect(meetsRecordedIndexGates({ grade: 75, fleetSize: 40, raceCount: 4, verifiedMnas: 3 })).toBe(false);
     expect(meetsRecordedIndexGates({ grade: 150, fleetSize: 10, raceCount: 4, verifiedMnas: null })).toBe(false);

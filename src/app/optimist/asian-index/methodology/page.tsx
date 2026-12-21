@@ -9,21 +9,21 @@ import {
   ASIAN_INDEX_MNA_REGIONS,
   ASIAN_INDEX_PATH,
   ASIAN_INDEX_SELECTION_LIMITS,
-  asianIndexPoints,
+  asianIndexPointsV2,
 } from "@/lib/asianOptimistIndexBeta";
 
 export const metadata: Metadata = {
   title: "SailorPath Asian and Oceania Optimist Index Methodology | SailorPath",
   description:
-    "Methodology for the SailorPath Asian and Oceania Optimist Index: eligibility, 200/150/75/40 event grades, Season Points, and selection limits.",
+    "V2 Methodology for the SailorPath Asian and Oceania Optimist Index: Best-3 selection, convex scoring curve, depth-adjusted ceilings, and smooth recency taper.",
   alternates: { canonical: "/optimist/asian-index/methodology" },
 };
 
 const SECTIONS = [
   ["purpose", "1. Overview & eligibility"],
-  ["grades", "2. Event grades & splits"],
-  ["points", "3. Season Points & rolling window"],
-  ["selection", "4. Selection limits & ties"],
+  ["grades", "2. Event tiers, ceilings & split fleets"],
+  ["points", "3. V2 Convex Points, race weight & recency"],
+  ["selection", "4. Best-3 selection limits & ties"],
   ["examples", "5. Worked examples"],
   ["revisions", "6. Governance & revision log"],
 ] as const;
@@ -64,33 +64,37 @@ function Bullets({ items }: { items: readonly React.ReactNode[] }) {
 const fmt = (value: number) => value.toFixed(2);
 
 const EXAMPLE_1 = [
-  ["Worlds", 200, 284, 40, "Count"],
-  ["Asian & Oceanian Championship", 150, 170, 25, "Count"],
-  ["Malaysia Open B", 75, 50, 5, "Count"],
-  ["Malaysia Open A", 75, 59, 8, "Excluded by Grade 75 host cap"],
-  ["Thailand Open", 75, 65, 12, "Count"],
-  ["Singapore Nationals 1", 40, 106, 3, "Count"],
-  ["Singapore Nationals 2", 40, 83, 6, "Excluded by Grade 40 country/year cap"],
-  ["Thailand Nationals", 40, 70, 20, "Sixth-highest surviving result"],
+  ["Worlds", 200, 284, 33, 69, 12, false, "Count (1 of 3)"],
+  ["Asian & Oceanian Championship", 150, 131, 1, 21, 10, false, "Count (2 of 3)"],
+  ["Regatta of Champions (R.O.C.)", 150, 45, 8, 22, 14, true, "Count (3 of 3; N_eff = 150)"],
+  ["Regional Open (Home)", 75, 106, 2, 6, 11, false, "Outside Best 3"],
 ] as const;
 
 const EXAMPLE_2 = [
-  ["Malaysia Open", 75, 59, 4, "Count"],
-  ["Thailand Open", 75, 65, 9, "Count"],
-  ["Singapore Open", 75, 106, 15, "Count"],
-  ["Hong Kong Open", 75, 77, 30, "Count"],
-  ["Japan Open", 75, 45, 20, "Excluded by combined Grade 200/150/75 cap"],
-  ["Singapore Nationals", 40, 83, 2, "Count"],
-  ["Thailand Nationals", 40, 70, 10, "Outside the best permitted five"],
+  ["Asian & Oceanian Championship", 150, 131, 8, 21, 10, false, "Count (1 of 3)"],
+  ["Singapore Open (SYSC)", 75, 106, 3, 6, 11, false, "Count (2 of 3)"],
+  ["Hong Kong Open (HKODA)", 75, 53, 4, 8, 9, false, "Count (3 of 3)"],
+  ["Hong Kong Race Week", 75, 77, 10, 7, 9, false, "Excluded by Regional Open host cap"],
+  ["National Championship", 40, 83, 2, 7, 6, false, "Outside Best 3"],
 ] as const;
 
-function exampleRows(rows: readonly (readonly [string, 200 | 150 | 75 | 40, number, number, string])[]) {
-  return rows.map(([name, grade, n, p, treatment]) => [
+function exampleRows(
+  rows: readonly (readonly [string, 200 | 150 | 75 | 40, number, number, number, number, boolean, string])[]
+) {
+  return rows.map(([name, grade, n, p, mnas, races, isRoc, treatment]) => [
     name,
-    grade,
     n,
     p,
-    fmt(asianIndexPoints(grade, n, p)),
+    fmt(
+      asianIndexPointsV2({
+        grade,
+        starters: n,
+        place: p,
+        verifiedMnas: mnas,
+        raceCount: races,
+        isInviteOnlyElite: isRoc,
+      })
+    ),
     treatment,
   ]);
 }
@@ -98,6 +102,17 @@ function exampleRows(rows: readonly (readonly [string, 200 | 150 | 75 | 40, numb
 const COMPARISON_PLACES = [1, 10, 25, 50, 75, 100] as const;
 
 export default function AsianOptimistIndexMethodologyPage() {
+  const ex1Sum = EXAMPLE_1.slice(0, 3).reduce(
+    (sum, [, grade, n, p, mnas, races, isRoc]) =>
+      sum + asianIndexPointsV2({ grade, starters: n, place: p, verifiedMnas: mnas, raceCount: races, isInviteOnlyElite: isRoc }),
+    0
+  );
+  const ex2Sum = EXAMPLE_2.slice(0, 3).reduce(
+    (sum, [, grade, n, p, mnas, races, isRoc]) =>
+      sum + asianIndexPointsV2({ grade, starters: n, place: p, verifiedMnas: mnas, raceCount: races, isInviteOnlyElite: isRoc }),
+    0
+  );
+
   return (
     <main className="min-h-screen bg-sailcloth pb-16">
       <header className="border-b border-harbour-shadow bg-harbour text-white">
@@ -115,8 +130,9 @@ export default function AsianOptimistIndexMethodologyPage() {
             Asian &amp; Oceania Optimist Index: Methodology
           </h1>
           <p className="mt-3 text-base leading-7 text-sailcloth">
-            V1.1 (Beta), dated {ASIAN_INDEX_BETA_DRAFT_DATE}. The live calculation and source evidence remain under
-            review. This is not an official IODA or national federation ranking.
+            {ASIAN_INDEX_BETA_VERSION}, dated {ASIAN_INDEX_BETA_DRAFT_DATE}. Uses Best-3 selection, a convex scoring
+            curve, depth-adjusted event ceilings, and a smooth recency taper. This is an independent analytical index,
+            not an official IODA or national federation ranking.
           </p>
         </div>
       </header>
@@ -164,60 +180,75 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
         </Section>
 
-        <Section id="grades" title="2. Event grades & split fleets">
+        <Section id="grades" title="2. Event tiers, ceilings & split fleets">
           <p>
-            Season Points uses four designated event tiers. Grade 75 opens generally require at least{" "}
-            {ASIAN_INDEX_GRADE_75_CRITERIA.starters} starters across {ASIAN_INDEX_GRADE_75_CRITERIA.verifiedMnas}+ MNAs
-            and {ASIAN_INDEX_GRADE_75_CRITERIA.completedRaces}+ completed races.
+            V2 uses four designated event tiers with depth-adjusted point ceilings so larger, more international opens
+            and deeper national championships earn proportionally higher maximum points than smaller fleets. Regional
+            opens require at least {ASIAN_INDEX_GRADE_75_CRITERIA.starters} starters across{" "}
+            {ASIAN_INDEX_GRADE_75_CRITERIA.verifiedMnas}+ MNAs and {ASIAN_INDEX_GRADE_75_CRITERIA.completedRaces}+
+            completed races.
           </p>
           <AsianIndexTable
-            caption="Event grades, host scope and gates"
-            headers={["Grade", "Events", "Host", "Gates"]}
-            rows={ASIAN_INDEX_GRADES.map((g) => [`${g.grade} · ${g.label}`, g.events, g.host, g.gates])}
+            caption="Event tiers, ceilings, host scope and gates"
+            headers={["Tier (Ceiling)", "Events", "Host", "Gates"]}
+            rows={ASIAN_INDEX_GRADES.map((g) => [`${g.ceilingRange} · ${g.label}`, g.events, g.host, g.gates])}
           />
-          <Sub title="Qualifying-split fleets (Gold + Silver)" />
+          <Sub title="Qualifying-split fleets & invite-only championships" />
           <p>
             When an event runs a qualifying series before splitting into Gold and Silver fleets (for example{" "}
             <strong>Eastern Seaboard</strong> or <strong>R.O.C. Kosmos</strong>), the Index scores the{" "}
             <strong>combined recorded fleet size</strong> (<code>N = Gold + Silver</code>) with Silver finishers placed
             continuously behind Gold (<code>Gold 1..G</code>, <code>Silver G+1..G+S</code>). Separate Boys and Girls
-            divisions (for example Europeans and Taiwan President&apos;s Cup) use their own division fleet size. The
-            2026 ASAF Cup boys&apos; and girls&apos; fleets do not meet the Grade 75 fleet-size gate and are excluded
-            from both Season Points and the separate Power Rating pool.
+            divisions (for example Europeans and Taiwan President&apos;s Cup) use their own division fleet size.
+          </p>
+          <p>
+            For the invite-only <strong>Regatta of Champions (R.O.C.)</strong>, where all 45 starters are invited
+            national/regional champions, V2 applies an effective elite field size of <code>N_eff = 150</code> so
+            mid-fleet finishes against champions are not penalized like back-of-fleet finishes in an open regatta.
           </p>
         </Section>
 
-        <Section id="points" title="3. Season Points & rolling window">
+        <Section id="points" title="3. V2 Convex Points, race weight & recency">
           <p className="rounded-lg bg-warm-white p-4 text-center text-lg font-extrabold text-harbour">
-            Points = E × (N − P + 1) ÷ N
+            Points = Ceiling × ((N_eff − P + 1) ÷ N_eff)^1.65 × RaceWeight × RecencyWeight
           </p>
           <Bullets
             items={[
               <>
-                <strong>Variables:</strong> <code>E</code> is the event grade (200, 150, 75, or 40), <code>N</code> is
-                the fleet size used by the calculation, and <code>P</code> is the place used for the Index. First place earns{" "}
-                <code>E</code>; last place earns <code>E ÷ N</code>.
+                <strong>Convex finish curve (exponent 1.65):</strong> Rewards top-fleet and Gold-fleet finishes
+                meaningfully more than mid- or back-of-fleet finishes, preventing a Bronze-fleet finish at Worlds from
+                outscoring a win at a major regional international open.
+              </>,
+              <>
+                <strong>Depth-adjusted ceilings:</strong> Worlds = <code>200</code>; Continental &amp; R.O.C. ={" "}
+                <code>150</code>; Regional Opens = <code>75 + 15 × min(1, N/100) + 10 × min(1, MNAs/10)</code> (capped
+                at <code>100</code>); National Championships = <code>50 + 20 × min(1, N/80)</code> (capped at{" "}
+                <code>70</code>).
+              </>,
+              <>
+                <strong>Race-count weight:</strong> Events with <code>4+</code> completed races score at{" "}
+                <code>1.00×</code>. Short-series Regional Opens and National Championships with <code>3</code>{" "}
+                completed races score at <code>0.85×</code> instead of dropping to zero.
+              </>,
+              <>
+                <strong>Smooth recency taper:</strong> Results count at <code>100%</code> for the first{" "}
+                <code>180</code> days after the event end date, then taper linearly to <code>80%</code> at{" "}
+                <code>365</code> days. Recognised annual series roll over cleanly as soon as the next edition concludes
+                and its verified scorecards are published.
               </>,
               <>
                 <strong>Rounding:</strong> Totals are computed using full precision and rounded to two decimal places
                 for display.
               </>,
-              <>
-                <strong>Rolling window &amp; annual events:</strong> Recognised annual series remain eligible until a
-                matching edition has concluded, its final results are verified, and its linked scorecards are published,
-                even if that takes more than 12 months. The calculation matches reviewed event series and keeps separate
-                boys&apos; and girls&apos; classifications apart. Newly designated annual series must be added to that
-                matching register; unrecognised events use a 12-month window. Recorded fleet, race and nationality
-                thresholds must be met before a result scores.
-              </>,
             ]}
           />
         </Section>
 
-        <Section id="selection" title="4. Selection limits & ties">
+        <Section id="selection" title="4. Best-3 selection limits & ties">
           <p>
-            For each sailor, the Index selects the highest-scoring combination of eligible results that satisfies all
-            six rules:
+            To eliminate regional calendar-volume bias between sailors who can attend 6+ regional opens and sailors from
+            countries that primarily race Worlds, Continentals, and their National Championship, V2 counts each
+            sailor&apos;s highest-scoring <strong>Best 3</strong> combination satisfying all five rules:
           </p>
           <ol className="list-decimal space-y-1.5 pl-5">
             {ASIAN_INDEX_SELECTION_LIMITS.map((limit) => (
@@ -225,45 +256,45 @@ export default function AsianOptimistIndexMethodologyPage() {
             ))}
           </ol>
           <p>
-            Because the algorithm evaluates complete valid combinations, a strong Grade 40 or Grade 75 score can replace
-            a weak higher-grade finish when the overall or upper-grade cap is reached. Ties on total Season Points are
-            broken by highest championship points, then best Asian &amp; Oceanian anchor finish.
+            Sailing additional events is always pure upside: a lower result can never reduce a sailor&apos;s Best-3
+            total. Ties on total Season Points are broken by highest championship points, then best Asian &amp;
+            Oceanian anchor finish.
           </p>
         </Section>
 
         <Section id="examples" title="5. Worked examples">
-          <Sub title="Example 1: country caps and the five-result limit" />
+          <Sub title="Example 1: Championship sailor with 3 elite starts (0–180 days, 1.00× recency)" />
           <AsianIndexTable
             caption="Example 1 results and treatment"
-            headers={["Result", "E", "N", "P", "Points", "Treatment"]}
+            headers={["Result", "N", "P", "V2 Points", "Treatment"]}
             rows={exampleRows(EXAMPLE_1)}
-            numericColumns={[1, 2, 3, 4]}
+            numericColumns={[1, 2, 3]}
           />
           <p>
-            Sum of unrounded selected scores: 471.911716… → displayed Season Points: <strong>471.91</strong>.
+            Sum of unrounded Best-3 scores → displayed Season Points: <strong>{fmt(ex1Sum)}</strong>.
           </p>
 
-          <Sub title="Example 2: five results without Grade 200 or Grade 150 access" />
+          <Sub title="Example 2: Regional open circuit sailor with host cap" />
           <AsianIndexTable
             caption="Example 2 results and treatment"
-            headers={["Result", "E", "N", "P", "Points", "Treatment"]}
+            headers={["Result", "N", "P", "V2 Points", "Treatment"]}
             rows={exampleRows(EXAMPLE_2)}
-            numericColumns={[1, 2, 3, 4]}
+            numericColumns={[1, 2, 3]}
           />
           <p>
-            Sum of unrounded selected scores: 288.321330… → displayed Season Points: <strong>288.32</strong>.
+            Sum of unrounded Best-3 scores → displayed Season Points: <strong>{fmt(ex2Sum)}</strong>.
           </p>
 
-          <Sub title="Points comparison across grades (100-boat fleet)" />
+          <Sub title="V2 points comparison across tiers (100-boat fleet, 1.00× recency)" />
           <AsianIndexTable
-            caption="Points by place in a 100-starter competition"
-            headers={["Place", "Grade 200", "Grade 150", "Grade 75", "Grade 40"]}
+            caption="V2 points by place in a 100-starter competition (10 MNAs for Regional Open)"
+            headers={["Place", "Worlds (200)", "Continental (150)", "Regional Open (100)", "National (70)"]}
             rows={COMPARISON_PLACES.map((place) => [
               place,
-              fmt(asianIndexPoints(200, 100, place)),
-              fmt(asianIndexPoints(150, 100, place)),
-              fmt(asianIndexPoints(75, 100, place)),
-              fmt(asianIndexPoints(40, 100, place)),
+              fmt(asianIndexPointsV2({ grade: 200, starters: 100, place })),
+              fmt(asianIndexPointsV2({ grade: 150, starters: 100, place })),
+              fmt(asianIndexPointsV2({ grade: 75, starters: 100, place, verifiedMnas: 10 })),
+              fmt(asianIndexPointsV2({ grade: 40, starters: 100, place })),
             ])}
             numericColumns={[1, 2, 3, 4]}
           />
@@ -290,6 +321,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "V1.1 (Beta)",
                 "16 November 2026",
                 "Promoted Worlds to Grade 200 (max 1); retained Continentals and added R.O.C. at Grade 150 (max 2); combined Gold+Silver qualifying-split fleets (Kosmos 122, Eastern Seaboard 135); moved standings to live DB scoring; added symmetric Power Rating (Elo), 90-day Form, and U13 / Next-Gen (2014+).",
+              ],
+              [
+                "V2 (Beta)",
+                "21 December 2026",
+                "Moved from Best-5 linear points to Best-3 convex scoring (((N_eff−P+1)/N_eff)^1.65) to remove regional volume bias and back-of-fleet distortion; added depth-adjusted ceilings for Regional Opens (75–100) and Nationals (50–70); applied effective elite field N_eff = 150 for invite-only R.O.C.; added 0.85× weight for 3-race nationals/opens and smooth 100%→80% recency taper (180–365 days); registered 58th All Japan 2026.",
               ],
             ]}
           />

@@ -49,14 +49,14 @@ export function AsianOptimistIndexBetaSummary() {
         <div className="border-t border-cool-veil px-5 py-4 space-y-5 text-sm leading-6 text-charcoal">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl bg-sailcloth p-3.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Formula</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Formula (V2)</p>
               <p className="mt-1">
-                <code className="font-bold text-harbour">E × (N − P + 1) ÷ N</code>
+                <code className="font-bold text-harbour">Ceiling × ((N − P + 1) ÷ N)^1.65 × Race × Recency</code>
               </p>
             </div>
             <div className="rounded-xl bg-sailcloth p-3.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Rolling window</p>
-              <p className="mt-1">Best 5 eligible results. Recognised annual events remain until the next verified edition with published scorecards; other events use a 12-month window.</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Best 3 &amp; recency</p>
+              <p className="mt-1">Best 3 eligible results. 100% recency weight for 0–180 days, tapering linearly to 80% at 365 days; annual series roll over when the next edition is verified.</p>
             </div>
             <div className="rounded-xl bg-sailcloth p-3.5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Eligibility</p>
@@ -65,10 +65,10 @@ export function AsianOptimistIndexBetaSummary() {
           </div>
 
           <AsianIndexTable
-            caption="Event grades, host rules and gates"
-            headers={["Grade", "Events", "Host", "Gates"]}
+            caption="Event tiers, point ceilings, host rules and gates"
+            headers={["Tier (Ceiling)", "Events", "Host", "Gates"]}
             rows={ASIAN_INDEX_GRADES.map((grade) => [
-              `${grade.grade} · ${grade.label}`,
+              `${grade.ceilingRange} · ${grade.label}`,
               grade.events,
               grade.host,
               grade.gates,
@@ -76,16 +76,16 @@ export function AsianOptimistIndexBetaSummary() {
           />
 
           <div>
-            <p className="font-bold text-harbour">Selection limits</p>
+            <p className="font-bold text-harbour">Selection limits (Best 3)</p>
             <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm text-charcoal">
               {ASIAN_INDEX_SELECTION_LIMITS.map((limit) => (
                 <li key={limit}>{limit}</li>
               ))}
             </ol>
             <p className="mt-2 text-xs text-slate-soft">
-              Grade 75 opens require {ASIAN_INDEX_GRADE_75_CRITERIA.starters}+ starters across{" "}
+              Regional opens require {ASIAN_INDEX_GRADE_75_CRITERIA.starters}+ starters across{" "}
               {ASIAN_INDEX_GRADE_75_CRITERIA.verifiedMnas}+ MNAs and{" "}
-              {ASIAN_INDEX_GRADE_75_CRITERIA.completedRaces}+ completed races.
+              {ASIAN_INDEX_GRADE_75_CRITERIA.completedRaces}+ completed races (3 races at 0.85×; 4+ at 1.00×).
             </p>
           </div>
 

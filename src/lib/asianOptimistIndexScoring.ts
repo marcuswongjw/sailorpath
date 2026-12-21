@@ -1558,6 +1558,70 @@ export function selectOptimalResults(results: CandidateScoredResult[]): Candidat
 }
 
 /**
+ * Check whether a subset of results satisfies the 5 V2 (Beta) selection limits:
+ *   1. <= 3 results overall (Best 3).
+ *   2. <= 1 Grade 200 / World Championship result.
+ *   3. <= 2 Grade 150 results.
+ *   4. At most 1 Regional International Open (Grade 75) result per host MNA.
+ *   5. At most 1 National Championship (Grade 40) result overall.
+ */
+function isValidSubsetV2(subset: CandidateScoredResult[]): boolean {
+  if (subset.length > 3) return false;
+
+  const g200 = subset.filter((r) => r.grade === 200).length;
+  if (g200 > 1) return false;
+
+  const worlds = subset.filter((r) => r.isWorlds).length;
+  if (worlds > 1) return false;
+
+  const g150 = subset.filter((r) => r.grade === 150).length;
+  if (g150 > 2) return false;
+
+  const g40 = subset.filter((r) => r.grade === 40).length;
+  if (g40 > 1) return false;
+
+  const g75Hosts = new Set<string>();
+  for (const r of subset) {
+    if (r.grade === 75) {
+      if (g75Hosts.has(r.hostMna)) return false;
+      g75Hosts.add(r.hostMna);
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Finds the subset of candidate results that maximizes total points while
+ * strictly honoring the V2 (Beta) Best-3 selection rules.
+ */
+export function selectOptimalResultsV2(results: CandidateScoredResult[]): CandidateScoredResult[] {
+  let bestSubset: CandidateScoredResult[] = [];
+  let bestSum = -1;
+
+  function backtrack(idx: number, current: CandidateScoredResult[]) {
+    if (isValidSubsetV2(current)) {
+      const sum = current.reduce((s, r) => s + r.points, 0);
+      if (sum > bestSum) {
+        bestSum = sum;
+        bestSubset = [...current];
+      }
+    } else {
+      return;
+    }
+
+    for (let i = idx; i < results.length; i++) {
+      current.push(results[i]);
+      backtrack(i + 1, current);
+      current.pop();
+    }
+  }
+
+  backtrack(0, []);
+  return bestSubset;
+}
+
+/**
  * Calculate the fixed-cohort V1 (Beta) standings.
  *
  * Scored using the official V1 (Beta) points formula:
