@@ -11,6 +11,9 @@ describe("result card context", () => {
   expect(organiserResultStatus({ scheduleNotes: "Awaiting final results" })).toBe("Final status not confirmed");
   expect(organiserResultStatus({ officialResultsSourceName: "Final results", scheduleNotes: "Source is provisional" })).toBe("Provisional");
   expect(organiserResultStatus({ scheduleNotes: "Official source status: final." })).toBe("Final");
+  expect(organiserResultStatus({ officialResultsSourceName: "2026 Optimist Asian & Oceanian Championship — Final Overall Results (18 December 2026).pdf" })).toBe("Final");
+  expect(organiserResultStatus({ officialResultsSourceName: "PKCR 2026 – ILCA 4 Results (Final as of 15:18 Dec 10, 2026)" })).toBe("Final");
+  expect(organiserResultStatus({ officialResultsSourceName: "Qingdao Youth Regatta 2025 — ILCA4 (Final 2025-09-16 14:18)" })).toBe("Final");
  });
  it("distinguishes missing entries from confirmed identity review", () => {
   expect(resultCoverageLabel({ totalFleetSize: 48, importedEntryCount: 46 })).toContain("2 not imported");

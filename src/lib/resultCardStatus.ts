@@ -8,7 +8,7 @@ export function organiserResultStatus(row: ResultSource): "Final" | "Provisional
   if (/\bprovisional\b/i.test(`${row.name || ""} ${evidence}`)) return "Provisional";
   // A final fleet/selection round or a missing final sheet is not a final result.
   if (/\b(?:not|no|unconfirmed|awaiting|pending)\b[^.\n]*\bfinal\b|\bfinal(?:ity| status)?\b[^.\n]*(?:unconfirmed|not confirmed|pending)/i.test(evidence)) return "Final status not confirmed";
-  if (/\bfinal(?:ised|ized)\b|\bfinal\s+(?:results?|classification|pdf|score(?:card|sheet)s?)\b|\bresults?(?:\s+are)?\s+final\b|\bsource status:\s*final\b/i.test(evidence)) return "Final";
+  if (/\bfinal(?:ised|ized)\b|\bfinal\s+(?:overall(?:\s+results?)?|results?|classification|pdf|score(?:card|sheet)s?|as\s+of)\b|\(final\b|\bresults?(?:\s+are)?\s+final\b|\bsource status:\s*final\b/i.test(evidence)) return "Final";
   return "Final status not confirmed";
 }
 
