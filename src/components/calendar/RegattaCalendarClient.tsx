@@ -570,6 +570,13 @@ export function RegattaCalendarClient({
                       {regatta.endDate && regatta.endDate !== regatta.date && (
                         <span className="text-[10px] text-[var(--sp-slate-soft)] font-mono">
                           to {formatDay(regatta.endDate)}
+                          {formatMonth(regatta.endDate) !== formatMonth(regatta.date) ||
+                          regatta.endDate.slice(0, 4) !== regatta.date.slice(0, 4)
+                            ? ` ${formatMonth(regatta.endDate)}`
+                            : ""}
+                          {regatta.endDate.slice(0, 4) !== regatta.date.slice(0, 4)
+                            ? ` ${regatta.endDate.slice(0, 4)}`
+                            : ""}
                         </span>
                       )}
                     </div>

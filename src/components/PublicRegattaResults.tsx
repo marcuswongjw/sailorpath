@@ -115,7 +115,7 @@ function ClaimProfileLinks({
   const links = unclaimedSailors(result);
   if (!links.length) return null;
   return (
-    <div className="mt-1 flex flex-col gap-0.5">
+    <span className="inline-flex flex-wrap items-center gap-1">
       {links.map((link) => (
         <Link prefetch={false}
           key={link.handle}
@@ -125,17 +125,13 @@ function ClaimProfileLinks({
               ref: eventRef?.trim() || null,
             })
           }
-          className="text-[11px] font-semibold leading-snug text-[var(--sp-harbour-teal)] hover:underline"
-          aria-label={
-            links.length > 1
-              ? `Is this you or your child? Claim profile for ${link.name}`
-              : "Is this you or your child? Claim profile"
-          }
+          className="inline-flex min-h-7 items-center rounded-full border border-[var(--sp-harbour-teal)]/30 bg-[var(--sp-aqua-mist)]/60 px-2.5 py-1 text-[11px] font-semibold leading-tight text-[var(--sp-harbour-teal)] hover:bg-[var(--sp-aqua-mist)] hover:underline transition-colors"
+          aria-label={`Claim profile for ${link.name}`}
         >
-          Is this you or your child? Claim profile
+          {links.length > 1 ? `Claim · ${link.name}` : "Claim"}
         </Link>
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -219,13 +215,15 @@ export function PublicRegattaResults({
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [copiedRowKey, setCopiedRowKey] = useState<string | null>(null);
 
-  const distinctCountries = Array.from(
-    new Set(
-      results
-        .map((r) => (r.nationality || "").trim().toUpperCase())
-        .filter(Boolean)
-    )
-  ).sort();
+  const showNationality = results.some((r) => Boolean((r.nationality || "").trim()));
+  const showGender = results.some((r) => formatGenderLabel(r.gender) !== "—");
+  const showBirthYear = results.some((r) => r.birthYear != null);
+  const countryCounts = new Map<string, number>();
+  for (const r of results) {
+    const code = (r.nationality || "").trim().toUpperCase();
+    if (code) countryCounts.set(code, (countryCounts.get(code) || 0) + 1);
+  }
+  const distinctCountries = Array.from(countryCounts.keys()).sort();
 
   const handleShareRow = async (r: PublicRegattaResult) => {
     if (typeof window === "undefined") return;
@@ -330,6 +328,13 @@ export function PublicRegattaResults({
     };
   }
 
+  const visibleColCount =
+    5 +
+    (showNationality ? 1 : 0) +
+    (showGender ? 1 : 0) +
+    (showBirthYear ? 1 : 0) +
+    raceNumbers.length;
+
   const resultsTable = (
     <div
       id={viewId + "-table"}
@@ -337,7 +342,7 @@ export function PublicRegattaResults({
       aria-label="Scrollable regatta results"
       aria-describedby={results.length ? viewId + "-scroll-help" : undefined}
       tabIndex={0}
-      className="sp-regatta-table-wrap relative w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harbour"
+      className="sp-regatta-table-wrap relative w-full min-w-0 max-w-full overflow-x-auto sm:max-h-[75vh] sm:overflow-y-auto overscroll-x-contain rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harbour"
     >
       <table
         className={`sp-regatta-table w-full ${hasRaceResults ? "min-w-[1050px]" : "min-w-[680px]"} text-left text-sm`}
@@ -345,35 +350,41 @@ export function PublicRegattaResults({
       >
         <thead className="bg-[var(--sp-sailcloth)] text-xs uppercase text-[var(--sp-charcoal)] font-bold border-b border-[var(--sp-cool-veil)]">
           <tr>
-            <th {...thProps("rank", "Rank", "sticky left-0 z-20 w-14 min-w-14 max-w-14 bg-[var(--sp-sailcloth)] text-center")}>
+            <th {...thProps("rank", "Rank", "sticky top-0 left-0 z-30 w-[4.5rem] min-w-[4.5rem] max-w-[4.5rem] bg-[var(--sp-sailcloth)] text-center")}>
               Rank <SortIcon active={sortKey === "rank"} dir={sortDir} />
             </th>
-            <th {...thProps("name", "Name", "sticky left-14 z-20 min-w-40 max-w-52 bg-[var(--sp-sailcloth)] shadow-[2px_0_0_var(--sp-cool-veil)]")}>
+            <th {...thProps("name", "Name", "sticky top-0 left-[4.5rem] z-30 min-w-40 max-w-52 bg-[var(--sp-sailcloth)] shadow-[2px_0_0_var(--sp-cool-veil)]")}>
               Name <SortIcon active={sortKey === "name"} dir={sortDir} />
             </th>
-            <th {...thProps("nationality", "Nationality", "text-center")}>
-              Nationality <SortIcon active={sortKey === "nationality"} dir={sortDir} />
-            </th>
-            <th {...thProps("gender", "Gender", "text-center")}>
-              Gender <SortIcon active={sortKey === "gender"} dir={sortDir} />
-            </th>
-            <th {...thProps("birthYear", "Birth year", "text-center")}>
-              Birth year <SortIcon active={sortKey === "birthYear"} dir={sortDir} />
-            </th>
+            {showNationality && (
+              <th {...thProps("nationality", "Nationality", "sticky top-0 z-20 bg-[var(--sp-sailcloth)] text-center")}>
+                Nationality <SortIcon active={sortKey === "nationality"} dir={sortDir} />
+              </th>
+            )}
+            {showGender && (
+              <th {...thProps("gender", "Gender", "sticky top-0 z-20 bg-[var(--sp-sailcloth)] text-center")}>
+                Gender <SortIcon active={sortKey === "gender"} dir={sortDir} />
+              </th>
+            )}
+            {showBirthYear && (
+              <th {...thProps("birthYear", "Birth year", "sticky top-0 z-20 bg-[var(--sp-sailcloth)] text-center")}>
+                Birth year <SortIcon active={sortKey === "birthYear"} dir={sortDir} />
+              </th>
+            )}
             {raceNumbers.map((raceNumber) => (
-              <th key={raceNumber} className="px-2 py-3 text-center">
+              <th key={raceNumber} className="sticky top-0 z-20 bg-[var(--sp-sailcloth)] px-2 py-3 text-center">
                 R{raceNumber}
               </th>
             ))}
-            <th {...thProps("total", "Total", "text-center")}>
+            <th {...thProps("total", "Total", "sticky top-0 z-20 bg-[var(--sp-sailcloth)] text-center")}>
               Total <SortIcon active={sortKey === "total"} dir={sortDir} />
             </th>
             <th
-              {...thProps("nett", "Nett", "text-center font-black text-[var(--sp-harbour-teal)]")}
+              {...thProps("nett", "Nett", "sticky top-0 z-20 bg-[var(--sp-sailcloth)] text-center font-black text-[var(--sp-harbour-teal)]")}
             >
               Nett <SortIcon active={sortKey === "nett"} dir={sortDir} />
             </th>
-            <th className="px-3 py-3">Percentile</th>
+            <th className="sticky top-0 z-20 bg-[var(--sp-sailcloth)] px-3 py-3 whitespace-nowrap">Percentile</th>
           </tr>
         </thead>
         <tbody>
@@ -390,14 +401,14 @@ export function PublicRegattaResults({
                 key={`${result.sailorId}-${result.regattaId}`}
                 className={`border-t border-[var(--sp-cool-veil)] hover:brightness-95 transition-colors ${podiumTint}`}
               >
-                <td className={`sp-col-rank sticky left-0 z-10 w-14 min-w-14 max-w-14 px-3 py-3 text-center ${podiumTint || "bg-[var(--sp-warm-white)]"}`}>
+                <td className={`sp-col-rank sticky left-0 z-10 w-[4.5rem] min-w-[4.5rem] max-w-[4.5rem] px-3 py-3 text-center ${podiumTint || "bg-[var(--sp-warm-white)]"}`}>
                   <RankMedalBadge
                     rank={result.rank}
                     suffix={overseas ? "†" : dns ? "*" : ""}
                     nonPodiumClassName={colors.rank}
                   />
                 </td>
-                <td className={`sp-col-name sticky left-14 z-10 min-w-40 max-w-52 px-3 py-3 break-words shadow-[2px_0_0_var(--sp-cool-veil)] ${podiumTint || "bg-[var(--sp-warm-white)]"}`}>
+                <td className={`sp-col-name sticky left-[4.5rem] z-10 min-w-40 max-w-52 px-3 py-3 break-words shadow-[2px_0_0_var(--sp-cool-veil)] ${podiumTint || "bg-[var(--sp-warm-white)]"}`}>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Link
                       href={`/sailors/${result.handle}`}
@@ -420,12 +431,12 @@ export function PublicRegattaResults({
                         Claimed
                       </span>
                     )}
+                    <ClaimProfileLinks
+                      result={result}
+                      isLoggedIn={effectiveIsLoggedIn}
+                      eventRef={eventRef}
+                    />
                   </div>
-                  <ClaimProfileLinks
-                    result={result}
-                    isLoggedIn={effectiveIsLoggedIn}
-                    eventRef={eventRef}
-                  />
                   {crew && (
                     <p className="mt-0.5 text-[11px] font-semibold text-[var(--sp-harbour-teal)]">
                       Crew · {crew}
@@ -449,15 +460,21 @@ export function PublicRegattaResults({
                     </div>
                   )}
                 </td>
-                <td className="sp-col-meta px-3 py-3 text-center font-mono text-[var(--sp-charcoal)]">
-                  <span className="sp-mobile-meta-label">Nationality: </span>{result.nationality || "—"}
-                </td>
-                <td className="sp-col-meta px-3 py-3 text-center text-[var(--sp-charcoal)]">
-                  <span className="sp-mobile-meta-label">Gender: </span>{formatGenderLabel(result.gender)}
-                </td>
-                <td className="sp-col-meta px-3 py-3 text-center font-mono text-[var(--sp-charcoal)]">
-                  <span className="sp-mobile-meta-label">Born: </span>{result.birthYear ?? "—"}
-                </td>
+                {showNationality && (
+                  <td className={`sp-col-meta px-3 py-3 text-center font-mono text-[var(--sp-charcoal)] ${result.nationality ? "" : "sp-mobile-empty"}`}>
+                    <span className="sp-mobile-meta-label">Nationality: </span>{result.nationality || "—"}
+                  </td>
+                )}
+                {showGender && (
+                  <td className={`sp-col-meta px-3 py-3 text-center text-[var(--sp-charcoal)] ${formatGenderLabel(result.gender) !== "—" ? "" : "sp-mobile-empty"}`}>
+                    <span className="sp-mobile-meta-label">Gender: </span>{formatGenderLabel(result.gender)}
+                  </td>
+                )}
+                {showBirthYear && (
+                  <td className={`sp-col-meta px-3 py-3 text-center font-mono text-[var(--sp-charcoal)] ${result.birthYear != null ? "" : "sp-mobile-empty"}`}>
+                    <span className="sp-mobile-meta-label">Born: </span>{result.birthYear ?? "—"}
+                  </td>
+                )}
                 {raceNumbers.map((raceNumber) => {
                   const race = races.get(raceNumber);
                   return (
@@ -483,8 +500,8 @@ export function PublicRegattaResults({
                 >
                   {result.nettScore ?? "—"}
                 </td>
-                <td className="sp-col-badge px-3 py-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                <td className="sp-col-badge px-3 py-3 whitespace-nowrap">
+                  <div className="flex items-center gap-1.5 whitespace-nowrap">
                     {overseas && (
                       <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-800">
                         Overseas
@@ -518,7 +535,7 @@ export function PublicRegattaResults({
           })}
           {results.length > 0 && sorted.length === 0 ? (
             <tr>
-              <td colSpan={8 + raceNumbers.length} className="px-4 py-8 text-center text-sm font-semibold text-slate-soft">
+              <td colSpan={visibleColCount} className="px-4 py-8 text-center text-sm font-semibold text-slate-soft">
                 No sailors match “{searchQuery.trim()}”.
               </td>
             </tr>
@@ -527,6 +544,8 @@ export function PublicRegattaResults({
       </table>
     </div>
   );
+
+  const hasUnclaimedRows = results.some((result) => unclaimedSailors(result).length > 0);
 
   return (
     <>
@@ -567,14 +586,55 @@ export function PublicRegattaResults({
             <div className="sm:hidden flex flex-wrap items-center gap-2">
               <label htmlFor={viewId + "-sort"} className="text-xs font-bold uppercase tracking-wide text-slate-soft">Sort</label>
               <select id={viewId + "-sort"} aria-label="Sort results" value={sortKey} onChange={(event) => { setSortKey(event.target.value as SortKey); setSortDir("asc"); }} className="min-h-11 min-w-0 flex-1 rounded-xl border border-cool-veil bg-warm-white px-3 text-base text-charcoal">
-                <option value="rank">Rank</option><option value="name">Name</option><option value="nationality">Nationality</option><option value="gender">Gender</option><option value="birthYear">Birth year</option><option value="total">Total</option><option value="nett">Nett</option>
+                <option value="rank">Rank</option>
+                <option value="name">Name</option>
+                {showNationality && <option value="nationality">Nationality</option>}
+                {showGender && <option value="gender">Gender</option>}
+                {showBirthYear && <option value="birthYear">Birth year</option>}
+                <option value="total">Total</option>
+                <option value="nett">Nett</option>
               </select>
               <button type="button" onClick={() => setSortDir((direction) => direction === "asc" ? "desc" : "asc")} className="sp-secondary min-h-11 px-3 text-sm font-semibold" aria-label={sortDir === "asc" ? "Change to descending order" : "Change to ascending order"}>{sortDir === "asc" ? "Ascending" : "Descending"}</button>
             </div>
           </div>
+          {hasUnclaimedRows && (
+            <p className="rounded-xl border border-cool-veil bg-aqua-mist/40 px-3.5 py-2 text-xs text-charcoal">
+              <span className="font-bold text-harbour-shadow">Is this you or your child?</span>{" "}
+              Select <span className="font-semibold text-harbour">Claim</span> next to a sailor’s name to verify and manage their profile.
+            </p>
+          )}
           <ResultScoringGuide codes={results.flatMap((result) => result.raceResults.map((race) => race.scoringCode || ""))} hasDnsEntries={results.some((result) => result.isDns && !result.isOverseasCommitment)} hasOverseasEntries={results.some((result) => result.isOverseasCommitment)} />
-          {distinctCountries.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filter by country">
+          {distinctCountries.length > 10 ? (
+            <div className="flex items-center gap-2">
+              <label htmlFor={viewId + "-country"} className="text-xs font-bold uppercase tracking-wide text-slate-soft shrink-0">
+                Country
+              </label>
+              <select
+                id={viewId + "-country"}
+                aria-label="Filter by country"
+                value={countryFilter}
+                onChange={(event) => setCountryFilter(event.target.value)}
+                className="min-h-11 sm:min-h-9 rounded-xl border border-cool-veil bg-warm-white px-3 text-base sm:text-xs font-semibold text-charcoal focus:border-aqua focus:ring-2 focus:ring-aqua/25 outline-none"
+              >
+                <option value="all">All countries ({results.length})</option>
+                {distinctCountries.map((code) => (
+                  <option key={code} value={code}>
+                    {code} ({countryCounts.get(code) || 0})
+                  </option>
+                ))}
+              </select>
+              {countryFilter !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setCountryFilter("all")}
+                  className="text-xs font-semibold text-harbour hover:underline cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          ) : distinctCountries.length > 1 ? (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sp-tabs-scroll" role="group" aria-label="Filter by country">
               <button
                 type="button"
                 onClick={() => setCountryFilter("all")}
@@ -601,7 +661,7 @@ export function PublicRegattaResults({
                 </button>
               ))}
             </div>
-          )}
+          ) : null}
           <p role="status" className="sr-only">Sorted by {sortKey}, {sortDir === "asc" ? "ascending" : "descending"}.</p>
           <p id={viewId + "-scroll-help"} className="hidden sm:block text-xs leading-5 text-slate-soft">
             Scroll across to compare {hasRaceResults ? "race scores and totals" : "totals"}. Rank and sailor names stay in view. Missing scores are shown as —.

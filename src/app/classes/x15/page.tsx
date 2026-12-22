@@ -82,7 +82,7 @@ export default async function X15ClassHub() {
   const provisionalEvents = X15_LISTINGS.filter((item) => !item.startDate);
 
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
       {/* HERO & QUICK FACTS */}
       <header className="overflow-hidden rounded-3xl border border-harbour/15 bg-harbour-shadow text-sailcloth shadow-md">
         <div className="grid gap-6 px-5 py-6 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-[1.08fr_1fr] lg:items-center">
@@ -683,6 +683,6 @@ export default async function X15ClassHub() {
           Suggest a correction
         </Link>
       </footer>
-    </main>
+    </div>
   );
 }

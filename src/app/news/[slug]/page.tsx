@@ -70,7 +70,7 @@ export default async function NewsArticlePage({
   const blocks = parseNewsBody(article.body);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <Link href="/news" className="text-sm font-semibold text-harbour hover:underline">
         ← SailorPath updates
       </Link>
@@ -202,6 +202,6 @@ export default async function NewsArticlePage({
           </p>
         ) : null}
       </article>
-    </main>
+    </div>
   );
 }

@@ -112,6 +112,35 @@ describe("RegattaCalendarClient", () => {
     });
   });
 
+  it("shows the end month (and year across New Year) in the date badge when an event spans months", () => {
+    render(
+      <RegattaCalendarClient
+        regattas={[
+          {
+            ...mockEvents[0],
+            id: "cross-month",
+            name: "Cross Month Regatta 2099",
+            slug: "cross-month-regatta-2099",
+            date: "2099-01-30",
+            endDate: "2099-02-04",
+          },
+          {
+            ...mockEvents[0],
+            id: "cross-year",
+            name: "New Year Regatta 2099",
+            slug: "new-year-regatta-2099",
+            date: "2099-12-30",
+            endDate: "2100-01-02",
+          },
+          mockEvents[0],
+        ]}
+      />
+    );
+    expect(screen.getByText("to 4 FEB")).toBeInTheDocument();
+    expect(screen.getByText("to 2 JAN 2100")).toBeInTheDocument();
+    expect(screen.getByText("to 22")).toBeInTheDocument();
+  });
+
   it("allows visitors to browse without signing in", () => {
     mockUseAccount.mockReturnValue({
       email: null,

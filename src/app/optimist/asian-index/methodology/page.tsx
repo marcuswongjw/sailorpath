@@ -114,7 +114,7 @@ export default function AsianOptimistIndexMethodologyPage() {
   );
 
   return (
-    <main className="min-h-screen bg-sailcloth pb-16">
+    <div className="min-h-screen bg-sailcloth pb-16">
       <header className="border-b border-harbour-shadow bg-harbour text-white">
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-12">
           <Link
@@ -331,6 +331,6 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
         </Section>
       </div>
-    </main>
+    </div>
   );
 }

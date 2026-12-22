@@ -41,7 +41,7 @@ export default async function ClassesIndexPage() {
     available = false;
   }
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
       <header className="rounded-3xl border border-harbour/15 bg-harbour-shadow px-6 py-8 text-sailcloth shadow-sm sm:px-10 sm:py-12">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-soft-aqua">
           Class hubs
@@ -93,6 +93,6 @@ export default async function ClassesIndexPage() {
         ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

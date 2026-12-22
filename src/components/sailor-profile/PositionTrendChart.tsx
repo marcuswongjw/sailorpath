@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatMonthYearShort } from "@/lib/dates";
 import { ordinal, type TrendPoint } from "@/lib/profileAnalytics";
 
 export type PositionTrendChartProps = {
@@ -279,6 +280,13 @@ export function PositionTrendChart({
               <circle
                 cx={cx}
                 cy={cy}
+                r={16}
+                fill="transparent"
+                aria-hidden="true"
+              />
+              <circle
+                cx={cx}
+                cy={cy}
                 r={isActive ? 7 : 5}
                 fill={dns ? "#FFFCF8" : fill}
                 stroke={fill}
@@ -300,6 +308,30 @@ export function PositionTrendChart({
             </g>
           );
         })}
+        {(() => {
+          const n = trendSvg.pts.length;
+          const indices =
+            n <= 4
+              ? trendSvg.pts.map((_, idx) => idx)
+              : [0, Math.floor((n - 1) / 2), n - 1];
+          return indices.map((idx) => {
+            const pt = trendSvg.pts[idx];
+            if (!pt?.date) return null;
+            return (
+              <text
+                key={`x-${idx}`}
+                x={trendSvg.xFor(idx)}
+                y={trendSvg.h - 10}
+                textAnchor={idx === 0 ? "start" : idx === n - 1 ? "end" : "middle"}
+                fill="#627273"
+                fontSize="10"
+                fontWeight="600"
+              >
+                {formatMonthYearShort(pt.date)}
+              </text>
+            );
+          });
+        })()}
       </svg>
     </div>
   );

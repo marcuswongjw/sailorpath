@@ -261,6 +261,8 @@ export function SailorProfileView(props: SailorProfileViewProps) {
         }}
         onViewAwards={() => setSectionTab("awards")}
         medals={displayMedals}
+        awardsCount={visibleAwards.length}
+        activeResultsCount={activeResultsList.length}
         classChoices={classChoices.length ? classChoices : undefined}
         selectedClassId={resultsTab}
         onSelectClass={(cls) => {
@@ -378,11 +380,7 @@ export function SailorProfileView(props: SailorProfileViewProps) {
         awardsCount={visibleAwards.length}
         resultsCount={activeResultsList.length}
         showStanding={showRankSection}
-        showEquipment={
-          hasBoardResults && !hasOptimistResults && !hasIlcaResults
-            ? showEquipmentSection
-            : showEquipmentSection || !isOwner
-        }
+        showEquipment={showEquipmentSection}
         showMilestones={displayJourney.length > 0 || ownerView}
         classLabel={selectedClassLabel}
         onTabChange={(tab) => {
@@ -399,35 +397,46 @@ export function SailorProfileView(props: SailorProfileViewProps) {
 
       {/* ── OVERVIEW TAB ────────────────────────────────────────── */}
       {sectionTab === "overview" && (
-        <ProfileOverviewTab
-          activeStanding={activeStanding ?? null}
-          standingIsIlca={standingIsIlca}
-          seriesDnsCount={seriesDnsCount}
-          cardClass={cardClass}
-          resultsTab={resultsTab}
-          trendPoints={trendPoints}
-          trendMode={trendMode}
-          trendGoldEntry={trendGoldEntry}
-          trendCaption={trendCaption}
-          trendCountry={trendCountry}
-          setTrendCountry={setTrendCountry}
-          trendCountryOptions={trendCountryOptions}
-          activeResultsList={activeResultsList}
-          primaryIsIlca={primaryIsIlca}
-          classLabel={selectedClassLabel}
-          hideStanding={onBoardClass || !showRankSection}
-          onNavigateTab={(tab) => setSectionTab(tab as ProfileSectionTab)}
-          onOpenResult={(regattaId) => {
-            pendingResultFocus.current = regattaId;
-            setExpandedRegattaId(regattaId);
-            setSectionTab("results");
-          }}
-        />
+        <div
+          role="tabpanel"
+          id="profile-panel-overview"
+          aria-labelledby="profile-tab-overview"
+        >
+          <ProfileOverviewTab
+            activeStanding={activeStanding ?? null}
+            standingIsIlca={standingIsIlca}
+            seriesDnsCount={seriesDnsCount}
+            cardClass={cardClass}
+            resultsTab={resultsTab}
+            trendPoints={trendPoints}
+            trendMode={trendMode}
+            trendGoldEntry={trendGoldEntry}
+            trendCaption={trendCaption}
+            trendCountry={trendCountry}
+            setTrendCountry={setTrendCountry}
+            trendCountryOptions={trendCountryOptions}
+            activeResultsList={activeResultsList}
+            primaryIsIlca={primaryIsIlca}
+            classLabel={selectedClassLabel}
+            hideStanding={onBoardClass || !showRankSection}
+            onNavigateTab={(tab) => setSectionTab(tab as ProfileSectionTab)}
+            onOpenResult={(regattaId) => {
+              pendingResultFocus.current = regattaId;
+              setExpandedRegattaId(regattaId);
+              setSectionTab("results");
+            }}
+          />
+        </div>
       )}
 
       {/* ── REGATTAS TAB ────────────────────────────────────────── */}
       {sectionTab === "results" && (
-        <ProfileResultsTab
+        <div
+          role="tabpanel"
+          id="profile-panel-results"
+          aria-labelledby="profile-tab-results"
+        >
+          <ProfileResultsTab
           cardClass={cardClass}
           resultsTab={resultsTab}
           classLabel={selectedClassLabel}
@@ -495,44 +504,62 @@ export function SailorProfileView(props: SailorProfileViewProps) {
           onUpdateJourney={(id, updated, isSystem) =>
             void updateJourneyItem(id, updated, isSystem)
           }
-          onRemoveJourney={(id, isSystem) => void removeJourneyItem(id, isSystem)}
-        />
+            onRemoveJourney={(id, isSystem) => void removeJourneyItem(id, isSystem)}
+          />
+        </div>
       )}
 
       {/* ── AWARDS TAB ─────────────────────────────────────────── */}
       {sectionTab === "awards" && (
-        <div id="profile-awards-tab" className="scroll-mt-28">
-          <ProfileAwardsCabinet
-            awards={visibleAwards}
-            sailorName={displaySailor.name}
-            isOwner={ownerView}
-          />
+        <div
+          role="tabpanel"
+          id="profile-panel-awards"
+          aria-labelledby="profile-tab-awards"
+        >
+          <div id="profile-awards-tab" className="scroll-mt-28">
+            <ProfileAwardsCabinet
+              awards={visibleAwards}
+              sailorName={displaySailor.name}
+              isOwner={ownerView}
+            />
+          </div>
         </div>
       )}
 
       {/* ── MILESTONES TAB ──────────────────────────────────────── */}
       {sectionTab === "journey" && (
-        <div id="profile-journey" className="scroll-mt-28">
-          <ProfileJourneyPanel
-            variant="tab"
-            items={displayJourney}
-            isOwner={ownerView}
-            draft={journeyDraft}
-            setDraft={setJourneyDraft}
-            busy={journeyBusy}
-            message={journeyMsg}
-            onAdd={() => void addJourneyItem()}
-            onUpdate={(id, updated, isSystem) =>
-              void updateJourneyItem(id, updated, isSystem)
-            }
-            onRemove={(id, isSystem) => void removeJourneyItem(id, isSystem)}
-          />
+        <div
+          role="tabpanel"
+          id="profile-panel-journey"
+          aria-labelledby="profile-tab-journey"
+        >
+          <div id="profile-journey" className="scroll-mt-28">
+            <ProfileJourneyPanel
+              variant="tab"
+              items={displayJourney}
+              isOwner={ownerView}
+              draft={journeyDraft}
+              setDraft={setJourneyDraft}
+              busy={journeyBusy}
+              message={journeyMsg}
+              onAdd={() => void addJourneyItem()}
+              onUpdate={(id, updated, isSystem) =>
+                void updateJourneyItem(id, updated, isSystem)
+              }
+              onRemove={(id, isSystem) => void removeJourneyItem(id, isSystem)}
+            />
+          </div>
         </div>
       )}
 
       {/* ── EQUIPMENT TAB ───────────────────────────────────────── */}
       {sectionTab === "equipment" && (
-        <div id="profile-equipment" className="scroll-mt-28">
+        <div
+          role="tabpanel"
+          id="profile-panel-equipment"
+          aria-labelledby="profile-tab-equipment"
+        >
+          <div id="profile-equipment" className="scroll-mt-28">
           {showEquipmentSection ? (
             <EquipmentInventory
               sailorId={initialSailor.id}
@@ -581,6 +608,7 @@ export function SailorProfileView(props: SailorProfileViewProps) {
               </p>
             </section>
           )}
+          </div>
         </div>
       )}
 

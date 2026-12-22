@@ -16,7 +16,7 @@ it("shows the imported X-15 rider's event and race scores without an Optimist ra
   />);
   expect(screen.getByRole("heading",{name:"Recent X-15 regattas"})).toBeInTheDocument();
   expect(screen.queryByText("Optimist rank")).not.toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button",{name:"Regattas1"}));
+  await userEvent.click(screen.getByRole("tab",{name:"Regattas1"}));
   expect(screen.getByRole("heading",{name:"Regatta results · X-15"})).toBeInTheDocument();
   expect(screen.getByRole("group",{name:"Result: X-15 World Championships 2026 (Senior Men)"})).toBeInTheDocument();
 });

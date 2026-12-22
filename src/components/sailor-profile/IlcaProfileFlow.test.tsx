@@ -30,10 +30,10 @@ describe('ILCA profile rendering', () => {
       expect(screen.getByRole('heading',{name:`Recent ILCA ${rig} regattas`})).toBeInTheDocument();
       expect(screen.getByText(`Cup for rig ${rig}`)).toBeInTheDocument();
       for (const other of [4,6,7].filter(n=>n!==rig)) expect(screen.queryByText(`Cup for rig ${other}`)).not.toBeInTheDocument();
-      await user.click(screen.getByRole('button',{name:'Regattas1'}));
+      await user.click(screen.getByRole('tab',{name:'Regattas1'}));
       expect(screen.getByRole('heading',{name:`Regatta results · ILCA ${rig}`})).toBeInTheDocument();
       expect(screen.getByText(`Cup for rig ${rig}`)).toBeInTheDocument();
-      await user.click(screen.getByRole('button',{name:'Overview'}));
+      await user.click(screen.getByRole('tab',{name:'Overview'}));
     }
   });
 });

@@ -185,7 +185,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
             enterKeyHint="search"
             aria-label="Search"
             aria-describedby={instructionsId}
-            className="w-full bg-transparent text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
             autoComplete="off"
             autoCorrect="off"
             spellCheck="false"

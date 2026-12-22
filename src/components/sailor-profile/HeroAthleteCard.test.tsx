@@ -158,6 +158,7 @@ describe("HeroAthleteCard", () => {
     expect(screen.getByText("Singapore Optimist Gold Fleet")).toBeInTheDocument();
     expect(screen.queryByText("Optimist series rank for this ranking cycle.")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "What this rank means" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Compare" })).toHaveAttribute("href", "/sg/optimist/compare?a=s1");
     expect(screen.queryByText("Status")).not.toBeInTheDocument();
     expect(screen.queryByText("Active competitor")).not.toBeInTheDocument();
     expect(screen.getByText("Regattas")).toBeInTheDocument();
@@ -176,6 +177,67 @@ describe("HeroAthleteCard", () => {
 
     expect(screen.getByRole("region", { name: "Bio" })).toBeInTheDocument();
     expect(screen.getByText(/Dedicated youth Optimist sailor/)).toBeInTheDocument();
+  });
+
+  it("hides the Optimist Compare link for ILCA and board classes", () => {
+    const { rerender } = render(
+      <HeroAthleteCard
+        {...defaultProps}
+        standingIsIlca
+        selectedBoatClass="ilca4"
+      />
+    );
+    expect(screen.queryByRole("link", { name: "Compare" })).toBeNull();
+
+    rerender(
+      <HeroAthleteCard
+        {...defaultProps}
+        standingIsIlca={false}
+        selectedClassId="wingfoil"
+        boardSummary={{
+          label: "WingFoil",
+          seasonYear: 2026,
+          seasonEventCount: 3,
+          bestFinishLabel: "1st",
+          bestFinishEvent: "Open",
+        }}
+      />
+    );
+    expect(screen.queryByRole("link", { name: "Compare" })).toBeNull();
+  });
+
+  it("deduplicates identical Optimist/ILCA sail numbers and omits placeholder N/A clubs", () => {
+    render(
+      <HeroAthleteCard
+        {...defaultProps}
+        displaySailor={{ ...defaultProps.displaySailor, club: "N/A" }}
+        sailDisplay="SGP 149"
+        sailIlca4="SGP 149"
+      />
+    );
+    expect(screen.getByText("Opti / ILCA SGP 149")).toBeInTheDocument();
+    expect(screen.queryByText("N/A")).toBeNull();
+  });
+
+  it("aligns Hero award and regatta counts with tab counts and hides 0-count class toggles", () => {
+    render(
+      <HeroAthleteCard
+        {...defaultProps}
+        dualClass
+        optimistCount={0}
+        ilcaCount={5}
+        standingIsIlca
+        selectedBoatClass="ilca4"
+        onSelectBoatClass={vi.fn()}
+        medals={{ gold: 2, silver: 1, bronze: 3, show: true }}
+        awardsCount={7}
+        activeResultsCount={8}
+      />
+    );
+    expect(screen.queryByRole("tablist", { name: "Sailing class" })).toBeNull();
+    expect(screen.getByText("7 awards")).toBeInTheDocument();
+    expect(screen.getByText(/1 honour/)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "8 ILCA 4 regattas" })).toBeInTheDocument();
   });
 
   it("shows a board number separately from the Optimist sail", () => {

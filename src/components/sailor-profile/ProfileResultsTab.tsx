@@ -239,17 +239,17 @@ export function ProfileResultsTab({
         ) : resultsTab !== "journey" ? (
           <>
             <div
-              className={`hidden sm:grid gap-2 px-4 sm:px-5 py-2.5 border-t border-cool-veil text-[12px] font-bold uppercase tracking-wider text-slate-soft ${
+              className={`hidden sm:grid gap-3 px-4 sm:px-5 py-2.5 border-t border-cool-veil text-[12px] font-bold uppercase tracking-wider text-slate-soft ${
                 primaryIsIlca
-                  ? "grid-cols-[1.25rem_2.75rem_1fr_2.5rem_4.25rem]"
-                  : "grid-cols-[1.25rem_2.75rem_1fr_4.5rem]"
+                  ? "grid-cols-[1.25rem_3.25rem_1fr_3.5rem_4.25rem]"
+                  : "grid-cols-[1.25rem_3.25rem_1fr_4.5rem]"
               }`}
             >
               <span />
-              <span>{primaryIsIlca ? "Points" : "Rank"}</span>
+              <span>Rank</span>
               <span>Event</span>
-              <span className="text-right">
-                {primaryIsIlca ? "Rank" : "Nett Score"}
+              <span className="text-right whitespace-nowrap">
+                {primaryIsIlca ? "Points" : "Nett"}
               </span>
               {primaryIsIlca ? (
                 <span className="text-right">Class</span>

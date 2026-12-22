@@ -70,6 +70,10 @@ export interface HeroAthleteCardProps {
   preferIlcaFirst?: boolean;
   onViewAwards?: () => void;
   medals?: { gold: number; silver: number; bronze: number; show: boolean };
+  /** Total visible awards (matching the Awards tab badge). */
+  awardsCount?: number;
+  /** Regatta count for the active class (matching the Regattas tab badge). */
+  activeResultsCount?: number;
   profileClaimed?: boolean;
   profileVerified?: boolean;
   showUnclaimedBanner?: boolean;
@@ -144,6 +148,8 @@ export function HeroAthleteCard({
   preferIlcaFirst = false,
   onViewAwards,
   medals,
+  awardsCount,
+  activeResultsCount,
   profileClaimed = false,
   profileVerified = false,
   showUnclaimedBanner = false,
@@ -219,16 +225,18 @@ export function HeroAthleteCard({
           ["ilca4", "ILCA 4", resolvedIlcaCount],
         ]
   ) as Array<["optimist" | "ilca4", string, number]>;
-  const displayChoices = classChoices?.length
+  const rawChoices = classChoices?.length
     ? classChoices
     : classOptions.map(([id, label, count]) => ({ id, label, count }));
+  const nonZeroChoices = rawChoices.filter((choice) => choice.count > 0);
+  const displayChoices = nonZeroChoices.length > 0 ? nonZeroChoices : rawChoices;
   const selectedChoice =
     displayChoices.find((choice) =>
       choice.id === (classChoices?.length ? selectedClassId : activeBoatClass)
     );
   const showClassSelector = classChoices?.length
-    ? classChoices.length > 1 && Boolean(onSelectClass)
-    : Boolean(dualClass && onSelectBoatClass);
+    ? displayChoices.length > 1 && Boolean(onSelectClass)
+    : Boolean(dualClass && displayChoices.length > 1 && onSelectBoatClass);
   const fallbackCount =
     activeIsIlca ? resolvedIlcaCount : resolvedOptimistCount;
   const singleClass: [string, string, number] = [
@@ -237,15 +245,20 @@ export function HeroAthleteCard({
     selectedChoice?.count ?? fallbackCount,
   ];
 
-  const awardTotal = medals
+  const podiumTotal = medals
     ? medals.gold + medals.silver + medals.bronze
     : 0;
+  const awardTotal =
+    awardsCount != null ? Math.max(awardsCount, podiumTotal) : podiumTotal;
+  const extraHonours = awardTotal > podiumTotal ? awardTotal - podiumTotal : 0;
   const awardParts = [
     medals && medals.gold > 0 ? `${medals.gold} gold` : null,
     medals && medals.silver > 0 ? `${medals.silver} silver` : null,
     medals && medals.bronze > 0 ? `${medals.bronze} bronze` : null,
+    extraHonours > 0 ? `${extraHonours} ${extraHonours === 1 ? "honour" : "honours"}` : null,
   ].filter((part): part is string => Boolean(part));
-  const classRegattaCount = selectedChoice?.count ?? fallbackCount;
+  const classRegattaCount =
+    activeResultsCount ?? selectedChoice?.count ?? fallbackCount;
 
   const resolvedNatSquad =
     currentNatSquad ||
@@ -470,27 +483,37 @@ export function HeroAthleteCard({
               headlineParts.push(<span key={key}>{node}</span>);
             };
 
-            if (
+            const formattedOptSail =
               !boardSummary &&
               !leftOptimistYear &&
               sailDisplay &&
               sailDisplay !== "—" &&
               !/^SGP\s*0+$/i.test(sailDisplay)
-            ) {
+                ? formatSailNumber(sailDisplay, displaySailor.nationality) ||
+                  (sailDisplay.includes(" ") ? sailDisplay : `${noc} ${sailDisplay}`)
+                : null;
+            const formattedIlcaSail =
+              !boardSummary && sailIlca4
+                ? sailIlca4.includes(" ") ? sailIlca4 : `${noc} ${sailIlca4}`
+                : null;
+            const sameSailNumber =
+              Boolean(formattedOptSail && formattedIlcaSail) &&
+              formattedOptSail!.replace(/\s+/g, "").toUpperCase() ===
+                formattedIlcaSail!.replace(/\s+/g, "").toUpperCase();
+
+            if (formattedOptSail && !sameSailNumber) {
               pushHeadline(
                 <span className="tabular-nums font-bold text-harbour-shadow">
-                  {formatSailNumber(sailDisplay, displaySailor.nationality) ||
-                    (sailDisplay.includes(" ") ? sailDisplay : `${noc} ${sailDisplay}`)}
+                  {formattedOptSail}
                 </span>,
                 "opt-sail"
               );
             }
 
-            if (!boardSummary && sailIlca4) {
+            if (formattedIlcaSail) {
               pushHeadline(
                 <span className="tabular-nums font-bold text-harbour">
-                  ILCA{" "}
-                  {sailIlca4.includes(" ") ? sailIlca4 : `${noc} ${sailIlca4}`}
+                  {sameSailNumber ? "Opti / ILCA" : "ILCA"} {formattedIlcaSail}
                 </span>,
                 "ilca-sail"
               );
@@ -505,10 +528,11 @@ export function HeroAthleteCard({
               );
             }
 
-            if (displaySailor.club) {
+            const cleanClub = String(displaySailor.club || "").trim();
+            if (cleanClub && !/^(n\/a|none|-|—)$/i.test(cleanClub)) {
               pushHeadline(
                 <span className="font-semibold text-charcoal">
-                  {String(displaySailor.club)}
+                  {cleanClub}
                 </span>,
                 "club"
               );
@@ -624,22 +648,41 @@ export function HeroAthleteCard({
           <div className="shrink-0 flex flex-col sm:items-end">
             {showClassSelector ? (
               <div
-                className="flex rounded-full bg-sailcloth border border-cool-veil p-0.5 max-w-full overflow-x-auto"
+                className="inline-flex w-fit rounded-full bg-sailcloth border border-cool-veil p-0.5 max-w-full overflow-x-auto sp-tabs-scroll"
                 role="tablist"
                 aria-label="Sailing class"
               >
-                {displayChoices.map((choice) => {
+                {displayChoices.map((choice, idx) => {
                   const selected = choice.id === singleClass[0];
+                  const activateChoice = (target: typeof choice) => {
+                    if (classChoices?.length) onSelectClass?.(target.id);
+                    else if (target.id === "optimist" || isProfileIlcaClass(target.id)) {
+                      onSelectBoatClass?.(target.id);
+                    }
+                  };
                   return (
                     <button
                       key={choice.id}
+                      id={`hero-class-tab-${choice.id}`}
                       type="button"
                       role="tab"
                       aria-selected={selected}
-                      onClick={() => {
-                        if (classChoices?.length) onSelectClass?.(choice.id);
-                        else if (choice.id === "optimist" || isProfileIlcaClass(choice.id)) {
-                          onSelectBoatClass?.(choice.id);
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => activateChoice(choice)}
+                      onKeyDown={(e) => {
+                        const len = displayChoices.length;
+                        if (len < 2) return;
+                        let nextIdx: number | null = null;
+                        if (e.key === "ArrowRight") nextIdx = (idx + 1) % len;
+                        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + len) % len;
+                        else if (e.key === "Home") nextIdx = 0;
+                        else if (e.key === "End") nextIdx = len - 1;
+                        if (nextIdx == null) return;
+                        e.preventDefault();
+                        const nextChoice = displayChoices[nextIdx];
+                        activateChoice(nextChoice);
+                        if (typeof document !== "undefined") {
+                          document.getElementById(`hero-class-tab-${nextChoice.id}`)?.focus();
                         }
                       }}
                       aria-label={choice.label}
@@ -718,7 +761,10 @@ export function HeroAthleteCard({
               <span>Story card</span>
             </button>
 
-            {(displaySailor.id || displaySailor.handle) && (
+            {!boardSummary &&
+              !activeIsIlca &&
+              (!selectedClassId || selectedClassId === "optimist") &&
+              (displaySailor.id || displaySailor.handle) && (
               <Link
                 href={`/sg/optimist/compare?a=${encodeURIComponent(displaySailor.id || displaySailor.handle || "")}`}
                 prefetch={false}
@@ -1037,7 +1083,7 @@ export function HeroAthleteCard({
               aria-label={`${classRegattaCount} ${
                 activeClassLabel
               } regattas`}
-              className="rounded-xl border border-cool-veil bg-warm-white p-3.5 flex flex-col justify-between"
+              className="rounded-xl border border-cool-veil bg-warm-white p-3.5 flex flex-col justify-start"
             >
               <div className="flex items-center justify-between text-slate-soft text-[11px] font-bold uppercase tracking-wider">
                 <span>Regattas</span>

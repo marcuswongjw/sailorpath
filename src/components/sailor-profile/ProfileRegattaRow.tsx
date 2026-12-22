@@ -124,22 +124,12 @@ export function ProfileRegattaRow({
   const ilcaPts = isIlcaRow
     ? ilcaHighPointsForResult(res as ProfileResult)
     : null;
-  const leftValue = isIlcaRow
+  const leftValue = dns ? "DNS" : rank != null ? String(rank) : "—";
+  const midValue = isIlcaRow
     ? dns
       ? "0"
       : ilcaPts != null
         ? String(ilcaPts)
-        : "—"
-    : dns
-      ? "DNS"
-      : rank != null
-        ? String(rank)
-        : "—";
-  const midValue = isIlcaRow
-    ? dns
-      ? "DNS"
-      : rank != null
-        ? String(rank)
         : "—"
     : nett != null
       ? String(nett)
@@ -190,18 +180,18 @@ export function ProfileRegattaRow({
               }
             : undefined
         }
-        className={`grid gap-2 items-start px-4 sm:px-5 py-3.5 ${
+        className={`grid gap-3 items-start px-4 sm:px-5 py-3.5 ${
           showRightClassColumn
-            ? "grid-cols-[1.25rem_2.75rem_1fr_auto]"
-            : "grid-cols-[1.25rem_2.75rem_1fr]"
+            ? "grid-cols-[1.25rem_3.25rem_1fr_auto]"
+            : "grid-cols-[1.25rem_3.25rem_1fr]"
         } ${
           canExpand
             ? "cursor-pointer hover:bg-sailcloth/60 transition-colors"
             : "cursor-default"
         } ${
           showRightClassColumn
-            ? "sm:grid-cols-[1.25rem_2.75rem_1fr_2.5rem_4.25rem]"
-            : "sm:grid-cols-[1.25rem_2.75rem_1fr_4.5rem]"
+            ? "sm:grid-cols-[1.25rem_3.25rem_1fr_3.5rem_4.25rem]"
+            : "sm:grid-cols-[1.25rem_3.25rem_1fr_4.5rem]"
         }`}
       >
         <span
@@ -222,22 +212,18 @@ export function ProfileRegattaRow({
         </span>
         <span
           className={`tabular-nums pt-0.5 flex flex-col items-start leading-tight ${
-            dns && !isIlcaRow
+            dns
               ? "text-racing-orange font-black"
-              : isIlcaRow
-                ? "text-harbour font-black"
-                : "text-harbour-shadow font-black"
+              : "text-harbour-shadow font-black"
           }`}
           title={
-            isIlcaRow
-              ? "High Ranking Points (1st = fleet size)"
-              : fleetSize
-                ? `Place ${leftValue} of ${fleetSize} sailors in the final fleet`
-                : "Finishing place"
+            fleetSize
+              ? `Place ${leftValue} of ${fleetSize} sailors in the final fleet`
+              : "Finishing place"
           }
         >
           <span className="text-[15px] font-black">
-            {isIlcaRow ? leftValue : leftValue === "DNS" ? "DNS" : leftValue === "—" ? "—" : `#${leftValue}`}
+            {leftValue === "DNS" ? "DNS" : leftValue === "—" ? "—" : `#${leftValue}`}
           </span>
           {showFleetSizeUnderPlace && (
               <span className="text-[13px] font-medium text-slate-soft mt-0.5">
@@ -250,12 +236,12 @@ export function ProfileRegattaRow({
             <Link prefetch={false}
               href={regattaHref}
               onClick={(e) => e.stopPropagation()}
-              className="text-[13px] font-bold text-harbour-shadow truncate block hover:text-harbour"
+              className="text-[13px] font-bold text-harbour-shadow line-clamp-2 sm:truncate block hover:text-harbour"
             >
               {res.regattaName}
             </Link>
           ) : (
-            <p className="text-[13px] font-bold text-harbour-shadow truncate">
+            <p className="text-[13px] font-bold text-harbour-shadow line-clamp-2 sm:truncate">
               {res.regattaName}
             </p>
           )}
@@ -305,12 +291,12 @@ export function ProfileRegattaRow({
           {/* Mobile: complementary score only */}
           {(() => {
             const mobileSecondary = isIlcaRow
-              ? midValue !== "—" && midValue !== "DNS"
-                ? `Rank #${midValue}`
-                : midValue === "DNS"
-                  ? "DNS"
-                  : null
-              : `Nett ${midValue}`;
+              ? !dns && midValue !== "—"
+                ? `${midValue} pts`
+                : null
+              : !dns && midValue !== "—"
+                ? `Nett ${midValue}`
+                : null;
             return mobileSecondary ? (
               <p className="sm:hidden text-[13px] text-slate-soft mt-1 tabular-nums font-semibold">
                 {mobileSecondary}

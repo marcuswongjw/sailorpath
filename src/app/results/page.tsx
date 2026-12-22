@@ -10,6 +10,7 @@ import { findEventSliceForRegattaSlug } from "@/lib/regattaEvents";
 import { groupedHubForSlug, savedEventHubForSlug } from "@/lib/regattaEventGroups";
 import { geographySelectOptions, normalizeGeography } from "@/lib/countries";
 import { resolveSailingClass } from "@/lib/classRegistry";
+import { formatShortDate } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Published results | SailorPath", description: "Browse completed, published sailing scorecards by event, country, class and year." };
 export const revalidate = 3600;
@@ -83,7 +84,7 @@ export default async function ResultsPage({ searchParams }: Props) {
   const hasAnyFilter = Boolean(q || selectedClass !== "all" || hasSecondaryFilters);
 
   return (
-    <main className="mx-auto max-w-6xl space-y-7 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-6xl space-y-7 px-4 py-10 sm:px-6 sm:py-14">
       <header className="max-w-2xl">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Results</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-harbour-shadow sm:text-4xl">Published scorecards</h1>
@@ -140,7 +141,7 @@ export default async function ResultsPage({ searchParams }: Props) {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="text-lg font-bold text-harbour-shadow">{row.name}</h2>
-                <p className="mt-1 text-sm text-slate-soft">{String(row.date).slice(0, 10)} · {row.venue || "Venue pending"}</p>
+                <p className="mt-1 text-sm text-slate-soft">{formatShortDate(row.date)} · {row.venue || "Venue pending"}</p>
               </div>
               <span className="rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour">{sailingClassDisplayLabel(row.boatClass) || row.division || "Scorecard"}</span>
             </div>
@@ -152,6 +153,6 @@ export default async function ResultsPage({ searchParams }: Props) {
         )}
       </section>
       <Pagination path="/results" filters={filters} page={page} total={visible.length} />
-    </main>
+    </div>
   );
 }

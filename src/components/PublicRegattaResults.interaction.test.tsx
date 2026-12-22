@@ -12,6 +12,7 @@ function result(id: string, name: string, rank: number): Result {
   return {
     resultId: id, sailorId: id, regattaId: "event", sailorName: name, handle: id,
     sailNumber: id, rank, totalScore: rank === 1 ? 2 : 14, nettScore: 2,
+    nationality: "SGP", gender: "female", birthYear: 2012,
     isDns: false, isOverseasCommitment: false, profileClaimed: true,
     raceResults: [
       {regattaResultId:id,raceNumber:1,score:rank,rawValue:String(rank),scoringCode:null,discarded:false},
@@ -80,5 +81,20 @@ describe("public result comparison", () => {
     expect(screen.queryByText("DNS",{exact:true})).toBeNull();
     expect(screen.getByText("See the organiser’s scoring notes for this code.")).toBeInTheDocument();
     expect(screen.getByRole("link",{name:/World Sailing scoring abbreviations/})).toHaveAttribute("href","https://www.sailing.org/document/2025-2028-rrs-with-changes-and-corrections/");
+  });
+
+  it("auto-hides empty Birth year and Gender columns and uses a country select for >10 countries", () => {
+    const codes = ["AUS", "BRA", "CHN", "FRA", "GBR", "HKG", "ITA", "JPN", "MAS", "SGP", "USA"];
+    const rows = codes.map((code, i) => ({
+      ...result(`s-${i}`, `Sailor ${i}`, i + 1),
+      nationality: code,
+      gender: null,
+      birthYear: null,
+    }));
+    render(<PublicRegattaResults accent="orange" totalFleetSize={rows.length} results={rows} />);
+    expect(screen.queryByRole("columnheader", { name: "Birth year" })).toBeNull();
+    expect(screen.queryByRole("columnheader", { name: "Gender" })).toBeNull();
+    expect(screen.getByRole("columnheader", { name: "Nationality" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Filter by country" })).toBeInTheDocument();
   });
 });

@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+const mockUsePathname = vi.fn(() => "/");
+vi.mock("next/navigation", () => ({ usePathname: () => mockUsePathname() }));
 
 vi.mock("@/components/AccountProvider", () => ({
   useAccount: () => ({
@@ -25,5 +26,13 @@ describe("SiteHeader", () => {
     expect(html).not.toContain('href="/classes"');
     expect(html).not.toContain("/classes/x15");
     expect(html).not.toContain("X-15");
+  });
+
+  it("marks the active public route with aria-current=page", () => {
+    mockUsePathname.mockReturnValue("/results");
+    const html = renderToStaticMarkup(<SiteHeader />);
+    expect(html).toContain('href="/results"');
+    expect(html).toContain('aria-current="page"');
+    mockUsePathname.mockReturnValue("/");
   });
 });

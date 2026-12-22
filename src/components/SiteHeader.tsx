@@ -89,16 +89,25 @@ export function SiteHeader() {
               aria-label="Public"
               className="hidden items-center gap-5 lg:flex"
             >
-              {publicLinks.map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  prefetch={false}
-                  className="text-sm font-semibold text-sailcloth hover:text-white hover:underline underline-offset-4"
-                >
-                  {label}
-                </Link>
-              ))}
+              {publicLinks.map(([label, href]) => {
+                const active =
+                  pathname === href || Boolean(pathname?.startsWith(`${href}/`));
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    prefetch={false}
+                    aria-current={active ? "page" : undefined}
+                    className={`text-sm font-semibold underline-offset-4 transition-colors ${
+                      active
+                        ? "text-white underline decoration-2"
+                        : "text-sailcloth/90 hover:text-white hover:underline"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
             </nav>
           )}
         </div>
@@ -235,17 +244,27 @@ export function SiteHeader() {
             {(adminPage
               ? [["View public site ↗", "https://sailorpath.com/"]]
               : publicLinks
-            ).map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                prefetch={false}
-                onClick={closeMobile}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-harbour-mid"
-              >
-                {label}
-              </Link>
-            ))}
+            ).map(([label, href]) => {
+              const active =
+                !adminPage &&
+                (pathname === href || Boolean(pathname?.startsWith(`${href}/`)));
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={false}
+                  onClick={closeMobile}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                    active
+                      ? "bg-harbour-mid text-white"
+                      : "text-sailcloth hover:bg-harbour-mid"
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="mt-3 border-t border-harbour-shadow pt-3">
             {email ? (

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NewsArticleNotFound() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">
         SailorPath updates
       </p>
@@ -15,6 +15,6 @@ export default function NewsArticleNotFound() {
       <Link href="/news" className="mt-6 inline-flex text-sm font-bold text-harbour hover:underline">
         Browse SailorPath updates →
       </Link>
-    </main>
+    </div>
   );
 }

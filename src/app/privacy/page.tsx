@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
+    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
       <article className="space-y-8 text-sm leading-relaxed text-[var(--sp-charcoal-slate)]">
         <header className="space-y-3 border-b border-[var(--sp-cool-veil)] pb-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--sp-racing-orange)]">
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
           </p>
         </PolicySection>
       </article>
-    </main>
+    </div>
   );
 }
 

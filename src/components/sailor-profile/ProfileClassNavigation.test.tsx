@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { ProfileClassNavigation } from "./ProfileClassNavigation";
 
 describe("ProfileClassNavigation", () => {
-  it("keeps sections separate from class choice and exposes the standing anchor", () => {
+  it("renders WAI-ARIA section tabs without duplicate sr-only links or class selectors", () => {
     render(
       <ProfileClassNavigation
         dualClass
@@ -21,17 +21,15 @@ describe("ProfileClassNavigation", () => {
       />
     );
 
+    expect(screen.getByRole("tablist", { name: "Profile sections" })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /Optimist/ })).toBeNull();
     expect(screen.queryByRole("tab", { name: /ILCA 4/ })).toBeNull();
-    expect(screen.getByRole("button", { name: /Regattas\s*12/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Awards\s*6/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Standing" })).toHaveAttribute(
-      "href",
-      "#profile-standing"
-    );
+    expect(screen.getByRole("tab", { name: /Regattas\s*12/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Awards\s*6/ })).toBeInTheDocument();
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
 
-  it("uses journey labels and hides unavailable links", () => {
+  it("hides unavailable optional tabs", () => {
     render(
       <ProfileClassNavigation
         dualClass={false}
@@ -46,9 +44,9 @@ describe("ProfileClassNavigation", () => {
       />
     );
 
-    expect(screen.getByRole("link", { name: "Journey" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Standing" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Equipment" })).toBeNull();
+    expect(screen.getByRole("tab", { name: /Milestones\s*1/ })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Awards/ })).toBeNull();
+    expect(screen.queryByRole("tab", { name: /Equipment/ })).toBeNull();
   });
 
   it("handles segmented tab navigation switching", async () => {
@@ -69,18 +67,52 @@ describe("ProfileClassNavigation", () => {
       />
     );
 
-    const regattasBtn = screen.getByRole("button", { name: /Regattas.*15/ });
-    expect(regattasBtn).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(regattasBtn);
+    const regattasTab = screen.getByRole("tab", { name: /Regattas.*15/ });
+    expect(regattasTab).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(regattasTab);
     expect(onSectionTabChange).toHaveBeenCalledWith("results");
 
-    const milestonesBtn = screen.getByRole("button", { name: /Milestones.*5/ });
-    await userEvent.click(milestonesBtn);
+    const milestonesTab = screen.getByRole("tab", { name: /Milestones.*5/ });
+    await userEvent.click(milestonesTab);
     expect(onSectionTabChange).toHaveBeenCalledWith("journey");
 
-    const equipmentBtn = screen.getByRole("button", { name: /Equipment/ });
-    await userEvent.click(equipmentBtn);
+    const equipmentTab = screen.getByRole("tab", { name: /Equipment/ });
+    await userEvent.click(equipmentTab);
     expect(onSectionTabChange).toHaveBeenCalledWith("equipment");
+  });
+
+  it("supports APG tab attributes, arrow-key navigation, and keeps classLabel outside tablist", async () => {
+    const onSectionTabChange = vi.fn();
+    render(
+      <ProfileClassNavigation
+        dualClass={false}
+        preferIlcaFirst={false}
+        activeTab="optimist"
+        sectionTab="overview"
+        optimistCount={10}
+        ilcaCount={0}
+        journeyCount={0}
+        awardsCount={2}
+        showStanding={true}
+        showEquipment={false}
+        classLabel="Optimist"
+        onTabChange={() => {}}
+        onSectionTabChange={onSectionTabChange}
+      />
+    );
+
+    const tablist = screen.getByRole("tablist", { name: "Profile sections" });
+    const overviewTab = screen.getByRole("tab", { name: "Overview" });
+    const regattasTab = screen.getByRole("tab", { name: /Regattas.*10/ });
+    expect(overviewTab).toHaveAttribute("aria-controls", "profile-panel-overview");
+    expect(overviewTab).toHaveAttribute("tabindex", "0");
+    expect(regattasTab).toHaveAttribute("tabindex", "-1");
+    expect(tablist).not.toHaveTextContent("Optimist");
+    expect(screen.getByText("Optimist")).toBeInTheDocument();
+
+    overviewTab.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(onSectionTabChange).toHaveBeenCalledWith("results");
   });
 });

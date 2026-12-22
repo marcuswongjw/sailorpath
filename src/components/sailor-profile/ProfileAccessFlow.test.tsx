@@ -171,7 +171,7 @@ describe("public profile access",()=>{
     );
 
     expect(screen.queryByRole("button", { name: /Add note/i })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Regattas/i }));
+    await user.click(screen.getByRole("tab", { name: /Regattas/i }));
     expect(screen.getByText("SG Gold")).toBeInTheDocument();
     expect(screen.getByText("SG Silver")).toBeInTheDocument();
     expect(screen.queryByText("Silver fleet")).not.toBeInTheDocument();
