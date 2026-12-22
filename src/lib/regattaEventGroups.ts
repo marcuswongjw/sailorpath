@@ -45,6 +45,8 @@ type Fleet =
   | "windfoil"
   | "windsurfing-lt"
   | "silver"
+  | "bronze"
+  | "beginners"
   | "main"
   | "intermediate"
   | "green"
@@ -147,12 +149,15 @@ function publicFleet(row: RegattaRecord): Fleet | null {
     if (classFleet) return `class-${classFleet[1]}` as Fleet;
     if (
       division === "main" || division === "intermediate" || division === "green" || division === "newborn" || division === "novice" ||
+      division === "beginners" || division === "bronze" ||
       division === "boys" || division === "girls" ||
       division === "alpha" || division === "bravo" || division === "charlie"
     ) {
       return division;
     }
   }
+  if (blob.includes("bronze")) return "bronze";
+  if (blob.includes("beginner")) return "beginners";
   if (blob.includes("silver")) return "silver";
   if (blob.includes("gold")) return "gold";
   return "open";
@@ -299,6 +304,24 @@ function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
       prizeFleetName: "Optimist Gold Fleet",
     };
   }
+  if (fleet === "bronze") {
+    return {
+      key: "optimist-bronze",
+      label: "Optimist Bronze",
+      series: "optimist",
+      slugIncludes: [row.slug.toLowerCase()],
+      prizeFleetName: "Optimist Bronze Fleet",
+    };
+  }
+  if (fleet === "beginners") {
+    return {
+      key: "optimist-beginners",
+      label: "Optimist Beginners",
+      series: "optimist",
+      slugIncludes: [row.slug.toLowerCase()],
+      prizeFleetName: "Optimist Beginners",
+    };
+  }
   if (fleet === "techno293") {
     return {
       key: "techno-293",
@@ -353,6 +376,7 @@ function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
 const FLEET_ORDER: Fleet[] = [
   "gold",
   "silver",
+  "bronze",
   "class-a",
   "class-b",
   "class-c",
@@ -367,6 +391,7 @@ const FLEET_ORDER: Fleet[] = [
   "open",
   "newborn",
   "novice",
+  "beginners",
   "ilca4-boys",
   "ilca4-girls",
   "ilca4-men",
@@ -599,7 +624,9 @@ function classFamiliesInSlug(slug: string): string[] {
   if (slug.includes("iqfoil")) families.push("iqfoil");
   if (slug.includes("gold")) families.push("gold");
   if (slug.includes("silver")) families.push("silver");
-  if (slug.includes("optimist") && !families.includes("gold") && !families.includes("silver")) {
+  if (slug.includes("bronze")) families.push("bronze");
+  if (slug.includes("beginner")) families.push("beginners");
+  if (slug.includes("optimist") && !families.includes("gold") && !families.includes("silver") && !families.includes("bronze") && !families.includes("beginners")) {
     families.push("optimist");
   }
   return families;
@@ -617,6 +644,10 @@ function preferredSliceKeys(family: string): string[] {
       return ["optimist-gold", "gold"];
     case "silver":
       return ["optimist-silver", "silver"];
+    case "bronze":
+      return ["optimist-bronze", "bronze"];
+    case "beginners":
+      return ["optimist-beginners", "beginners"];
     case "29er":
       return ["29er"];
     case "wingfoil":
