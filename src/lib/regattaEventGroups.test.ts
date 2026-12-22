@@ -680,6 +680,30 @@ describe("ILCA 4 separately scored boys and girls fleets", () => {
   });
 });
 
+describe("ILCA 6 separately scored men and women fleets", () => {
+  it("keeps both Men and Women scorecards with distinct labels and direct links", () => {
+    const published = ["Men", "Women"].map((division) => row({
+      slug: `6th-ilca-asian-2026-ilca6-${division.toLowerCase()}`,
+      name: `6th ILCA Asian & Open Championships 2026 — ILCA 6 ${division}`,
+      boatClass: "ILCA 6",
+      division,
+      date: "2026-12-11",
+      raceCount: division === "Men" ? 5 : 7,
+      totalFleetSize: division === "Men" ? 27 : 19,
+      eventSlug: "6th-ilca-asian-championships-2026-pattaya",
+      eventName: "6th ILCA Asian & Open Championships 2026",
+    }));
+    const hub = savedEventHubForSlug("6th-ilca-asian-championships-2026-pattaya", published)!;
+    expect(hub.event.slices.map((slice) => slice.key)).toEqual(["ilca-6-men", "ilca-6-women"]);
+    expect(hub.event.slices.map((slice) => slice.label)).toEqual(["ILCA 6 Men", "ILCA 6 Women"]);
+    for (const sheet of published) {
+      const key = `ilca-6-${sheet.division!.toLowerCase()}`;
+      expect(hubHrefForClassSlug(sheet.slug, published)).toBe(`/regattas/6th-ilca-asian-championships-2026-pattaya?fleet=${key}`);
+      expect(resolveEventSlices(hub.event, published).find((slice) => slice.def.key === key)?.regatta?.slug).toBe(sheet.slug);
+    }
+  });
+});
+
  describe("X-15 source-defined divisions", () => {
   it.each([1, 3])("preserves every scored sheet with %s divisions", (count) => {
     const sheets = ["Senior male", "Senior female", "Youth male U19"].slice(0, count).map((division, i) => row({ slug: `fixture-x15-${i}`, name: `Fixture (${division})`, date: "2026-11-08", boatClass: "X-15", division, eventId: "fixture-id", eventSlug: "fixture", eventName: "Fixture event" }));

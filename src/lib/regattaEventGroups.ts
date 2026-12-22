@@ -32,13 +32,15 @@ export function groupSlug(key: string): string {
   return key.replace("|", "-").replace(/\s+/g, "-");
 }
 
+type GenderDivision = "boys" | "girls" | "men" | "women";
+
 type Fleet =
   | `x15-${string}`
   | "gold"
   | "class-a"
   | "class-b"
   | "class-c"
-  | `${"ilca6" | "29er" | "420" | "iqfoil"}-${"boys" | "girls"}`
+  | `${"ilca4" | "ilca6" | "29er" | "420" | "iqfoil" | "techno293"}-${GenderDivision}`
   | "29er"
   | "windfoil"
   | "windsurfing-lt"
@@ -54,8 +56,6 @@ type Fleet =
   | "bravo"
   | "charlie"
   | "open"
-  | "ilca4-boys"
-  | "ilca4-girls"
   | "ilca4"
   | "ilca6"
   | "ilca7"
@@ -98,12 +98,14 @@ function mentionsWindsurfing(
   return true;
 }
 
+const GENDER_DIVISIONS = new Set<GenderDivision>(["boys", "girls", "men", "women"]);
+
 function publicFleet(row: RegattaRecord): Fleet | null {
   const boat = String(row.boatClass || "");
   const classKey = sailingClassKeyOf(boat);
   const division = String(row.division || "").trim().toLowerCase();
-  if (classKey && ["ilca6", "29er", "420", "iqfoil"].includes(classKey) &&
-      (division === "boys" || division === "girls")) {
+  if (classKey && ["ilca6", "29er", "420", "iqfoil", "techno293"].includes(classKey) &&
+      GENDER_DIVISIONS.has(division as GenderDivision)) {
     return `${classKey}-${division}` as Fleet;
   }
   if (classKey === "x15") {
@@ -111,8 +113,7 @@ function publicFleet(row: RegattaRecord): Fleet | null {
     return `x15-${division || "open"}`;
   }
   if (isIlcaSeriesClass(boat, "ILCA 4")) {
-    const division = String(row.division || "").trim().toLowerCase();
-    if (division === "boys" || division === "girls") return `ilca4-${division}`;
+    if (GENDER_DIVISIONS.has(division as GenderDivision)) return `ilca4-${division}` as Fleet;
     return "ilca4";
   }
   if (isIlcaSeriesClass(boat, "ILCA 6")) return "ilca6";
@@ -189,13 +190,29 @@ function formatDay(ymd: string): string {
 }
 
 function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
-  const dividedClass = /^(ilca6|29er|420|iqfoil)-(boys|girls)$/.exec(fleet);
+  const dividedClass = /^(ilca4|ilca6|29er|420|iqfoil|techno293)-(boys|girls|men|women)$/.exec(fleet);
   if (dividedClass) {
-    const series = dividedClass[1] as "ilca6" | "29er" | "420" | "iqfoil";
-    const division = dividedClass[2] === "boys" ? "Boys" : "Girls";
-    const label = `${{ ilca6: "ILCA 6", "29er": "29er", "420": "420", iqfoil: "iQFOiL" }[series]} ${division}`;
-    return { key: series === "ilca6" ? `ilca-6-${dividedClass[2]}` : fleet,
-      label, series, slugIncludes: [row.slug.toLowerCase()], prizeFleetName: label };
+    const series = dividedClass[1] as "ilca4" | "ilca6" | "29er" | "420" | "iqfoil" | "techno293";
+    const divKey = dividedClass[2] as GenderDivision;
+    const division = divKey[0].toUpperCase() + divKey.slice(1);
+    const classLabel = {
+      ilca4: "ILCA 4",
+      ilca6: "ILCA 6",
+      "29er": "29er",
+      "420": "420",
+      iqfoil: "iQFOiL",
+      techno293: "Techno 293",
+    }[series];
+    const keyPrefix =
+      series === "ilca4" ? "ilca-4" : series === "ilca6" ? "ilca-6" : series === "techno293" ? "techno-293" : series;
+    const label = `${classLabel} ${division}`;
+    return {
+      key: `${keyPrefix}-${divKey}`,
+      label,
+      series,
+      slugIncludes: [row.slug.toLowerCase()],
+      prizeFleetName: label,
+    };
   }
   if (fleet.startsWith("x15-")) {
     return { key: fleet, label: `X-15 ${row.division?.trim() || "Open"}`,
@@ -236,11 +253,6 @@ function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
       slugIncludes: [row.slug.toLowerCase()],
       prizeFleetName: `${label} Fleet`,
     };
-  }
-  if (fleet === "ilca4-boys" || fleet === "ilca4-girls") {
-    const division = fleet === "ilca4-boys" ? "Boys" : "Girls";
-    return { key: `ilca-4-${division.toLowerCase()}`, label: `ILCA 4 ${division}`,
-      series: "ilca4", slugIncludes: [row.slug.toLowerCase()], prizeFleetName: `ILCA 4 ${division}` };
   }
   if (fleet === "ilca4") {
     return {
@@ -357,22 +369,36 @@ const FLEET_ORDER: Fleet[] = [
   "novice",
   "ilca4-boys",
   "ilca4-girls",
+  "ilca4-men",
+  "ilca4-women",
   "ilca4",
   "ilca6",
   "ilca6-boys",
   "ilca6-girls",
+  "ilca6-men",
+  "ilca6-women",
   "ilca7",
   "420",
   "420-boys",
   "420-girls",
+  "420-men",
+  "420-women",
   "29er",
   "29er-boys",
   "29er-girls",
+  "29er-men",
+  "29er-women",
   "wingfoil",
   "techno293",
+  "techno293-boys",
+  "techno293-girls",
+  "techno293-men",
+  "techno293-women",
   "iqfoil",
   "iqfoil-boys",
   "iqfoil-girls",
+  "iqfoil-men",
+  "iqfoil-women",
   "windfoil",
   "windsurfing-lt",
   "windsurfing",
