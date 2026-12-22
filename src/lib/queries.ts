@@ -160,6 +160,7 @@ export type PublicRegattaResult = {
   entrySailNumber?: string | null;
   entryBoardNumber?: string | null;
   entryType?: "individual" | "crew" | null;
+  flight?: string | null;
   /** False when this result's sailor has no owner. Omitted when claim state is unknown. */
   profileClaimed?: boolean;
   participants?: RegattaResultParticipantView[];
@@ -541,6 +542,7 @@ async function loadResultsForRegatta(
           birthYear: sql<number | null>`coalesce(${regattaResults.birthYear}, extract(year from ${sailors.dob})::int)`,
           nationality: regattaResults.nationality,
           sailorNationality: sailors.nationality,
+          evidenceNotes: regattaResults.evidenceNotes,
         })
         .from(regattaResults)
         .innerJoin(sailors, eq(regattaResults.sailorId, sailors.id))
@@ -642,6 +644,10 @@ async function loadResultsForRegatta(
             participants: participantsByResult.get(r.resultId) || [],
             gender: r.gender || r.sailorGender || null,
             nationality: r.nationality || r.sailorNationality || null,
+            flight: (() => {
+              const m = (r.evidenceNotes || "").match(/\bFlight:\s*(Gold|Silver|Bronze|Emerald|Platinum|Ruby|Diamond|Pearl)\b/i);
+              return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : null;
+            })(),
             raceResults: racesByResult.get(r.resultId) || [],
           };
         })
@@ -672,7 +678,7 @@ async function loadResultsForRegatta(
 
 const getCachedResultsForRegatta = unstable_cache(
   loadResultsForRegatta,
-  ["public-regatta-results-v4-private-fields-removed"],
+  ["public-regatta-results-v5-flight-labels"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_PUBLIC_REGATTAS, CACHE_TAG_FLEET_RANKINGS],

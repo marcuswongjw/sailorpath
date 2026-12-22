@@ -50,6 +50,14 @@ function podiumRowClass(rank: number | null | undefined): string {
   return "";
 }
 
+function flightBadgeClass(flight: string): string {
+  const f = flight.toLowerCase();
+  if (f === "gold") return "border-amber-200 bg-amber-50 text-amber-800";
+  if (f === "silver") return "border-slate-300 bg-slate-100 text-slate-700";
+  if (f === "bronze") return "border-orange-200 bg-orange-50 text-orange-800";
+  return "border-cool-veil bg-sailcloth text-charcoal";
+}
+
 function raceValue(race: OfficialRaceResultInput | undefined) {
   if (!race) return "—";
   return race.rawValue || String(race.score);
@@ -211,9 +219,21 @@ export function PublicRegattaResults({
   // ── Search, country filter & sort state ──────────────────────────────
   const [searchQuery, setSearchQuery] = useState("");
   const [countryFilter, setCountryFilter] = useState<string>("all");
+  const [flightFilter, setFlightFilter] = useState<string>("all");
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [copiedRowKey, setCopiedRowKey] = useState<string | null>(null);
+
+  const flightCounts = new Map<string, number>();
+  for (const r of results) {
+    if (r.flight) flightCounts.set(r.flight, (flightCounts.get(r.flight) || 0) + 1);
+  }
+  const FLIGHT_ORDER = ["Gold", "Silver", "Bronze", "Emerald", "Platinum", "Ruby", "Diamond", "Pearl"];
+  const distinctFlights = Array.from(flightCounts.keys()).sort((a, b) => {
+    const ia = FLIGHT_ORDER.indexOf(a);
+    const ib = FLIGHT_ORDER.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
+  });
 
   const showNationality = results.some((r) => Boolean((r.nationality || "").trim()));
   const showGender = results.some((r) => formatGenderLabel(r.gender) !== "—");
@@ -273,6 +293,9 @@ export function PublicRegattaResults({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filtered = results.filter((r) => {
+    if (flightFilter !== "all" && r.flight !== flightFilter) {
+      return false;
+    }
     if (
       countryFilter !== "all" &&
       (r.nationality || "").trim().toUpperCase() !== countryFilter
@@ -425,6 +448,11 @@ export function PublicRegattaResults({
                         </span>
                       )}
                     </Link>
+                    {result.flight && (
+                      <span className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${flightBadgeClass(result.flight)}`}>
+                        {result.flight}
+                      </span>
+                    )}
                     {result.profileClaimed === true && (
                       <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                         <BadgeCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -604,6 +632,29 @@ export function PublicRegattaResults({
             </p>
           )}
           <ResultScoringGuide codes={results.flatMap((result) => result.raceResults.map((race) => race.scoringCode || ""))} hasDnsEntries={results.some((result) => result.isDns && !result.isOverseasCommitment)} hasOverseasEntries={results.some((result) => result.isOverseasCommitment)} />
+          {distinctFlights.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by flight">
+              <button
+                type="button"
+                onClick={() => setFlightFilter("all")}
+                aria-pressed={flightFilter === "all"}
+                className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${flightFilter === "all" ? "border-[var(--sp-harbour-teal)] bg-[var(--sp-harbour-teal)] text-white" : "border-cool-veil bg-warm-white text-charcoal hover:bg-sailcloth"}`}
+              >
+                All ({results.length})
+              </button>
+              {distinctFlights.map((flight) => (
+                <button
+                  key={flight}
+                  type="button"
+                  onClick={() => setFlightFilter(flight)}
+                  aria-pressed={flightFilter === flight}
+                  className={`rounded-full border px-3 py-1 text-xs font-bold transition-colors ${flightFilter === flight ? "border-[var(--sp-harbour-teal)] bg-[var(--sp-harbour-teal)] text-white" : `${flightBadgeClass(flight)} hover:brightness-95`}`}
+                >
+                  {flight} ({flightCounts.get(flight) || 0})
+                </button>
+              ))}
+            </div>
+          )}
           {distinctCountries.length > 10 ? (
             <div className="flex items-center gap-2">
               <label htmlFor={viewId + "-country"} className="text-xs font-bold uppercase tracking-wide text-slate-soft shrink-0">

@@ -13,6 +13,7 @@ export function toPublicRegattaResult(row: PublicRegattaResult & { dob?: string 
     nationality: row.nationality || row.sailorNationality || null,
     entryLabel: row.entryLabel, entrySailNumber: row.entrySailNumber,
     entryBoardNumber: row.entryBoardNumber, entryType: row.entryType,
+    flight: row.flight ?? null,
     profileClaimed: row.profileClaimed,
     participants: row.participants?.map((member) => ({
       id: member.id, resultId: member.resultId, sailorId: member.sailorId,
