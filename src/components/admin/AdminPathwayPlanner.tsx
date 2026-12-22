@@ -177,6 +177,25 @@ export function AdminPathwayPlanner() {
   const [newRegattaEventId, setNewRegattaEventId] = useState("");
   const [newNotes, setNewNotes] = useState("");
 
+  const applyPathwayPayload = useCallback((data: {
+    plan: PathwayPlan | null;
+    items?: PathwayItem[];
+    snapshot?: SailorSnapshot | null;
+    upcomingEvents?: UpcomingEvent[];
+  }) => {
+    setPlan(data.plan);
+    setItems(data.items ?? []);
+    setSnapshot(data.snapshot ?? null);
+    setUpcomingEvents(data.upcomingEvents ?? []);
+    if (data.plan) {
+      setPlanTitle(data.plan.title);
+      setNearTermGoal(data.plan.nearTermGoal);
+      setLongTermGoal(data.plan.longTermGoal);
+      setCurrentStage(data.plan.currentStage);
+      setPlanNotes(data.plan.notes ?? "");
+    }
+  }, []);
+
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -184,27 +203,34 @@ export function AdminPathwayPlanner() {
       const res = await fetch("/api/admin/pathway", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load pathway");
-      setPlan(data.plan);
-      setItems(data.items ?? []);
-      setSnapshot(data.snapshot ?? null);
-      setUpcomingEvents(data.upcomingEvents ?? []);
-      if (data.plan) {
-        setPlanTitle(data.plan.title);
-        setNearTermGoal(data.plan.nearTermGoal);
-        setLongTermGoal(data.plan.longTermGoal);
-        setCurrentStage(data.plan.currentStage);
-        setPlanNotes(data.plan.notes ?? "");
-      }
+      applyPathwayPayload(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load pathway");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applyPathwayPayload]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/pathway", { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load pathway");
+        if (!cancelled) applyPathwayPayload(data);
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load pathway");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [applyPathwayPayload]);
 
   const handleSailorSearch = async (e: React.FormEvent) => {
     e.preventDefault();
