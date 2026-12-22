@@ -91,6 +91,9 @@ describe("PublicRegattaResults", () => {
     expect(html).not.toContain("<article");
     expect(html).toContain("(78 DSQ)");
     expect(html).toContain('title="Discarded score"');
+    // Phones get the score plus a small superscript code instead of "(78 DSQ)",
+    // which is wider than a 52px race chip.
+    expect(html).toMatch(/aria-hidden="true" class="[^"]*max-sm:inline-flex">78<sup[^>]*>DSQ<\/sup>/);
   });
 
   it("does not render phantom race columns when no race-by-race results have been imported yet", () => {
@@ -335,6 +338,33 @@ describe("PublicRegattaResults", () => {
       nationality: "SGP",
       gender: index === 0 ? "male" : null,
       birthYear: index === 0 ? 2012 : null,
+      raceResults: [],
+    }));
+    const html = renderToStaticMarkup(
+      <PublicRegattaResults accent="sky" totalFleetSize={20} results={rows} />
+    );
+
+    expect(html).toContain("Nationality: ");
+    expect(html).not.toContain("Gender: ");
+    expect(html).not.toContain("Born: ");
+  });
+
+  it("hides a column filled for under a quarter of rows even when it passes 10%", () => {
+    const rows = Array.from({ length: 20 }, (_, index) => ({
+      resultId: `quarter-${index}`,
+      sailorId: `sailor-q-${index}`,
+      regattaId: "regatta-quarter",
+      rank: index + 1,
+      nettScore: 10 + index,
+      totalScore: 10 + index,
+      isDns: false,
+      isOverseasCommitment: false,
+      sailorName: `Sailor ${index + 1}`,
+      sailNumber: `SGP ${2000 + index}`,
+      handle: `sailor-q-${index}`,
+      nationality: "SGP",
+      gender: index < 3 ? "female" : null,
+      birthYear: index < 3 ? 2012 : null,
       raceResults: [],
     }));
     const html = renderToStaticMarkup(

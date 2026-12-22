@@ -72,9 +72,32 @@ function raceValueClass(race: OfficialRaceResultInput | undefined) {
 
 function RaceScore({ race, raceNumber }: { race: OfficialRaceResultInput | undefined; raceNumber: number }) {
   const description = describeRaceScore(race, raceNumber);
+  const raw = raceValue(race);
+  // Scoring codes like "(84 BFD)" are wider than a phone race chip (~52px),
+  // so phones show the score with the code as a small superscript and desktop
+  // keeps the organiser's full notation. Both are aria-hidden; the title and
+  // sr-only text carry the full description either way.
+  const compact = Boolean(race && raw.length > 3 && /\d/.test(raw));
   return (
     <span title={description} className={raceValueClass(race)}>
-      <span aria-hidden="true">{raceValue(race)}</span>
+      {compact && race ? (
+        <>
+          <span aria-hidden="true" className="max-sm:hidden">
+            {raw}
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden items-baseline gap-px whitespace-nowrap max-sm:inline-flex"
+          >
+            {race.score}
+            {race.scoringCode && (
+              <sup className="text-[0.5rem] font-bold leading-none">{race.scoringCode}</sup>
+            )}
+          </span>
+        </>
+      ) : (
+        <span aria-hidden="true">{raw}</span>
+      )}
       <span className="sr-only">{description}</span>
     </span>
   );
@@ -236,8 +259,9 @@ export function PublicRegattaResults({
   });
 
   // A column is worth ~90px of desktop width only when it explains a real
-  // share of the fleet; a handful of filled cells leaves a column of dashes.
-  const COLUMN_COVERAGE_MIN = 0.1;
+  // share of the fleet. Below a quarter of the rows it is mostly dashes
+  // (Euromed 2026 birth year is filled for 12% of 155 rows).
+  const COLUMN_COVERAGE_MIN = 0.25;
   const hasCoverage = (has: (r: PublicRegattaResult) => boolean) =>
     results.length > 0 &&
     results.filter(has).length / results.length >= COLUMN_COVERAGE_MIN;
