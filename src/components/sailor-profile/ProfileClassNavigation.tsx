@@ -46,7 +46,6 @@ export function ProfileClassNavigation({
   journeyCount,
   awardsCount = 0,
   resultsCount: resultsCountProp,
-  showStanding,
   showEquipment,
   showMilestones,
   classLabel,
