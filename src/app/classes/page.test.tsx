@@ -16,7 +16,8 @@ describe("class directory", () => {
     expect(html).toContain('href="/sg/wingfoil"');
     expect(html).toContain('href="/classes/x15"');
     expect(html).toContain('href="/classes/optimist"');
-    expect(html).not.toContain('/classes/ilca');
+    expect(html).toContain('href="/classes/ilca4"');
+    expect(html).not.toContain('href="/classes/ilca"');
   });
   it("retains guides and explains unavailable results", async () => {
     vi.mocked(getCachedPublicRegattas).mockRejectedValue(new Error("offline"));

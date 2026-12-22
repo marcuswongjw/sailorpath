@@ -3,9 +3,10 @@ import { db } from "@/db";
 import { buildSailorMergePlan } from "@/lib/sailorMergePlan";
 import { toAdminAuditJsonValue } from "@/lib/adminAuditDetails";
 import {
+  adminChangeLog,
+  adminPathwayPlans,
   asianOptimistIndexDuplicateReviews,
   asianOptimistIndexSailors,
-  adminChangeLog,
   coachActionReviews,
   coachDevelopmentRecords,
   coachFollowedSailors,
@@ -50,6 +51,7 @@ export const SAILOR_RELATIONSHIP_MERGE_PLAN = [
   { table: "coachSailorNotes", strategy: "reconcile-target-note" },
   { table: "coachDevelopmentRecords", strategy: "repoint" },
   { table: "coachActionReviews", strategy: "target-wins-conflict" },
+  { table: "adminPathwayPlans", strategy: "repoint" },
   // Public identity merges never read, transfer ownership of, or rewrite diary
   // content. ON DELETE SET NULL detaches these optional private references;
   // the account owner can reconnect only through current identity verification.
@@ -475,6 +477,10 @@ export async function mergeSailors({
       .set({ sailorId: keepId, updatedAt: now })
       .where(eq(sailorClaims.sailorId, mergeId))
       .returning({ id: sailorClaims.id });
+    await tx
+      .update(adminPathwayPlans)
+      .set({ sailorId: keepId, updatedAt: now })
+      .where(eq(adminPathwayPlans.sailorId, mergeId));
     // Index identities are independent of the source result rows. Repointing
     // them preserves the public profile link even when an imported profile is
     // merged into an established SailorPath sailor.

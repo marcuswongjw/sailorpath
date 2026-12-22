@@ -162,7 +162,9 @@ describe("public landing page", () => {
     expect(section?.textContent).not.toContain("Ended Calendar Event");
     expect(section?.textContent).not.toContain("Fourth Future Event");
     expect(section?.textContent).not.toContain("Final");
-    expect(container.querySelector('section[aria-labelledby="latest-results-heading"]')?.textContent).toContain("Final");
+    const latestResultsText = container.querySelector('section[aria-labelledby="latest-results-heading"]')?.textContent;
+    expect(latestResultsText).toContain("Recent Optimist Regatta");
+    expect(latestResultsText).not.toContain("Final");
   });
 
   it("does not extend uncertain date ranges or label malformed ranges ongoing", async () => {

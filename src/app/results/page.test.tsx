@@ -59,11 +59,11 @@ describe("results directory", () => {
     expect(filteredContainer.querySelector<HTMLSelectElement>('select[name="class"]')?.value).toBe("ILCA");
   });
 
-  it("shows partial coverage and provisional source status without implying finality", async () => {
+  it("shows partial coverage without provisional or final source labels", async () => {
     getPublicRegattas.mockResolvedValue([{ id: "partial", slug: "partial", name: "Partial Cup", date: "2026-01-01", totalFleetSize: 48, importedEntryCount: 46, scheduleNotes: "46 of 48 entries imported; 2 awaiting identity review. Provisional results." }]);
     const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
     expect(html).toContain("Partial import: 46 of 48 entries shown · 2 await identity review");
-    expect(html).toContain("Organiser: Provisional");
+    expect(html).not.toContain("Organiser: Provisional");
     expect(html).not.toContain("Organiser: Final");
   });
 
