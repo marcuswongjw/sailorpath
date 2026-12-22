@@ -70,6 +70,22 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCredit: "",
     imageCreditUrl: null,
   },
+  "singapore-ilca-open-2026-wai-zhi-tong-wins": {
+    imageUrl: "/news/singapore-ilca-open-2026-cover.webp",
+    imageAlt:
+      "SailorPath conceptual illustration of ILCA dinghies racing off the Singapore coast with the Marina Bay skyline behind; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
+  "phuket-kings-cup-2026-dinghy-final-results": {
+    imageUrl: "/news/phuket-kings-cup-2026-cover.webp",
+    imageAlt:
+      "SailorPath conceptual illustration of Optimist and ILCA dinghies racing off a Thai beach with jungle headlands; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "singapore-national-sailing-championships-2026-results": {
     imageUrl: "/news/snsc-2026-ilca-fleet.webp",
     imageAlt: "A line of ILCA dinghies beside a race committee boat on the water at SNSC 2026.",
