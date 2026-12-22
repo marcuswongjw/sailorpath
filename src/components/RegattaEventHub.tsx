@@ -5,8 +5,6 @@ import { searchSailorsEnhanced } from "@/lib/search";
 import { RegattaFleetPodium } from "@/components/RegattaFleetPodium";
 import { prizeWinnerProfileHandles } from "@/lib/prizeWinnerProfiles";
 import { qualifyingParticipation } from "@/lib/qualifyingParticipation";
-import { organiserResultStatus } from "@/lib/resultCardStatus";
-import { ResultStatus } from "@/components/ResultStatus";
 import { withPublishedEventSlices } from "@/lib/regattaEventGroups";
 import { nationalRankingLabel } from "@/lib/calendar/publicRegattas";
 import Link from "next/link";
@@ -65,7 +63,7 @@ function prizeViewForSlice(event: RegattaEventDef, slice: ResolvedEventSlice) {
 function sliceStatusText(slice: ResolvedEventSlice): string {
   if (slice.regatta) {
     const qualifyingCount = qualifyingParticipation(slice.regatta.slug);
-    return `${organiserResultStatus(slice.regatta)} · ${slice.regatta.totalFleetSize} competitors${qualifyingCount ? ` · ${qualifyingCount} in qualifying` : ""}`;
+    return `${slice.regatta.totalFleetSize} competitors${qualifyingCount ? ` · ${qualifyingCount} in qualifying` : ""}`;
   }
   const avail = getSliceResultAvailability(slice);
   if (avail.status === "unavailable") {
@@ -305,7 +303,6 @@ async function DbSlicePanel({
           <span className="font-semibold text-[var(--sp-harbour-shadow)]">
             {nationalRankingLabel(regatta)}
           </span>
-          <ResultStatus regatta={regatta} />
         </div>
         {regatta.officialResultsUrl && (
           <EventLinkChip href={regatta.officialResultsUrl} label="Official Results" />

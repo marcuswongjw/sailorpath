@@ -3,7 +3,6 @@ import { nationalRankingLabel } from "@/lib/calendar/publicRegattas";
 import Link from "next/link";
 import { FileText, ExternalLink } from "lucide-react";
 import { EventFacts, joinDateRange } from "@/components/EventFacts";
-import { ResultStatus } from "@/components/ResultStatus";
 import { ShareResultBar } from "@/components/ShareResultBar";
 
 export type RegattaEventHeaderProps = {
@@ -40,7 +39,6 @@ export function RegattaEventHeader({
   norUrl,
   officialResultsUrl,
   officialResultsSourceName,
-  scheduleNotes,
   endDate,
   venue,
   organiser,
@@ -153,7 +151,6 @@ export function RegattaEventHeader({
             ? ` · ${raceCount} race${raceCount === 1 ? "" : "s"}`
             : ""}
         </p>
-        <div className="mt-1.5"><ResultStatus regatta={{ name, officialResultsSourceName, scheduleNotes }} /></div>
         <ShareResultBar
           title={name}
           subtitle={`${classLabel}${divisionIsNonRanking ? "" : ` ${divLabel}`} · ${totalFleetSize} boats`}

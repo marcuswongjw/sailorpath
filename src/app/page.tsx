@@ -15,7 +15,6 @@ import {
   distinctRecentLandingResults,
   landingAdditionalFleetCount,
   landingRegattaName,
-  landingResultStatus,
   landingCountry,
   formatLandingDate,
   formatLandingDateRange,
@@ -179,9 +178,11 @@ export default async function HomePage() {
                           {formatLandingDate(row.endDate || row.date)}
                           {landingCountry(row) ? ` · ${landingCountry(row)}` : ""}
                         </p>
-                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${counts && (counts[row.id] || 0) < row.totalFleetSize ? "bg-orange-50 text-orange-900" : "bg-aqua-mist text-harbour"}`}>
-                          {counts && (counts[row.id] || 0) < row.totalFleetSize ? "Partial import" : landingResultStatus(row)}
-                        </span>
+                        {counts && (counts[row.id] || 0) < row.totalFleetSize ? (
+                          <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-900">
+                            Partial import
+                          </span>
+                        ) : null}
                       </div>
                       <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">{landingRegattaName(row)}</h3>
                       <p className="mt-1.5 text-sm leading-5 text-slate-soft">{row.venue || "Venue details"}</p>
