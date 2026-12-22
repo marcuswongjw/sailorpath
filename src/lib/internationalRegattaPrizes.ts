@@ -141,6 +141,125 @@ export const INTERNATIONAL_REGATTA_PRIZE_SCHEDULES: RegattaPrizeSchedule[] = ext
     medalist(2, "Masato Kozono", "masato-kozono", "JPN", "M", "Silver Medal", "28 net pts"),
     medalist(3, "John Wong Tze Xiang", "john-tze-xiang-wong-acb2ce", "SGP 2", "M", "Bronze Medal", "34 net pts · Historic 1st Asian Games windsurfing medal for Singapore"),
   ]),
+  ...([
+    {
+      slug: "6th-ilca-asian-2026-ilca4-boys",
+      fleetName: "ILCA 4 Boys",
+      boatClass: "ILCA 4",
+      division: "Boys",
+      open: [
+        medalist(1, "Ethan Chia Han Wei", "ethan-chia-han-wei", "SGP 228368", "M", "Open Champion", "4 net pts"),
+        medalist(2, "Murray Duthie", "ilca4-worlds26-aus-murray-duthie-e81c02", "AUS 224252", "M", "Open Silver", "14 net pts"),
+        medalist(3, "Adison Ein", "adison-ein-f5kv46b", "THA 223915", "M", "Open Bronze", "14 net pts"),
+      ],
+      asian: [
+        medalist(1, "Ethan Chia Han Wei", "ethan-chia-han-wei", "SGP 228368", "M", "Asian Champion", "1st Open · 4 net pts"),
+        medalist(2, "Adison Ein", "adison-ein-f5kv46b", "THA 223915", "M", "Asian Silver", "3rd Open · 14 net pts"),
+        medalist(3, "Itthichai Tiathongchai", "itthichai-tiathongchai-iw2jhva", "THA 178106", "M", "Asian Bronze", "4th Open · 23 net pts"),
+      ],
+    },
+    {
+      slug: "6th-ilca-asian-2026-ilca4-girls",
+      fleetName: "ILCA 4 Girls",
+      boatClass: "ILCA 4",
+      division: "Girls",
+      open: [
+        medalist(1, "Ashlea Tham Yan Shuang", "tham-yan-shuang-ashlea", "SGP 228468", "F", "Open Champion", "11 net pts"),
+        medalist(2, "Wai Zhi Tong", "wai-zhi-tong", "SGP 225226", "F", "Open Silver", "17 net pts"),
+        medalist(3, "Ziyan Chu", "iaoc26-chn-ziyan-chu-0ac1a3", "CHN 214675", "F", "Open Bronze", "31 net pts"),
+      ],
+      asian: [
+        medalist(1, "Ashlea Tham Yan Shuang", "tham-yan-shuang-ashlea", "SGP 228468", "F", "Asian Champion", "1st Open · 11 net pts"),
+        medalist(2, "Wai Zhi Tong", "wai-zhi-tong", "SGP 225226", "F", "Asian Silver", "2nd Open · 17 net pts"),
+        medalist(3, "Ziyan Chu", "iaoc26-chn-ziyan-chu-0ac1a3", "CHN 214675", "F", "Asian Bronze", "3rd Open · 31 net pts"),
+      ],
+    },
+    {
+      slug: "6th-ilca-asian-2026-ilca6-men",
+      fleetName: "ILCA 6 Men",
+      boatClass: "ILCA 6",
+      division: "Men",
+      open: [
+        medalist(1, "Manuel Henk Vos", "iaoc26-ita-manuel-henk-vos-d86258", "ITA 221599", "M", "Open Champion", "6 net pts"),
+        medalist(2, "Ikuto Mori", "ikuto-mori-j5la7xk", "JPN 228221", "M", "Open Silver", "9 net pts"),
+        medalist(3, "Tiago Cheng Salgado", "iaoc26-hkg-tiago-cheng-salgado-7b4211", "HKG 225031", "M", "Open Bronze", "11 net pts"),
+      ],
+      asian: [
+        medalist(1, "Ikuto Mori", "ikuto-mori-j5la7xk", "JPN 228221", "M", "Asian Champion", "2nd Open · 9 net pts"),
+        medalist(2, "Tiago Cheng Salgado", "iaoc26-hkg-tiago-cheng-salgado-7b4211", "HKG 225031", "M", "Asian Silver", "3rd Open · 11 net pts"),
+        medalist(3, "Ian Goh", "ian-goh-f7d194", "SGP 222713", "M", "Asian Bronze", "4th Open · 19 net pts"),
+      ],
+    },
+    {
+      slug: "6th-ilca-asian-2026-ilca6-women",
+      fleetName: "ILCA 6 Women",
+      boatClass: "ILCA 6",
+      division: "Women",
+      open: [
+        medalist(1, "Nancy Highfield", "nancy-highfield-ilca24-hkg", "HKG 211717", "F", "Open Champion", "16 net pts"),
+        medalist(2, "Thorfun Boonnak", "thorfun-boonnak-sr26-5cfe0b", "THA 225984", "F", "Open Silver", "16 net pts"),
+        medalist(3, "Pinchanok Klaysomboon", "pinchanok-klaysomboon-ofynlxk", "THA 225985", "F", "Open Bronze", "17 net pts"),
+      ],
+      asian: [
+        medalist(1, "Nancy Highfield", "nancy-highfield-ilca24-hkg", "HKG 211717", "F", "Asian Champion", "1st Open · 16 net pts"),
+        medalist(2, "Thorfun Boonnak", "thorfun-boonnak-sr26-5cfe0b", "THA 225984", "F", "Asian Silver", "2nd Open · 16 net pts"),
+        medalist(3, "Pinchanok Klaysomboon", "pinchanok-klaysomboon-ofynlxk", "THA 225985", "F", "Asian Bronze", "3rd Open · 17 net pts"),
+      ],
+    },
+    {
+      slug: "6th-ilca-asian-2026-ilca7-men",
+      fleetName: "ILCA 7 Men",
+      boatClass: "ILCA 7",
+      division: "Men",
+      open: [
+        medalist(1, "Chusitt Punjamala", "chusitt-punjamala-sr26-d11db9", "THA 211027", "M", "Open Champion", "13 net pts"),
+        medalist(2, "Kenan Kee Zen Tan", "kenan-kee-zen-tan-2eae5576ae", "SGP 221060", "M", "Open Silver", "19 net pts"),
+        medalist(3, "Tsai-Chien Wu", "tsai-chien-wu-ilca24-tpe", "TPE 214123", "M", "Open Bronze", "24 net pts"),
+      ],
+      asian: [
+        medalist(1, "Chusitt Punjamala", "chusitt-punjamala-sr26-d11db9", "THA 211027", "M", "Asian Champion", "1st Open · 13 net pts"),
+        medalist(2, "Kenan Kee Zen Tan", "kenan-kee-zen-tan-2eae5576ae", "SGP 221060", "M", "Asian Silver", "2nd Open · 19 net pts"),
+        medalist(3, "Tsai-Chien Wu", "tsai-chien-wu-ilca24-tpe", "TPE 214123", "M", "Asian Bronze", "3rd Open · 24 net pts"),
+      ],
+    },
+  ]).map((item): RegattaPrizeSchedule => ({
+    ...base,
+    sourceKind: "organiser-report",
+    regattaSlug: item.slug,
+    regattaName: `6th ILCA Asian & Open Championships 2026 (${item.fleetName})`,
+    year: 2026,
+    datesText: "16–20 December 2026",
+    venue: "Royal Varuna Yacht Club, Pattaya, Thailand",
+    organizer: "ILCA Asia / Royal Varuna Yacht Club",
+    noticeOfRaceUrl: "https://www.racingrulesofsailing.org/documents/16606/event",
+    officialNoticeBoardUrl: "https://www.racingrulesofsailing.org/documents/16606/event",
+    websiteUrl: "https://event.ilcaasia.org/",
+    sourceUrl: "https://www.sail-world.com/news/302418/6th-ILCA-Asian-and-Open-Championships-overall",
+    sourceDescription:
+      "Separate Open and Asian championship podiums corroborated across ILCA Asia's official final results PDF, ILCA/Sail-World closing report, and Singapore Sailing Federation medal summary.",
+    fleets: [
+      {
+        fleetName: item.fleetName,
+        boatClass: item.boatClass,
+        division: item.division,
+        categories: [
+          {
+            categoryName: "Open",
+            prizesAwarded: "1st to 3rd",
+            firstPrizeTitle: "Open Champion",
+            winners: item.open,
+          },
+          {
+            categoryName: "Asian",
+            prizesAwarded: "1st to 3rd",
+            firstPrizeTitle: "Asian Champion",
+            eligibilityNotes: "Top three competitors representing Asian ILCA districts.",
+            winners: item.asian,
+          },
+        ],
+      },
+    ],
+  })),
 ]);
 
 /** Only these published editions have been checked; selection trials must never match. */

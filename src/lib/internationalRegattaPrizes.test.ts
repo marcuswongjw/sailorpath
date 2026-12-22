@@ -113,4 +113,48 @@ describe("remaining championship categories", () => {
       expect.objectContaining({ regattaSlug: "20th-asian-games-2026-29er", categoryName: "Overall (Men)", rank: 2, medal: "silver", prizeTitle: "Silver Medal" }),
     ]));
   });
+  it("resolves distinct Open and Asian podiums for all five 6th ILCA Asian & Open Championships 2026 fleets", () => {
+    const ilca6Men = getPrizeDefinitionsForSheet({
+      slug: "6th-ilca-asian-2026-ilca6-men",
+      boatClass: "ILCA 6",
+      division: "Men",
+    })!;
+    expect(hasOverallPrizeWinners(ilca6Men.fleets)).toBe(true);
+    expect(ilca6Men.fleets[0].categories.map((c) => c.categoryName)).toEqual(["Open", "Asian"]);
+    expect(ilca6Men.fleets[0].categories[0].winners.map((w) => [w.sailorName, w.prizeTitle])).toEqual([
+      ["Manuel Henk Vos", "Open Champion"],
+      ["Ikuto Mori", "Open Silver"],
+      ["Tiago Cheng Salgado", "Open Bronze"],
+    ]);
+    expect(ilca6Men.fleets[0].categories[1].winners.map((w) => [w.sailorName, w.prizeTitle])).toEqual([
+      ["Ikuto Mori", "Asian Champion"],
+      ["Tiago Cheng Salgado", "Asian Silver"],
+      ["Ian Goh", "Asian Bronze"],
+    ]);
+
+    const ilca4Boys = getPrizeDefinitionsForSheet({
+      slug: "6th-ilca-asian-2026-ilca4-boys",
+      boatClass: "ILCA 4",
+      division: "Boys",
+    })!;
+    expect(hasOverallPrizeWinners(ilca4Boys.fleets)).toBe(true);
+    expect(ilca4Boys.fleets[0].categories[0].winners[1]).toMatchObject({
+      sailorName: "Murray Duthie",
+      prizeTitle: "Open Silver",
+    });
+    expect(ilca4Boys.fleets[0].categories[1].winners[1]).toMatchObject({
+      sailorName: "Adison Ein",
+      prizeTitle: "Asian Silver",
+    });
+
+    for (const [slug, boatClass, division] of [
+      ["6th-ilca-asian-2026-ilca4-girls", "ILCA 4", "Girls"],
+      ["6th-ilca-asian-2026-ilca6-women", "ILCA 6", "Women"],
+      ["6th-ilca-asian-2026-ilca7-men", "ILCA 7", "Men"],
+    ] as const) {
+      const sheet = getPrizeDefinitionsForSheet({ slug, boatClass, division });
+      expect(sheet?.fleets[0].categories.map((c) => c.categoryName)).toEqual(["Open", "Asian"]);
+      expect(hasOverallPrizeWinners(sheet?.fleets || [])).toBe(true);
+    }
+  });
 });
