@@ -54,6 +54,22 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCredit: "",
     imageCreditUrl: null,
   },
+  "x15-asian-cup-2026-singapore-u17-podium": {
+    imageUrl: "/news/x15-asian-cup-2026-cover.webp",
+    imageAlt:
+      "SailorPath conceptual illustration of X-15 wingfoil riders racing off a Pattaya beach; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
+  "rfbyc-international-classes-regatta-2026-optimist-1-2": {
+    imageUrl: "/news/rfbyc-icr-2026-cover.webp",
+    imageAlt:
+      "SailorPath conceptual illustration of dinghies and a two-person skiff racing on a wide river bay with green hills; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "singapore-national-sailing-championships-2026-results": {
     imageUrl: "/news/snsc-2026-ilca-fleet.webp",
     imageAlt: "A line of ILCA dinghies beside a race committee boat on the water at SNSC 2026.",
