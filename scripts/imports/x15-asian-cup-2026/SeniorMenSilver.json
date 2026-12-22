@@ -1,0 +1,1065 @@
+{
+  "officialSource": {
+    "url": "https://x-15class.org/events/",
+    "title": "X-15 Asian Cup 2026 Thailand — Silver Fleet Senior Male (official results PDF)",
+    "type": "pdf",
+    "visuallyReviewed": true,
+    "pdfCorroboration": true,
+    "checkedOn": "2026-12-21",
+    "review": "User-supplied official final results PDF visually verified page-by-page. All 15 Silver Fleet Senior Male rows, race scores (Q1, Q2, Q3, F1), discards, scoring codes, totals and nett totals reconciled.",
+    "status": "final official results (user-supplied PDF)"
+  },
+  "event": {
+    "slug": "x15-asian-cup-2026",
+    "name": "X-15 Asian Cup 2026",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": "Amara Watersports Club, Jomtien, Pattaya, Thailand",
+    "organizer": "X-15 Class",
+    "classes": [
+      "X-15"
+    ],
+    "geography": "THA",
+    "norUrl": "https://x-15class.org/events/",
+    "noticeBoardUrl": "https://wingfoil.or.jp/x-15-asian-championships-2026/",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "x15-asian-cup-2026-senior-men-silver",
+    "name": "X-15 Asian Cup 2026 (Senior Men — Silver Fleet)",
+    "boatClass": "X-15",
+    "division": "Senior Men Silver",
+    "raceCount": 4,
+    "totalFleetSize": 15,
+    "countsForRanking": false,
+    "status": "published",
+    "scheduleNotes": "Final results from official PDF (Silver Fleet Senior Male, 15 riders; 4 races: Q1, Q2, Q3, F1 with 1 discard; overall Senior Men places 11–25). Outside Singapore national rankings."
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Ryusai Hatano",
+      "officialName": "Ryusai Hatano",
+      "sailOrBoardNumber": "71",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 23.0,
+      "nettScore": 10.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(13.0 DNF)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "sailorId": "553e08e7-624e-4184-97ef-191156167a1a",
+      "participants": [
+        {
+          "name": "Ryusai Hatano",
+          "sailorId": "553e08e7-624e-4184-97ef-191156167a1a",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Koji Ueno",
+      "officialName": "Koji Ueno",
+      "sailOrBoardNumber": "41",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 26.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 10.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-10"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "sailorId": "d8a92d7f-7fb7-5a93-a4fe-cd1edd699afb",
+      "participants": [
+        {
+          "name": "Koji Ueno",
+          "sailorId": "d8a92d7f-7fb7-5a93-a4fe-cd1edd699afb",
+          "role": "solo",
+          "newProfile": {
+            "id": "d8a92d7f-7fb7-5a93-a4fe-cd1edd699afb",
+            "name": "Koji Ueno",
+            "handle": "kojiueno-x15",
+            "sailNumber": "",
+            "boardNumber": "41",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "d8a92d7f-7fb7-5a93-a4fe-cd1edd699afb",
+        "name": "Koji Ueno",
+        "handle": "kojiueno-x15",
+        "sailNumber": "",
+        "boardNumber": "41",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Chan wai fung",
+      "officialName": "Chan wai fung",
+      "sailOrBoardNumber": "45",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 31.0,
+      "nettScore": 17.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(14.0 DNF)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "sailorId": "0f85fb80-6591-5dfc-9937-0923d500ddb0",
+      "participants": [
+        {
+          "name": "Chan wai fung",
+          "sailorId": "0f85fb80-6591-5dfc-9937-0923d500ddb0",
+          "role": "solo",
+          "newProfile": {
+            "id": "0f85fb80-6591-5dfc-9937-0923d500ddb0",
+            "name": "Chan Wai Fung",
+            "handle": "chanwaifung-x15",
+            "sailNumber": "",
+            "boardNumber": "45",
+            "club": null,
+            "nationality": "HKG",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "0f85fb80-6591-5dfc-9937-0923d500ddb0",
+        "name": "Chan Wai Fung",
+        "handle": "chanwaifung-x15",
+        "sailNumber": "",
+        "boardNumber": "45",
+        "club": null,
+        "nationality": "HKG",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Ko Kosugi",
+      "officialName": "Ko Kosugi",
+      "sailOrBoardNumber": "66",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 31.0,
+      "nettScore": 18.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "UFD",
+          "discarded": true,
+          "raw": "(13.0 UFD)"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "13.0 DNF"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "sailorId": "c4f13e25-71f2-5a0d-a0f0-e1507cf27498",
+      "participants": [
+        {
+          "name": "Ko Kosugi",
+          "sailorId": "c4f13e25-71f2-5a0d-a0f0-e1507cf27498",
+          "role": "solo",
+          "newProfile": {
+            "id": "c4f13e25-71f2-5a0d-a0f0-e1507cf27498",
+            "name": "Ko Kosugi",
+            "handle": "kokosugi-x15",
+            "sailNumber": "",
+            "boardNumber": "66",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "c4f13e25-71f2-5a0d-a0f0-e1507cf27498",
+        "name": "Ko Kosugi",
+        "handle": "kokosugi-x15",
+        "sailNumber": "",
+        "boardNumber": "66",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Weerachai Tongyam",
+      "officialName": "Weerachai Tongyam",
+      "sailOrBoardNumber": "92",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 33.0,
+      "nettScore": 20.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(13.0 DNF)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "sailorId": "e0e8d23d-4934-5dcb-9c19-ae52f884426a",
+      "participants": [
+        {
+          "name": "Weerachai Tongyam",
+          "sailorId": "e0e8d23d-4934-5dcb-9c19-ae52f884426a",
+          "role": "solo",
+          "newProfile": {
+            "id": "e0e8d23d-4934-5dcb-9c19-ae52f884426a",
+            "name": "Weerachai Tongyam",
+            "handle": "weerachaitongyam-x15",
+            "sailNumber": "",
+            "boardNumber": "92",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "e0e8d23d-4934-5dcb-9c19-ae52f884426a",
+        "name": "Weerachai Tongyam",
+        "handle": "weerachaitongyam-x15",
+        "sailNumber": "",
+        "boardNumber": "92",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "HIDEKI MIYAGAWA",
+      "officialName": "HIDEKI MIYAGAWA",
+      "sailOrBoardNumber": "68",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 31.0,
+      "nettScore": 22.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 3,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-9"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        }
+      ],
+      "sailorId": "c278cdc1-7f44-51bf-991b-dcd0fc7e2993",
+      "participants": [
+        {
+          "name": "HIDEKI MIYAGAWA",
+          "sailorId": "c278cdc1-7f44-51bf-991b-dcd0fc7e2993",
+          "role": "solo",
+          "newProfile": {
+            "id": "c278cdc1-7f44-51bf-991b-dcd0fc7e2993",
+            "name": "Hideki Miyagawa",
+            "handle": "hidekimiyagawa-x15",
+            "sailNumber": "",
+            "boardNumber": "68",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "c278cdc1-7f44-51bf-991b-dcd0fc7e2993",
+        "name": "Hideki Miyagawa",
+        "handle": "hidekimiyagawa-x15",
+        "sailNumber": "",
+        "boardNumber": "68",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "SHINYA MORIMOTO",
+      "officialName": "SHINYA MORIMOTO",
+      "sailOrBoardNumber": "36",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 41.0,
+      "nettScore": 25.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "13.0 DNF"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 3,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(16.0 DNC)"
+        }
+      ],
+      "sailorId": "6fcf4b13-8dd1-511d-8ee1-6605f31ca626",
+      "participants": [
+        {
+          "name": "SHINYA MORIMOTO",
+          "sailorId": "6fcf4b13-8dd1-511d-8ee1-6605f31ca626",
+          "role": "solo",
+          "newProfile": {
+            "id": "6fcf4b13-8dd1-511d-8ee1-6605f31ca626",
+            "name": "Shinya Morimoto",
+            "handle": "shinyamorimoto-x15",
+            "sailNumber": "",
+            "boardNumber": "36",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "6fcf4b13-8dd1-511d-8ee1-6605f31ca626",
+        "name": "Shinya Morimoto",
+        "handle": "shinyamorimoto-x15",
+        "sailNumber": "",
+        "boardNumber": "36",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Vincent Lo",
+      "officialName": "Vincent Lo",
+      "sailOrBoardNumber": "26",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 39.0,
+      "nettScore": 26.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(13.0 DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        }
+      ],
+      "sailorId": "5a60ae1f-0b5a-567b-be61-c9764baba9d3",
+      "participants": [
+        {
+          "name": "Vincent Lo",
+          "sailorId": "5a60ae1f-0b5a-567b-be61-c9764baba9d3",
+          "role": "solo",
+          "newProfile": {
+            "id": "5a60ae1f-0b5a-567b-be61-c9764baba9d3",
+            "name": "Vincent Lo",
+            "handle": "vincentlo-x15",
+            "sailNumber": "",
+            "boardNumber": "26",
+            "club": null,
+            "nationality": "HKG",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "5a60ae1f-0b5a-567b-be61-c9764baba9d3",
+        "name": "Vincent Lo",
+        "handle": "vincentlo-x15",
+        "sailNumber": "",
+        "boardNumber": "26",
+        "club": null,
+        "nationality": "HKG",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "Geylord Coveta",
+      "officialName": "Geylord Coveta",
+      "sailOrBoardNumber": "44",
+      "nationality": "PHI",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 42.0,
+      "nettScore": 28.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(14.0 DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 9.0,
+          "code": null,
+          "discarded": false,
+          "raw": "9"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "13.0 DNF"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6"
+        }
+      ],
+      "sailorId": "b10532f8-443e-5cf3-823f-ecc9a35511b9",
+      "participants": [
+        {
+          "name": "Geylord Coveta",
+          "sailorId": "b10532f8-443e-5cf3-823f-ecc9a35511b9",
+          "role": "solo",
+          "newProfile": {
+            "id": "b10532f8-443e-5cf3-823f-ecc9a35511b9",
+            "name": "Geylord Coveta",
+            "handle": "geylordcoveta-x15",
+            "sailNumber": "",
+            "boardNumber": "44",
+            "club": null,
+            "nationality": "PHI",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "b10532f8-443e-5cf3-823f-ecc9a35511b9",
+        "name": "Geylord Coveta",
+        "handle": "geylordcoveta-x15",
+        "sailNumber": "",
+        "boardNumber": "44",
+        "club": null,
+        "nationality": "PHI",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Nakagama Yoichi",
+      "officialName": "Nakagama Yoichi",
+      "sailOrBoardNumber": "51",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 51.0,
+      "nettScore": 35.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": false,
+          "raw": "13.0 DNF"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(16.0 DNC)"
+        }
+      ],
+      "sailorId": "d08c3e75-5abe-5539-a88d-45c43fc7701a",
+      "participants": [
+        {
+          "name": "Nakagama Yoichi",
+          "sailorId": "d08c3e75-5abe-5539-a88d-45c43fc7701a",
+          "role": "solo",
+          "newProfile": {
+            "id": "d08c3e75-5abe-5539-a88d-45c43fc7701a",
+            "name": "Nakagama Yoichi",
+            "handle": "nakagamayoichi-x15",
+            "sailNumber": "",
+            "boardNumber": "51",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "d08c3e75-5abe-5539-a88d-45c43fc7701a",
+        "name": "Nakagama Yoichi",
+        "handle": "nakagamayoichi-x15",
+        "sailNumber": "",
+        "boardNumber": "51",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 11,
+      "name": "kazumasa segwa",
+      "officialName": "kazumasa segwa",
+      "sailOrBoardNumber": "46",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 50.0,
+      "nettScore": 36.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(14.0 DNC)"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": false,
+          "raw": "8"
+        }
+      ],
+      "sailorId": "d5835b9a-4fa4-55b1-baab-420c55705e6e",
+      "participants": [
+        {
+          "name": "kazumasa segwa",
+          "sailorId": "d5835b9a-4fa4-55b1-baab-420c55705e6e",
+          "role": "solo",
+          "newProfile": {
+            "id": "d5835b9a-4fa4-55b1-baab-420c55705e6e",
+            "name": "Kazumasa Segwa",
+            "handle": "kazumasasegwa-x15",
+            "sailNumber": "",
+            "boardNumber": "46",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "d5835b9a-4fa4-55b1-baab-420c55705e6e",
+        "name": "Kazumasa Segwa",
+        "handle": "kazumasasegwa-x15",
+        "sailNumber": "",
+        "boardNumber": "46",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Tapthai Chaya",
+      "officialName": "Tapthai Chaya",
+      "sailOrBoardNumber": "40",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 50.0,
+      "nettScore": 36.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(14.0 DNC)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 10.0,
+          "code": null,
+          "discarded": false,
+          "raw": "10"
+        }
+      ],
+      "sailorId": "f49d5486-dbaa-5ba5-91ab-c4d2c3991519",
+      "participants": [
+        {
+          "name": "Tapthai Chaya",
+          "sailorId": "f49d5486-dbaa-5ba5-91ab-c4d2c3991519",
+          "role": "solo",
+          "newProfile": {
+            "id": "f49d5486-dbaa-5ba5-91ab-c4d2c3991519",
+            "name": "Tapthai Chaya",
+            "handle": "tapthaichaya-x15",
+            "sailNumber": "",
+            "boardNumber": "40",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "f49d5486-dbaa-5ba5-91ab-c4d2c3991519",
+        "name": "Tapthai Chaya",
+        "handle": "tapthaichaya-x15",
+        "sailNumber": "",
+        "boardNumber": "40",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 13,
+      "name": "ZAKI SULAIMAN",
+      "officialName": "ZAKI SULAIMAN",
+      "sailOrBoardNumber": "70",
+      "nationality": "MAS",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 55.0,
+      "nettScore": 39.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(16.0 DNC)"
+        }
+      ],
+      "sailorId": "e7006aaf-e44c-5c62-b724-fa0449d652ca",
+      "participants": [
+        {
+          "name": "ZAKI SULAIMAN",
+          "sailorId": "e7006aaf-e44c-5c62-b724-fa0449d652ca",
+          "role": "solo",
+          "newProfile": {
+            "id": "e7006aaf-e44c-5c62-b724-fa0449d652ca",
+            "name": "Zaki Sulaiman",
+            "handle": "zakisulaiman-x15",
+            "sailNumber": "",
+            "boardNumber": "70",
+            "club": null,
+            "nationality": "MAS",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "e7006aaf-e44c-5c62-b724-fa0449d652ca",
+        "name": "Zaki Sulaiman",
+        "handle": "zakisulaiman-x15",
+        "sailNumber": "",
+        "boardNumber": "70",
+        "club": null,
+        "nationality": "MAS",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 14,
+      "name": "Xavier lau",
+      "officialName": "Xavier lau",
+      "sailOrBoardNumber": "49",
+      "nationality": "SGP",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 56.0,
+      "nettScore": 40.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 13.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "13.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(16.0 DNC)"
+        }
+      ],
+      "sailorId": "72d6e799-15fe-4e29-a181-857b8a1f8f73",
+      "participants": [
+        {
+          "name": "Xavier lau",
+          "sailorId": "72d6e799-15fe-4e29-a181-857b8a1f8f73",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Bibb Sabhavasu",
+      "officialName": "Bibb Sabhavasu",
+      "sailOrBoardNumber": "29",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Silver Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 58.0,
+      "nettScore": 42.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 14.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "14.0 DNC"
+        },
+        {
+          "raceNumber": 4,
+          "score": 16.0,
+          "code": "DNC",
+          "discarded": true,
+          "raw": "(16.0 DNC)"
+        }
+      ],
+      "sailorId": "2dd23c93-75b2-5bbf-9277-9957f07caa6a",
+      "participants": [
+        {
+          "name": "Bibb Sabhavasu",
+          "sailorId": "2dd23c93-75b2-5bbf-9277-9957f07caa6a",
+          "role": "solo",
+          "newProfile": {
+            "id": "2dd23c93-75b2-5bbf-9277-9957f07caa6a",
+            "name": "Bibb Sabhavasu",
+            "handle": "bibbsabhavasu-x15",
+            "sailNumber": "",
+            "boardNumber": "29",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "2dd23c93-75b2-5bbf-9277-9957f07caa6a",
+        "name": "Bibb Sabhavasu",
+        "handle": "bibbsabhavasu-x15",
+        "sailNumber": "",
+        "boardNumber": "29",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "officialSource": {
+    "url": "https://x-15class.org/events/",
+    "title": "X-15 Asian Cup 2026 Thailand — Senior Female Class (Sailwave official results PDF, 20 Dec 2026 14:11)",
+    "type": "pdf",
+    "visuallyReviewed": true,
+    "pdfCorroboration": true,
+    "checkedOn": "2026-12-21",
+    "review": "User-supplied Sailwave results PDF visually verified. Kept separate from U17 Female per user instruction. Nationalities read from flag icons (CHN, GBR, JPN, HKG, SGP). All 5 Senior Female rows, 3 races (R1-R3, 0 discards), codes, totals and nett totals reconciled.",
+    "status": "final results (Sailwave PDF stamped 14:11 20 Dec 2026)"
+  },
+  "event": {
+    "slug": "x15-asian-cup-2026",
+    "name": "X-15 Asian Cup 2026",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": "Amara Watersports Club, Jomtien, Pattaya, Thailand",
+    "organizer": "X-15 Class",
+    "classes": [
+      "X-15"
+    ],
+    "geography": "THA",
+    "norUrl": "https://x-15class.org/events/",
+    "noticeBoardUrl": "https://wingfoil.or.jp/x-15-asian-championships-2026/",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "x15-asian-cup-2026-senior-women",
+    "name": "X-15 Asian Cup 2026 (Senior Women)",
+    "boatClass": "X-15",
+    "division": "Senior Women",
+    "raceCount": 3,
+    "totalFleetSize": 5,
+    "countsForRanking": false,
+    "status": "published",
+    "scheduleNotes": "Official Sailwave PDF results (Senior Female Class, 5 riders; 3 races: R1-R3, 0 discards; U17 Female scored separately in U17). Outside Singapore national rankings."
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Yana Li",
+      "officialName": "Yana Li",
+      "sailOrBoardNumber": "33",
+      "nationality": "CHN",
+      "gender": "F",
+      "club": null,
+      "sourceDivision": "Senior Female Class",
+      "ageGroup": null,
+      "grossScore": 4.0,
+      "nettScore": 4.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        }
+      ],
+      "sailorId": "e5d5e06e-8ad3-5a45-91a7-1b80eca34f37",
+      "participants": [
+        {
+          "name": "Yana Li",
+          "sailorId": "e5d5e06e-8ad3-5a45-91a7-1b80eca34f37",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Alice read",
+      "officialName": "Alice read",
+      "sailOrBoardNumber": "13",
+      "nationality": "GBR",
+      "gender": "F",
+      "club": null,
+      "sourceDivision": "Senior Female Class",
+      "ageGroup": null,
+      "grossScore": 10.0,
+      "nettScore": 10.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        }
+      ],
+      "sailorId": "1fa346b1-2f5c-5807-9912-6df898e7a53a",
+      "participants": [
+        {
+          "name": "Alice read",
+          "sailorId": "1fa346b1-2f5c-5807-9912-6df898e7a53a",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Megumi Iseda",
+      "officialName": "Megumi Iseda",
+      "sailOrBoardNumber": "17",
+      "nationality": "JPN",
+      "gender": "F",
+      "club": null,
+      "sourceDivision": "Senior Female Class",
+      "ageGroup": null,
+      "grossScore": 12.0,
+      "nettScore": 12.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4.0"
+        }
+      ],
+      "sailorId": "a7795f3e-37a5-5caf-a010-0816e9c54b3c",
+      "participants": [
+        {
+          "name": "Megumi Iseda",
+          "sailorId": "a7795f3e-37a5-5caf-a010-0816e9c54b3c",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "TANG Pui Ka",
+      "officialName": "TANG Pui Ka",
+      "sailOrBoardNumber": "22",
+      "nationality": "HKG",
+      "gender": "F",
+      "club": null,
+      "sourceDivision": "Senior Female Class",
+      "ageGroup": null,
+      "grossScore": 15.0,
+      "nettScore": 15.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        }
+      ],
+      "sailorId": "f1e0f809-d01c-5209-96a9-39089af2c2b5",
+      "participants": [
+        {
+          "name": "TANG Pui Ka",
+          "sailorId": "f1e0f809-d01c-5209-96a9-39089af2c2b5",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Rachel Charis Ng",
+      "officialName": "Rachel Charis Ng",
+      "sailOrBoardNumber": "15",
+      "nationality": "SGP",
+      "gender": "F",
+      "club": null,
+      "sourceDivision": "Senior Female Class",
+      "ageGroup": null,
+      "grossScore": 18.0,
+      "nettScore": 18.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 6.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "6.0 DNC"
+        }
+      ],
+      "sailorId": "2c76466a-7860-4020-ab3d-652a156dd020",
+      "participants": [
+        {
+          "name": "Rachel Charis Ng",
+          "sailorId": "2c76466a-7860-4020-ab3d-652a156dd020",
+          "role": "solo"
+        }
+      ]
+    }
+  ]
+}

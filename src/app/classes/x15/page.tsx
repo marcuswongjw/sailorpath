@@ -11,6 +11,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getCachedPublicRegattas } from "@/lib/queries";
+import { getCachedX15PerformanceIndex, type X15PerformanceIndexSnapshot } from "@/lib/x15IndexData";
+import { X15PerformanceIndexSection } from "@/components/X15PerformanceIndexSection";
 import {
   X15_ASIANS_2026,
   X15_EQUIPMENT_OVERVIEW,
@@ -63,9 +65,15 @@ export default async function X15ClassHub() {
     day: "2-digit",
   }).format(new Date());
   let hasReviewedResults = false;
+  let indexSnapshot: X15PerformanceIndexSnapshot | null = null;
   try {
-    const sheets = publishedX15Sheets(await getCachedPublicRegattas());
+    const [regattas, snapshot] = await Promise.all([
+      getCachedPublicRegattas(),
+      getCachedX15PerformanceIndex().catch(() => null),
+    ]);
+    const sheets = publishedX15Sheets(regattas);
     hasReviewedResults = sheets.some((row) => row.eventSlug === worlds.eventSlug);
+    indexSnapshot = snapshot;
   } catch {
     hasReviewedResults = false;
   }
@@ -102,6 +110,9 @@ export default async function X15ClassHub() {
               className="-mx-5 mt-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 text-xs font-bold sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:text-sm"
             >
               {[
+                ...(indexSnapshot && indexSnapshot.totalEvents > 0
+                  ? [["#index", "Performance Index"]]
+                  : []),
                 ["#events", "2026 championships"],
                 ["#calendar", "2026–2027 calendar"],
                 ["#equipment", "Equipment & divisions"],
@@ -186,6 +197,11 @@ export default async function X15ClassHub() {
           ))}
         </dl>
       </header>
+
+      {/* LIVE X-15 PERFORMANCE INDEX */}
+      {indexSnapshot && indexSnapshot.totalEvents > 0 ? (
+        <X15PerformanceIndexSection snapshot={indexSnapshot} />
+      ) : null}
 
       {/* 2026 CHAMPIONSHIP */}
       <section id="events" aria-labelledby="x15-events-heading" className="scroll-mt-20 space-y-5 sm:scroll-mt-24">

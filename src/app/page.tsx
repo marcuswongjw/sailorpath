@@ -18,6 +18,9 @@ import {
   landingResultStatus,
   landingCountry,
   formatLandingDate,
+  formatLandingDateRange,
+  landingEventTiming,
+  upcomingLandingEvents,
 } from "@/lib/landingContent";
 import { formatNewsDate, listPublishedNews, type PublishedNewsArticle } from "@/lib/news";
 import { SAMPLE_SAILOR } from "@/lib/sampleProfile";
@@ -88,10 +91,7 @@ export default async function HomePage() {
   if (countResult.status === "fulfilled") counts = countResult.value;
   if (newsResult.status === "fulfilled") latestUpdates = newsResult.value.slice(0, 3);
   if (calendarResult.status === "fulfilled") {
-    upcomingEvents = calendarResult.value.allRegattas
-      .filter((ev) => String(ev.endDate || ev.date || "").slice(0, 10) >= today)
-      .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")))
-      .slice(0, 3);
+    upcomingEvents = upcomingLandingEvents(calendarResult.value.allRegattas, today);
   }
   const scoredResults = recentLandingResults(publicRegattas, today, counts);
   const latestResults = distinctRecentLandingResults(publicRegattas, today, counts, 3);
@@ -130,6 +130,10 @@ export default async function HomePage() {
             <Link href="/rankings" className="sp-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
               <Trophy className="h-4 w-4" aria-hidden="true" />
               View SG rankings
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/claim-profile?ref=home_claim" className="sp-secondary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
+              Claim a profile
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -209,43 +213,54 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 id="upcoming-regattas-heading" className="text-2xl font-semibold text-harbour-shadow">Upcoming regattas</h2>
+                <h2 id="upcoming-regattas-heading" className="text-2xl font-semibold text-harbour-shadow">Upcoming &amp; ongoing regattas</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-soft">Dates reflect the stored schedule, not live racing or result status.</p>
               </div>
               <Link href="/calendar" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
                 Full calendar <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {upcomingEvents.map((ev) => (
-                <Link
-                  key={ev.id}
-                  href={`/regattas/${encodeURIComponent(ev.slug)}`}
-                  className="group flex flex-col justify-between rounded-xl border border-cool-veil bg-warm-white p-5 transition-all hover:border-reef-line hover:bg-aqua-mist/40 hover:shadow-xs"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold uppercase tracking-wide text-harbour">
-                        {formatLandingDate(ev.date)}
-                      </p>
-                      {ev.countsForRanking !== false ? (
-                        <span className="rounded-full bg-aqua-mist px-2.5 py-0.5 text-[11px] font-semibold text-harbour">
-                          Ranking
-                        </span>
-                      ) : null}
+              {upcomingEvents.map((ev) => {
+                const timing = landingEventTiming(ev, today);
+                return (
+                  <Link
+                    key={ev.id}
+                    href={`/regattas/${encodeURIComponent(ev.slug)}`}
+                    className="group flex flex-col justify-between rounded-xl border border-cool-veil bg-warm-white p-5 transition-all hover:border-reef-line hover:bg-aqua-mist/40 hover:shadow-xs"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-bold uppercase tracking-wide text-harbour">
+                          {formatLandingDateRange(ev)}
+                        </p>
+                        <div className="flex flex-wrap justify-end gap-1.5">
+                          {timing ? (
+                            <span className="rounded-full bg-sailcloth px-2.5 py-0.5 text-[11px] font-semibold text-harbour">
+                              {timing}
+                            </span>
+                          ) : null}
+                          {ev.countsForRanking !== false ? (
+                            <span className="rounded-full bg-aqua-mist px-2.5 py-0.5 text-[11px] font-semibold text-harbour">
+                              Ranking
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+                      <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">
+                        {ev.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-soft line-clamp-1">{ev.venue || ev.organizer || "Singapore"}</p>
                     </div>
-                    <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">
-                      {ev.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-soft line-clamp-1">{ev.venue || ev.organizer || "Singapore"}</p>
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-cool-veil/70 pt-3 text-xs font-semibold text-harbour">
-                    <span>{Array.isArray(ev.classes) && ev.classes.length ? ev.classes.slice(0, 3).join(" · ") : "Open"}</span>
-                    <span className="inline-flex items-center gap-1">
-                      Event details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-cool-veil/70 pt-3 text-xs font-semibold text-harbour">
+                      <span>{Array.isArray(ev.classes) && ev.classes.length ? ev.classes.slice(0, 3).join(" · ") : "Open"}</span>
+                      <span className="inline-flex items-center gap-1">
+                        Event details <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -287,7 +302,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                   <p className="mt-2.5 text-[11px] leading-relaxed text-slate-soft">
-                    Includes race-by-race finishes, discards, scoring codes, and private notes.
+                    Includes race-by-race finishes, discards and scoring codes. Private notes belong in your account’s separate logbook.
                   </p>
                   <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold">
                     <div className="rounded-lg bg-warm-white px-2 py-1 text-harbour">R1 · 2</div>
@@ -299,7 +314,7 @@ export default async function HomePage() {
 
               <div className="mt-6 border-t border-cool-veil/80 pt-4">
                 <Link
-                  href="/sailors"
+                  href="/claim-profile?ref=home_claim"
                   className="sp-primary inline-flex min-h-10 w-full items-center justify-center gap-2 px-4 text-sm font-semibold"
                 >
                   Find and claim your profile
@@ -322,18 +337,18 @@ export default async function HomePage() {
                 <h3 className="mt-4 text-base font-semibold text-charcoal">For parents</h3>
                 <span className="mt-1.5 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
                 <p className="mt-2.5 text-sm leading-6 text-slate-soft">
-                  Selection trials, national ranking, upcoming races, equipment logs, and coach debriefs in one place.
+                  Find the matching public sailor profile and submit a claim as a parent or guardian. Approved claims enable verified profile management and privacy controls. Private logbooks belong to individual accounts.
                 </p>
 
                 <div className="mt-4 rounded-xl border border-cool-veil bg-sailcloth/60 p-3.5 text-xs">
                   <p className="font-semibold text-harbour">Child profile connection</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-soft">
-                    Request access to your sailor&apos;s profile. We verify family connections before approving private logbook tools.
+                    Claims are reviewed before verified profile management is enabled.
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
-                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Best 3 of 5</span>
-                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Selection trials</span>
-                    <span className="rounded-full bg-aqua-mist px-2 py-0.5 text-harbour">Gear log</span>
+                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Profile details</span>
+                    <span className="rounded-full bg-warm-white px-2 py-0.5 text-harbour">Privacy controls</span>
+                    <span className="rounded-full bg-aqua-mist px-2 py-0.5 text-harbour">Claim review</span>
                   </div>
                 </div>
               </div>
@@ -524,14 +539,17 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl border border-cool-veil bg-sailcloth p-6 text-center sm:flex-row sm:p-8 sm:text-left">
           <div>
             <h2 className="text-xl font-semibold text-harbour-shadow sm:text-2xl">
-              Ready for the upcoming season?
+              Found your sailing record?
             </h2>
             <p className="mt-1.5 text-sm text-slate-soft">
-              Claim your sailor profile to track rankings, selection trials, and private logbooks.
+              Find the right public sailor profile and submit a claim for review. After approval, manage that profile and its privacy controls.
+            </p>
+            <p className="mt-2 text-xs leading-5 text-slate-soft">
+              Your private logbook is separate and does not require a profile claim.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <Link href="/sailors" className="sp-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold">
+            <Link href="/claim-profile?ref=home_claim" className="sp-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold">
               Find &amp; claim profile
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

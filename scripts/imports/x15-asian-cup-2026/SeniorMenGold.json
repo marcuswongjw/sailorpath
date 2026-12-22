@@ -1,0 +1,690 @@
+{
+  "officialSource": {
+    "url": "https://x-15class.org/events/",
+    "title": "X-15 Asian Cup 2026 Thailand — Gold Fleet Senior Male (official results PDF)",
+    "type": "pdf",
+    "visuallyReviewed": true,
+    "pdfCorroboration": true,
+    "checkedOn": "2026-12-21",
+    "review": "User-supplied official final results PDF visually verified page-by-page. All 10 Gold Fleet Senior Male rows, race scores (Q1, Q2, Q3, F1), discards, scoring codes, totals and nett totals reconciled.",
+    "status": "final official results (user-supplied PDF)"
+  },
+  "event": {
+    "slug": "x15-asian-cup-2026",
+    "name": "X-15 Asian Cup 2026",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": "Amara Watersports Club, Jomtien, Pattaya, Thailand",
+    "organizer": "X-15 Class",
+    "classes": [
+      "X-15"
+    ],
+    "geography": "THA",
+    "norUrl": "https://x-15class.org/events/",
+    "noticeBoardUrl": "https://wingfoil.or.jp/x-15-asian-championships-2026/",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "x15-asian-cup-2026-senior-men-gold",
+    "name": "X-15 Asian Cup 2026 (Senior Men — Gold Fleet)",
+    "boatClass": "X-15",
+    "division": "Senior Men Gold",
+    "raceCount": 4,
+    "totalFleetSize": 10,
+    "countsForRanking": false,
+    "status": "published",
+    "scheduleNotes": "Final results from official PDF (Gold Fleet Senior Male, 10 riders; 4 races: Q1, Q2, Q3, F1 with 1 discard). Outside Singapore national rankings."
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Rafferty Read",
+      "officialName": "Rafferty Read",
+      "sailOrBoardNumber": "67",
+      "nationality": "GBR",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": null,
+      "grossScore": 16.0,
+      "nettScore": 3.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(13.0 DNF)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        }
+      ],
+      "sailorId": "d77b48d6-52fb-5adf-b14f-68393530fb0d",
+      "participants": [
+        {
+          "name": "Rafferty Read",
+          "sailorId": "d77b48d6-52fb-5adf-b14f-68393530fb0d",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Henry Myers",
+      "officialName": "Henry Myers",
+      "sailOrBoardNumber": "30",
+      "nationality": "AUS",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": null,
+      "grossScore": 11.0,
+      "nettScore": 5.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 6.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-6"
+        }
+      ],
+      "sailorId": "96d8f9b2-4473-54dc-909e-fa4c2ab89488",
+      "participants": [
+        {
+          "name": "Henry Myers",
+          "sailorId": "96d8f9b2-4473-54dc-909e-fa4c2ab89488",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Tsz Hei Chow",
+      "officialName": "Tsz Hei Chow",
+      "sailOrBoardNumber": "48",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 7.0,
+      "nettScore": 5.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        }
+      ],
+      "sailorId": "64841757-1e96-5564-a514-c4c9f25ec847",
+      "participants": [
+        {
+          "name": "Tsz Hei Chow",
+          "sailorId": "64841757-1e96-5564-a514-c4c9f25ec847",
+          "role": "solo",
+          "newProfile": {
+            "id": "64841757-1e96-5564-a514-c4c9f25ec847",
+            "name": "Tsz Hei Chow",
+            "handle": "tszheichow-x15",
+            "sailNumber": "",
+            "boardNumber": "48",
+            "club": null,
+            "nationality": "HKG",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "64841757-1e96-5564-a514-c4c9f25ec847",
+        "name": "Tsz Hei Chow",
+        "handle": "tszheichow-x15",
+        "sailNumber": "",
+        "boardNumber": "48",
+        "club": null,
+        "nationality": "HKG",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Lin Kai Wa Era",
+      "officialName": "Lin Kai Wa Era",
+      "sailOrBoardNumber": "38",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 13.0,
+      "nettScore": 5.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1"
+        },
+        {
+          "raceNumber": 4,
+          "score": 8.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-8"
+        }
+      ],
+      "sailorId": "4efa5a7e-e5e0-57b7-bf93-530b137991ea",
+      "participants": [
+        {
+          "name": "Lin Kai Wa Era",
+          "sailorId": "4efa5a7e-e5e0-57b7-bf93-530b137991ea",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Satchapong Vimonsatiankit",
+      "officialName": "Satchapong Vimonsatiankit",
+      "sailOrBoardNumber": "53",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 12.0,
+      "nettScore": 8.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        }
+      ],
+      "sailorId": "fb60eabe-7fb2-5888-9c37-c9ce88ed6766",
+      "participants": [
+        {
+          "name": "Satchapong Vimonsatiankit",
+          "sailorId": "fb60eabe-7fb2-5888-9c37-c9ce88ed6766",
+          "role": "solo",
+          "newProfile": {
+            "id": "fb60eabe-7fb2-5888-9c37-c9ce88ed6766",
+            "name": "Satchapong Vimonsatiankit",
+            "handle": "satchapongvimonsatiankit-x15",
+            "sailNumber": "",
+            "boardNumber": "53",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "fb60eabe-7fb2-5888-9c37-c9ce88ed6766",
+        "name": "Satchapong Vimonsatiankit",
+        "handle": "satchapongvimonsatiankit-x15",
+        "sailNumber": "",
+        "boardNumber": "53",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Quan Adriano Cardi",
+      "officialName": "Quan Adriano Cardi",
+      "sailOrBoardNumber": "18",
+      "nationality": "VIE",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 17.0,
+      "nettScore": 11.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-6"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2"
+        },
+        {
+          "raceNumber": 4,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        }
+      ],
+      "sailorId": "ab176080-38a2-5777-b89e-235689d8fd50",
+      "participants": [
+        {
+          "name": "Quan Adriano Cardi",
+          "sailorId": "ab176080-38a2-5777-b89e-235689d8fd50",
+          "role": "solo",
+          "newProfile": {
+            "id": "ab176080-38a2-5777-b89e-235689d8fd50",
+            "name": "Quan Adriano Cardi",
+            "handle": "quanadrianocardi-x15",
+            "sailNumber": "",
+            "boardNumber": "18",
+            "club": null,
+            "nationality": "VIE",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "ab176080-38a2-5777-b89e-235689d8fd50",
+        "name": "Quan Adriano Cardi",
+        "handle": "quanadrianocardi-x15",
+        "sailNumber": "",
+        "boardNumber": "18",
+        "club": null,
+        "nationality": "VIE",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Kapono Sasuke Fukuda",
+      "officialName": "Kapono Sasuke Fukuda",
+      "sailOrBoardNumber": "34",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 19.0,
+      "nettScore": 13.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-6"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 4,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        }
+      ],
+      "sailorId": "055b9519-bc95-5d2a-a51b-3babb9bb0504",
+      "participants": [
+        {
+          "name": "Kapono Sasuke Fukuda",
+          "sailorId": "055b9519-bc95-5d2a-a51b-3babb9bb0504",
+          "role": "solo",
+          "newProfile": {
+            "id": "055b9519-bc95-5d2a-a51b-3babb9bb0504",
+            "name": "Kapono Sasuke Fukuda",
+            "handle": "kaponosasukefukuda-x15",
+            "sailNumber": "",
+            "boardNumber": "34",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "055b9519-bc95-5d2a-a51b-3babb9bb0504",
+        "name": "Kapono Sasuke Fukuda",
+        "handle": "kaponosasukefukuda-x15",
+        "sailNumber": "",
+        "boardNumber": "34",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Whatcharpong juntham",
+      "officialName": "Whatcharpong juntham",
+      "sailOrBoardNumber": "39",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 24.0,
+      "nettScore": 15.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 4,
+          "score": 9.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-9"
+        }
+      ],
+      "sailorId": "d169d11a-e3ed-5c6c-a62b-6a7e05be1ecb",
+      "participants": [
+        {
+          "name": "Whatcharpong juntham",
+          "sailorId": "d169d11a-e3ed-5c6c-a62b-6a7e05be1ecb",
+          "role": "solo",
+          "newProfile": {
+            "id": "d169d11a-e3ed-5c6c-a62b-6a7e05be1ecb",
+            "name": "Whatcharpong Juntham",
+            "handle": "whatcharpongjuntham-x15",
+            "sailNumber": "",
+            "boardNumber": "39",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "d169d11a-e3ed-5c6c-a62b-6a7e05be1ecb",
+        "name": "Whatcharpong Juntham",
+        "handle": "whatcharpongjuntham-x15",
+        "sailNumber": "",
+        "boardNumber": "39",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "Renz Angelo Amboy",
+      "officialName": "Renz Angelo Amboy",
+      "sailOrBoardNumber": "47",
+      "nationality": "PHI",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 23.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 2,
+          "score": 7.0,
+          "code": null,
+          "discarded": true,
+          "raw": "-7"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5"
+        },
+        {
+          "raceNumber": 4,
+          "score": 7.0,
+          "code": null,
+          "discarded": false,
+          "raw": "7"
+        }
+      ],
+      "sailorId": "c10a97c6-a42f-53fb-ba76-e5875a2d6935",
+      "participants": [
+        {
+          "name": "Renz Angelo Amboy",
+          "sailorId": "c10a97c6-a42f-53fb-ba76-e5875a2d6935",
+          "role": "solo",
+          "newProfile": {
+            "id": "c10a97c6-a42f-53fb-ba76-e5875a2d6935",
+            "name": "Renz Angelo Amboy",
+            "handle": "renzangeloamboy-x15",
+            "sailNumber": "",
+            "boardNumber": "47",
+            "club": null,
+            "nationality": "PHI",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "c10a97c6-a42f-53fb-ba76-e5875a2d6935",
+        "name": "Renz Angelo Amboy",
+        "handle": "renzangeloamboy-x15",
+        "sailNumber": "",
+        "boardNumber": "47",
+        "club": null,
+        "nationality": "PHI",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Itsarakul Boonchird",
+      "officialName": "Itsarakul Boonchird",
+      "sailOrBoardNumber": "19",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Gold Fleet Senior Male",
+      "notes": "Asian Countries",
+      "grossScore": 31.0,
+      "nettScore": 18.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4"
+        },
+        {
+          "raceNumber": 3,
+          "score": 13.0,
+          "code": "DNF",
+          "discarded": true,
+          "raw": "(13.0 DNF)"
+        },
+        {
+          "raceNumber": 4,
+          "score": 11.0,
+          "code": "OCS",
+          "discarded": false,
+          "raw": "11.0 OCS"
+        }
+      ],
+      "sailorId": "71469d94-277d-5293-8d5f-ea285575cc98",
+      "participants": [
+        {
+          "name": "Itsarakul Boonchird",
+          "sailorId": "71469d94-277d-5293-8d5f-ea285575cc98",
+          "role": "solo",
+          "newProfile": {
+            "id": "71469d94-277d-5293-8d5f-ea285575cc98",
+            "name": "Itsarakul Boonchird",
+            "handle": "itsarakulboonchird-x15",
+            "sailNumber": "",
+            "boardNumber": "19",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "71469d94-277d-5293-8d5f-ea285575cc98",
+        "name": "Itsarakul Boonchird",
+        "handle": "itsarakulboonchird-x15",
+        "sailNumber": "",
+        "boardNumber": "19",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    }
+  ]
+}

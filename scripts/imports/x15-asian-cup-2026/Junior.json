@@ -1,0 +1,408 @@
+{
+  "officialSource": {
+    "url": "https://x-15class.org/events/",
+    "title": "X-15 Asian Cup 2026 Thailand — Junior Class (Sailwave official results PDF, 20 Dec 2026 14:11)",
+    "type": "pdf",
+    "visuallyReviewed": true,
+    "pdfCorroboration": true,
+    "checkedOn": "2026-12-21",
+    "review": "User-supplied Sailwave results PDF visually verified. Nationalities read from flag icons (THA, SGP, HKG, SGP, TPE, JPN, THA). All 7 Junior (U13/U15) rows, 3 races (R1-R3, 0 discards), codes, totals and nett totals reconciled.",
+    "status": "final results (Sailwave PDF stamped 14:11 20 Dec 2026)"
+  },
+  "event": {
+    "slug": "x15-asian-cup-2026",
+    "name": "X-15 Asian Cup 2026",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": "Amara Watersports Club, Jomtien, Pattaya, Thailand",
+    "organizer": "X-15 Class",
+    "classes": [
+      "X-15"
+    ],
+    "geography": "THA",
+    "norUrl": "https://x-15class.org/events/",
+    "noticeBoardUrl": "https://wingfoil.or.jp/x-15-asian-championships-2026/",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "x15-asian-cup-2026-junior",
+    "name": "X-15 Asian Cup 2026 (Junior — U15 & U13)",
+    "boatClass": "X-15",
+    "division": "U15 and U13",
+    "raceCount": 3,
+    "totalFleetSize": 7,
+    "countsForRanking": false,
+    "status": "published",
+    "scheduleNotes": "Official Sailwave PDF results (Junior Class — U13 & U15 Male, 7 riders; 3 races: R1-R3, 0 discards). Outside Singapore national rankings."
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Thanawat Promwaen (Shane)",
+      "officialName": "Thanawat Promwaen (Shane)",
+      "sailOrBoardNumber": "5",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U13",
+      "grossScore": 3.0,
+      "nettScore": 3.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        }
+      ],
+      "sailorId": "2670b077-48f6-5c31-a9d5-2dd6833ebbdb",
+      "participants": [
+        {
+          "name": "Thanawat Promwaen (Shane)",
+          "sailorId": "2670b077-48f6-5c31-a9d5-2dd6833ebbdb",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Ange Chew",
+      "officialName": "Ange Chew",
+      "sailOrBoardNumber": "7",
+      "nationality": "SGP",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U15",
+      "grossScore": 7.0,
+      "nettScore": 7.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        }
+      ],
+      "sailorId": "9ee77695-4c61-407a-a395-bd60e8b98204",
+      "participants": [
+        {
+          "name": "Ange Chew",
+          "sailorId": "9ee77695-4c61-407a-a395-bd60e8b98204",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Laizhi Andy Ji",
+      "officialName": "Laizhi Andy Ji",
+      "sailOrBoardNumber": "31",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U15",
+      "grossScore": 14.0,
+      "nettScore": 14.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": "UFD",
+          "discarded": false,
+          "raw": "8.0 UFD"
+        },
+        {
+          "raceNumber": 2,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        }
+      ],
+      "sailorId": "7e4d246e-70f4-576b-8dc7-a26356f6e98a",
+      "participants": [
+        {
+          "name": "Laizhi Andy Ji",
+          "sailorId": "7e4d246e-70f4-576b-8dc7-a26356f6e98a",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Mason lau",
+      "officialName": "Mason lau",
+      "sailOrBoardNumber": "4",
+      "nationality": "SGP",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U13",
+      "grossScore": 15.0,
+      "nettScore": 15.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "8.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 4.0,
+          "code": null,
+          "discarded": false,
+          "raw": "4.0"
+        }
+      ],
+      "sailorId": "11c4de1c-e218-403e-8edc-95570b8980df",
+      "participants": [
+        {
+          "name": "Mason lau",
+          "sailorId": "11c4de1c-e218-403e-8edc-95570b8980df",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Chen Yi Fong (Dorian)",
+      "officialName": "Chen Yi Fong (Dorian)",
+      "sailOrBoardNumber": "2",
+      "nationality": "TPE",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U13",
+      "grossScore": 16.0,
+      "nettScore": 16.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": "UFD",
+          "discarded": false,
+          "raw": "8.0 UFD"
+        }
+      ],
+      "sailorId": "599fcb53-870f-5feb-a6e6-a4df1e557d23",
+      "participants": [
+        {
+          "name": "Chen Yi Fong (Dorian)",
+          "sailorId": "599fcb53-870f-5feb-a6e6-a4df1e557d23",
+          "role": "solo",
+          "newProfile": {
+            "id": "599fcb53-870f-5feb-a6e6-a4df1e557d23",
+            "name": "Chen Yi Fong (Dorian)",
+            "handle": "chenyifongdorian-x15",
+            "sailNumber": "",
+            "boardNumber": "2",
+            "club": null,
+            "nationality": "TPE",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "599fcb53-870f-5feb-a6e6-a4df1e557d23",
+        "name": "Chen Yi Fong (Dorian)",
+        "handle": "chenyifongdorian-x15",
+        "sailNumber": "",
+        "boardNumber": "2",
+        "club": null,
+        "nationality": "TPE",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Kodai Kagawa",
+      "officialName": "Kodai Kagawa",
+      "sailOrBoardNumber": "37",
+      "nationality": "JPN",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U15",
+      "grossScore": 19.0,
+      "nettScore": 19.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "8.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 6.0,
+          "code": null,
+          "discarded": false,
+          "raw": "6.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": null,
+          "discarded": false,
+          "raw": "5.0"
+        }
+      ],
+      "sailorId": "b530fc82-4537-501d-8666-9804638f5b8b",
+      "participants": [
+        {
+          "name": "Kodai Kagawa",
+          "sailorId": "b530fc82-4537-501d-8666-9804638f5b8b",
+          "role": "solo",
+          "newProfile": {
+            "id": "b530fc82-4537-501d-8666-9804638f5b8b",
+            "name": "Kodai Kagawa",
+            "handle": "kodaikagawa-x15",
+            "sailNumber": "",
+            "boardNumber": "37",
+            "club": null,
+            "nationality": "JPN",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "b530fc82-4537-501d-8666-9804638f5b8b",
+        "name": "Kodai Kagawa",
+        "handle": "kodaikagawa-x15",
+        "sailNumber": "",
+        "boardNumber": "37",
+        "club": null,
+        "nationality": "JPN",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Krunchai vimonsatiankit",
+      "officialName": "Krunchai vimonsatiankit",
+      "sailOrBoardNumber": "35",
+      "nationality": "THA",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "Junior Class",
+      "ageGroup": "U15",
+      "grossScore": 24.0,
+      "nettScore": 24.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 8.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "8.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 8.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "8.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 8.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "8.0 DNC"
+        }
+      ],
+      "sailorId": "4d188752-a8e4-54b5-8e17-7635f7c586b5",
+      "participants": [
+        {
+          "name": "Krunchai vimonsatiankit",
+          "sailorId": "4d188752-a8e4-54b5-8e17-7635f7c586b5",
+          "role": "solo",
+          "newProfile": {
+            "id": "4d188752-a8e4-54b5-8e17-7635f7c586b5",
+            "name": "Krunchai Vimonsatiankit",
+            "handle": "krunchaivimonsatiankit-x15",
+            "sailNumber": "",
+            "boardNumber": "35",
+            "club": null,
+            "nationality": "THA",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "4d188752-a8e4-54b5-8e17-7635f7c586b5",
+        "name": "Krunchai Vimonsatiankit",
+        "handle": "krunchaivimonsatiankit-x15",
+        "sailNumber": "",
+        "boardNumber": "35",
+        "club": null,
+        "nationality": "THA",
+        "gender": "M"
+      }
+    }
+  ]
+}

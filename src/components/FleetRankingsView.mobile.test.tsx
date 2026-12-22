@@ -1,9 +1,10 @@
 /** @vitest-environment jsdom */
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FleetRankingsView } from "./FleetRankingsView";
 import type { RankedSailor } from "@/lib/ranking";
+import * as datesSg from "@/lib/datesSg";
 
 vi.mock("next/link", () => ({
   default: ({
@@ -77,6 +78,8 @@ const alyssa: RankedSailor = {
   ],
 };
 
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
 describe("FleetRankingsView mobile board", () => {
   it("keeps event names on the rail and shows squad chips", async () => {
     const user = userEvent.setup();
@@ -127,5 +130,22 @@ describe("FleetRankingsView mobile board", () => {
     expect(screen.getAllByText("No Year").length).toBeGreaterThan(0);
     expect(screen.queryByText("Born —")).not.toBeInTheDocument();
     expect(screen.queryByText("2013")).not.toBeInTheDocument();
+  });
+
+  it("recomputes squad options across the 2027 boundary even when the ranked array is unchanged", async () => {
+    vi.spyOn(datesSg, "rankingPeriodOptions").mockReturnValue([{ period, label: "Jul – Dec 2026", isCurrent: true }]);
+    const legacyRows = [{ ...alyssa, periodSquadStatus: null, nationalSquadStatus: "Nat A" }];
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ranked: legacyRows }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<FleetRankingsView fleet="Gold" initialPeriod={period} initialRanked={legacyRows} />);
+    const squad = screen.getByRole("combobox", { name: "Filter by squad" });
+    expect(squad).toHaveTextContent("Nat A");
+    const nextPeriod = screen.getByRole("option", { name: "Jan – Jun 2027 (Upcoming)" });
+    await user.selectOptions(nextPeriod.closest("select")!, "2027|Jan-Jun");
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/rankings?fleet=Gold&year=2027&half=Jan-Jun"));
+    await waitFor(() => expect(squad).not.toHaveTextContent("Nat A"));
+    expect(squad).toHaveTextContent("All squads");
+    expect(squad).toHaveTextContent("No squad");
   });
 });

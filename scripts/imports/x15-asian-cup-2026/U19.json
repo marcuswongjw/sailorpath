@@ -1,0 +1,256 @@
+{
+  "officialSource": {
+    "url": "https://x-15class.org/events/",
+    "title": "X-15 Asian Cup 2026 Thailand — U19 Class (Sailwave official results PDF, 20 Dec 2026 14:11)",
+    "type": "pdf",
+    "visuallyReviewed": true,
+    "pdfCorroboration": true,
+    "checkedOn": "2026-12-21",
+    "review": "User-supplied Sailwave results PDF visually verified. Nationalities read from flag icons (HKG, HKG, NOR, HKG). All 4 U19 Male rows, 3 races (R1-R3, 0 discards), codes, totals and nett totals reconciled.",
+    "status": "final results (Sailwave PDF stamped 14:11 20 Dec 2026)"
+  },
+  "event": {
+    "slug": "x15-asian-cup-2026",
+    "name": "X-15 Asian Cup 2026",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": "Amara Watersports Club, Jomtien, Pattaya, Thailand",
+    "organizer": "X-15 Class",
+    "classes": [
+      "X-15"
+    ],
+    "geography": "THA",
+    "norUrl": "https://x-15class.org/events/",
+    "noticeBoardUrl": "https://wingfoil.or.jp/x-15-asian-championships-2026/",
+    "isSelectionTrial": false
+  },
+  "sheet": {
+    "slug": "x15-asian-cup-2026-u19",
+    "name": "X-15 Asian Cup 2026 (U19)",
+    "boatClass": "X-15",
+    "division": "U19",
+    "raceCount": 3,
+    "totalFleetSize": 4,
+    "countsForRanking": false,
+    "status": "published",
+    "scheduleNotes": "Official Sailwave PDF results (U19 Class — Male, 4 riders; 3 races: R1-R3, 0 discards). Outside Singapore national rankings."
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Mack Wong",
+      "officialName": "Mack Wong",
+      "sailOrBoardNumber": "11",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "U19 Class",
+      "ageGroup": "U19",
+      "grossScore": 3.0,
+      "nettScore": 3.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 1.0,
+          "code": null,
+          "discarded": false,
+          "raw": "1.0"
+        }
+      ],
+      "sailorId": "983252bf-8a99-5f85-a6ea-837957551ac6",
+      "participants": [
+        {
+          "name": "Mack Wong",
+          "sailorId": "983252bf-8a99-5f85-a6ea-837957551ac6",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Alvin Lo",
+      "officialName": "Alvin Lo",
+      "sailOrBoardNumber": "43",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "U19 Class",
+      "ageGroup": "U19",
+      "grossScore": 6.0,
+      "nettScore": 6.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        },
+        {
+          "raceNumber": 2,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 2.0,
+          "code": null,
+          "discarded": false,
+          "raw": "2.0"
+        }
+      ],
+      "sailorId": "7709e1c5-db2b-59cb-bb23-10b53327db7a",
+      "participants": [
+        {
+          "name": "Alvin Lo",
+          "sailorId": "7709e1c5-db2b-59cb-bb23-10b53327db7a",
+          "role": "solo",
+          "newProfile": {
+            "id": "7709e1c5-db2b-59cb-bb23-10b53327db7a",
+            "name": "Alvin Lo",
+            "handle": "alvinlo-x15",
+            "sailNumber": "",
+            "boardNumber": "43",
+            "club": null,
+            "nationality": "HKG",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "7709e1c5-db2b-59cb-bb23-10b53327db7a",
+        "name": "Alvin Lo",
+        "handle": "alvinlo-x15",
+        "sailNumber": "",
+        "boardNumber": "43",
+        "club": null,
+        "nationality": "HKG",
+        "gender": "M"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Idan Shubin",
+      "officialName": "Idan Shubin",
+      "sailOrBoardNumber": "27",
+      "nationality": "NOR",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "U19 Class",
+      "ageGroup": "U19",
+      "grossScore": 11.0,
+      "nettScore": 11.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": "UFD",
+          "discarded": false,
+          "raw": "5.0 UFD"
+        },
+        {
+          "raceNumber": 2,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        },
+        {
+          "raceNumber": 3,
+          "score": 3.0,
+          "code": null,
+          "discarded": false,
+          "raw": "3.0"
+        }
+      ],
+      "sailorId": "ce0857fc-426e-5273-a084-fa037dd46dfe",
+      "participants": [
+        {
+          "name": "Idan Shubin",
+          "sailorId": "ce0857fc-426e-5273-a084-fa037dd46dfe",
+          "role": "solo"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Chun Kiu Curtis, Ho",
+      "officialName": "Chun Kiu Curtis, Ho",
+      "sailOrBoardNumber": "87",
+      "nationality": "HKG",
+      "gender": "M",
+      "club": null,
+      "sourceDivision": "U19 Class",
+      "ageGroup": "U19",
+      "grossScore": 15.0,
+      "nettScore": 15.0,
+      "races": [
+        {
+          "raceNumber": 1,
+          "score": 5.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "5.0 DNC"
+        },
+        {
+          "raceNumber": 2,
+          "score": 5.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "5.0 DNC"
+        },
+        {
+          "raceNumber": 3,
+          "score": 5.0,
+          "code": "DNC",
+          "discarded": false,
+          "raw": "5.0 DNC"
+        }
+      ],
+      "sailorId": "d411e37b-87de-5d11-9875-e748b09a2707",
+      "participants": [
+        {
+          "name": "Chun Kiu Curtis, Ho",
+          "sailorId": "d411e37b-87de-5d11-9875-e748b09a2707",
+          "role": "solo",
+          "newProfile": {
+            "id": "d411e37b-87de-5d11-9875-e748b09a2707",
+            "name": "Chun Kiu Curtis Ho",
+            "handle": "chunkiucurtisho-x15",
+            "sailNumber": "",
+            "boardNumber": "87",
+            "club": null,
+            "nationality": "HKG",
+            "gender": "M"
+          }
+        }
+      ],
+      "newProfile": {
+        "id": "d411e37b-87de-5d11-9875-e748b09a2707",
+        "name": "Chun Kiu Curtis Ho",
+        "handle": "chunkiucurtisho-x15",
+        "sailNumber": "",
+        "boardNumber": "87",
+        "club": null,
+        "nationality": "HKG",
+        "gender": "M"
+      }
+    }
+  ]
+}

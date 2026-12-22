@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { formatNewsDate, getPublishedNewsArticle } from "@/lib/news";
 import { parseNewsBody } from "@/lib/newsBody";
+import { CLAIM_GUIDE_SLUG } from "@/lib/claimGuide";
 
 type NewsArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -192,6 +193,14 @@ export default async function NewsArticlePage({
             </p>
           ) : null}
         </footer>
+
+        {article.slug === CLAIM_GUIDE_SLUG ? (
+          <p className="mt-4 text-sm">
+            <Link href="/support" className="font-semibold text-harbour hover:underline">
+              Get help with a missing or incorrect record →
+            </Link>
+          </p>
+        ) : null}
       </article>
     </main>
   );

@@ -2,7 +2,7 @@
 
 import { RankingScenarioNotice } from "@/components/RankingScenarioNotice";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { RankedSailor, Period } from "@/lib/ranking";
 import {
@@ -263,12 +263,15 @@ export function FleetRankingsView({
   );
 
   /** Period squad only (natSquadStatus* for selected half via API periodSquadStatus) */
-  const squadForFilter = (s: RankedSailor) =>
-    String(
-      s.periodSquadStatus ||
-        (period.year < 2027 ? s.nationalSquadStatus : "") ||
-        ""
-    ).trim();
+  const squadForFilter = useCallback(
+    (s: RankedSailor) =>
+      String(
+        s.periodSquadStatus ||
+          (period.year < 2027 ? s.nationalSquadStatus : "") ||
+          ""
+      ).trim(),
+    [period.year]
+  );
 
   const nextSquadFor = (s: RankedSailor) =>
     String(s.nextPeriodSquadStatus || "").trim() || null;
@@ -280,7 +283,7 @@ export function FleetRankingsView({
       if (v) set.add(v);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [ranked]);
+  }, [ranked, squadForFilter]);
 
   /** R1–R5 slots shared across the fleet */
   const eventSlots: Slot[] = useMemo(() => {
@@ -347,7 +350,7 @@ export function FleetRankingsView({
       }
       return true;
     });
-  }, [rankingWithProjection, genderFilter, squadFilter, showSquad]);
+  }, [rankingWithProjection, genderFilter, squadFilter, showSquad, squadForFilter]);
 
   const displayRanks = useMemo(
     () =>

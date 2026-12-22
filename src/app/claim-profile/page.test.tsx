@@ -49,6 +49,18 @@ describe("claim landing page", () => {
     expect(screen.getByRole("link", { name: "Browse full sailor directory →" })).toHaveAttribute("href", "/sailors");
   });
 
+  it("answers claim questions and links the complete approved guide without replacing sign-in or search", async () => {
+    await renderPage({ ref: "home_claim" });
+    const faq = screen.getByRole("region", { name: "Profile claim questions" });
+    expect(faq).toHaveTextContent("Verified management of the matched public sailor profile and its privacy controls.");
+    expect(faq).toHaveTextContent("Public profiles and results can be browsed without an account.");
+    expect(faq).toHaveTextContent("A claim does not open another account’s journal.");
+    expect(faq).toHaveTextContent("Management access follows approval.");
+    expect(within(faq).getByRole("link", { name: "Read the step-by-step claim guide →" })).toHaveAttribute("href", "/news/how-to-claim-your-sailorpath-profile");
+    expect(loginReturn()).toBe("/claim-profile?ref=home_claim");
+    expect(screen.getByRole("searchbox")).toBeInTheDocument();
+  });
+
   it("awaits searchParams and preserves only the bounded campaign in generic sign-in", async () => {
     const ref = "club &next=https://elsewhere.test/#invite";
     await renderPage({ ref: ` ${ref} `, q: "Sailor Name", name: "Sailor Name", notes: "private note", email: "private@example.test", next: "https://elsewhere.test", claim: "0" });

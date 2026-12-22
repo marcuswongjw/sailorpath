@@ -1,81 +1,121 @@
 /**
- * X-15 Global Ranking — Beta (v0.2) Module
+ * X-15 Performance Index — v1.0 (Beta)
  *
- * Implements the six governance & methodological principles in `docs/X15_GLOBAL_RANKING_FRAMEWORK.md`:
- * 1. Simplified counting: Best 6 eligible results (max 1x200, max 2x100, remaining up to 6 filled by 50).
- *    System automatically selects the combination that yields the highest total points.
- * 2. Rider-specific Worlds rollover: A rider counts their most recent eligible Worlds result in that division
- *    for up to 24 months. Competing in a subsequent eligible Worlds in the same division replaces the prior result,
- *    even if lower. Cancelled/invalid championships do not trigger replacement. Other results expire in 12 months.
- * 3. Fleet size (N) and valid starters: Starters must have started >=1 race (not all DNS/DNC). Re-index P in [1, N].
- *    Race-level DQs (DSQ, UFD, BFD, RET) retain valid starter status; series-level DQs (DGM/RRS 69) held for review.
- * 4. Division mapping & progression: Results map to 5 ladders via admin confirmation; Junior results stay on Junior ladder.
- * 5. Full breakdown over regional caps: Counted events, excluded events, points, grades, expiry and beta notes.
- * 6. Governance & proposed target grades: Provisional status support during 7-day correction window & post-window corrections.
+ * Replaces the v0.2 additive Best-6 points model with a calendar-aware,
+ * strength-of-field Performance Index designed for the 2026–2027 X-15 circuit:
+ *
+ * 1. Four Equipment-Aligned Ladders:
+ *    - Senior Men (6.5m & 5m carbon) — unifies Gold + Silver fleets automatically
+ *    - Women (Senior & U19; 6m & 4.5m carbon) — with U19 filter tag
+ *    - Youth (U19 & U17; carbon) — keeps mixed U17 (5.5m & 4m) together; U17 Female is NOT merged into Senior Women
+ *    - Junior (U15 & U13; aluminium mast) — with U13 filter tag
+ * 2. Dynamic Event Strength (0–1000):
+ *    Tier Floor + Fleet Depth (log2 valid starters + nations) + Field Quality Bonus (prior index of top seeded attendees).
+ * 3. Non-Linear Finish Curve:
+ *    Top-heavy curve 0.15 + 0.85 * ((N - P) / (N - 1))^1.35 rewarding podiums and Gold Fleet.
+ * 4. Peak-Anchored Best-3 Weighted Average (no volume/travel-budget distortion):
+ *    - 1 event:  0.85 * E1 (15% single-event confirmation discount)
+ *    - 2 events: 0.60 * E1 + 0.40 * E2
+ *    - 3+ events: 0.50 * E1 + 0.30 * E2 + 0.20 * E3
+ * 5. Smooth Rolling Time Decay (no 365-day cliff):
+ *    - Standard events: 100% weight for 12 months, linear decay to 0% over months 12–18.
+ *    - World / Youth World Championships: rider-specific replacement on next valid Worlds;
+ *      100% weight for 18 months, linear decay to 0% over months 18–24.
+ * 6. Companion Calendar-Year Season Tour Standings:
+ *    Best 4 raw event scores within a single calendar year (e.g. 2027).
  */
 
-export type X15RankingDivisionKey =
-  | "senior-men"
-  | "senior-women"
-  | "youth-men-u19-u17"
-  | "youth-women-u19-u17"
-  | "junior-u15-u13";
-
-export type X15EventGradeValue = 200 | 100 | 50 | 0;
+export type X15LadderKey = "senior-men" | "women" | "youth" | "junior";
 
 export type X15EventCategory =
   | "world-championship"
   | "youth-world-championship"
   | "continental-championship"
-  | "major-international"
   | "class-circuit-open"
   | "national-championship"
   | "non-scoring";
 
-export interface X15DivisionDefinition {
-  key: X15RankingDivisionKey;
+export interface X15LadderDefinition {
+  key: X15LadderKey;
   label: string;
   shortLabel: string;
+  equipmentSpec: string;
+  filterTags: readonly string[];
   acceptedSheetDivisions: readonly string[];
 }
 
-export const X15_RANKING_DIVISIONS: readonly X15DivisionDefinition[] = [
+export const X15_RANKING_LADDERS: readonly X15LadderDefinition[] = [
   {
     key: "senior-men",
     label: "Senior Men",
     shortLabel: "Senior Men",
-    acceptedSheetDivisions: ["Senior Men", "Senior Male"],
+    equipmentSpec: "Carbon mast · 6.5m & 5m wings",
+    filterTags: ["Master"],
+    acceptedSheetDivisions: [
+      "Senior Men",
+      "Senior Male",
+      "Senior Men Gold",
+      "Senior Men Silver",
+      "Gold Fleet Senior Male",
+      "Silver Fleet Senior Male",
+    ],
   },
   {
-    key: "senior-women",
-    label: "Senior Women",
-    shortLabel: "Senior Women",
-    acceptedSheetDivisions: ["Senior Women", "Senior Female"],
+    key: "women",
+    label: "Women (Senior & U19)",
+    shortLabel: "Women",
+    equipmentSpec: "Carbon mast · 6m & 4.5m wings",
+    filterTags: ["U19", "Master"],
+    acceptedSheetDivisions: [
+      "Senior Women",
+      "Senior Female",
+      "U19 and U17 Women",
+      "Youth Female U19",
+      "Youth Female (U19)",
+      "U19 Women",
+      "Women",
+      "Female",
+    ],
   },
   {
-    key: "youth-men-u19-u17",
-    label: "Youth Men (U19 & U17)",
-    shortLabel: "U19 & U17 Men",
-    acceptedSheetDivisions: ["U19 and U17 Men", "Youth Male U19", "Youth Male (U19)", "U19 Men"],
+    key: "youth",
+    label: "Youth (U19 & U17)",
+    shortLabel: "Youth U19/U17",
+    equipmentSpec: "Carbon mast · U19 (6m/4.5m) & U17 (5.5m/4m)",
+    filterTags: ["U17", "Female"],
+    acceptedSheetDivisions: [
+      "U19 and U17 Men",
+      "Youth Male U19",
+      "Youth Male (U19)",
+      "U19 Men",
+      "U19",
+      "U17",
+    ],
   },
   {
-    key: "youth-women-u19-u17",
-    label: "Youth Women (U19 & U17)",
-    shortLabel: "U19 & U17 Women",
-    acceptedSheetDivisions: ["U19 and U17 Women", "Youth Female U19", "Youth Female (U19)", "U19 Women"],
-  },
-  {
-    key: "junior-u15-u13",
+    key: "junior",
     label: "Junior (U15 & U13)",
-    shortLabel: "U15 & U13",
-    acceptedSheetDivisions: ["U15 and U13", "Junior U15", "Junior (U15)", "U15"],
+    shortLabel: "Junior U15/U13",
+    equipmentSpec: "Aluminium mast · U15 (5m/4m) & U13 (4.5m)",
+    filterTags: ["U13", "Female"],
+    acceptedSheetDivisions: [
+      "U15 and U13",
+      "Junior U15",
+      "Junior (U15)",
+      "U15",
+      "Junior",
+      "Junior — U15 & U13",
+    ],
   },
 ] as const;
 
-export function normalizeX15RankingDivision(rawDivision: string | null | undefined): X15RankingDivisionKey | null {
+export const X15_INDEX_BETA_NOTICE =
+  "Beta Notice: The X-15 Performance Index is a peak-anchored, strength-of-field rolling index (best 3 results across an 18-month window) designed to compare riders fairly across uneven regional calendars.";
+
+export function normalizeX15Ladder(rawDivision: string | null | undefined): X15LadderKey | null {
   if (!rawDivision) return null;
   const cleaned = rawDivision.trim().toLowerCase().replace(/\s+/g, " ");
-  for (const def of X15_RANKING_DIVISIONS) {
+  for (const def of X15_RANKING_LADDERS) {
     if (def.acceptedSheetDivisions.some((candidate) => candidate.toLowerCase() === cleaned)) {
       return def.key;
     }
@@ -110,6 +150,7 @@ export interface ReindexedRiderRecord<T extends RawRiderRaceRecord> {
   isValidStarter: boolean;
   reindexedPlace: number | null; // P in [1, N]
   heldForReview: boolean;
+  fleet?: "Gold" | "Silver";
 }
 
 /**
@@ -155,14 +196,51 @@ export function reindexDivisionStarters<T extends RawRiderRaceRecord>(
     });
   }
 
-  const validStartersCount = currentRank - 1;
-  return { validStartersCount, reindexed };
+  return { validStartersCount: currentRank - 1, reindexed };
 }
 
 /**
- * Minimum completed races required for a division to score ranking points:
- * - World, Youth World & Continental Championships: >= 2 completed races (when valid under event SIs)
- * - Major Internationals, Class Circuit Opens & National Championships: >= 3 completed races
+ * Unifies Gold and Silver fleet sheets of the same event & division into a single
+ * re-indexed fleet: all valid Gold starters occupy places 1..N_gold, followed by
+ * all valid Silver starters occupying N_gold+1..N_total.
+ */
+export function unifyGoldSilverFleets<T extends RawRiderRaceRecord>(
+  goldEntries: readonly T[],
+  silverEntries: readonly T[],
+): {
+  validStartersCount: number;
+  goldValidCount: number;
+  silverValidCount: number;
+  reindexed: ReindexedRiderRecord<T>[];
+} {
+  const goldRes = reindexDivisionStarters(goldEntries);
+  const silverRes = reindexDivisionStarters(silverEntries);
+
+  const combined: ReindexedRiderRecord<T>[] = [];
+  for (const item of goldRes.reindexed) {
+    combined.push({ ...item, fleet: "Gold" });
+  }
+  for (const item of silverRes.reindexed) {
+    combined.push({
+      ...item,
+      fleet: "Silver",
+      reindexedPlace:
+        item.isValidStarter && item.reindexedPlace !== null
+          ? goldRes.validStartersCount + item.reindexedPlace
+          : null,
+    });
+  }
+
+  return {
+    validStartersCount: goldRes.validStartersCount + silverRes.validStartersCount,
+    goldValidCount: goldRes.validStartersCount,
+    silverValidCount: silverRes.validStartersCount,
+    reindexed: combined,
+  };
+}
+
+/**
+ * Minimum completed races required for a division to score on the Performance Index.
  */
 export function minCompletedRacesForCategory(category: X15EventCategory): number {
   switch (category) {
@@ -170,7 +248,6 @@ export function minCompletedRacesForCategory(category: X15EventCategory): number
     case "youth-world-championship":
     case "continental-championship":
       return 2;
-    case "major-international":
     case "class-circuit-open":
     case "national-championship":
       return 3;
@@ -180,247 +257,340 @@ export function minCompletedRacesForCategory(category: X15EventCategory): number
 }
 
 /**
- * Minimum valid starters across all X-15 scoring divisions at the event to hold its proposed target grade.
+ * Base Event Strength floor by championship tier (0–1000 scale).
  */
-export function minEventStartersForCategory(category: X15EventCategory): number {
+export function tierFloorForCategory(category: X15EventCategory): number {
   switch (category) {
     case "world-championship":
+      return 600;
     case "youth-world-championship":
-      return 3;
+      return 550;
     case "continental-championship":
-      return 15;
-    case "major-international":
-      return 25;
+      return 400;
     case "class-circuit-open":
     case "national-championship":
-      return 10;
+      return 250;
     case "non-scoring":
-      return Infinity;
+      return 0;
   }
 }
 
-/**
- * Division fleet-size multiplier m(N):
- * - N >= 5: 1.0 (full grade points)
- * - N in {3, 4}: 0.8 (beta small-fleet scaling for emerging regional fleets)
- * - N < 3: 0.0 (visible on profile, 0 ranking points)
- */
-export function smallFleetMultiplier(validStarters: number): number {
-  if (!Number.isFinite(validStarters) || validStarters < 3) return 0;
-  if (validStarters < 5) return 0.8;
-  return 1.0;
-}
-
-export interface X15PointCalculationInput {
-  grade: X15EventGradeValue;
+export interface X15EventStrengthInput {
   category: X15EventCategory;
   validStarters: number; // N
-  place: number; // P (re-indexed among valid starters)
+  nationsCount: number;
   completedRaces: number;
-  didStartAtLeastOneRace?: boolean;
+  /** Prior X-15 Index values of riders competing in this division (for Field Quality Bonus). */
+  attendeePriorIndexes?: readonly number[];
+}
+
+export interface X15EventStrengthBreakdown {
+  eventStrength: number; // 0..1000
+  tierFloor: number;
+  fleetDepthBonus: number;
+  nationsBonus: number;
+  fieldQualityBonus: number;
+  isScoring: boolean;
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
 }
 
 /**
- * Calculates single-event X-15 Global Ranking points rounded to 2 decimal places:
- * Points = E * m(N) * (N - P + 1) / N
+ * Calculates Dynamic Event Strength on a 0–1000 scale:
+ *   EventStrength = min(1000, TierFloor + FleetDepthBonus + NationsBonus + FieldQualityBonus)
+ * where:
+ *   - FleetDepthBonus   = min(250, 50 * log2(max(2, N_valid)))
+ *   - NationsBonus      = min(50, 5 * nationsCount)
+ *   - FieldQualityBonus = min(100, avg(top 3 attendee prior indexes) * 0.18)
  */
-export function calculateX15EventPoints(input: X15PointCalculationInput): number {
-  const {
-    grade,
-    category,
-    validStarters: N,
-    place: P,
-    completedRaces,
-    didStartAtLeastOneRace = true,
-  } = input;
+export function calculateX15EventStrength(input: X15EventStrengthInput): X15EventStrengthBreakdown {
+  const { category, validStarters, nationsCount, completedRaces, attendeePriorIndexes = [] } = input;
+  const tierFloor = tierFloorForCategory(category);
 
-  if (grade === 0 || category === "non-scoring" || !didStartAtLeastOneRace) return 0;
-  if (!Number.isInteger(N) || N < 3) return 0;
-  if (!Number.isInteger(P) || P < 1 || P > N) return 0;
-  if (completedRaces < minCompletedRacesForCategory(category)) return 0;
+  if (
+    category === "non-scoring" ||
+    tierFloor <= 0 ||
+    !Number.isInteger(validStarters) ||
+    validStarters < 3 ||
+    completedRaces < minCompletedRacesForCategory(category)
+  ) {
+    return {
+      eventStrength: 0,
+      tierFloor: 0,
+      fleetDepthBonus: 0,
+      nationsBonus: 0,
+      fieldQualityBonus: 0,
+      isScoring: false,
+    };
+  }
 
-  const multiplier = smallFleetMultiplier(N);
-  const rawPoints = (grade * multiplier * (N - P + 1)) / N;
-  return Math.round(rawPoints * 100) / 100;
+  const fleetDepthBonus = round1(Math.min(250, 50 * Math.log2(Math.max(2, validStarters))));
+  const nationsBonus = round1(Math.min(50, 5 * Math.max(0, nationsCount)));
+
+  const top3 = [...attendeePriorIndexes]
+    .filter((v) => Number.isFinite(v) && v > 0)
+    .sort((a, b) => b - a)
+    .slice(0, 3);
+  const fieldQualityBonus =
+    top3.length > 0 ? round1(Math.min(100, (top3.reduce((acc, v) => acc + v, 0) / 3) * 0.18)) : 0;
+
+  const eventStrength = round1(Math.min(1000, tierFloor + fleetDepthBonus + nationsBonus + fieldQualityBonus));
+
+  return {
+    eventStrength,
+    tierFloor,
+    fleetDepthBonus,
+    nationsBonus,
+    fieldQualityBonus,
+    isScoring: true,
+  };
 }
 
-export interface X15RiderResultCandidate {
+/**
+ * Top-heavy finish curve in [0.15, 1.0]:
+ *   finishFactor(P, N) = 0.15 + 0.85 * ((N - P) / (N - 1))^1.35
+ */
+export function calculateX15FinishFactor(place: number, validStarters: number): number {
+  if (!Number.isInteger(validStarters) || validStarters < 3) return 0;
+  if (!Number.isInteger(place) || place < 1 || place > validStarters) return 0;
+  return 0.15 + 0.85 * Math.pow((validStarters - place) / (validStarters - 1), 1.35);
+}
+
+/**
+ * Calculates a rider's single-event score on the 0–1000 X-15 Performance Index scale.
+ */
+export function calculateX15EventScore(input: {
+  eventStrength: number;
+  place: number;
+  validStarters: number;
+  didStartAtLeastOneRace?: boolean;
+}): number {
+  const { eventStrength, place, validStarters, didStartAtLeastOneRace = true } = input;
+  if (!didStartAtLeastOneRace || eventStrength <= 0) return 0;
+  const factor = calculateX15FinishFactor(place, validStarters);
+  if (factor <= 0) return 0;
+  return round1(eventStrength * factor);
+}
+
+function diffDaysUtc(earlierIso: string, laterIso: string): number {
+  const [y1, m1, d1] = earlierIso.split("-").map(Number);
+  const [y2, m2, d2] = laterIso.split("-").map(Number);
+  const t1 = Date.UTC(y1, m1 - 1, d1);
+  const t2 = Date.UTC(y2, m2 - 1, d2);
+  return Math.floor((t2 - t1) / 86_400_000);
+}
+
+export function isWorldsCategory(category: X15EventCategory): boolean {
+  return category === "world-championship" || category === "youth-world-championship";
+}
+
+/**
+ * Smooth time-decay weight in [0, 1]:
+ * - Standard events: 1.0 for 0..365 days (12m), linear decay to 0.0 over 365..548 days (12–18m).
+ * - World / Youth World Championships: 1.0 for 0..548 days (18m), linear decay to 0.0 over 548..730 days (18–24m).
+ */
+export function calculateX15RecencyWeight(
+  eventEndDate: string,
+  asOfDate: string,
+  category: X15EventCategory,
+): number {
+  const days = diffDaysUtc(eventEndDate, asOfDate);
+  if (days < 0) return 0;
+
+  const fullDays = isWorldsCategory(category) ? 548 : 365;
+  const maxDays = isWorldsCategory(category) ? 730 : 548;
+
+  if (days <= fullDays) return 1.0;
+  if (days >= maxDays) return 0.0;
+  return Math.round(((maxDays - days) / (maxDays - fullDays)) * 10000) / 10000;
+}
+
+export interface X15RiderEventResult {
   eventId: string;
   eventSlug: string;
   eventName: string;
-  division: X15RankingDivisionKey;
+  ladder: X15LadderKey;
   eventEndDate: string; // YYYY-MM-DD
-  grade: X15EventGradeValue;
   category: X15EventCategory;
-  points: number;
+  eventStrength: number; // 0..1000
+  rawScore: number; // 0..1000 (before recency decay)
   reindexedPlace: number;
   officialPlace: number;
   validStarters: number;
-  isValidChampionship?: boolean; // defaults to true; if false (e.g. cancelled/invalid), cannot count
+  fleet?: "Gold" | "Silver";
+  isValidChampionship?: boolean; // defaults to true
   isProvisional?: boolean;
 }
 
-export interface X15RiderRollingSeriesSummary {
-  division: X15RankingDivisionKey;
-  totalPoints: number;
-  eventsCounted: number;
-  countedEvents: X15RiderResultCandidate[];
+export interface X15CountedEventBreakdown {
+  result: X15RiderEventResult;
+  recencyWeight: number;
+  effectiveScore: number; // rawScore * recencyWeight
+  slotWeight: number; // 0.85 | 0.60 | 0.50 | 0.40 | 0.30 | 0.20
+  contribution: number; // effectiveScore * slotWeight
+}
+
+export interface X15RiderIndexSummary {
+  ladder: X15LadderKey;
+  indexScore: number; // 0..1000
+  eventsCounted: number; // 0..3
+  isSingleEventDiscounted: boolean;
+  countedEvents: X15CountedEventBreakdown[];
   excludedEvents: Array<{
-    candidate: X15RiderResultCandidate;
+    result: X15RiderEventResult;
     reason:
-      | "zero-points"
+      | "zero-score"
       | "invalid-championship"
-      | "expired-12m"
-      | "expired-24m-worlds"
+      | "expired"
       | "replaced-by-subsequent-worlds"
-      | "surpassed-by-better-combination";
+      | "outside-top-3";
   }>;
   hasProvisionalResults: boolean;
   betaNotice: string;
 }
 
-export const X15_BETA_RANKING_NOTICE =
-  "Beta Notice: Global ranking totals reflect a combination of competitive performance and rider access to pre-designated international events. Standings will evolve as regional calendar density expands.";
-
-function addMonthsIso(isoDate: string, months: number): string {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  const dt = new Date(Date.UTC(y, m - 1 + months, d));
-  return dt.toISOString().slice(0, 10);
-}
-
 /**
- * Computes a rider's rolling series score for a specific ranking ladder:
- * - Best 6 eligible results (max 1x200, max 2x100, remaining up to 6 filled by 50).
- * - System automatically selects the combination that yields the highest total points.
- * - Rider-specific Worlds rollover: rider counts their most recent eligible Worlds in this division
- *   for up to 24 months. Competing in a subsequent valid Worlds in this division immediately replaces
- *   the prior Worlds result (even if lower).
- * - Standard 12-month expiry for Grade 100 & Grade 50 results.
+ * Computes a rider's X-15 Performance Index on a given ladder using the
+ * Peak-Anchored Best-3 Weighted Average:
+ *   - 1 eligible event:  0.85 * E1 (15% single-event confirmation discount)
+ *   - 2 eligible events: 0.60 * E1 + 0.40 * E2
+ *   - 3+ eligible events: 0.50 * E1 + 0.30 * E2 + 0.20 * E3
  */
-export function computeX15RiderRollingSeries(
-  candidates: readonly X15RiderResultCandidate[],
+export function computeX15RiderIndex(
+  candidates: readonly X15RiderEventResult[],
   asOfDate: string,
-  division: X15RankingDivisionKey,
-): X15RiderRollingSeriesSummary {
-  const divisionCandidates = candidates.filter((c) => c.division === division && c.eventEndDate <= asOfDate);
-  const excludedEvents: X15RiderRollingSeriesSummary["excludedEvents"] = [];
+  ladder: X15LadderKey,
+): X15RiderIndexSummary {
+  const ladderCandidates = candidates.filter((c) => c.ladder === ladder && c.eventEndDate <= asOfDate);
+  const excludedEvents: X15RiderIndexSummary["excludedEvents"] = [];
 
-  // Filter basic validity
-  const validCandidates: X15RiderResultCandidate[] = [];
-  for (const c of divisionCandidates) {
-    if (c.points <= 0 || c.grade === 0) {
-      excludedEvents.push({ candidate: c, reason: "zero-points" });
+  const validCandidates: X15RiderEventResult[] = [];
+  for (const c of ladderCandidates) {
+    if (c.rawScore <= 0 || c.category === "non-scoring") {
+      excludedEvents.push({ result: c, reason: "zero-score" });
       continue;
     }
     if (c.isValidChampionship === false) {
-      excludedEvents.push({ candidate: c, reason: "invalid-championship" });
+      excludedEvents.push({ result: c, reason: "invalid-championship" });
       continue;
     }
     validCandidates.push(c);
   }
 
-  // Handle rider-specific Worlds replacement
-  // "A rider may count their most recent eligible Worlds result for that division, for up to 24 months.
-  // When that rider competes in a subsequent eligible Worlds in the same division, the new result replaces
-  // their previous Worlds result, even if it is lower."
+  // Rider-specific Worlds replacement: most recent valid Worlds on this ladder replaces earlier Worlds
   const worldsList = validCandidates
-    .filter((c) => c.grade === 200)
-    .sort((a, b) => a.eventEndDate.localeCompare(b.eventEndDate)); // chronological order
+    .filter((c) => isWorldsCategory(c.category))
+    .sort((a, b) => a.eventEndDate.localeCompare(b.eventEndDate));
 
-  let eligibleWorlds: X15RiderResultCandidate | null = null;
-  if (worldsList.length > 0) {
-    // The most recent valid Worlds this rider competed in
-    const latestWorlds = worldsList[worldsList.length - 1];
-    // Any prior Worlds they competed in are replaced
+  const replacedWorlds = new Set<X15RiderEventResult>();
+  if (worldsList.length > 1) {
     for (let i = 0; i < worldsList.length - 1; i++) {
-      excludedEvents.push({ candidate: worldsList[i], reason: "replaced-by-subsequent-worlds" });
-    }
-
-    // Check 24-month expiry on the latest Worlds
-    const worldsExpiry = addMonthsIso(latestWorlds.eventEndDate, 24);
-    if (asOfDate > worldsExpiry) {
-      excludedEvents.push({ candidate: latestWorlds, reason: "expired-24m-worlds" });
-    } else {
-      eligibleWorlds = latestWorlds;
+      replacedWorlds.add(worldsList[i]);
+      excludedEvents.push({ result: worldsList[i], reason: "replaced-by-subsequent-worlds" });
     }
   }
 
-  // Filter 12-month expiry for Grade 100 and Grade 50
-  const eligibleGrade100: X15RiderResultCandidate[] = [];
-  const eligibleGrade50: X15RiderResultCandidate[] = [];
-
+  // Apply smooth recency decay and filter expired results
+  const activePool: Array<{ result: X15RiderEventResult; recencyWeight: number; effectiveScore: number }> = [];
   for (const c of validCandidates) {
-    if (c.grade === 200) continue; // Handled above
-    const expiry = addMonthsIso(c.eventEndDate, 12);
-    if (asOfDate > expiry) {
-      excludedEvents.push({ candidate: c, reason: "expired-12m" });
+    if (replacedWorlds.has(c)) continue;
+    const recencyWeight = calculateX15RecencyWeight(c.eventEndDate, asOfDate, c.category);
+    if (recencyWeight <= 0) {
+      excludedEvents.push({ result: c, reason: "expired" });
       continue;
     }
-    if (c.grade === 100) eligibleGrade100.push(c);
-    if (c.grade === 50) eligibleGrade50.push(c);
+    const effectiveScore = round1(c.rawScore * recencyWeight);
+    activePool.push({ result: c, recencyWeight, effectiveScore });
   }
 
-  // Sort candidates by points descending
-  eligibleGrade100.sort((a, b) => b.points - a.points || b.eventEndDate.localeCompare(a.eventEndDate));
-  eligibleGrade50.sort((a, b) => b.points - a.points || b.eventEndDate.localeCompare(a.eventEndDate));
+  activePool.sort(
+    (a, b) =>
+      b.effectiveScore - a.effectiveScore ||
+      b.result.eventEndDate.localeCompare(a.result.eventEndDate),
+  );
 
-  // Combinatorial selection to maximize total points:
-  // - at most one Grade 200
-  // - at most two Grade 100
-  // - remaining up to 6 filled by Grade 50
-  let bestSum = -1;
-  let bestCounted: X15RiderResultCandidate[] = [];
-
-  const includeWorldsOptions = eligibleWorlds ? [true, false] : [false];
-
-  for (const incWorlds of includeWorldsOptions) {
-    const worldsCount = incWorlds ? 1 : 0;
-    const maxG100Count = Math.min(2, eligibleGrade100.length);
-
-    for (let g100Count = 0; g100Count <= maxG100Count; g100Count++) {
-      const remainingSlots = 6 - worldsCount - g100Count;
-      const g50Count = Math.min(remainingSlots, eligibleGrade50.length);
-
-      const candidateSet: X15RiderResultCandidate[] = [];
-      if (incWorlds && eligibleWorlds) candidateSet.push(eligibleWorlds);
-      candidateSet.push(...eligibleGrade100.slice(0, g100Count));
-      candidateSet.push(...eligibleGrade50.slice(0, g50Count));
-
-      const sum = Math.round(candidateSet.reduce((acc, c) => acc + c.points, 0) * 100) / 100;
-      if (sum > bestSum) {
-        bestSum = sum;
-        bestCounted = candidateSet;
-      }
-    }
+  const top = activePool.slice(0, 3);
+  for (const extra of activePool.slice(3)) {
+    excludedEvents.push({ result: extra.result, reason: "outside-top-3" });
   }
 
-  // Find remaining eligible events that were not counted
-  const countedSet = new Set(bestCounted);
-  const eligiblePool = [
-    ...(eligibleWorlds ? [eligibleWorlds] : []),
-    ...eligibleGrade100,
-    ...eligibleGrade50,
-  ];
+  let slotWeights: number[] = [];
+  if (top.length === 1) slotWeights = [0.85];
+  else if (top.length === 2) slotWeights = [0.6, 0.4];
+  else if (top.length >= 3) slotWeights = [0.5, 0.3, 0.2];
 
-  for (const c of eligiblePool) {
-    if (!countedSet.has(c)) {
-      excludedEvents.push({ candidate: c, reason: "surpassed-by-better-combination" });
-    }
-  }
+  const countedEvents: X15CountedEventBreakdown[] = top.map((item, i) => {
+    const slotWeight = slotWeights[i];
+    return {
+      result: item.result,
+      recencyWeight: item.recencyWeight,
+      effectiveScore: item.effectiveScore,
+      slotWeight,
+      contribution: round1(item.effectiveScore * slotWeight),
+    };
+  });
 
-  // Sort counted events by points descending
-  bestCounted.sort((a, b) => b.points - a.points || b.eventEndDate.localeCompare(a.eventEndDate));
-
-  const totalPoints = Math.max(0, bestSum);
-  const hasProvisionalResults = bestCounted.some((c) => Boolean(c.isProvisional));
+  const indexScore = round1(
+    top.reduce((acc, item, i) => acc + item.effectiveScore * slotWeights[i], 0),
+  );
 
   return {
-    division,
-    totalPoints,
-    eventsCounted: bestCounted.length,
-    countedEvents: bestCounted,
+    ladder,
+    indexScore,
+    eventsCounted: countedEvents.length,
+    isSingleEventDiscounted: countedEvents.length === 1,
+    countedEvents,
     excludedEvents,
-    hasProvisionalResults,
-    betaNotice: X15_BETA_RANKING_NOTICE,
+    hasProvisionalResults: countedEvents.some((c) => Boolean(c.result.isProvisional)),
+    betaNotice: X15_INDEX_BETA_NOTICE,
+  };
+}
+
+export interface X15SeasonTourStanding {
+  ladder: X15LadderKey;
+  seasonYear: number;
+  totalPoints: number;
+  eventsCounted: number;
+  countedEvents: X15RiderEventResult[];
+  uncountedEvents: X15RiderEventResult[];
+}
+
+/**
+ * Companion Calendar-Year Season Tour Standings (e.g. 2027 Season Race):
+ * Sums a rider's best 4 raw event scores within the given calendar year on a ladder.
+ * Resets on 1 January each year to reward active circuit participation separately
+ * from the rolling X-15 Performance Index.
+ */
+export function computeX15SeasonTourStanding(
+  candidates: readonly X15RiderEventResult[],
+  seasonYear: number,
+  ladder: X15LadderKey,
+  maxEvents = 4,
+): X15SeasonTourStanding {
+  const prefix = `${seasonYear}-`;
+  const seasonEvents = candidates
+    .filter(
+      (c) =>
+        c.ladder === ladder &&
+        c.eventEndDate.startsWith(prefix) &&
+        c.rawScore > 0 &&
+        c.category !== "non-scoring" &&
+        c.isValidChampionship !== false,
+    )
+    .sort((a, b) => b.rawScore - a.rawScore || b.eventEndDate.localeCompare(a.eventEndDate));
+
+  const countedEvents = seasonEvents.slice(0, maxEvents);
+  const uncountedEvents = seasonEvents.slice(maxEvents);
+  const totalPoints = round1(countedEvents.reduce((acc, c) => acc + c.rawScore, 0));
+
+  return {
+    ladder,
+    seasonYear,
+    totalPoints,
+    eventsCounted: countedEvents.length,
+    countedEvents,
+    uncountedEvents,
   };
 }

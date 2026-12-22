@@ -2,6 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db } from "@/db";
 import { newsArticles } from "@/db/schema";
+import { CLAIM_GUIDE_ARTICLE } from "@/lib/claimGuide";
 import {
   CACHE_TAG_NEWS_ARTICLES,
   PUBLIC_DATA_REVALIDATE_SECONDS,
@@ -281,6 +282,7 @@ function withArticleMedia(article: PublishedNewsArticle): PublishedNewsArticle {
  * same records; a successful database read always takes precedence.
  */
 const FALLBACK_ARTICLES: PublishedNewsArticle[] = [
+  CLAIM_GUIDE_ARTICLE,
   {
     slug: "first-x15-world-championships-ibiza-2026",
     title: "History made in Ibiza at the first X-15 World Championships",
@@ -703,7 +705,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v12-singapore-event-recaps"],
+  ["published-news-v13-claim-guide"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -713,7 +715,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v12-singapore-event-recaps", slug],
+    ["published-news-article-v13-claim-guide", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],

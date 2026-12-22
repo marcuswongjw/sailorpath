@@ -99,14 +99,48 @@ export function landingCountry(row: RegattaRecord): string {
   return label === "—" ? "" : label.split(" — ").at(-1) || label;
 }
 
-export function formatLandingDate(value: string): string {
-  const ymd = String(value).slice(0, 10);
+/** Validate the stored calendar day without shifting date-only fields by timezone. */
+function validLandingYmd(value: string | null | undefined): string | null {
+  const ymd = String(value ?? "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
   const date = new Date(`${ymd}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return "Date to be confirmed";
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== ymd) return null;
+  return ymd;
+}
+
+export function formatLandingDate(value: string): string {
+  const ymd = validLandingYmd(value);
+  if (!ymd) return "Date to be confirmed";
+  const date = new Date(`${ymd}T00:00:00Z`);
   return new Intl.DateTimeFormat("en-SG", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
+type LandingEventDates = Pick<RegattaRecord, "date" | "endDate">;
+
+export function formatLandingDateRange(row: LandingEventDates): string {
+  const start = validLandingYmd(row.date);
+  if (!start) return "Date to be confirmed";
+  const startLabel = formatLandingDate(start);
+  if (!row.endDate?.trim()) return startLabel;
+  const end = validLandingYmd(row.endDate);
+  if (!end || end < start) return `${startLabel} · End date to be confirmed`;
+  return end === start ? startLabel : `${startLabel} – ${formatLandingDate(end)}`;
+}
+
+/** Schedule timing only; this does not assert live racing or final results. */
+export function landingEventTiming(row: LandingEventDates, today: string): "Ongoing" | "Upcoming" | null {
+  const start = validLandingYmd(row.date);
+  const current = validLandingYmd(today);
+  if (!start || !current) return null;
+  if (start > current) return "Upcoming";
+  // With no end date, only the stored start day is known, not a multi-day span.
+  if (!row.endDate?.trim()) return start === current ? "Ongoing" : null;
+  const end = validLandingYmd(row.endDate);
+  if (!end || end < start) return null;
+  return current <= end ? "Ongoing" : null;
+}
+
 export function upcomingLandingEvents(rows: RegattaRecord[], today: string) {
-  return rows.filter((row) => String(row.endDate || row.date).slice(0, 10) >= today)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name)).slice(0, 3);
+  return rows.filter((row) => landingEventTiming(row, today) !== null)
+    .sort((a, b) => validLandingYmd(a.date)!.localeCompare(validLandingYmd(b.date)!) || a.name.localeCompare(b.name)).slice(0, 3);
 }

@@ -3,6 +3,7 @@ import { Search, UserPlus, Link2 } from "lucide-react";
 import type { Metadata } from "next";
 import { ClaimProfileSearch } from "@/components/ClaimProfileSearch";
 import { normalizeClaimRef } from "@/lib/claimJourney";
+import { CLAIM_GUIDE_FAQS, CLAIM_GUIDE_SLUG } from "@/lib/claimGuide";
 
 export const metadata: Metadata = {
   title: "Claim a sailor profile | SailorPath",
@@ -121,6 +122,21 @@ export default async function ClaimProfilePage({ searchParams }: {
           Open my private logbook →
         </Link>
       </aside>
+
+      <section aria-labelledby="claim-faq-heading" className="rounded-2xl border border-cool-veil bg-warm-white p-5 space-y-4">
+        <h2 id="claim-faq-heading" className="text-base font-bold text-harbour-shadow">Profile claim questions</h2>
+        <dl className="space-y-4 text-sm">
+          {CLAIM_GUIDE_FAQS.map(({ question, answer }) => (
+            <div key={question}>
+              <dt className="font-semibold text-harbour-shadow">{question}</dt>
+              <dd className="mt-1 text-xs leading-relaxed text-slate-soft">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link href={`/news/${CLAIM_GUIDE_SLUG}`} className="inline-flex text-xs font-semibold text-harbour hover:underline">
+          Read the step-by-step claim guide →
+        </Link>
+      </section>
 
       <p className="text-center text-[13px] text-slate-soft">
         <Link href="/" className="font-semibold text-harbour hover:underline">
