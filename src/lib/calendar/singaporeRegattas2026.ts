@@ -483,7 +483,7 @@ export const SINGAPORE_REGATTAS_2026: RegattaCalendarEntry[] = [
   {
     name: "6th ILCA Asian & Open Championships 2026",
     slug: "6th-ilca-asian-championships-2026-pattaya",
-    startDate: "2026-12-11",
+    startDate: "2026-12-16",
     endDate: "2026-12-20",
     boatClass: "All",
     classes: ["ILCA 4", "ILCA 6", "ILCA 7"],
@@ -499,7 +499,7 @@ export const SINGAPORE_REGATTAS_2026: RegattaCalendarEntry[] = [
     norUrl: "https://varuna.org",
     registrationUrl: "https://varuna.org",
     scheduleNotes:
-      "The premier continental championship for ILCA 4, 6, and 7 in Asia, hosted across 10 days at Royal Varuna Yacht Club.",
+      "The premier continental championship for ILCA 4, 6, and 7 in Asia. Racing 16–20 December 2026 at Royal Varuna Yacht Club (registration and inspection 11–15 December).",
     totalFleetSize: 180,
   },
   {
