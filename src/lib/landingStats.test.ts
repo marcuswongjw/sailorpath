@@ -14,6 +14,12 @@ describe("landing totals", () => {
     expect(formatAthleteCount(42)).toBe("40+");
   });
 
+  it("groups large sailor totals with thousands separators", () => {
+    expect(formatAthleteCount(8_102)).toBe("8,100+");
+    expect(formatAthleteCount(8_432)).toBe("8,400+");
+    expect(formatAthleteCount(10_950)).toBe("10,900+");
+  });
+
   it("keeps the published fallback when the count is missing", () => {
     expect(formatAthleteCount(0)).toBe("0");
     expect(formatAthleteCount(Number.NaN)).toBe("—");
@@ -22,5 +28,6 @@ describe("landing totals", () => {
 
   it("prints the regatta total as a whole number", () => {
     expect(formatRegattaCount(130)).toBe("130");
+    expect(formatRegattaCount(1_204)).toBe("1,204");
   });
 });

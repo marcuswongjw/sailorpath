@@ -96,10 +96,10 @@ export default async function HomePage() {
   const latestResults = distinctRecentLandingResults(publicRegattas, today, counts, 3);
   const countryCount = new Set(publicRegattas.map(landingCountry).filter(Boolean)).size;
   const stats = [
-    { value: publicRegattas.length ? String(publishedResultClasses(publicRegattas).length) : "—", label: "classes with results" },
+    { value: publicRegattas.length ? String(publishedResultClasses(publicRegattas).length) : "—", label: "classes" },
     { value: totals.athletes, label: "sailors" },
-    { value: totals.regattas, label: "published result tables" },
-    { value: countryCount ? String(countryCount) : "—", label: "countries with results" },
+    { value: totals.regattas, label: "result tables" },
+    { value: countryCount ? String(countryCount) : "—", label: "countries" },
   ] as const;
   return (
     <>

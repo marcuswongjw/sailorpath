@@ -235,9 +235,17 @@ export function PublicRegattaResults({
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
   });
 
-  const showNationality = results.some((r) => Boolean((r.nationality || "").trim()));
-  const showGender = results.some((r) => formatGenderLabel(r.gender) !== "—");
-  const showBirthYear = results.some((r) => r.birthYear != null);
+  // A column is worth ~90px of desktop width only when it explains a real
+  // share of the fleet; a handful of filled cells leaves a column of dashes.
+  const COLUMN_COVERAGE_MIN = 0.1;
+  const hasCoverage = (has: (r: PublicRegattaResult) => boolean) =>
+    results.length > 0 &&
+    results.filter(has).length / results.length >= COLUMN_COVERAGE_MIN;
+  const showNationality = hasCoverage((r) => Boolean((r.nationality || "").trim()));
+  const showGender = hasCoverage((r) => formatGenderLabel(r.gender) !== "—");
+  const showBirthYear = hasCoverage((r) => r.birthYear != null);
+  // With a specific flight selected every row carries the same badge.
+  const showFlightBadges = flightFilter === "all" && distinctFlights.length > 1;
   const countryCounts = new Map<string, number>();
   for (const r of results) {
     const code = (r.nationality || "").trim().toUpperCase();
@@ -448,7 +456,7 @@ export function PublicRegattaResults({
                         </span>
                       )}
                     </Link>
-                    {result.flight && (
+                    {showFlightBadges && result.flight && (
                       <span className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${flightBadgeClass(result.flight)}`}>
                         {result.flight}
                       </span>

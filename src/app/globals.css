@@ -526,6 +526,34 @@ details.sp-accordion:not([open])::details-content {
   scroll-snap-align: start;
 }
 
+/* Fade whichever edge still has hidden tabs, so overflowing strips read as scrollable.
+   Progressive enhancement: browsers without scroll-driven animations show no fade. */
+@supports (animation-timeline: scroll()) {
+  .sp-tabs-scroll {
+    animation: sp-tabs-edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes sp-tabs-edge-fade {
+  0% {
+    mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 100%);
+  }
+  10%,
+  90% {
+    mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+  100% {
+    mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 100%, #000 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-tabs-scroll {
+    animation: none;
+  }
+}
+
 /* Container-responsive regatta results table: compact stacked cards < 640px, full matrix >= 640px */
 .sp-regatta-table-wrap {
   container-type: inline-size;

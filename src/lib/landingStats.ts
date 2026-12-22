@@ -12,21 +12,27 @@ import {
 const FALLBACK_ATHLETES = "—";
 const FALLBACK_REGATTAS = "—";
 
+/** Comma thousands separator, independent of the runtime's default locale. */
+const GROUP_SEPARATOR = new Intl.NumberFormat("en-US");
+function withCommas(value: number): string {
+  return GROUP_SEPARATOR.format(value);
+}
+
 /**
  * Public sailor total. Counts of 100 or more floor to the nearest hundred
- * (890 → "800+") so the landing stat stays a round label as the roster grows.
+ * (8,432 → "8,400+") so the landing stat stays a round label as the roster grows.
  * Smaller finite counts still floor to the nearest ten.
  */
 export function formatAthleteCount(countValue: number): string {
   if (!Number.isFinite(countValue) || countValue < 0) return FALLBACK_ATHLETES;
-  if (countValue < 10) return String(Math.floor(countValue));
-  if (countValue < 100) return `${Math.floor(countValue / 10) * 10}+`;
-  return `${Math.floor(countValue / 100) * 100}+`;
+  if (countValue < 10) return withCommas(Math.floor(countValue));
+  if (countValue < 100) return `${withCommas(Math.floor(countValue / 10) * 10)}+`;
+  return `${withCommas(Math.floor(countValue / 100) * 100)}+`;
 }
 
 export function formatRegattaCount(countValue: number): string {
   if (!Number.isFinite(countValue) || countValue < 0) return FALLBACK_REGATTAS;
-  return String(Math.floor(countValue));
+  return withCommas(Math.floor(countValue));
 }
 
 async function queryLandingTotals(): Promise<{

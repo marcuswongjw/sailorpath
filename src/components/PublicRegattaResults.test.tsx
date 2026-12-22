@@ -318,4 +318,31 @@ describe("PublicRegattaResults", () => {
     // Case-insensitive duplicate entry label is suppressed (not rendered as secondary text)
     expect(html).not.toContain(">ETHAN CHIA<");
   });
+
+  it("hides demographic columns that are populated for under 10% of rows", () => {
+    const rows = Array.from({ length: 20 }, (_, index) => ({
+      resultId: `sparse-${index}`,
+      sailorId: `sailor-${index}`,
+      regattaId: "regatta-sparse",
+      rank: index + 1,
+      nettScore: 10 + index,
+      totalScore: 10 + index,
+      isDns: false,
+      isOverseasCommitment: false,
+      sailorName: `Sailor ${index + 1}`,
+      sailNumber: `SGP ${1000 + index}`,
+      handle: `sailor-${index}`,
+      nationality: "SGP",
+      gender: index === 0 ? "male" : null,
+      birthYear: index === 0 ? 2012 : null,
+      raceResults: [],
+    }));
+    const html = renderToStaticMarkup(
+      <PublicRegattaResults accent="sky" totalFleetSize={20} results={rows} />
+    );
+
+    expect(html).toContain("Nationality: ");
+    expect(html).not.toContain("Gender: ");
+    expect(html).not.toContain("Born: ");
+  });
 });

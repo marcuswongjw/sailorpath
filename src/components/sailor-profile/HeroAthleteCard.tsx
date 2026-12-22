@@ -251,12 +251,6 @@ export function HeroAthleteCard({
   const awardTotal =
     awardsCount != null ? Math.max(awardsCount, podiumTotal) : podiumTotal;
   const extraHonours = awardTotal > podiumTotal ? awardTotal - podiumTotal : 0;
-  const awardParts = [
-    medals && medals.gold > 0 ? `${medals.gold} gold` : null,
-    medals && medals.silver > 0 ? `${medals.silver} silver` : null,
-    medals && medals.bronze > 0 ? `${medals.bronze} bronze` : null,
-    extraHonours > 0 ? `${extraHonours} ${extraHonours === 1 ? "honour" : "honours"}` : null,
-  ].filter((part): part is string => Boolean(part));
   const classRegattaCount =
     activeResultsCount ?? selectedChoice?.count ?? fallbackCount;
 
@@ -511,9 +505,11 @@ export function HeroAthleteCard({
             }
 
             if (formattedIlcaSail) {
+              const sharedOptimistSail =
+                sameSailNumber && (optimistCount ?? 0) > 0;
               pushHeadline(
                 <span className="tabular-nums font-bold text-harbour">
-                  {sameSailNumber ? "Opti / ILCA" : "ILCA"} {formattedIlcaSail}
+                  {sharedOptimistSail ? "Opti / ILCA" : "ILCA"} {formattedIlcaSail}
                 </span>,
                 "ilca-sail"
               );
@@ -1017,7 +1013,8 @@ export function HeroAthleteCard({
             <BoardSummaryCards
               summary={boardSummary}
               awardTotal={awardTotal}
-              awardParts={awardParts}
+              medals={medals}
+              extraHonours={extraHonours}
               onViewAwards={onViewAwards}
             />
           ) : (
@@ -1113,9 +1110,11 @@ export function HeroAthleteCard({
                   <p className="mt-1.5 text-2xl font-black text-harbour-shadow tabular-nums leading-tight">
                     {awardTotal} {awardTotal === 1 ? "award" : "awards"}
                   </p>
-                  <p className="mt-1 text-[12px] font-medium text-slate-soft truncate">
-                    {awardParts.join(" · ")}
-                  </p>
+                  <MedalBreakdown
+                    medals={medals}
+                    extraHonours={extraHonours}
+                    className="mt-1"
+                  />
                   <p className="mt-1 text-[12px] font-bold text-racing-orange">
                     View awards
                   </p>
@@ -1131,15 +1130,71 @@ export function HeroAthleteCard({
   );
 }
 
+/** Medal colours shared with RankMedalBadge and RegattaPrizeWinners. */
+const MEDAL_DOTS = [
+  { label: "gold", color: "#FFD700" },
+  { label: "silver", color: "#C0C0C0" },
+  { label: "bronze", color: "#CD7F32" },
+] as const;
+
+/**
+ * Compact medal breakdown ("●6 ●7 ●5 +1 honour"). Dots plus counts fit a
+ * narrow stat card on 390px phones, where "6 gold · 7 silver · 5 bronze ·
+ * 1 honour" used to clip before the honour that explains the total.
+ */
+function MedalBreakdown({
+  medals,
+  extraHonours = 0,
+  className = "",
+}: {
+  medals?: { gold: number; silver: number; bronze: number } | null;
+  extraHonours?: number;
+  className?: string;
+}) {
+  const counts = medals ? [medals.gold, medals.silver, medals.bronze] : [0, 0, 0];
+  const items = MEDAL_DOTS.map((dot, index) => ({ ...dot, count: counts[index] })).filter(
+    (item) => item.count > 0
+  );
+  if (!items.length && extraHonours <= 0) return null;
+  return (
+    <p
+      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] font-semibold text-slate-soft ${className}`}
+    >
+      {items.map((item) => (
+        <span
+          key={item.label}
+          role="img"
+          aria-label={`${item.count} ${item.label} ${item.count === 1 ? "medal" : "medals"}`}
+          className="inline-flex items-center gap-1 tabular-nums"
+        >
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full ring-1 ring-black/10"
+            style={{ backgroundColor: item.color }}
+          />
+          <span aria-hidden="true">{item.count}</span>
+        </span>
+      ))}
+      {extraHonours > 0 && (
+        <span className="tabular-nums">
+          +{extraHonours} {extraHonours === 1 ? "honour" : "honours"}
+        </span>
+      )}
+    </p>
+  );
+}
+
 function BoardSummaryCards({
   summary,
   awardTotal,
-  awardParts,
+  medals,
+  extraHonours,
   onViewAwards,
 }: {
   summary: NonNullable<HeroAthleteCardProps["boardSummary"]>;
   awardTotal: number;
-  awardParts: string[];
+  medals?: { gold: number; silver: number; bronze: number } | null;
+  extraHonours: number;
   onViewAwards?: () => void;
 }) {
   return (
@@ -1197,9 +1252,7 @@ function BoardSummaryCards({
             <p className="mt-1.5 text-2xl font-black text-harbour-shadow tabular-nums leading-tight">
               {awardTotal}
             </p>
-            <p className="mt-1 text-[13px] font-medium text-slate-soft truncate">
-              {awardParts.join(" · ")}
-            </p>
+            <MedalBreakdown medals={medals} extraHonours={extraHonours} className="mt-1" />
           </button>
         )}
       </div>

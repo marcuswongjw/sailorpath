@@ -230,7 +230,7 @@ describe("public landing page", () => {
     const html = renderToStaticMarkup(await HomePage());
     const container = document.createElement("div");
     container.innerHTML = html;
-    const label = [...container.querySelectorAll("*")].find((node) => node.textContent === "classes with results");
+    const label = [...container.querySelectorAll("dd")].find((node) => node.textContent === "classes");
     expect(label?.parentElement?.textContent).toContain("4");
   });
 
@@ -249,7 +249,9 @@ describe("public landing page", () => {
     expect(html).toContain('href="/optimist/asian-index/methodology"');
     expect(html).not.toContain("Explore sailing classes");
     expect(html).not.toContain("Browse all class hubs");
-    expect(html).toContain("classes with results");
+    expect(html).toContain(">classes</dd>");
+    expect(html).toContain(">result tables</dd>");
+    expect(html).toContain(">countries</dd>");
     expect(html).toContain("Latest coverage &amp; release notes");
     expect(html).toContain("/news/18th-eastern-seaboard-regatta-2026-results-published");
     expect(html).toContain("/news/eastern-seaboard-pattaya.jpg");
@@ -278,6 +280,6 @@ describe("public landing page", () => {
     expect(html).toContain("Provisional");
     expect(html).toContain("Partial import");
     expect(html).toContain("20 of 24 entries imported");
-    expect(html).toContain("published result tables");
+    expect(html).toContain("result tables");
   });
 });

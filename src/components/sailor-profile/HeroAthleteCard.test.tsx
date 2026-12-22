@@ -213,10 +213,24 @@ describe("HeroAthleteCard", () => {
         displaySailor={{ ...defaultProps.displaySailor, club: "N/A" }}
         sailDisplay="SGP 149"
         sailIlca4="SGP 149"
+        optimistCount={12}
       />
     );
     expect(screen.getByText("Opti / ILCA SGP 149")).toBeInTheDocument();
     expect(screen.queryByText("N/A")).toBeNull();
+  });
+
+  it("labels a shared sail number as ILCA only when the sailor has no Optimist results", () => {
+    render(
+      <HeroAthleteCard
+        {...defaultProps}
+        sailDisplay="SGP 149"
+        sailIlca4="SGP 149"
+        optimistCount={0}
+      />
+    );
+    expect(screen.getByText("ILCA SGP 149")).toBeInTheDocument();
+    expect(screen.queryByText("Opti / ILCA SGP 149")).toBeNull();
   });
 
   it("aligns Hero award and regatta counts with tab counts and hides 0-count class toggles", () => {
