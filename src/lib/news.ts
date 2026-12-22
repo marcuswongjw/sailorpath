@@ -45,6 +45,14 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageUncropped?: boolean;
   }
 > = {
+  "singapore-podiums-december-2026-asian-championships": {
+    imageUrl: "/news/asian-championships-2026-cover.webp",
+    imageAlt:
+      "SailorPath conceptual illustration of Optimist and ILCA dinghies racing on teal water; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "singapore-national-sailing-championships-2026-results": {
     imageUrl: "/news/snsc-2026-ilca-fleet.webp",
     imageAlt: "A line of ILCA dinghies beside a race committee boat on the water at SNSC 2026.",
