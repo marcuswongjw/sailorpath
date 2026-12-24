@@ -219,9 +219,28 @@ export type AdminStatsPayload = {
   usageEventsOk: boolean;
   /** true when the server connection could read Supabase's auth schema */
   authAccountsOk: boolean;
+  /** false when optional feature adoption query failed */
+  featureAdoptionOk?: boolean;
 };
 
 const CACHE_SECONDS = 60;
+
+let cachedStats: { value: AdminStatsPayload; expiresAt: number } | null = null;
+let inflightStats: Promise<AdminStatsPayload> | null = null;
+
+export function clearAdminStatsCache(): void {
+  cachedStats = null;
+  inflightStats = null;
+}
+
+function currentSingaporeYear(now = new Date()): number {
+  const formatted = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Singapore",
+    year: "numeric",
+  }).format(now);
+  const parsed = Number(formatted);
+  return Number.isFinite(parsed) ? parsed : now.getUTCFullYear();
+}
 
 /** Bound both database execution and pool waits; cancel queries after the deadline. */
 export class StatsTimeoutError extends Error {
@@ -329,8 +348,17 @@ export async function getPlatformDemographics(): Promise<PlatformDemographics> {
     let activeSeriesGold = 0;
     let activeSeriesSilver = 0;
 
-    try {
-      const multiRows = await withStatsQueryTimeout(pgSql`
+    const sgYear = currentSingaporeYear();
+    const u12Start = sgYear - 11;
+    const u16Start = sgYear - 15;
+    const u19Start = sgYear - 18;
+    const u12Label = `${u12Start}+ (U12 Junior)`;
+    const u16Label = `${u16Start}–${u12Start - 1} (U16 Youth)`;
+    const u19Label = `${u19Start}–${u16Start - 1} (U19 Youth)`;
+    const seniorLabel = `${u19Start - 1} & earlier (Open / Senior)`;
+
+    const [multiSettled, extSettled] = await Promise.allSettled([
+      withStatsQueryTimeout(pgSql`
         with aliases as (
           select * from jsonb_to_recordset(${aliasJson}::jsonb)
             as alias(token text, label text)
@@ -346,28 +374,22 @@ export async function getPlatformDemographics(): Promise<PlatformDemographics> {
           having count(distinct r.class_name) >= 2
         )
         select count(*)::int as multi_class_sailors from multi
-      `);
-      multiClassSailors = num(multiRows[0]?.multi_class_sailors);
-    } catch {
-      /* optional in minimal test schemas */
-    }
-
-    try {
-      const extRows = await withStatsQueryTimeout(pgSql`
+      `),
+      withStatsQueryTimeout(pgSql`
         with cohorts as (
           select
             case
               when dob is null then 'DOB not recorded'
-              when extract(year from dob)::int >= 2015 then '2015+ (U12 Junior)'
-              when extract(year from dob)::int between 2011 and 2014 then '2011–2014 (U16 Youth)'
-              when extract(year from dob)::int between 2008 and 2010 then '2008–2010 (U19 Youth)'
-              else '2007 & earlier (Open / Senior)'
+              when extract(year from dob)::int >= ${u12Start} then ${u12Label}
+              when extract(year from dob)::int between ${u16Start} and ${u12Start - 1} then ${u16Label}
+              when extract(year from dob)::int between ${u19Start} and ${u16Start - 1} then ${u19Label}
+              else ${seniorLabel}
             end as cohort,
             case
               when dob is null then 5
-              when extract(year from dob)::int >= 2015 then 1
-              when extract(year from dob)::int between 2011 and 2014 then 2
-              when extract(year from dob)::int between 2008 and 2010 then 3
+              when extract(year from dob)::int >= ${u12Start} then 1
+              when extract(year from dob)::int between ${u16Start} and ${u12Start - 1} then 2
+              when extract(year from dob)::int between ${u19Start} and ${u16Start - 1} then 3
               else 4
             end as sort_order
           from public.sailors
@@ -412,8 +434,15 @@ export async function getPlatformDemographics(): Promise<PlatformDemographics> {
           (select count(*) filter (where gold_entry_date is null and lower(trim(coalesce(current_fleet, ''))) <> 'gold')::int from series_active) as active_series_silver,
           coalesce((select json_agg(row_to_json(cohort_counts)) from cohort_counts), '[]'::json) as birth_year_cohorts,
           coalesce((select json_agg(row_to_json(club_counts)) from club_counts), '[]'::json) as top_clubs
-      `);
-      const ext = extRows[0] ?? {};
+      `),
+    ]);
+
+    if (multiSettled.status === "fulfilled") {
+      multiClassSailors = num(multiSettled.value[0]?.multi_class_sailors);
+    }
+
+    if (extSettled.status === "fulfilled") {
+      const ext = extSettled.value[0] ?? {};
       genderBreakdown = {
         male: num(ext.gender_male),
         female: num(ext.gender_female),
@@ -433,8 +462,6 @@ export async function getPlatformDemographics(): Promise<PlatformDemographics> {
         club: String(row.club || "Unknown"),
         count: num(row.count),
       }));
-    } catch {
-      /* optional in minimal test schemas */
     }
 
     return {
@@ -618,13 +645,47 @@ export async function getStatsTrends(): Promise<StatsTrends | undefined> {
 }
 
 /**
- * Compute live admin stats. Prefer this over many parallel Drizzle selects —
- * one inventory CTE + one usage pass stays well under the pool limit.
+ * Compute live admin stats. Batches independent SQL queries into bounded
+ * parallel stages to stay under the postgres.js pool limit while minimizing
+ * total wall-clock latency.
  */
-export async function getAdminStats(): Promise<AdminStatsPayload> {
+export async function getAdminStats(options?: {
+  useCache?: boolean;
+}): Promise<AdminStatsPayload> {
+  if (options?.useCache) {
+    const nowMs = Date.now();
+    if (cachedStats && cachedStats.expiresAt > nowMs) {
+      return cachedStats.value;
+    }
+    if (inflightStats) {
+      return inflightStats;
+    }
+    const run = computeAdminStats().then((result) => {
+      cachedStats = {
+        value: result,
+        expiresAt: Date.now() + CACHE_SECONDS * 1000,
+      };
+      return result;
+    });
+    inflightStats = run;
+    try {
+      return await run;
+    } finally {
+      if (inflightStats === run) inflightStats = null;
+    }
+  }
+  const result = await computeAdminStats();
+  cachedStats = {
+    value: result,
+    expiresAt: Date.now() + CACHE_SECONDS * 1000,
+  };
+  return result;
+}
+
+async function computeAdminStats(): Promise<AdminStatsPayload> {
   const now = new Date();
 
-  const inventory = await withStatsQueryTimeout(pgSql`
+  const inventoryPromise = withStatsQueryTimeout(pgSql`
     with series_roster as (
       select parent_id from public.sailors
       where lower(trim(coalesce(current_fleet, ''))) <> 'guest'
@@ -653,28 +714,7 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
       ) as missing_sail
   `);
 
-  const row = inventory[0] ?? {};
-  const claimedSailors = num(row.claimed);
-  const seriesSailors = num(row.series_sailors);
-  const claimedSeriesSailors = num(row.claimed_series);
-
-  let usageEventsOk = true;
-  let weeklyActiveSessions: number | null = null;
-  let rankingViews = 0;
-  let profileViews = 0;
-  let searches = 0;
-  let sampleViews = 0;
-  let adminOpens = 0;
-  let lastImportAt: string | null = null;
-  let daysSinceLastImport: number | null = null;
-  let authAccountsOk = true;
-  let registered = 0;
-  let confirmed = 0;
-  let signedInLast7d = 0;
-  let authSessions = 0;
-  let recentAccounts: AdminStatsPayload["accounts"]["recent"] = [];
-
-  try {
+  const usagePromise = (async () => {
     const [sessions, traffic, lastImport] = await Promise.all([
       withStatsQueryTimeout(pgSql`
         select count(distinct session_id)::int as n
@@ -697,47 +737,10 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
         limit 1
       `),
     ]);
+    return { sessions, traffic, lastImport };
+  })();
 
-    weeklyActiveSessions = num(sessions[0]?.n);
-    for (const t of traffic) {
-      const n = num(t.n);
-      switch (String(t.event_type)) {
-        case "ranking_view":
-          rankingViews = n;
-          break;
-        case "profile_view":
-          profileViews = n;
-          break;
-        case "search":
-          searches = n;
-          break;
-        case "sample_view":
-          sampleViews = n;
-          break;
-        case "admin_open":
-          adminOpens = n;
-          break;
-        default:
-          break;
-      }
-    }
-
-    const importAt = lastImport[0]?.created_at;
-    if (importAt) {
-      const d =
-        importAt instanceof Date ? importAt : new Date(String(importAt));
-      if (!Number.isNaN(d.getTime())) {
-        lastImportAt = d.toISOString();
-        daysSinceLastImport = daysBetween(d, now);
-      }
-    }
-  } catch (error) {
-    console.warn("[admin/stats] Usage metrics unavailable", error);
-    usageEventsOk = false;
-  }
-
-  try {
-    const accountRows = await withStatsQueryTimeout(pgSql`
+  const accountsPromise = withStatsQueryTimeout(pgSql`
       with session_totals as (
         select
           user_id,
@@ -797,32 +800,107 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
       left join recent_accounts r on true
       group by s.registered, s.confirmed, s.signed_in_last_7d, s.auth_sessions
     `);
-    const accounts = accountRows[0] ?? {};
+
+  const [inventory, usageSettled, accountsSettled] = await Promise.all([
+    inventoryPromise,
+    usagePromise.then(
+      (value) => ({ ok: true as const, value }),
+      (error) => ({ ok: false as const, error })
+    ),
+    accountsPromise.then(
+      (value) => ({ ok: true as const, value }),
+      (error) => ({ ok: false as const, error })
+    ),
+  ]);
+
+  const row = inventory[0] ?? {};
+  const claimedSailors = num(row.claimed);
+  const seriesSailors = num(row.series_sailors);
+  const claimedSeriesSailors = num(row.claimed_series);
+
+  let usageEventsOk = true;
+  let weeklyActiveSessions: number | null = null;
+  let rankingViews = 0;
+  let profileViews = 0;
+  let searches = 0;
+  let sampleViews = 0;
+  let adminOpens = 0;
+  let lastImportAt: string | null = null;
+  let daysSinceLastImport: number | null = null;
+  let authAccountsOk = true;
+  let registered = 0;
+  let confirmed = 0;
+  let signedInLast7d = 0;
+  let authSessions = 0;
+  let recentAccounts: AdminStatsPayload["accounts"]["recent"] = [];
+
+  if (usageSettled.ok) {
+    const { sessions, traffic, lastImport } = usageSettled.value;
+    weeklyActiveSessions = num(sessions[0]?.n);
+    for (const t of traffic) {
+      const n = num(t.n);
+      switch (String(t.event_type)) {
+        case "ranking_view":
+          rankingViews = n;
+          break;
+        case "profile_view":
+          profileViews = n;
+          break;
+        case "search":
+          searches = n;
+          break;
+        case "sample_view":
+          sampleViews = n;
+          break;
+        case "admin_open":
+          adminOpens = n;
+          break;
+        default:
+          break;
+      }
+    }
+
+    const importAt = lastImport[0]?.created_at;
+    if (importAt) {
+      const d =
+        importAt instanceof Date ? importAt : new Date(String(importAt));
+      if (!Number.isNaN(d.getTime())) {
+        lastImportAt = d.toISOString();
+        daysSinceLastImport = daysBetween(d, now);
+      }
+    }
+  } else {
+    console.warn("[admin/stats] Usage metrics unavailable", usageSettled.error);
+    usageEventsOk = false;
+  }
+
+  if (accountsSettled.ok) {
+    const accounts = accountsSettled.value[0] ?? {};
     registered = num(accounts.registered);
     confirmed = num(accounts.confirmed);
     signedInLast7d = num(accounts.signed_in_last_7d);
     authSessions = num(accounts.auth_sessions);
     const recent = Array.isArray(accounts.recent) ? accounts.recent : [];
     recentAccounts = recent.map((account) => {
-      const row = account as Record<string, unknown>;
+      const accountRow = account as Record<string, unknown>;
       const iso = (value: unknown): string | null => {
         if (!value) return null;
         const date = value instanceof Date ? value : new Date(String(value));
         return Number.isNaN(date.getTime()) ? null : date.toISOString();
       };
       return {
-        id: String(row.id || ""),
-        email: String(row.email || ""),
-        fullName: row.fullName ? String(row.fullName) : null,
-        role: String(row.role || "user"),
-        createdAt: iso(row.createdAt) || now.toISOString(),
-        lastSignInAt: iso(row.lastSignInAt),
-        lastSessionRefreshAt: iso(row.lastSessionRefreshAt),
-        authSessionCount: num(row.authSessionCount),
+        id: String(accountRow.id || ""),
+        email: String(accountRow.email || ""),
+        fullName: accountRow.fullName ? String(accountRow.fullName) : null,
+        role: String(accountRow.role || "user"),
+        createdAt: iso(accountRow.createdAt) || now.toISOString(),
+        lastSignInAt: iso(accountRow.lastSignInAt),
+        lastSessionRefreshAt: iso(accountRow.lastSessionRefreshAt),
+        authSessionCount: num(accountRow.authSessionCount),
       };
     });
-  } catch (error) {
-    console.warn("[admin/stats] Account metrics unavailable", error);
+  } else {
+    console.warn("[admin/stats] Account metrics unavailable", accountsSettled.error);
     authAccountsOk = false;
   }
 
@@ -1213,9 +1291,10 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
     }
   }
 
-  const trends = await getStatsTrends();
-
-  const demographics = await getPlatformDemographics();
+  const [trends, demographics] = await Promise.all([
+    getStatsTrends(),
+    getPlatformDemographics(),
+  ]);
 
   return {
     generatedAt: now.toISOString(),
@@ -1265,7 +1344,7 @@ export async function getAdminStats(): Promise<AdminStatsPayload> {
 
 /** @deprecated use getAdminStats — kept for older imports */
 export async function getCachedAdminStats(): Promise<AdminStatsPayload> {
-  return getAdminStats();
+  return getAdminStats({ useCache: true });
 }
 
 /** Test helper — format roster % without DB. */

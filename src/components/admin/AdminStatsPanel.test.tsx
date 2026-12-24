@@ -177,5 +177,48 @@ describe("Admin insights", () => {
     fireEvent.click(within(trends).getByRole("button", { name: "Monthly" }));
     expect(within(trends).getByText("MTD")).toBeInTheDocument();
     expect(within(trends).getAllByText("Nov 2026").length).toBeGreaterThanOrEqual(1);
+
+    // Switching trend metric updates the Δ% column dynamically (logbookSessions: 10 -> 22 = +120%)
+    fireEvent.click(within(trends).getByRole("button", { name: "Logbook" }));
+    expect(within(trends).getByText("Logbook Δ%")).toBeInTheDocument();
+    expect(within(trends).getAllByText("+120%").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("filters sections via tabs, renders claim funnel conversion rates, and bypasses cache on Refresh", async () => {
+    const fetchMock = vi.fn(async () =>
+      Response.json({
+        ...stats,
+        usageEventsOk: true,
+        claimGrowth: {
+          funnel30d: {
+            claimCtaClicks: 100,
+            loginStarts: 50,
+            registers: 25,
+            claimFormOpens: 20,
+            claimSubmits: 10,
+            claimApproved: 8,
+          },
+          byRef30d: [{ ref: "home_claim", clicks: 50, submits: 8, approved: 6 }],
+          retention: { eligibleD7: 20, retainedD7: 8, eligibleD30: 10, retainedD30: 3 },
+        },
+      } satisfies AdminStatsPayload),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    mount();
+
+    expect(await screen.findByText("Overall CTA → Approved: 8%")).toBeInTheDocument();
+    expect(screen.getAllByText("80% of prev step")).toHaveLength(2);
+
+    // Focus just Demographics tab
+    fireEvent.click(screen.getByRole("tab", { name: "Demographics" }));
+    expect(screen.getByRole("region", { name: "Platform Scale & Demographics" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "North Stars" })).not.toBeInTheDocument();
+
+    // Explicit refresh passes ?refresh=1
+    fireEvent.click(screen.getByRole("button", { name: "Refresh insights" }));
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/api/admin/stats?refresh=1",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
   });
 });

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { RefreshCw } from "lucide-react";
+import { Download, ExternalLink, RefreshCw } from "lucide-react";
 import type { AdminStatsPayload, PeriodTrendBucket } from "@/lib/adminStats";
 import { adminQueryKeys } from "./adminQueryKeys";
 import { adminJson } from "./adminFetch";
@@ -12,6 +12,36 @@ const number = (value: number | null | undefined) =>
   value == null ? "—" : value.toLocaleString();
 const pctFormat = (numVal: number, denVal: number) =>
   denVal <= 0 ? "0%" : `${Math.round((numVal / denVal) * 1000) / 10}%`;
+
+type InsightsSectionTab = "all" | "overview" | "traffic" | "demographics" | "adoption";
+
+const SECTION_TABS: { key: InsightsSectionTab; label: string }[] = [
+  { key: "all", label: "All sections" },
+  { key: "overview", label: "Overview & Trends" },
+  { key: "traffic", label: "Traffic & Funnel" },
+  { key: "demographics", label: "Demographics" },
+  { key: "adoption", label: "Adoption & Ops" },
+];
+
+function downloadCsv(filename: string, headers: string[], rows: (string | number)[][]) {
+  const escapeCell = (cell: string | number) => {
+    const str = String(cell);
+    return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+  };
+  const csv = [
+    headers.map(escapeCell).join(","),
+    ...rows.map((r) => r.map(escapeCell).join(",")),
+  ].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 type TrendMetricKey =
   | "sessions"
@@ -87,12 +117,19 @@ function Metric({
 }
 
 export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
+  const [activeSection, setActiveSection] = useState<InsightsSectionTab>("all");
   const [trendGranularity, setTrendGranularity] = useState<"weekly" | "monthly">("weekly");
   const [trendMetric, setTrendMetric] = useState<TrendMetricKey>("sessions");
+  const bypassCacheRef = useRef(false);
   const query = useQuery({
     queryKey: adminQueryKeys.stats(),
-    queryFn: ({ signal }) =>
-      adminJson<AdminStatsPayload>("/api/admin/stats", { signal }),
+    queryFn: ({ signal }) => {
+      const url = bypassCacheRef.current
+        ? "/api/admin/stats?refresh=1"
+        : "/api/admin/stats";
+      bypassCacheRef.current = false;
+      return adminJson<AdminStatsPayload>(url, { signal });
+    },
     enabled: isSuperadmin,
     retry: false,
   });
@@ -108,6 +145,10 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
   const totalDeviceSessions = tb
     ? tb.devices7d.mobile + tb.devices7d.desktop + tb.devices7d.unknown
     : 0;
+  const showOverview = activeSection === "all" || activeSection === "overview";
+  const showTraffic = activeSection === "all" || activeSection === "traffic";
+  const showDemographics = activeSection === "all" || activeSection === "demographics";
+  const showAdoption = activeSection === "all" || activeSection === "adoption";
 
   return (
     <div className="space-y-6">
@@ -128,8 +169,11 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
         <button
           type="button"
           disabled={query.isFetching}
-          onClick={() => void query.refetch()}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 disabled:opacity-50"
+          onClick={() => {
+            bypassCacheRef.current = true;
+            void query.refetch();
+          }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"
         >
           <RefreshCw
             className={`h-4 w-4 ${query.isFetching ? "animate-spin" : ""}`}
@@ -156,29 +200,30 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
       ) : null}
       {stats ? (
         <>
-          <nav
+          <div
+            role="tablist"
             aria-label="Insights sections"
             className="flex flex-wrap gap-1.5 text-xs"
           >
-            {[
-              ["#north-stars-heading", "North Stars"],
-              ...(stats.trends ? [["#trends-heading", "Weekly & Monthly"]] : []),
-              ["#usage-heading", "Usage"],
-              ...(tb ? [["#traffic-breakdown-heading", "Traffic"]] : []),
-              ["#demographics-heading", "Demographics"],
-              ["#adoption-heading", "Adoption"],
-              ["#insights-actions-heading", "Actions"],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+            {SECTION_TABS.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={activeSection === tab.key}
+                onClick={() => setActiveSection(tab.key)}
+                className={`rounded-full border px-3 py-1.5 font-semibold transition-colors ${
+                  activeSection === tab.key
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                }`}
               >
-                {label}
-              </a>
+                {tab.label}
+              </button>
             ))}
-          </nav>
+          </div>
 
+          {showOverview ? (
           <section aria-labelledby="north-stars-heading">
             <h2
               id="north-stars-heading"
@@ -233,8 +278,9 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               />
             </div>
           </section>
+          ) : null}
 
-          {stats.trends ? (() => {
+          {showOverview && stats.trends ? (() => {
             const buckets: PeriodTrendBucket[] =
               trendGranularity === "weekly"
                 ? stats.trends.weekly
@@ -269,34 +315,74 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                       Singapore calendar {trendGranularity === "weekly" ? "weeks (Mon–Sun)" : "months"}. Current in-progress {unitLabel} is marked {partialTag}.
                     </p>
                   </div>
-                  <div
-                    role="group"
-                    aria-label="Trend granularity"
-                    className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
-                  >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      role="group"
+                      aria-label="Trend granularity"
+                      className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={trendGranularity === "weekly"}
+                        onClick={() => setTrendGranularity("weekly")}
+                        className={`rounded-md px-3 py-1.5 transition-colors ${
+                          trendGranularity === "weekly"
+                            ? "bg-white text-slate-900 shadow-2xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Weekly
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={trendGranularity === "monthly"}
+                        onClick={() => setTrendGranularity("monthly")}
+                        className={`rounded-md px-3 py-1.5 transition-colors ${
+                          trendGranularity === "monthly"
+                            ? "bg-white text-slate-900 shadow-2xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Monthly
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      aria-pressed={trendGranularity === "weekly"}
-                      onClick={() => setTrendGranularity("weekly")}
-                      className={`rounded-md px-3 py-1.5 transition-colors ${
-                        trendGranularity === "weekly"
-                          ? "bg-white text-slate-900 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
+                      onClick={() =>
+                        downloadCsv(
+                          `sailorpath-trends-${trendGranularity}.csv`,
+                          [
+                            "Period",
+                            "Partial",
+                            "Sessions",
+                            "Visitors",
+                            "Ranking views",
+                            "Profile views",
+                            "Searches",
+                            "Signups",
+                            "Claims submitted",
+                            "Claims approved",
+                            "Logbook sessions",
+                          ],
+                          buckets.map((b) => [
+                            b.label,
+                            b.isPartial ? partialTag : "Complete",
+                            b.sessions,
+                            b.uniqueVisitors,
+                            b.rankingViews,
+                            b.profileViews,
+                            b.searches,
+                            b.newAccounts,
+                            b.claimSubmits,
+                            b.claimApprovals,
+                            b.logbookSessions,
+                          ]),
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                     >
-                      Weekly
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={trendGranularity === "monthly"}
-                      onClick={() => setTrendGranularity("monthly")}
-                      className={`rounded-md px-3 py-1.5 transition-colors ${
-                        trendGranularity === "monthly"
-                          ? "bg-white text-slate-900 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                    >
-                      Monthly
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      CSV
                     </button>
                   </div>
                 </div>
@@ -397,15 +483,17 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                     <thead>
                       <tr className="border-b border-slate-200 text-slate-500">
                         <th className="py-2 pr-3 font-semibold">Period</th>
-                        <th className="py-2 px-2 text-right font-semibold">Sessions</th>
-                        <th className="py-2 px-2 text-right font-semibold">Δ%</th>
-                        <th className="py-2 px-2 text-right font-semibold">Visitors</th>
-                        <th className="py-2 px-2 text-right font-semibold">Ranking</th>
-                        <th className="py-2 px-2 text-right font-semibold">Profile</th>
-                        <th className="py-2 px-2 text-right font-semibold">Searches</th>
-                        <th className="py-2 px-2 text-right font-semibold">Signups</th>
-                        <th className="py-2 px-2 text-right font-semibold">Claims</th>
-                        <th className="py-2 pl-2 text-right font-semibold">Logbook</th>
+                        <th className="py-2 px-2 text-right font-semibold whitespace-nowrap">
+                          {metricLabel} Δ%
+                        </th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "sessions" ? "text-sky-800" : ""}`}>Sessions</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "uniqueVisitors" ? "text-sky-800" : ""}`}>Visitors</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "rankingViews" ? "text-sky-800" : ""}`}>Ranking</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "profileViews" ? "text-sky-800" : ""}`}>Profile</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "searches" ? "text-sky-800" : ""}`}>Searches</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "newAccounts" ? "text-sky-800" : ""}`}>Signups</th>
+                        <th className={`py-2 px-2 text-right font-semibold ${trendMetric === "claimSubmits" ? "text-sky-800" : ""}`}>Claims</th>
+                        <th className={`py-2 pl-2 text-right font-semibold ${trendMetric === "logbookSessions" ? "text-sky-800" : ""}`}>Logbook</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -421,32 +509,35 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                                 </span>
                               ) : null}
                             </td>
-                            <td className="py-2 px-2 text-right font-bold tabular-nums">
-                              {number(b.sessions)}
-                            </td>
                             <td className="py-2 px-2 text-right tabular-nums">
                               {prev && !b.isPartial ? (
-                                <DeltaPill current={b.sessions} previous={prev.sessions} />
+                                <DeltaPill
+                                  current={b[trendMetric]}
+                                  previous={prev[trendMetric]}
+                                />
                               ) : (
                                 <span className="text-slate-400">—</span>
                               )}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "sessions" ? "font-bold text-sky-900" : ""}`}>
+                              {number(b.sessions)}
+                            </td>
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "uniqueVisitors" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.uniqueVisitors)}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "rankingViews" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.rankingViews)}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "profileViews" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.profileViews)}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "searches" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.searches)}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "newAccounts" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.newAccounts)}
                             </td>
-                            <td className="py-2 px-2 text-right tabular-nums">
+                            <td className={`py-2 px-2 text-right tabular-nums ${trendMetric === "claimSubmits" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.claimSubmits)}
                               {b.claimApprovals > 0 ? (
                                 <span className="text-slate-400">
@@ -454,7 +545,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                                 </span>
                               ) : null}
                             </td>
-                            <td className="py-2 pl-2 text-right tabular-nums">
+                            <td className={`py-2 pl-2 text-right tabular-nums ${trendMetric === "logbookSessions" ? "font-bold text-sky-900" : ""}`}>
                               {number(b.logbookSessions)}
                             </td>
                           </tr>
@@ -467,7 +558,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
             );
           })() : null}
 
-          {!stats.usageEventsOk ? (
+          {showTraffic && !stats.usageEventsOk ? (
             <p
               role="status"
               className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900"
@@ -476,6 +567,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               unavailable, not zero.
             </p>
           ) : null}
+          {showTraffic ? (
           <section aria-labelledby="usage-heading">
             <h2
               id="usage-heading"
@@ -516,8 +608,9 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               />
             </div>
           </section>
+          ) : null}
 
-          {stats.usageEventsOk && tb ? (
+          {showTraffic && stats.usageEventsOk && tb ? (
             <section
               aria-labelledby="traffic-breakdown-heading"
               className="space-y-4"
@@ -677,7 +770,19 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                         {tb.topPaths7d.map((row) => (
                           <tr key={row.path} className="hover:bg-slate-50/50">
                             <td className="py-2 pr-4 font-mono text-xs font-semibold text-slate-900">
-                              {row.path}
+                              {row.path.startsWith("/") ? (
+                                <a
+                                  href={row.path}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 hover:text-harbour hover:underline"
+                                >
+                                  <span>{row.path}</span>
+                                  <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                                </a>
+                              ) : (
+                                row.path
+                              )}
                             </td>
                             <td className="py-2 px-4 text-right tabular-nums font-medium text-slate-900">
                               {row.views.toLocaleString()}
@@ -695,6 +800,110 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
             </section>
           ) : null}
 
+          {showTraffic && stats.claimGrowth ? (() => {
+            const f = stats.claimGrowth.funnel30d;
+            const steps = [
+              { label: "CTA clicks", value: f.claimCtaClicks, prev: null as number | null, hint: "claim_cta_click" },
+              { label: "Login starts", value: f.loginStarts, prev: f.claimCtaClicks, hint: "login_start" },
+              { label: "Registrations", value: f.registers, prev: f.loginStarts, hint: "register" },
+              { label: "Form opens", value: f.claimFormOpens, prev: f.registers, hint: "claim_form_open" },
+              { label: "Claim submits", value: f.claimSubmits, prev: f.claimFormOpens, hint: "claim_submit" },
+              { label: "Approved", value: f.claimApproved, prev: f.claimSubmits, hint: "claim_approved" },
+            ];
+            return (
+              <section
+                aria-label="Claim growth and retention"
+                className="rounded-xl border border-slate-200 bg-white p-4 space-y-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900">
+                      Claim growth &amp; retention (30d)
+                    </h2>
+                    <p className="text-xs text-slate-600">
+                      End-to-end claim funnel with step-over-step conversion, attribution by event/ref, and D+7 / D+30 visitor retention.
+                    </p>
+                  </div>
+                  {f.claimCtaClicks > 0 ? (
+                    <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-bold tabular-nums text-sky-900">
+                      Overall CTA → Approved: {pctFormat(f.claimApproved, f.claimCtaClicks)}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+                  {steps.map((step) => (
+                    <div
+                      key={step.label}
+                      className="rounded-xl border border-slate-200 bg-white p-4"
+                    >
+                      <h3 className="text-sm font-semibold text-slate-600">
+                        {step.label}
+                      </h3>
+                      <p className="my-2 text-2xl font-bold tabular-nums text-slate-900">
+                        {number(step.value)}
+                      </p>
+                      <p className="text-xs text-slate-600">
+                        {step.prev != null && step.prev > 0
+                          ? `${pctFormat(step.value, step.prev)} of prev step`
+                          : step.hint}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Metric
+                    label="D+7 retention"
+                    value={pctFormat(
+                      stats.claimGrowth.retention.retainedD7,
+                      stats.claimGrowth.retention.eligibleD7
+                    )}
+                    hint={`${number(stats.claimGrowth.retention.retainedD7)} of ${number(stats.claimGrowth.retention.eligibleD7)} eligible`}
+                  />
+                  <Metric
+                    label="D+30 retention"
+                    value={pctFormat(
+                      stats.claimGrowth.retention.retainedD30,
+                      stats.claimGrowth.retention.eligibleD30
+                    )}
+                    hint={`${number(stats.claimGrowth.retention.retainedD30)} of ${number(stats.claimGrowth.retention.eligibleD30)} eligible`}
+                  />
+                </div>
+                {stats.claimGrowth.byRef30d.length > 0 && (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <caption className="mb-2 text-left font-semibold text-slate-700">
+                        Claims by event / ref (30d)
+                      </caption>
+                      <thead>
+                        <tr className="border-b border-slate-200 text-slate-600">
+                          <th className="p-2">Ref / Event</th>
+                          <th className="p-2 text-right">CTA clicks</th>
+                          <th className="p-2 text-right">Submits</th>
+                          <th className="p-2 text-right">Approved</th>
+                          <th className="p-2 text-right">Conv %</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {stats.claimGrowth.byRef30d.map((item) => (
+                          <tr key={item.ref} className="border-b border-slate-100">
+                            <td className="p-2 font-mono text-xs">{item.ref}</td>
+                            <td className="p-2 text-right tabular-nums">{number(item.clicks)}</td>
+                            <td className="p-2 text-right tabular-nums">{number(item.submits)}</td>
+                            <td className="p-2 text-right tabular-nums">{number(item.approved)}</td>
+                            <td className="p-2 text-right tabular-nums text-xs text-slate-600">
+                              {item.clicks > 0 ? pctFormat(item.approved, item.clicks) : "—"}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            );
+          })() : null}
+
+          {showDemographics ? (
           <section aria-labelledby="demographics-heading" className="space-y-4">
             <h2
               id="demographics-heading"
@@ -877,12 +1086,36 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
             {/* Classes with Results Table */}
             {demo?.boatClasses?.length ? (
               <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Boat & Board Classes with Results
-                </h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  Distribution of regattas, total race finishes, and participating sailors per class.
-                </p>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Boat & Board Classes with Results
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Distribution of regattas, total race finishes, and participating sailors per class.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCsv(
+                        "sailorpath-boat-classes.csv",
+                        ["Class", "Regattas", "Results", "Sailors", "Share"],
+                        demo.boatClasses.map((cls) => [
+                          cls.className,
+                          cls.regattaCount,
+                          cls.resultCount,
+                          cls.sailorCount,
+                          pctFormat(cls.resultCount, demo.resultsTotal),
+                        ]),
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    CSV
+                  </button>
+                </div>
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-sm text-slate-800">
                     <thead>
@@ -898,7 +1131,15 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                       {demo.boatClasses.map((cls) => (
                         <tr key={cls.className} className="hover:bg-slate-50/50">
                           <td className="py-2.5 pr-4 font-semibold text-slate-900">
-                            {cls.className}
+                            <a
+                              href={`/results?class=${encodeURIComponent(cls.className)}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-harbour hover:underline"
+                            >
+                              <span>{cls.className}</span>
+                              <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                            </a>
                           </td>
                           <td className="py-2.5 px-4 text-right tabular-nums text-slate-600">
                             {cls.regattaCount.toLocaleString()}
@@ -920,7 +1161,9 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               </div>
             ) : null}
           </section>
+          ) : null}
 
+          {showAdoption ? (
           <section aria-labelledby="adoption-heading" className="space-y-4">
             <h2
               id="adoption-heading"
@@ -994,8 +1237,9 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               Open sailor directory →
             </Link>
           </section>
+          ) : null}
 
-          {fa ? (
+          {showAdoption && fa ? (
             <section
               aria-labelledby="feature-adoption-heading"
               className="space-y-4"
@@ -1132,6 +1376,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               </div>
             </section>
           ) : null}
+          {showAdoption ? (
           <section
             className="rounded-xl border border-slate-200 bg-white p-4"
             aria-labelledby="insights-actions-heading"
@@ -1189,99 +1434,9 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               require complete request history.
             </p>
           </section>
-          {stats.claimGrowth ? (
-            <section
-              aria-label="Claim growth and retention"
-              className="rounded-xl border border-slate-200 bg-white p-4 space-y-4"
-            >
-              <div>
-                <h2 className="text-base font-bold text-slate-900">
-                  Claim growth &amp; retention (30d)
-                </h2>
-                <p className="text-xs text-slate-600">
-                  End-to-end claim funnel, attribution by event/ref, and D+7 / D+30 visitor retention.
-                </p>
-              </div>
-              <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-                <Metric
-                  label="CTA clicks"
-                  value={number(stats.claimGrowth.funnel30d.claimCtaClicks)}
-                  hint="claim_cta_click"
-                />
-                <Metric
-                  label="Login starts"
-                  value={number(stats.claimGrowth.funnel30d.loginStarts)}
-                  hint="login_start"
-                />
-                <Metric
-                  label="Registrations"
-                  value={number(stats.claimGrowth.funnel30d.registers)}
-                  hint="register"
-                />
-                <Metric
-                  label="Form opens"
-                  value={number(stats.claimGrowth.funnel30d.claimFormOpens)}
-                  hint="claim_form_open"
-                />
-                <Metric
-                  label="Claim submits"
-                  value={number(stats.claimGrowth.funnel30d.claimSubmits)}
-                  hint="claim_submit"
-                />
-                <Metric
-                  label="Approved"
-                  value={number(stats.claimGrowth.funnel30d.claimApproved)}
-                  hint="claim_approved"
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Metric
-                  label="D+7 retention"
-                  value={pctFormat(
-                    stats.claimGrowth.retention.retainedD7,
-                    stats.claimGrowth.retention.eligibleD7
-                  )}
-                  hint={`${number(stats.claimGrowth.retention.retainedD7)} of ${number(stats.claimGrowth.retention.eligibleD7)} eligible`}
-                />
-                <Metric
-                  label="D+30 retention"
-                  value={pctFormat(
-                    stats.claimGrowth.retention.retainedD30,
-                    stats.claimGrowth.retention.eligibleD30
-                  )}
-                  hint={`${number(stats.claimGrowth.retention.retainedD30)} of ${number(stats.claimGrowth.retention.eligibleD30)} eligible`}
-                />
-              </div>
-              {stats.claimGrowth.byRef30d.length > 0 && (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <caption className="mb-2 text-left font-semibold text-slate-700">
-                      Claims by event / ref (30d)
-                    </caption>
-                    <thead>
-                      <tr className="border-b border-slate-200 text-slate-600">
-                        <th className="p-2">Ref / Event</th>
-                        <th className="p-2 text-right">CTA clicks</th>
-                        <th className="p-2 text-right">Submits</th>
-                        <th className="p-2 text-right">Approved</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {stats.claimGrowth.byRef30d.map((item) => (
-                        <tr key={item.ref} className="border-b border-slate-100">
-                          <td className="p-2 font-mono text-xs">{item.ref}</td>
-                          <td className="p-2 text-right tabular-nums">{number(item.clicks)}</td>
-                          <td className="p-2 text-right tabular-nums">{number(item.submits)}</td>
-                          <td className="p-2 text-right tabular-nums">{number(item.approved)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
           ) : null}
 
+          {showAdoption ? (
           <details className="rounded-xl border border-slate-200 bg-white p-4">
             <summary className="min-h-11 text-sm font-semibold text-slate-800">
               Diagnostics & account activity
@@ -1408,6 +1563,7 @@ export function AdminStatsPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
               </p>
             )}
           </details>
+          ) : null}
         </>
       ) : null}
     </div>

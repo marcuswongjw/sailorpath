@@ -10,13 +10,15 @@ export const maxDuration = 30;
  * Lean live Stats for the admin console.
  * COUNT aggregates only — few SQL round-trips.
  */
-export async function GET() {
+export async function GET(request: Request) {
   try {
     await withStatsQueryTimeout(requireSuperadmin());
-    const stats = await getAdminStats();
+    const forceRefresh =
+      new URL(request.url).searchParams.get("refresh") === "1";
+    const stats = await getAdminStats({ useCache: !forceRefresh });
     return NextResponse.json(stats, {
       headers: {
-        // Account activity is private; the client query cache handles tab switches.
+        // Account activity is private; the server keeps a 60s cache unless refresh=1.
         "Cache-Control": "private, no-store",
       },
     });
