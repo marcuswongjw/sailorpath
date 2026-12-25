@@ -554,14 +554,14 @@ details.sp-accordion:not([open])::details-content {
   }
 }
 
-/* Container-responsive regatta results table: compact stacked cards < 640px, full matrix >= 640px */
+/* Container-responsive regatta results table: compact stacked cards through tablet portrait, full matrix on desktop */
 .sp-regatta-table-wrap {
   container-type: inline-size;
 }
 
 .sp-mobile-meta-label { display: none; }
 
-@container (width < 640px) {
+@container (width < 1024px) {
   .sp-mobile-meta-label {
     position: absolute;
     width: 1px;

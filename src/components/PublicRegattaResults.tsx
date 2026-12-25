@@ -6,7 +6,6 @@ import { ResultScoringGuide } from "@/components/ResultScoringGuide";
 import { describeRaceScore } from "@/lib/raceScorePresentation";
 import Link from "next/link";
 import { formatGenderLabel } from "@/lib/gender";
-import { getPercentileBadge } from "@/lib/ranking";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
 import { trackClientUsage } from "@/lib/clientUsage";
 import { useAccountOptional } from "@/components/AccountProvider";
@@ -82,12 +81,12 @@ function RaceScore({ race, raceNumber }: { race: OfficialRaceResultInput | undef
     <span title={description} className={raceValueClass(race)}>
       {compact && race ? (
         <>
-          <span aria-hidden="true" className="max-sm:hidden">
+          <span aria-hidden="true" className="max-lg:hidden">
             {raw}
           </span>
           <span
             aria-hidden="true"
-            className="hidden items-baseline gap-px whitespace-nowrap max-sm:inline-flex"
+            className="hidden items-baseline gap-px whitespace-nowrap max-lg:inline-flex"
           >
             {race.score}
             {race.scoringCode && (
@@ -397,7 +396,7 @@ export function PublicRegattaResults({
       aria-label="Scrollable regatta results"
       aria-describedby={results.length ? viewId + "-scroll-help" : undefined}
       tabIndex={0}
-      className="sp-regatta-table-wrap relative w-full min-w-0 max-w-full overflow-x-auto sm:max-h-[75vh] sm:overflow-y-auto overscroll-x-contain rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harbour"
+      className="sp-regatta-table-wrap relative w-full min-w-0 max-w-full overflow-x-auto lg:max-h-[75vh] lg:overflow-y-auto overscroll-x-contain rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-harbour"
     >
       <table
         className={`sp-regatta-table w-full ${hasRaceResults ? "min-w-[1050px]" : "min-w-[680px]"} text-left text-sm`}
@@ -439,12 +438,13 @@ export function PublicRegattaResults({
             >
               Nett <SortIcon active={sortKey === "nett"} dir={sortDir} />
             </th>
-            <th className="sticky top-0 z-20 bg-[var(--sp-sailcloth)] px-3 py-3 whitespace-nowrap">Percentile</th>
+            <th className="sticky top-0 z-20 bg-[var(--sp-sailcloth)] px-3 py-3 whitespace-nowrap">
+              <span className="sr-only">Status and share</span>
+            </th>
           </tr>
         </thead>
         <tbody>
           {sorted.map((result) => {
-            const badge = getPercentileBadge(result.rank, totalFleetSize);
             const overseas = Boolean(result.isOverseasCommitment);
             const dns = Boolean(result.isDns) && !overseas;
             const races = new Map(result.raceResults.map((race) => [race.raceNumber, race]));
@@ -572,9 +572,6 @@ export function PublicRegattaResults({
                         DNS
                       </span>
                     )}
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${badge.className}`}>
-                      {badge.label}
-                    </span>
                     <button
                       type="button"
                       onClick={() => void handleShareRow(result)}
@@ -643,7 +640,7 @@ export function PublicRegattaResults({
                 {claimedCount} of {totalSailorCount} {totalSailorCount === 1 ? "sailor" : "sailors"} {claimedCount === 1 ? "has" : "have"} claimed
               </span>
             )}
-            <div className="sm:hidden flex flex-wrap items-center gap-2">
+            <div className="lg:hidden flex flex-wrap items-center gap-2">
               <label htmlFor={viewId + "-sort"} className="text-xs font-bold uppercase tracking-wide text-slate-soft">Sort</label>
               <select id={viewId + "-sort"} aria-label="Sort results" value={sortKey} onChange={(event) => { setSortKey(event.target.value as SortKey); setSortDir("asc"); }} className="min-h-11 min-w-0 flex-1 rounded-xl border border-cool-veil bg-warm-white px-3 text-base text-charcoal">
                 <option value="rank">Rank</option>
@@ -746,7 +743,7 @@ export function PublicRegattaResults({
             </div>
           ) : null}
           <p role="status" className="sr-only">Sorted by {sortKey}, {sortDir === "asc" ? "ascending" : "descending"}.</p>
-          <p id={viewId + "-scroll-help"} className="hidden sm:block text-xs leading-5 text-slate-soft">
+          <p id={viewId + "-scroll-help"} className="hidden lg:block text-xs leading-5 text-slate-soft">
             Scroll across to compare {hasRaceResults ? "race scores and totals" : "totals"}. Rank and sailor names stay in view. Missing scores are shown as —.
           </p>
         </div>

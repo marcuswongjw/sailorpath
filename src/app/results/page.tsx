@@ -11,13 +11,16 @@ import { groupedHubForSlug, savedEventHubForSlug } from "@/lib/regattaEventGroup
 import { geographySelectOptions, normalizeGeography } from "@/lib/countries";
 import { resolveSailingClass } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
+import { landingEventGroupKey, landingRegattaName } from "@/lib/landingContent";
 
 export const metadata: Metadata = { title: "Published results | SailorPath", description: "Browse completed, published sailing scorecards by event, country, class and year." };
 export const revalidate = 3600;
 
 type Props = { searchParams: Promise<{ class?: string; country?: string; region?: string; year?: string; q?: string; page?: string }> };
 
-function hrefFor(row: Awaited<ReturnType<typeof getCachedPublicRegattas>>[number], all: Awaited<ReturnType<typeof getCachedPublicRegattas>>) {
+type PublicRegatta = Awaited<ReturnType<typeof getCachedPublicRegattas>>[number];
+
+function hrefFor(row: PublicRegatta, all: PublicRegatta[]) {
   const explicit = savedEventHubForSlug(row.slug, all);
   if (explicit?.fleetKey) return `/regattas/${explicit.event.slug}/results/${explicit.fleetKey}`;
   const registered = findEventSliceForRegattaSlug(row.slug);
@@ -25,6 +28,36 @@ function hrefFor(row: Awaited<ReturnType<typeof getCachedPublicRegattas>>[number
   const saved = groupedHubForSlug(row.slug, all);
   if (saved?.fleetKey) return `/regattas/${saved.event.slug}/results/${saved.fleetKey}`;
   return `/regattas/${encodeURIComponent(row.slug)}`;
+}
+
+function hubHrefFor(row: PublicRegatta, all: PublicRegatta[]) {
+  const explicit = savedEventHubForSlug(row.slug, all);
+  if (explicit) return `/regattas/${explicit.event.slug}`;
+  const registered = findEventSliceForRegattaSlug(row.slug);
+  if (registered) return `/regattas/${registered.event.slug}`;
+  const saved = groupedHubForSlug(row.slug, all);
+  if (saved) return `/regattas/${saved.event.slug}`;
+  return hrefFor(row, all);
+}
+
+function groupVisibleResults(visible: PublicRegatta[], all: PublicRegatta[]) {
+  const groups = new Map<string, PublicRegatta[]>();
+  const order: string[] = [];
+  for (const row of visible) {
+    const key = landingEventGroupKey(row, all);
+    const existing = groups.get(key);
+    if (existing) {
+      existing.push(row);
+      continue;
+    }
+    groups.set(key, [row]);
+    order.push(key);
+  }
+  return order.map((key) => groups.get(key)!);
+}
+
+function fleetChipLabel(row: PublicRegatta) {
+  return sailingClassDisplayLabel(row.boatClass) || row.division || "Scorecard";
 }
 
 export default async function ResultsPage({ searchParams }: Props) {
@@ -73,8 +106,9 @@ export default async function ResultsPage({ searchParams }: Props) {
     return eventMatchesQuery(row, q);
   }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-  const page = pageNumber(filters.page, visible.length);
-  const pageRows = visible.slice((page - 1) * 30, page * 30);
+  const grouped = groupVisibleResults(visible, rows);
+  const page = pageNumber(filters.page, grouped.length);
+  const pageGroups = grouped.slice((page - 1) * 30, page * 30);
   const controlClassName = "min-h-11 w-full rounded-xl border border-cool-veil bg-white px-3 py-2 text-base sm:text-sm text-charcoal focus-visible:outline-2 focus-visible:outline-harbour";
   const hasSecondaryFilters = Boolean(
     selectedCountry !== "all" ||
@@ -88,7 +122,7 @@ export default async function ResultsPage({ searchParams }: Props) {
       <header className="max-w-2xl">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Results</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-harbour-shadow sm:text-4xl">Published scorecards</h1>
-        <p className="mt-3 text-base leading-7 text-slate-soft">Completed event scorecards. Every row keeps its event, fleet and source context together.</p>
+        <p className="mt-3 text-base leading-7 text-slate-soft">Completed events, grouped with every published fleet on the same card.</p>
       </header>
       <form action="/results" method="get" className="space-y-3 rounded-2xl border border-cool-veil bg-warm-white p-4">
         <div className="grid items-end gap-3 sm:grid-cols-[1fr_12rem_auto]">
@@ -136,23 +170,49 @@ export default async function ResultsPage({ searchParams }: Props) {
         {filters.region && filters.region !== "all" && <input type="hidden" name="region" value={filters.region} />}
       </form>
       <section aria-label="Published scorecards" className="space-y-3">
-        {visible.length ? pageRows.map((row) => (
-          <Link prefetch={false} key={row.id} href={hrefFor(row, rows)} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50 hover:shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-bold text-harbour-shadow">{row.name}</h2>
-                <p className="mt-1 text-sm text-slate-soft">{formatShortDate(row.date)} · {row.venue || "Venue pending"}</p>
-              </div>
-              <span className="rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour">{sailingClassDisplayLabel(row.boatClass) || row.division || "Scorecard"}</span>
-            </div>
-            {resultCoverageLabel(row) && <p className="mt-2 text-sm text-charcoal">{resultCoverageLabel(row)}</p>}
-            <p className="mt-3 text-sm text-charcoal">{row.totalFleetSize || 0} sailors in source fleet · {row.raceCount || 0} races</p>
-          </Link>
-        )) : (
+        {pageGroups.length ? pageGroups.map((fleets) => {
+          const row = fleets[0]!;
+          const groupedEvent = fleets.length > 1;
+          const title = groupedEvent ? landingRegattaName(row) : row.name;
+          const cardHref = groupedEvent ? hubHrefFor(row, rows) : hrefFor(row, rows);
+          return (
+            <article key={landingEventGroupKey(row, rows)} className="rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50 hover:shadow-sm">
+              <Link prefetch={false} href={cardHref} className="block">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h2 className="text-lg font-bold text-harbour-shadow">{title}</h2>
+                    <p className="mt-1 text-sm text-slate-soft">{formatShortDate(row.date)} · {row.venue || "Venue pending"}</p>
+                  </div>
+                  {!groupedEvent && (
+                    <span className="rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour">{fleetChipLabel(row)}</span>
+                  )}
+                </div>
+                {!groupedEvent && resultCoverageLabel(row) && <p className="mt-2 text-sm text-charcoal">{resultCoverageLabel(row)}</p>}
+                {!groupedEvent && (
+                  <p className="mt-3 text-sm text-charcoal">{row.totalFleetSize || 0} sailors in source fleet · {row.raceCount || 0} races</p>
+                )}
+              </Link>
+              {groupedEvent && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {fleets.map((fleet) => (
+                    <Link
+                      prefetch={false}
+                      key={fleet.id}
+                      href={hrefFor(fleet, rows)}
+                      className="inline-flex min-h-9 items-center rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour hover:bg-harbour hover:text-white"
+                    >
+                      {fleetChipLabel(fleet)}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        }) : (
           <div className="rounded-2xl border border-dashed border-cool-veil p-8 text-center text-sm text-slate-soft">No published scorecards match these filters.</div>
         )}
       </section>
-      <Pagination path="/results" filters={filters} page={page} total={visible.length} />
+      <Pagination path="/results" filters={filters} page={page} total={grouped.length} />
     </div>
   );
 }

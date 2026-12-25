@@ -280,6 +280,7 @@ describe("HeroAthleteCard", () => {
     await userEvent.click(shareBtn);
 
     expect(screen.getByText("Copied link")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Story card/i })).toBeNull();
   });
 
   it("renders owner edit and preview public buttons when isOwner is true", async () => {
@@ -592,7 +593,11 @@ describe("HeroAthleteCard", () => {
         onRequestAccess={onRequestAccess}
       />
     );
-    expect(screen.getByText(/Your profile or your child’s\?/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Request profile access" })).toHaveAttribute(
+      "title",
+      expect.stringContaining("We review requests before granting access"),
+    );
+    expect(screen.queryByText(/Your profile or your child’s\?/)).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Request profile access" }));
     expect(onRequestAccess).toHaveBeenCalledTimes(1);
 

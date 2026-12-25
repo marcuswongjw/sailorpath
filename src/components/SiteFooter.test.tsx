@@ -22,5 +22,9 @@ describe("SiteFooter", () => {
     expect(html).not.toContain('href="/classes/x-15"');
     expect(html).not.toContain("X-15");
     expect(html).toContain('href="/results"');
+    expect(html).toContain('href="/rankings"');
+    expect(html).toContain('href="/calendar"');
+    expect(html).toContain("Rankings");
+    expect(html).toContain("Calendar");
   });
 });

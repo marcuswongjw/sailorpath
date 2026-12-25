@@ -9,12 +9,14 @@ export function FollowSailorButton({
   disabled = false,
   disabledReason,
   nextPath = "/following",
+  title,
 }: {
   sailorId: string;
   initiallyFollowing: boolean;
   disabled?: boolean;
   disabledReason?: string;
   nextPath?: string;
+  title?: string;
 }) {
   const router = useRouter();
   const [following, setFollowing] = useState(initiallyFollowing);
@@ -69,7 +71,7 @@ export function FollowSailorButton({
         type="submit"
         disabled={disabled || busy}
         aria-pressed={following}
-        title={disabled ? disabledReason : undefined}
+        title={disabled ? disabledReason : title}
         className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-1.5 text-[13px] font-bold transition touch-manipulation shadow-2xs ${
           disabled
             ? "cursor-not-allowed border-cool-veil bg-sailcloth text-slate-soft"

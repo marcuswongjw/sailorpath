@@ -41,6 +41,20 @@ describe("results directory", () => {
     expect(html).toContain("12 sailors in source fleet · 4 races");
   });
 
+  it("groups fleets from the same parent event onto one card", async () => {
+    getPublicRegattas.mockResolvedValue([
+      { id: "euromed-opti", slug: "euromed-opti", name: "Euromed 2026 — Optimist", eventSlug: "euromed-2026", eventName: "Euromed 2026", date: "2026-04-10", boatClass: "Optimist", totalFleetSize: 40, raceCount: 8 },
+      { id: "euromed-ilca", slug: "euromed-ilca", name: "Euromed 2026 — ILCA 4", eventSlug: "euromed-2026", eventName: "Euromed 2026", date: "2026-04-10", boatClass: "ILCA 4", totalFleetSize: 18, raceCount: 8 },
+    ]);
+    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    expect(container.querySelectorAll("h2")).toHaveLength(1);
+    expect(container.querySelector("h2")?.textContent).toBe("Euromed 2026");
+    expect(html).toContain("Optimist");
+    expect(html).toContain("ILCA 4");
+  });
+
   it("normalizes result badges while keeping unspecified ILCA and fleet suffixes visible", async () => {
     getPublicRegattas.mockResolvedValue(["Wingfoil (U19)", "WingFoil", "WindFoil", "ILCA", "ILCA 4", "ILCA 6", "ILCA 7"].map((boatClass, index) => ({
       id: `display-${index}`, slug: `display-${index}`, name: `Class Event ${index}`, boatClass, date: "2020-01-01", totalFleetSize: 20,

@@ -93,7 +93,9 @@ describe("PublicRegattaResults", () => {
     expect(html).toContain('title="Discarded score"');
     // Phones get the score plus a small superscript code instead of "(78 DSQ)",
     // which is wider than a 52px race chip.
-    expect(html).toMatch(/aria-hidden="true" class="[^"]*max-sm:inline-flex">78<sup[^>]*>DSQ<\/sup>/);
+    expect(html).toMatch(/aria-hidden="true" class="[^"]*max-lg:inline-flex">78<sup[^>]*>DSQ<\/sup>/);
+    expect(html).not.toContain("Percentile");
+    expect(html).not.toContain("Top 20%");
   });
 
   it("does not render phantom race columns when no race-by-race results have been imported yet", () => {

@@ -90,6 +90,7 @@ export function ClaimPanel({
         Request access to {sailorName}’s profile
       </p>
       <p className="text-[12px] text-neutral-500 leading-relaxed">
+        Your profile or your child’s? We review requests before granting access.
         Check that this is the right sailor, then explain your relationship and
         confirm a sail number or club. Admins can see your account email and
         verification note. Access is granted only after review; do not include

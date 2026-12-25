@@ -35,4 +35,21 @@ describe("SiteHeader", () => {
     expect(html).toContain('aria-current="page"');
     mockUsePathname.mockReturnValue("/");
   });
+
+  it("treats ranking and regatta URLs as children of Rankings and Results", () => {
+    mockUsePathname.mockReturnValue("/sg/optimist/gold");
+    const rankings = renderToStaticMarkup(<SiteHeader />);
+    expect(rankings).toMatch(/aria-current="page"[^>]*href="\/rankings"/);
+    expect(rankings).not.toMatch(/aria-current="page"[^>]*href="\/results"/);
+
+    mockUsePathname.mockReturnValue("/regattas/euromed-2026");
+    const results = renderToStaticMarkup(<SiteHeader />);
+    expect(results).toMatch(/aria-current="page"[^>]*href="\/results"/);
+    expect(results).not.toMatch(/aria-current="page"[^>]*href="\/rankings"/);
+
+    mockUsePathname.mockReturnValue("/sg/optimist/regattas/sysc-2026");
+    const classResults = renderToStaticMarkup(<SiteHeader />);
+    expect(classResults).toMatch(/aria-current="page"[^>]*href="\/results"/);
+    mockUsePathname.mockReturnValue("/");
+  });
 });

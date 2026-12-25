@@ -20,8 +20,9 @@ describe("public profile access",()=>{
     const identity=screen.getByRole("heading",{name:"Public Sailor"});
     const request=screen.getByRole("button",{name:"Request profile access"});
     expect(identity.compareDocumentPosition(request) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText(/We review requests before granting access/)).toBeVisible();
-    expect(screen.getByText(/Follow to keep this sailor’s results in your Following feed/)).toBeVisible();
+    expect(request).toHaveAttribute("title", expect.stringContaining("We review requests before granting access"));
+    expect(screen.getByRole("button", { name: "Follow" })).toHaveAttribute("title", expect.stringContaining("Following feed"));
+    expect(screen.queryByText(/Follow to keep this sailor’s results in your Following feed/)).toBeNull();
     expect(screen.getByRole("button",{name:"Follow"})).toBeEnabled();
     await userEvent.click(request);
     expect(push).toHaveBeenCalledWith("/login?next=%2Fsailors%2Fpublic-sailor%3Fclaim%3D1");

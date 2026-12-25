@@ -20,10 +20,8 @@ import {
   ShieldAlert,
   Medal,
   Loader2,
-  Download,
   ArrowLeftRight,
 } from "lucide-react";
-import { generateSailorStoryCardBlob } from "@/lib/storyCard";
 import {
   PROFILE_CARD_CLASS as cardClass,
   nationalityFlag,
@@ -267,60 +265,6 @@ export function HeroAthleteCard({
       const trimmed = raw.trim();
       return trimmed || null;
     })();
-
-  const [storyBusy, setStoryBusy] = useState(false);
-
-  const handleDownloadStoryCard = async () => {
-    if (storyBusy) return;
-    setStoryBusy(true);
-    try {
-      const highlightDetail =
-        boardSummary?.bestFinishLabel ||
-        (activeStanding?.overallRank ? `#${activeStanding.overallRank} National Standing` : null);
-      const highlightLabel =
-        boardSummary?.bestFinishEvent ||
-        (activeStanding ? "Singapore Standing" : "Verified Sailing Record");
-      const blob = await generateSailorStoryCardBlob({
-        name: displaySailor.name,
-        handle: displaySailor.handle || "",
-        sailNumber: sailDisplay || sailIlca4 || boardNumber || displaySailor.sailNumber,
-        club: displaySailor.club,
-        nationality: noc || displaySailor.nationality,
-        highlightLabel,
-        highlightDetail,
-        medals: medals?.show ? medals : undefined,
-      });
-      if (!blob) return;
-      const filename = `${displaySailor.handle || "sailorpath"}-story.png`;
-      const file = new File([blob], filename, { type: "image/png" });
-      if (
-        typeof navigator !== "undefined" &&
-        typeof navigator.canShare === "function" &&
-        navigator.canShare({ files: [file] }) &&
-        typeof navigator.share === "function"
-      ) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: `${displaySailor.name} | SailorPath`,
-          });
-          return;
-        } catch {
-          // Fall back to direct PNG download if user dismissed share sheet.
-        }
-      }
-      const objectUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = objectUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(objectUrl);
-    } finally {
-      setStoryBusy(false);
-    }
-  };
 
   const handleShare = async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -718,6 +662,11 @@ export function HeroAthleteCard({
                 initiallyFollowing={followControl.following}
                 disabled={followControl.disabled}
                 disabledReason="You already manage this sailor"
+                title={
+                  isLoggedIn
+                    ? "Follow to keep this sailor’s results in your Following feed."
+                    : "Follow to keep this sailor’s results in your Following feed. Sign in to save your follows."
+                }
                 nextPath={
                   followControl.nextPath ||
                   (displaySailor.handle ? `/sailors/${displaySailor.handle}` : "/following")
@@ -743,20 +692,6 @@ export function HeroAthleteCard({
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => void handleDownloadStoryCard()}
-              disabled={storyBusy}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white px-3 py-1.5 text-xs font-semibold text-charcoal hover:bg-sailcloth transition touch-manipulation cursor-pointer shadow-2xs disabled:opacity-60"
-            >
-              {storyBusy ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-harbour" aria-hidden="true" />
-              ) : (
-                <Download className="h-3.5 w-3.5 text-harbour" aria-hidden="true" />
-              )}
-              <span>Story card</span>
-            </button>
-
             {!boardSummary &&
               !activeIsIlca &&
               (!selectedClassId || selectedClassId === "optimist") &&
@@ -775,6 +710,7 @@ export function HeroAthleteCard({
               <button
                 type="button"
                 onClick={onRequestAccess}
+                title="Your profile or your child’s? We review requests before granting access."
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white hover:bg-sailcloth px-4 py-1.5 text-[13px] font-bold text-harbour transition touch-manipulation cursor-pointer shadow-2xs"
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden />
@@ -870,25 +806,6 @@ export function HeroAthleteCard({
             </div>
           )}
         </div>
-
-        {((followControl && !followControl.disabled) || showUnclaimedBanner) && (
-          <div className="space-y-1 text-xs leading-5 text-slate-soft">
-            {followControl && !followControl.disabled && (
-              <p>
-                Follow to keep this sailor’s results in your Following feed.
-                {isLoggedIn ? "" : " Sign in to save your follows."}
-              </p>
-            )}
-            {showUnclaimedBanner && (
-              <p>
-                <span className="font-semibold text-charcoal">
-                  Your profile or your child’s?
-                </span>{" "}
-                We review requests before granting access.
-              </p>
-            )}
-          </div>
-        )}
 
         {/* Feedback messages */}
         {avatarMsg && (
@@ -1065,7 +982,7 @@ export function HeroAthleteCard({
               )}
             </div>
             {rank.hasRank && rank.basisDetail && (
-              <p className="mt-1.5 text-[12px] leading-relaxed text-charcoal">{rank.basisDetail}</p>
+              <p className="mt-1.5 hidden text-[12px] leading-relaxed text-charcoal sm:block">{rank.basisDetail}</p>
             )}
           </div>
           )}

@@ -20,6 +20,19 @@ const publicLinks = [
   ["Sailors", "/sailors"],
   ["Calendar", "/calendar"],
 ] as const;
+
+function isPublicNavActive(href: string, pathname: string | null) {
+  if (!pathname) return false;
+  if (pathname === href || pathname.startsWith(`${href}/`)) return true;
+  if (href === "/results") {
+    return pathname === "/regattas" || pathname.startsWith("/regattas/") || pathname.includes("/regattas");
+  }
+  if (href === "/rankings") {
+    if (pathname === "/how-rankings-work" || pathname.startsWith("/how-rankings-work/")) return true;
+    return pathname.startsWith("/sg/") && !pathname.includes("/regattas");
+  }
+  return false;
+}
 const subscribeToHost = () => () => {};
 const browserHost = () => window.location.hostname;
 const serverHost = () => "";
@@ -90,8 +103,7 @@ export function SiteHeader() {
               className="hidden items-center gap-5 lg:flex"
             >
               {publicLinks.map(([label, href]) => {
-                const active =
-                  pathname === href || Boolean(pathname?.startsWith(`${href}/`));
+                const active = isPublicNavActive(href, pathname);
                 return (
                   <Link
                     key={href}
@@ -245,9 +257,7 @@ export function SiteHeader() {
               ? [["View public site ↗", "https://sailorpath.com/"]]
               : publicLinks
             ).map(([label, href]) => {
-              const active =
-                !adminPage &&
-                (pathname === href || Boolean(pathname?.startsWith(`${href}/`)));
+              const active = !adminPage && isPublicNavActive(href, pathname);
               return (
                 <Link
                   key={href}
