@@ -339,13 +339,14 @@ export function sailorShareModel(input: {
   club?: string | null;
   results?: ShareResultRow[] | null;
   path?: string;
+  boatClass?: string | null;
 }): SailorShareModel {
   const name = String(input.name || "").trim() || "Sailor";
   const handle = normalizeHandle(input.handle);
   const results = input.results || [];
   const country = publicCountryName(input.nationality);
   const club = String(input.club || "").trim() || null;
-  const boatClass = primaryClassLabel(results);
+  const boatClass = input.boatClass !== undefined ? input.boatClass : primaryClassLabel(results);
   const regattaCount = regattaCountOf(results);
   const best = bestFinish(results);
   const bestResult = best

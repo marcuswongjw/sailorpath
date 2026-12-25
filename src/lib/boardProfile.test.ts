@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   boardDisciplineOf,
+  openingProfileClass,
   pickInitialProfileClass,
   summarizeBoardClass,
 } from "./boardProfile";
@@ -126,5 +127,16 @@ describe("pickInitialProfileClass", () => {
     expect(
       pickInitialProfileClass([{ boatClass: "", regattaDate: "2026-01-01" }])
     ).toBeNull();
+  });
+});
+
+describe("openingProfileClass", () => {
+  it("opens on the most recent recorded class", () => {
+    expect(
+      openingProfileClass([
+        { boatClass: "Optimist", regattaDate: "2024-03-01" },
+        { boatClass: "ILCA 4", regattaDate: "2026-09-01" },
+      ])
+    ).toBe("ilca4");
   });
 });

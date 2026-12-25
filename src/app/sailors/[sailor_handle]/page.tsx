@@ -28,6 +28,8 @@ import {
 import { resolveProfileAccess } from "@/lib/viewAs";
 import { canManageSailor } from "@/lib/claimAccess";
 import { formatSailNumber } from "@/lib/countries";
+import { disciplineLabel, isBoardDiscipline, openingProfileClass } from "@/lib/boardProfile";
+import { isProfileIlcaClass } from "@/lib/profileClasses";
 import { getProfileFollowState } from "@/lib/followedSailorsQuery";
 import { isExplicitGuest, isSgpNationality } from "@/lib/seriesMembership";
 
@@ -51,11 +53,13 @@ export async function generateMetadata({
     }
     const results = await loadShareSailorResults(sailor.id).catch(() => []);
     const publicSailor = toPublicSailorProps(sailor, { canSeePrivate: false });
+    const openingClass = openingProfileClass(results, sailor);
     const share = sailorShareModel({
       name: publicSailor.name,
       handle: publicSailor.handle,
       nationality: publicSailor.nationality,
       club: publicSailor.club,
+      boatClass: disciplineLabel(openingClass),
       results: results.map((result) => ({
         regattaName: result.regattaName,
         regattaDate: result.regattaDate,
@@ -111,6 +115,15 @@ export default async function SailorProfilePage({
 
   // Only public-safe fields may appear before account permissions resolve.
   const publicSailor = toPublicSailorProps(sailor, { canSeePrivate: false });
+  const skeletonResults = await loadShareSailorResults(sailor.id).catch(() => []);
+  const openingClass = openingProfileClass(skeletonResults, sailor);
+  const skeletonSail = isProfileIlcaClass(openingClass)
+    ? (publicSailor.sailNumberIlca4 ? `ILCA ${publicSailor.sailNumberIlca4}` : null)
+    : isBoardDiscipline(openingClass)
+      ? (publicSailor.boardNumber && publicSailor.boardNumber !== "0" ? `Board ${publicSailor.boardNumber}` : null)
+      : (publicSailor.sailNumber
+        ? `Sail ${formatSailNumber(publicSailor.sailNumber, publicSailor.nationality) || publicSailor.sailNumber}`
+        : null);
   return (
     <Suspense key={sailor.id} fallback={
       <div className="mx-auto max-w-5xl px-3 sm:px-6 py-6 sm:py-10 w-full space-y-5 bg-sailcloth text-charcoal">
@@ -120,10 +133,8 @@ export default async function SailorProfilePage({
           <p className="mt-3 text-sm text-slate-soft">
             {[publicSailor.nationality, publicSailor.club, publicSailor.school].filter(Boolean).join(" · ")}
           </p>
-          {(publicSailor.sailNumber || publicSailor.sailNumberIlca4 || publicSailor.boardNumber) && (
-            <p className="mt-2 text-sm font-semibold">
-              {[publicSailor.sailNumber && `Sail ${formatSailNumber(publicSailor.sailNumber, publicSailor.nationality) || publicSailor.sailNumber}`, publicSailor.sailNumberIlca4 && `ILCA ${publicSailor.sailNumberIlca4}`, publicSailor.boardNumber && `Board ${publicSailor.boardNumber}`].filter(Boolean).join(" · ")}
-            </p>
+          {skeletonSail && (
+            <p className="mt-2 text-sm font-semibold">{skeletonSail}</p>
           )}
           {publicSailor.bio && <p className="mt-4 whitespace-pre-line text-sm">{publicSailor.bio}</p>}
         </section>
@@ -318,6 +329,7 @@ async function SailorProfileDetails({ sailor_handle, initialSailor, editIntent =
     handle: seoSailor.handle,
     nationality: seoSailor.nationality,
     club: seoSailor.club,
+    boatClass: disciplineLabel(openingProfileClass(results || [], sailor)),
     results: (results || []).map((result) => ({
       regattaName: result.regattaName,
       regattaDate: result.regattaDate,

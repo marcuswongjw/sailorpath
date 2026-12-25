@@ -115,9 +115,9 @@ describe("public landing page", () => {
     const claimLinks = links.filter((link) => link.getAttribute("href") === "/claim-profile?ref=home_claim");
 
     expect(claimLinks.map((link) => link.textContent?.trim())).toEqual([
-      "Claim a profile",
-      "Find and claim your profile",
-      "Find & claim profile",
+      "Claim profile",
+      "Claim profile",
+      "Claim profile",
     ]);
     const heroClaim = claimLinks[0];
     const rankings = links.find((link) => link.textContent?.trim() === "View SG rankings");
@@ -151,7 +151,7 @@ describe("public landing page", () => {
     expect(section?.textContent).toContain("Dates reflect the stored schedule, not live racing or result status.");
     expect(section?.querySelector('a[href="/calendar"]')?.textContent).toContain("Full calendar");
     expect(eventLinks.map((link) => link.getAttribute("href"))).toEqual(["/regattas/ongoing", "/regattas/cross-month", "/regattas/cross-year"]);
-    expect(eventLinks[0].textContent).toContain("21 Oct 2026 – 22 Oct 2026");
+    expect(eventLinks[0].textContent).toContain("21–22 Oct 2026");
     expect(eventLinks[0].textContent).toContain("Ongoing");
     expect(eventLinks[0].textContent).toContain("Ranking");
     expect(eventLinks[1].textContent).toContain("31 Oct 2026 – 2 Nov 2026");

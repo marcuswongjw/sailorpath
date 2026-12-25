@@ -124,7 +124,26 @@ export function formatLandingDateRange(row: LandingEventDates): string {
   if (!row.endDate?.trim()) return startLabel;
   const end = validLandingYmd(row.endDate);
   if (!end || end < start) return `${startLabel} · End date to be confirmed`;
-  return end === start ? startLabel : `${startLabel} – ${formatLandingDate(end)}`;
+  if (end === start) return startLabel;
+  if (start.slice(0, 7) === end.slice(0, 7)) {
+    const startDay = String(Number(start.slice(8, 10)));
+    const endDay = String(Number(end.slice(8, 10)));
+    const monthYear = new Intl.DateTimeFormat("en-SG", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${end}T00:00:00Z`));
+    return `${startDay}–${endDay} ${monthYear}`;
+  }
+  return `${startLabel} – ${formatLandingDate(end)}`;
+}
+
+export function landingVenueLabel(row: Pick<RegattaRecord, "venue" | "organizer">): string {
+  const venue = String(row.venue || "").trim();
+  const organizer = String(row.organizer || "").trim();
+  if (venue.includes(",")) {
+    const club = venue.split(",")[0]?.trim();
+    if (club) return club;
+  }
+  if (venue) return venue;
+  if (organizer) return organizer;
+  return "Singapore";
 }
 
 /** Schedule timing only; this does not assert live racing or final results. */

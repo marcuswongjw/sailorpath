@@ -94,7 +94,7 @@ export default async function ClaimProfilePage({ searchParams }: {
             </p>
             <p className="text-xs text-slate-soft mt-1 leading-relaxed">
               On the sailor profile page, select{" "}
-              <strong className="text-charcoal">Claim this profile</strong> and
+              <strong className="text-charcoal">Claim profile</strong> and
               choose <strong className="text-charcoal">Parent</strong> or{" "}
               <strong className="text-charcoal">Sailor</strong>. Once reviewed
               and approved, you can manage the matched public profile and its

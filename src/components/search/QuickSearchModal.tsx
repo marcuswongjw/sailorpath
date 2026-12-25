@@ -21,6 +21,13 @@ type SearchState = {
   regattas: RegattaSearchResult[];
 };
 
+function searchClubLabel(club: string | null | undefined): string | null {
+  const value = String(club || "").trim();
+  if (!value) return null;
+  if (/^(n\/?a|none|null|unknown|club not listed|—|-)$/i.test(value)) return null;
+  return value;
+}
+
 export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -181,7 +188,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
             type="search"
             value={query}
             onChange={(event) => changeQuery(event.target.value)}
-            placeholder="Type a sailor name, sail # (e.g. 4652), club, or regatta…"
+            placeholder="Sailor, sail number, or club"
             enterKeyHint="search"
             aria-label="Search"
             aria-describedby={instructionsId}
@@ -195,11 +202,12 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
           )}
-          <button type="button" onClick={dismiss} aria-label="Close search (Escape)" className="text-xs font-semibold text-slate-400 hover:text-slate-600 px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 transition-colors shrink-0">Esc</button>
+          <button type="button" onClick={dismiss} aria-label="Close search" className="text-xs font-semibold text-slate-400 hover:text-slate-600 px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 transition-colors shrink-0">Close</button>
         </div>
 
         <p id={instructionsId} className="px-4 pt-3 text-[11px] text-slate-500">
-          Use ↑ and ↓ to focus results, Enter to open, or Esc to close. Enter in the search box opens the first match or the full search page.
+          <span className="md:hidden">Tap a result to open it, or Close to dismiss.</span>
+          <span className="hidden md:inline">Use ↑ and ↓ to focus results, Enter to open, or Esc to close. Enter in the search box opens the first match or the full search page.</span>
         </p>
         <p role="status" aria-live="polite" aria-atomic="true" className="px-4 py-2 text-xs text-slate-500">
           {status === "idle" && "Search by sailor name, sail number (e.g. 4652), club (e.g. CSC), or regatta title."}
@@ -246,7 +254,9 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                         {formatSailNumber(sailor.sailNumber, sailor.nationality) && <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 bg-slate-100 text-slate-700">{formatSailNumber(sailor.sailNumber, sailor.nationality)}</span>}
                         {sailor.boardNumber && sailor.boardNumber !== "0" && <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 bg-sky-50 text-sky-900">Board {sailor.boardNumber}</span>}
                       </div>
-                      <p className="text-[11px] truncate text-slate-500">{sailor.club || "Club not listed"}</p>
+                      {searchClubLabel(sailor.club) ? (
+                        <p className="text-[11px] truncate text-slate-500">{searchClubLabel(sailor.club)}</p>
+                      ) : null}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">

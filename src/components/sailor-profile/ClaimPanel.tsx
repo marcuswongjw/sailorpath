@@ -184,7 +184,7 @@ export function ClaimPanel({
         onClick={() => void submit()}
         className="rounded-lg bg-orange-500 text-white px-4 py-2 text-[15px] font-semibold disabled:opacity-50"
       >
-        {busy ? "Submitting…" : "Submit claim"}
+        {busy ? "Submitting…" : "Request review"}
       </button>
     </div>
   );

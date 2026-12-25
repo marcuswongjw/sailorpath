@@ -714,7 +714,7 @@ export function HeroAthleteCard({
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cool-veil bg-warm-white hover:bg-sailcloth px-4 py-1.5 text-[13px] font-bold text-harbour transition touch-manipulation cursor-pointer shadow-2xs"
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden />
-                Request profile access
+                Claim profile
               </button>
             )}
 
@@ -726,7 +726,7 @@ export function HeroAthleteCard({
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-harbour hover:bg-harbour-shadow px-4 py-1.5 text-[13px] font-bold text-white shadow-xs transition"
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden />
-                Claim this profile
+                Claim profile
               </Link>
             )}
 
@@ -757,7 +757,7 @@ export function HeroAthleteCard({
                       ? "Cancel"
                       : profileClaimed
                         ? "Request access"
-                        : "Claim this profile"}
+                        : "Claim profile"}
                 </button>
               )}
 

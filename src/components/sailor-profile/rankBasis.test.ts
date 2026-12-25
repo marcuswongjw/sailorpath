@@ -17,7 +17,7 @@ describe("describeProfileRank", () => {
     expect(rank.hasRank).toBe(true);
     expect(rank.rankLabel).toBe("12 of 36");
     expect(rank.basisLabel).toBe("Official national list");
-    expect(rank.cycleLabel).toBe("ranking as of 2026-09-30");
+    expect(rank.cycleLabel).toBe("ranking as of 30 Sept 2026");
     expect(rank.basisDetail).toMatch(/managed ILCA 4 national ranking list/i);
   });
 

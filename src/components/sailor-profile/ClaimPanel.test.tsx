@@ -47,7 +47,7 @@ describe("ClaimPanel UI", () => {
       />
     );
 
-    const button = screen.getByRole("button", { name: /submit claim/i });
+    const button = screen.getByRole("button", { name: /request review/i });
     const note = screen.getByPlaceholderText(/parent of test sailor/i);
     expect(button).toBeDisabled();
 
@@ -100,7 +100,7 @@ describe("ClaimPanel UI", () => {
     );
 
     await fillClaimForm(user, "Parent of Test Sailor at CSC");
-    await user.click(screen.getByRole("button", { name: /submit claim/i }));
+    await user.click(screen.getByRole("button", { name: /request review/i }));
 
     await waitFor(() => {
       expect(onResult).toHaveBeenCalledWith(
@@ -141,7 +141,7 @@ describe("ClaimPanel UI", () => {
     );
 
     await fillClaimForm(user, "Parent of Test Sailor at CSC");
-    await user.click(screen.getByRole("button", { name: /submit claim/i }));
+    await user.click(screen.getByRole("button", { name: /request review/i }));
 
     await waitFor(() => {
       expect(onResult).toHaveBeenCalledWith("error", "Already claimed");
@@ -190,7 +190,7 @@ describe("ClaimPanel UI", () => {
     const otherInput = screen.getByPlaceholderText(/please specify/i);
     await user.type(otherInput, "WhatsApp group");
 
-    await user.click(screen.getByRole("button", { name: /submit claim/i }));
+    await user.click(screen.getByRole("button", { name: /request review/i }));
 
     await waitFor(() => {
       expect(submittedBody).toMatchObject({

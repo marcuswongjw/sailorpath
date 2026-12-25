@@ -1,6 +1,7 @@
 import { toPublicSailorProps } from "@/lib/publicSailor";
 import { renderProfileShareImage, SHARE_IMAGE_SIZE } from "@/lib/og/shareImage";
 import { sailorShareModel } from "@/lib/publicSeo";
+import { disciplineLabel, openingProfileClass } from "@/lib/boardProfile";
 import { loadShareSailor, loadShareSailorResults } from "@/lib/publicShareData";
 
 export const runtime = "nodejs";
@@ -28,6 +29,7 @@ export default async function Image({
         handle: publicSailor.handle,
         nationality: publicSailor.nationality,
         club: publicSailor.club,
+        boatClass: disciplineLabel(openingProfileClass(results, sailor)),
         results: results.map((result) => ({
           regattaName: result.regattaName,
           regattaDate: result.regattaDate,

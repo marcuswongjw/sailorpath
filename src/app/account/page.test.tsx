@@ -141,7 +141,7 @@ describe("account workspace navigation", () => {
     render(<AccountPage />);
     const sailing = await screen.findByRole("region", { name: "Continue your sailing" });
     expect(within(sailing).queryByRole("link", { name: /My logbook/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Find & claim a sailor profile/ })).toHaveAttribute("href", "/sailors");
+    expect(screen.getByRole("link", { name: /Claim profile/ })).toHaveAttribute("href", "/sailors");
     // Pending admin invite is shown in SailorInviteAccept once, and Claim requests is removed.
     expect(screen.getAllByRole("button", { name: "Accept" })).toHaveLength(1);
     expect(screen.queryByRole("heading", { name: "Claim requests" })).not.toBeInTheDocument();

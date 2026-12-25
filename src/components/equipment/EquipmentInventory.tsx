@@ -79,7 +79,7 @@ export function EquipmentInventory({
               href="/claim-profile"
               className="inline-flex rounded-full border border-[var(--sp-racing-orange)]/30 bg-[var(--sp-racing-mist)]/20 px-4 py-2 text-xs font-bold text-[var(--sp-racing-orange)] hover:bg-[var(--sp-racing-mist)]/35 shadow-2xs"
             >
-              Claim this profile to manage gear
+              Claim profile to manage gear
             </Link>
           )}
         </div>

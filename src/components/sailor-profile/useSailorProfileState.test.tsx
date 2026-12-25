@@ -28,7 +28,7 @@ describe('separate ILCA profile flows', () => {
     expect(result.current.classChoices.map((choice)=>[choice.label,choice.count])).toEqual([['Optimist',1],['ILCA 4',1],['ILCA 6',2],['ILCA 7',1]]);
     for (const [key,label,ids,rank,trendRanks] of [
       ['ilca4','ILCA 4',['4'],4,[4]],
-      ['ilca6','ILCA 6',['6-th','6'],6,[6]],
+      ['ilca6','ILCA 6',['6-th','6'],6,[6,16]],
       ['ilca7','ILCA 7',['7'],7,[7]],
     ] as const) {
       act(()=>result.current.setResultsTab(key));
@@ -157,7 +157,7 @@ describe('separate ILCA profile flows', () => {
 
     const { result: multi } = renderHook(() => useSailorProfileState(props));
     act(() => multi.current.setResultsTab('ilca6'));
-    expect(multi.current.trendCountry).toBe('SGP');
+    expect(multi.current.trendCountry).toBe('ALL');
     expect(multi.current.trendCountryOptions[0]).toEqual({ code: 'ALL', name: 'All countries' });
     act(() => multi.current.setTrendCountry('ALL'));
     expect(multi.current.trendPoints.map((point) => point.rank)).toEqual([6, 16]);

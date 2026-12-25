@@ -576,7 +576,7 @@ function AccountInner() {
               href="/sailors"
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-harbour hover:bg-harbour-shadow px-5 py-2.5 text-sm font-semibold text-white transition-colors shadow-xs"
             >
-              Find &amp; claim a sailor profile →
+              Claim profile →
             </Link>
             <Link
               href="/claim-profile"

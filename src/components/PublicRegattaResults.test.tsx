@@ -181,7 +181,7 @@ describe("PublicRegattaResults", () => {
 
     expect(html).toContain("Is this you or your child?");
     expect(html).toContain('aria-label="Claim profile for Open Sailor"');
-    expect(html).toContain(">Claim<");
+    expect(html).toContain(">Claim profile<");
     expect(html).toContain('href="/login?next=%2Fsailors%2Fopen-sailor%3Fclaim%3D1%26ref%3Dpattaya-2026"');
     expect(html).toContain('href="/sailors/claimed-sailor"');
     expect(html).toContain("Claimed");

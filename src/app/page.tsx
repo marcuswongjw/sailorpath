@@ -18,6 +18,7 @@ import {
   landingCountry,
   formatLandingDate,
   formatLandingDateRange,
+  landingVenueLabel,
   landingEventTiming,
   upcomingLandingEvents,
 } from "@/lib/landingContent";
@@ -132,7 +133,7 @@ export default async function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/claim-profile?ref=home_claim" className="sp-secondary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
-              Claim a profile
+              Claim profile
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -153,12 +154,12 @@ export default async function HomePage() {
 
       <section className="border-b border-cool-veil bg-warm-white py-12 sm:py-16" aria-labelledby="latest-results-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
               <h2 id="latest-results-heading" className="text-2xl font-semibold text-harbour-shadow">Recent regatta results</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-soft">Published scorecards from recent events. Source status is shown on each card.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-soft">Published scorecards from recent events.</p>
             </div>
-            <Link href="/results" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
+            <Link href="/results" className="inline-flex min-h-10 shrink-0 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
               All results <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -185,7 +186,7 @@ export default async function HomePage() {
                         ) : null}
                       </div>
                       <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">{landingRegattaName(row)}</h3>
-                      <p className="mt-1.5 text-sm leading-5 text-slate-soft">{row.venue || "Venue details"}</p>
+                      <p className="mt-1.5 text-sm leading-5 text-slate-soft">{landingVenueLabel(row)}</p>
                     </div>
                     <div className="mt-5 border-t border-cool-veil/80 pt-3.5">
                       <p className="text-sm font-medium text-charcoal">
@@ -212,12 +213,12 @@ export default async function HomePage() {
       {upcomingEvents.length > 0 && (
         <section className="border-b border-cool-veil bg-sailcloth py-10 sm:py-12" aria-labelledby="upcoming-regattas-heading">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
                 <h2 id="upcoming-regattas-heading" className="text-2xl font-semibold text-harbour-shadow">Upcoming &amp; ongoing regattas</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-soft">Dates reflect the stored schedule, not live racing or result status.</p>
               </div>
-              <Link href="/calendar" className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
+              <Link href="/calendar" className="inline-flex min-h-10 shrink-0 items-center gap-2 text-sm font-semibold text-harbour hover:underline">
                 Full calendar <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -251,7 +252,7 @@ export default async function HomePage() {
                       <h3 className="mt-2.5 text-base font-semibold leading-snug text-charcoal group-hover:text-harbour">
                         {ev.name}
                       </h3>
-                      <p className="mt-1 text-sm text-slate-soft line-clamp-1">{ev.venue || ev.organizer || "Singapore"}</p>
+                      <p className="mt-1 text-sm text-slate-soft">{landingVenueLabel(ev)}</p>
                     </div>
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-cool-veil/70 pt-3 text-xs font-semibold text-harbour">
                       <span>{Array.isArray(ev.classes) && ev.classes.length ? ev.classes.slice(0, 3).join(" · ") : "Open"}</span>
@@ -318,7 +319,7 @@ export default async function HomePage() {
                   href="/claim-profile?ref=home_claim"
                   className="sp-primary inline-flex min-h-10 w-full items-center justify-center gap-2 px-4 text-sm font-semibold"
                 >
-                  Find and claim your profile
+                  Claim profile
                 </Link>
                 <Link
                   href="/sample"
@@ -332,16 +333,19 @@ export default async function HomePage() {
             {/* For parents */}
             <article className="sp-card flex flex-col justify-between p-6">
               <div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour">
+                <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour md:inline-flex">
                   <UsersRound className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-base font-semibold text-charcoal">For parents</h3>
-                <span className="mt-1.5 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
-                <p className="mt-2.5 text-sm leading-6 text-slate-soft">
+                <h3 className="text-base font-semibold text-charcoal md:mt-4">For parents</h3>
+                <span className="mt-1.5 hidden w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour md:inline-block">Private workspace · sign-in required</span>
+                <p className="mt-2.5 text-sm leading-6 text-slate-soft md:hidden">
+                  Claim a child’s profile and manage privacy after review.
+                </p>
+                <p className="mt-2.5 hidden text-sm leading-6 text-slate-soft md:block">
                   Find the matching public sailor profile and submit a claim as a parent or guardian. Approved claims enable verified profile management and privacy controls. Private logbooks belong to individual accounts.
                 </p>
 
-                <div className="mt-4 rounded-xl border border-cool-veil bg-sailcloth/60 p-3.5 text-xs">
+                <div className="mt-4 hidden rounded-xl border border-cool-veil bg-sailcloth/60 p-3.5 text-xs md:block">
                   <p className="font-semibold text-harbour">Child profile connection</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-soft">
                     Claims are reviewed before verified profile management is enabled.
@@ -354,7 +358,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-cool-veil/80 pt-4">
+              <div className="mt-4 md:mt-6 md:border-t md:border-cool-veil/80 md:pt-4">
                 <Link
                   href="/parent"
                   className="sp-secondary inline-flex min-h-10 w-full items-center justify-center gap-2 px-4 text-sm font-semibold"
@@ -364,7 +368,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/demo/parent"
-                  className="mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-1.5 text-xs font-semibold text-harbour hover:underline"
+                  className="mt-2.5 hidden min-h-8 w-full items-center justify-center gap-1.5 text-xs font-semibold text-harbour hover:underline md:inline-flex"
                 >
                   Try interactive parent demo <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -374,16 +378,19 @@ export default async function HomePage() {
             {/* For coaches */}
             <article className="sp-card flex flex-col justify-between p-6">
               <div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour">
+                <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-aqua-mist text-harbour md:inline-flex">
                   <ChartNoAxesColumnIncreasing className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-base font-semibold text-charcoal">For coaches</h3>
-                <span className="mt-1.5 inline-block w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour">Private workspace · sign-in required</span>
-                <p className="mt-2.5 text-sm leading-6 text-slate-soft">
+                <h3 className="text-base font-semibold text-charcoal md:mt-4">For coaches</h3>
+                <span className="mt-1.5 hidden w-fit rounded-full bg-aqua-mist px-2.5 py-1 text-[11px] font-bold text-harbour md:inline-block">Private workspace · sign-in required</span>
+                <p className="mt-2.5 text-sm leading-6 text-slate-soft md:hidden">
+                  Follow a squad roster, trends, and head-to-head comparisons.
+                </p>
+                <p className="mt-2.5 hidden text-sm leading-6 text-slate-soft md:block">
                   Private squad roster, pulse trend indicators, fleet scoring distributions, and head-to-head comparisons.
                 </p>
 
-                <div className="mt-4 rounded-xl border border-cool-veil bg-sailcloth/60 p-3.5 text-xs">
+                <div className="mt-4 hidden rounded-xl border border-cool-veil bg-sailcloth/60 p-3.5 text-xs md:block">
                   <p className="font-semibold text-harbour">Squad performance overview</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-soft">
                     Review your squad across all regattas with synchronized finish positions and debrief notes.
@@ -395,7 +402,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-cool-veil/80 pt-4">
+              <div className="mt-4 md:mt-6 md:border-t md:border-cool-veil/80 md:pt-4">
                 <Link
                   href="/coach-tools"
                   className="sp-secondary inline-flex min-h-10 w-full items-center justify-center gap-2 px-4 text-sm font-semibold"
@@ -405,7 +412,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/demo/coach"
-                  className="mt-2.5 inline-flex min-h-8 w-full items-center justify-center gap-1.5 text-xs font-semibold text-harbour hover:underline"
+                  className="mt-2.5 hidden min-h-8 w-full items-center justify-center gap-1.5 text-xs font-semibold text-harbour hover:underline md:inline-flex"
                 >
                   Try interactive coach demo <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -551,7 +558,7 @@ export default async function HomePage() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link href="/claim-profile?ref=home_claim" className="sp-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold">
-              Find &amp; claim profile
+              Claim profile
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/demo/parent" className="sp-secondary inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold">

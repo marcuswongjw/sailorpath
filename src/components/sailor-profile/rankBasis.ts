@@ -33,6 +33,19 @@ export type ProfileRankPresentation = {
   emptyMessage: string;
 };
 
+function formatRankCycleLabel(label: string): string {
+  return label.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (ymd) => {
+    const date = new Date(`${ymd}T00:00:00Z`);
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== ymd) return ymd;
+    return new Intl.DateTimeFormat("en-SG", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+  });
+}
+
 export function rankBasisKind(
   standing: StandingLike,
   boatClass: ProfileBoatClass
@@ -97,8 +110,9 @@ export function describeProfileRank(input: {
   const numbers = usableRank(standing);
   const className = isProfileIlcaClass(boatClass) ? profileIlcaLabel(boatClass) : "Optimist";
   const rawCycle = String(standing?.periodLabel || "").trim();
-  const cycleLabel =
-    rawCycle.replace(/^ILCA\s*[467]\s*·\s*/i, "").trim() || "This series";
+  const cycleLabel = formatRankCycleLabel(
+    rawCycle.replace(/^ILCA\s*[467]\s*·\s*/i, "").trim() || "This series",
+  );
 
   const basisLabel =
     kind === "recorded-results"

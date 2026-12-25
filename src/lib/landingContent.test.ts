@@ -10,6 +10,7 @@ import {
   landingCountry,
   formatLandingDate,
   formatLandingDateRange,
+  landingVenueLabel,
   landingEventTiming,
 } from "./landingContent";
 
@@ -82,14 +83,14 @@ describe("landing event selection", () => {
 
 describe("landing schedule dates", () => {
   it.each([
-    ["2026-10-21", "2026-10-23", "21 Oct 2026 – 23 Oct 2026"],
+    ["2026-10-21", "2026-10-23", "21–23 Oct 2026"],
     ["2026-10-31", "2026-11-02", "31 Oct 2026 – 2 Nov 2026"],
     ["2026-12-31", "2027-01-02", "31 Dec 2026 – 2 Jan 2027"],
     ["2026-10-22", "2026-10-22", "22 Oct 2026"],
     ["2026-10-22", undefined, "22 Oct 2026"],
     ["2026-10-22", null, "22 Oct 2026"],
     ["2026-10-22", "", "22 Oct 2026"],
-    ["2026-10-22T00:00:00.000Z", "2026-10-23T00:00:00.000Z", "22 Oct 2026 – 23 Oct 2026"],
+    ["2026-10-22T00:00:00.000Z", "2026-10-23T00:00:00.000Z", "22–23 Oct 2026"],
     ["2026-10-22", "bad-date", "22 Oct 2026 · End date to be confirmed"],
     ["2026-10-22", "2026-10-21", "22 Oct 2026 · End date to be confirmed"],
     ["2026-02-28", "2026-02-30", "28 Feb 2026 · End date to be confirmed"],
@@ -98,6 +99,13 @@ describe("landing schedule dates", () => {
     ["2026-02-30", "2026-10-23", "Date to be confirmed"],
   ])("formats stored dates %s to %s conservatively", (date, endDate, expected) => {
     expect(formatLandingDateRange({ date: date!, endDate })).toBe(expected);
+  });
+
+  it("shows the club or city instead of a full street address", () => {
+    expect(landingVenueLabel({ venue: "Changi Sailing Club, 32 Netheravon Road, Singapore", organizer: "CSC" })).toBe("Changi Sailing Club");
+    expect(landingVenueLabel({ venue: "Singapore", organizer: "SAF" })).toBe("Singapore");
+    expect(landingVenueLabel({ venue: "", organizer: "National Sailing Centre" })).toBe("National Sailing Centre");
+    expect(landingVenueLabel({ venue: null, organizer: null })).toBe("Singapore");
   });
 
   it("rejects impossible calendar dates instead of rolling them into another month", () => {

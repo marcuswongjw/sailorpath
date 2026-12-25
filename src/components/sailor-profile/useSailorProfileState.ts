@@ -31,7 +31,7 @@ import {
   boardDisciplineOf,
   disciplineLabel,
   isBoardDiscipline,
-  pickInitialProfileClass,
+  openingProfileClass,
   summarizeBoardClass,
   type BoardDiscipline,
   type ProfileDiscipline,
@@ -228,17 +228,10 @@ export function useSailorProfileState({
   const [optimistScope, setOptimistScope] = useState<"gold" | "all">("gold");
   /** Class the profile is showing. Board classes stay out of the Optimist default. */
   const [resultsTab, setResultsTab] = useState<ProfileDiscipline | "journey">(
-    () => {
-      const fromResults = pickInitialProfileClass(
-        initialResults as ProfileResult[]
-      );
-      if (fromResults) return fromResults;
-      const prefer = prefersIlcaFirstProfile({
-        dropDate: initialSailor.dropDate as string | null | undefined,
-        dob: initialSailor.dob as string | null | undefined,
-      }, initialResults as ProfileResult[]);
-      return prefer ? "ilca4" : "optimist";
-    }
+    () => openingProfileClass(initialResults as ProfileResult[], {
+      dropDate: initialSailor.dropDate as string | null | undefined,
+      dob: initialSailor.dob as string | null | undefined,
+    })
   );
   /** Segmented profile view: Overview | Regattas | Milestones | Equipment */
   const [sectionTab, setSectionTab] = useState<ProfileSectionTab>("overview");
@@ -1325,7 +1318,6 @@ export function useSailorProfileState({
   /** Equipment stays family/owner-private (never on public / preview-public). */
   const showEquipmentSection = ownerView || hasPrivateAccess;
 
-  // Default to nationality when home regattas exist; otherwise show all countries for international sailors.
   const [selectedTrendCountry, setTrendCountry] = useState<string | null>(null);
   const homeTrendCountry = normalizeNationality(displaySailor.nationality) || "SGP";
   const resultCountryCodes = useMemo(
@@ -1336,9 +1328,7 @@ export function useSailorProfileState({
     () => resultsInCountry(results, homeTrendCountry).length > 0,
     [results, homeTrendCountry]
   );
-  const trendCountry =
-    selectedTrendCountry ||
-    (hasHomeResults || resultCountryCodes.length === 0 ? homeTrendCountry : "ALL");
+  const trendCountry = selectedTrendCountry || "ALL";
   const trendCountryOptions = useMemo(() => {
     const distinctResultCodes = new Set(resultCountryCodes);
     const includeAllCountries =

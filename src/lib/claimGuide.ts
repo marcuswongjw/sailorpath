@@ -16,7 +16,7 @@ Check the results belong to the right sailor before continuing. Similar names or
 
 ## Sign in and submit a request
 
-Sign in or create an account, then select Claim this profile on the matching sailor page. Choose your relationship and add a short verification note with enough context for the team to check the connection.
+Sign in or create an account, then select Claim profile on the matching sailor page. Choose your relationship and add a short verification note with enough context for the team to check the connection.
 
 Admins can see your account email and the verification note. Do not include passwords, identity documents or private diary details.
 

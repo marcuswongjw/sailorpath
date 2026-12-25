@@ -19,6 +19,7 @@ import {
   type ProfileSectionTab,
 } from "@/components/sailor-profile";
 import { useSailorProfileState } from "@/components/sailor-profile/useSailorProfileState";
+import { publicCountryName, sailorProfileTitle } from "@/lib/publicSeo";
 
 const EquipmentInventory = dynamic(
   () =>
@@ -175,6 +176,15 @@ export function SailorProfileView(props: SailorProfileViewProps) {
 
   const pendingResultFocus = useRef<string | null>(null);
   const trackedClaimOpen = useRef(false);
+
+  useEffect(() => {
+    if (resultsTab === "journey") return;
+    document.title = sailorProfileTitle(
+      displaySailor.name,
+      selectedClassLabel,
+      publicCountryName(displaySailor.nationality),
+    );
+  }, [displaySailor.name, displaySailor.nationality, resultsTab, selectedClassLabel]);
 
   useEffect(() => {
     if (!isLoggedIn || demoMode || (!props.initialClaimOpen && !claimPanelOpen)) return;
@@ -601,7 +611,7 @@ export function SailorProfileView(props: SailorProfileViewProps) {
                 Gear is private to the sailor and their linked family — not shown
                 on public profiles.
                 {showUnclaimedBanner
-                  ? " Claim this profile to add hull, sail, and foils."
+                  ? " Claim profile to add hull, sail, and foils."
                   : ""}
               </p>
             </section>

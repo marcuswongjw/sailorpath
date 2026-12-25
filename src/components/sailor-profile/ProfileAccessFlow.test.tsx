@@ -18,7 +18,7 @@ describe("public profile access",()=>{
   it("leads with the sailor and distinguishes following from reviewed profile access",async()=>{
     render(<SailorProfileView initialSailor={{id:"s1",name:"Public Sailor",handle:"public-sailor",nationality:"SGP"}} initialResults={[]} initialEquipment={{}} followControl={{sailorId:"s1",following:false,disabled:false}} />);
     const identity=screen.getByRole("heading",{name:"Public Sailor"});
-    const request=screen.getByRole("button",{name:"Request profile access"});
+    const request=screen.getByRole("button",{name:"Claim profile"});
     expect(identity.compareDocumentPosition(request) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(request).toHaveAttribute("title", expect.stringContaining("We review requests before granting access"));
     expect(screen.getByRole("button", { name: "Follow" })).toHaveAttribute("title", expect.stringContaining("Following feed"));
@@ -31,7 +31,7 @@ describe("public profile access",()=>{
 
   it("preserves the selected profile and ref without making them an external redirect", async () => {
     render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture sailor/one" }} initialResults={[]} initialEquipment={{}} claimRef="fixture-campaign" />);
-    await userEvent.click(screen.getByRole("button", { name: "Request profile access" }));
+    await userEvent.click(screen.getByRole("button", { name: "Claim profile" }));
     const destination = new URL(push.mock.calls[0][0], "https://sailorpath.com").searchParams.get("next");
     expect(destination).toBe("/sailors/fixture%20sailor%2Fone?claim=1&ref=fixture-campaign");
     expect(track).toHaveBeenCalledWith("claim_cta_click", null, { ref: "fixture-campaign" });
@@ -42,7 +42,7 @@ describe("public profile access",()=>{
     render(<SailorProfileView initialSailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} initialResults={[]} initialEquipment={{}} isLoggedIn canClaim initialClaimOpen claimRef="fixture-campaign" />);
     expect(screen.getByRole("region", { name: "Claim sailor profile" })).toBeVisible();
     expect(screen.getByLabelText("Verification note")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Submit claim" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Request review" })).toBeDisabled();
     expect(track).toHaveBeenCalledWith("claim_form_open", null, { ref: "fixture-campaign" });
     expect(track).toHaveBeenCalledWith("claim_form_view", "/claim-flow", { ref: "fixture-campaign" });
   });

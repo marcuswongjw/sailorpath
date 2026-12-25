@@ -12,7 +12,7 @@ import { HeroAthleteCard } from "./HeroAthleteCard";
 describe("HeroAthleteCard", () => {
   it("retains reviewed claim intent and campaign ref in the fallback sign-in link", () => {
     render(<HeroAthleteCard activeStanding={null} standingIsIlca={false} displaySailor={{ id: "fixture", name: "Fixture Sailor", handle: "fixture-sailor" }} claimRef="fixture-campaign" />);
-    const href = screen.getByRole("link", { name: "Claim this profile" }).getAttribute("href")!;
+    const href = screen.getByRole("link", { name: "Claim profile" }).getAttribute("href")!;
     expect(new URL(href, "https://sailorpath.com").searchParams.get("next")).toBe("/sailors/fixture-sailor?claim=1&ref=fixture-campaign");
   });
 
@@ -593,12 +593,12 @@ describe("HeroAthleteCard", () => {
         onRequestAccess={onRequestAccess}
       />
     );
-    expect(screen.getByRole("button", { name: "Request profile access" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "Claim profile" })).toHaveAttribute(
       "title",
       expect.stringContaining("We review requests before granting access"),
     );
     expect(screen.queryByText(/Your profile or your child’s\?/)).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Request profile access" }));
+    await userEvent.click(screen.getByRole("button", { name: "Claim profile" }));
     expect(onRequestAccess).toHaveBeenCalledTimes(1);
 
     rerender(
@@ -610,7 +610,7 @@ describe("HeroAthleteCard", () => {
         onToggleClaimPanel={onToggleClaimPanel}
       />
     );
-    expect(screen.queryByRole("button", { name: "Claim this profile" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Claim profile" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Request access" }));
     expect(onToggleClaimPanel).toHaveBeenCalledTimes(1);
   });

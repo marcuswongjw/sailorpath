@@ -1,5 +1,5 @@
 import { isProfileIlcaClass, type ProfileIlcaClass } from "@/lib/profileClasses";
-import { ordinal, profileBoatClassGroup } from "@/lib/profileAnalytics";
+import { ordinal, prefersIlcaFirstProfile, profileBoatClassGroup } from "@/lib/profileAnalytics";
 import { sailingClassKeyOf } from "@/lib/classRegistry";
 
 /** Board classes that can lead a sailor profile. Windsurfing is not WingFoil. */
@@ -192,4 +192,19 @@ export function pickInitialProfileClass(
     if (discipline) return discipline;
   }
   return null;
+}
+
+/** Class a profile opens on: most recent recorded class, else ILCA 4 after Optimist, else Optimist. */
+export function openingProfileClass(
+  results: readonly Pick<BoardResultRow, "boatClass" | "regattaDate">[],
+  sailor: {
+    dropDate?: string | null;
+    dob?: string | null;
+    goldEntryDate?: string | null;
+    silverEntryDate?: string | null;
+  } = {},
+): ProfileDiscipline {
+  const fromResults = pickInitialProfileClass(results);
+  if (fromResults) return fromResults;
+  return prefersIlcaFirstProfile(sailor, results) ? "ilca4" : "optimist";
 }

@@ -158,7 +158,7 @@ function ClaimProfileLinks({
           className="inline-flex min-h-7 items-center rounded-full border border-[var(--sp-harbour-teal)]/30 bg-[var(--sp-aqua-mist)]/60 px-2.5 py-1 text-[11px] font-semibold leading-tight text-[var(--sp-harbour-teal)] hover:bg-[var(--sp-aqua-mist)] hover:underline transition-colors"
           aria-label={`Claim profile for ${link.name}`}
         >
-          {links.length > 1 ? `Claim · ${link.name}` : "Claim"}
+          {links.length > 1 ? `Claim profile · ${link.name}` : "Claim profile"}
         </Link>
       ))}
     </span>
@@ -657,7 +657,7 @@ export function PublicRegattaResults({
           {hasUnclaimedRows && (
             <p className="rounded-xl border border-cool-veil bg-aqua-mist/40 px-3.5 py-2 text-xs text-charcoal">
               <span className="font-bold text-harbour-shadow">Is this you or your child?</span>{" "}
-              Select <span className="font-semibold text-harbour">Claim</span> next to a sailor’s name to verify and manage their profile.
+              Select <span className="font-semibold text-harbour">Claim profile</span> next to a sailor’s name to verify and manage their profile.
             </p>
           )}
           <ResultScoringGuide codes={results.flatMap((result) => result.raceResults.map((race) => race.scoringCode || ""))} hasDnsEntries={results.some((result) => result.isDns && !result.isOverseasCommitment)} hasOverseasEntries={results.some((result) => result.isOverseasCommitment)} />

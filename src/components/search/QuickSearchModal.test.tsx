@@ -89,6 +89,21 @@ describe("quick search sailor labels", () => {
     expect(screen.getByText("Board 29")).toBeInTheDocument();
     expect(screen.queryByText(/SGP NZL|NONE4/)).not.toBeInTheDocument();
   });
+
+  it("hides empty and placeholder club labels", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response([
+      { id: "mikaela", name: "Mikaela Tolia", handle: "mikaela-tolia", sailNumber: "1", nationality: "SGP", club: "N/A" },
+      { id: "blank", name: "Blank Club", handle: "blank-club", sailNumber: "2", nationality: "SGP", club: "" },
+      { id: "csc", name: "Club Sailor", handle: "club-sailor", sailNumber: "3", nationality: "SGP", club: "CSC" },
+    ])));
+    render(<QuickSearchModal isOpen onClose={vi.fn()} />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "sailor" } });
+    expect(await screen.findByText("Mikaela Tolia")).toBeInTheDocument();
+    expect(screen.queryByText("N/A")).not.toBeInTheDocument();
+    expect(screen.queryByText("Club not listed")).not.toBeInTheDocument();
+    expect(screen.getByText("CSC")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close search" })).toHaveTextContent("Close");
+  });
 });
 
 describe("quick search modal and keyboard navigation", () => {
@@ -117,7 +132,7 @@ describe("quick search modal and keyboard navigation", () => {
     render(<SearchTrigger />);
     const trigger = screen.getByRole("button", { name: "Open search" });
     await user.click(trigger);
-    await user.click(screen.getByRole("button", { name: "Close search (Escape)" }));
+    await user.click(screen.getByRole("button", { name: "Close search" }));
     expect(trigger).toHaveFocus();
     await user.click(trigger);
     const dialog = screen.getByRole("dialog");
@@ -156,7 +171,7 @@ describe("quick search modal and keyboard navigation", () => {
     const eventLink = await screen.findByRole("link", { name: /NSC Cup/ });
     const sailorLink = screen.getByRole("link", { name: /Kimberly Tan/ });
     expect(screen.getByRole("status")).toHaveTextContent("2 quick results");
-    expect(screen.getByRole("searchbox")).toHaveAccessibleDescription(/focus results/);
+    expect(screen.getByRole("searchbox")).toHaveAccessibleDescription(/Tap a result|focus results/);
     await user.keyboard("{ArrowDown}");
     expect(eventLink).toHaveFocus();
     await user.keyboard("{ArrowDown}");
@@ -290,7 +305,7 @@ describe("quick search recovery", () => {
     expect(screen.getByRole("status")).toHaveTextContent(/Search by sailor name/);
     expect(screen.queryByRole("link", { name: /Kimberly Tan/ })).not.toBeInTheDocument();
     fireEvent.change(input, { target: { value: "cup" } });
-    fireEvent.click(screen.getByRole("button", { name: "Close search (Escape)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
     await new Promise((resolve) => setTimeout(resolve, 220));
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
