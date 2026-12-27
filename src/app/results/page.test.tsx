@@ -55,6 +55,29 @@ describe("results directory", () => {
     expect(html).toContain("ILCA 4");
   });
 
+  it("shows each sailing class once and uses the parent event title", async () => {
+    getPublicRegattas.mockResolvedValue([
+      { id: "opti-gold", slug: "sail-brisbane-optimist-gold", name: "Sail Brisbane 2026 (Optimist Gold)", eventSlug: "sail-brisbane-2026", eventName: "Sail Brisbane 2026", date: "2026-12-15", boatClass: "Optimist", division: "Gold", totalFleetSize: 40, raceCount: 8 },
+      { id: "opti-silver", slug: "sail-brisbane-optimist-silver", name: "Sail Brisbane 2026 (Optimist Silver)", eventSlug: "sail-brisbane-2026", eventName: "Sail Brisbane 2026", date: "2026-12-15", boatClass: "Optimist", division: "Silver", totalFleetSize: 32, raceCount: 8 },
+      { id: "opti-int", slug: "sail-brisbane-optimist-intermediate", name: "Sail Brisbane 2026 (Optimist Intermediate)", eventSlug: "sail-brisbane-2026", eventName: "Sail Brisbane 2026", date: "2026-12-15", boatClass: "Optimist", division: "Intermediate", totalFleetSize: 28, raceCount: 8 },
+      { id: "ilca4-a", slug: "sail-brisbane-ilca-4-a", name: "Sail Brisbane 2026 (ILCA 4)", eventSlug: "sail-brisbane-2026", eventName: "Sail Brisbane 2026", date: "2026-12-15", boatClass: "ILCA 4", totalFleetSize: 18, raceCount: 8 },
+      { id: "ilca4-b", slug: "sail-brisbane-ilca-4-b", name: "Sail Brisbane 2026 (ILCA 4 Girls)", eventSlug: "sail-brisbane-2026", eventName: "Sail Brisbane 2026", date: "2026-12-15", boatClass: "ILCA 4", division: "Girls", totalFleetSize: 12, raceCount: 8 },
+      { id: "x15-junior", slug: "x15-asian-cup-2026-junior", name: "X-15 Asian Cup 2026 (Junior — U15 & U13)", eventSlug: "x15-asian-cup-2026", eventName: "X-15 Asian Cup 2026", date: "2026-12-18", boatClass: "X-15", division: "U15 and U13", totalFleetSize: 7, raceCount: 4 },
+      { id: "x15-gold", slug: "x15-asian-cup-2026-senior-men-gold", name: "X-15 Asian Cup 2026 (Senior Men — Gold Fleet)", eventSlug: "x15-asian-cup-2026", eventName: "X-15 Asian Cup 2026", date: "2026-12-18", boatClass: "X-15", division: "Senior Men Gold", totalFleetSize: 10, raceCount: 4 },
+    ]);
+    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    const titles = [...container.querySelectorAll("h2")].map((heading) => heading.textContent);
+    expect(titles).toEqual(["X-15 Asian Cup 2026", "Sail Brisbane 2026"]);
+    const brisbane = [...container.querySelectorAll("article")].find((article) => article.textContent?.includes("Sail Brisbane 2026"));
+    const brisbaneChips = [...(brisbane?.querySelectorAll("a.rounded-full") || [])].map((chip) => chip.textContent);
+    expect(brisbaneChips).toEqual(["ILCA 4", "Optimist"]);
+    const asianCup = [...container.querySelectorAll("article")].find((article) => article.textContent?.includes("X-15 Asian Cup 2026"));
+    expect([...(asianCup?.querySelectorAll("a.rounded-full") || [])].map((chip) => chip.textContent)).toEqual(["X-15"]);
+    expect(html).not.toContain("X-15 Asian Cup 2026 (Junior");
+  });
+
   it("normalizes result badges while keeping unspecified ILCA and fleet suffixes visible", async () => {
     getPublicRegattas.mockResolvedValue(["Wingfoil (U19)", "WingFoil", "WindFoil", "ILCA", "ILCA 4", "ILCA 6", "ILCA 7"].map((boatClass, index) => ({
       id: `display-${index}`, slug: `display-${index}`, name: `Class Event ${index}`, boatClass, date: "2020-01-01", totalFleetSize: 20,

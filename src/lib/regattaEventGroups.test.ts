@@ -2,12 +2,16 @@ import { describe, expect, it } from "vitest";
 import type { RegattaRecord } from "@/lib/ranking";
 import { defaultEventFleetKey, getRegattaEvent, getSliceResultAvailability, resolveEventSlices } from "@/lib/regattaEvents";
 import {
+  eventHubCategoryLabel,
+  eventHubSplitLabel,
+  groupEventHubCategoryTabs,
   groupedHubForSlug,
   hubHrefForClassSlug,
   isWingfoilBoatClass,
   regattaGroupKey,
   savedEventHubForSlug,
   withPublishedEventSlices,
+  x15DivisionLabel,
 } from "./regattaEventGroups";
 
 function row(
@@ -715,5 +719,44 @@ describe("ILCA 6 separately scored men and women fleets", () => {
       const other = { ...sheet, id: "other", boatClass: "WingFoil" };
       expect(resolveEventSlices(hub.event, [other]).every(slice => !slice.regatta)).toBe(true);
     }
+  });
+
+  it("keeps X-15 division labels free of a repeated class prefix", () => {
+    expect(x15DivisionLabel("Senior Men Gold")).toBe("Senior Men Gold");
+    expect(x15DivisionLabel("X-15 Senior Women")).toBe("Senior Women");
+    const sheets = ["Senior Men Gold", "Senior Men Silver", "Senior Women", "U17"].map((division) => row({
+      slug: `x15-asian-cup-2026-${division.toLowerCase().replaceAll(" ", "-")}`,
+      name: `X-15 Asian Cup 2026 (${division})`,
+      date: "2026-12-18",
+      boatClass: "X-15",
+      division,
+      eventSlug: "x15-asian-cup-2026",
+      eventName: "X-15 Asian Cup 2026",
+      totalFleetSize: division === "Senior Men Gold" ? 10 : division === "Senior Men Silver" ? 15 : 5,
+    }));
+    const hub = savedEventHubForSlug("x15-asian-cup-2026", sheets)!;
+    expect(hub.event.slices.map((slice) => slice.label)).toEqual([
+      "Senior Men Gold",
+      "Senior Men Silver",
+      "Senior Women",
+      "U17",
+    ]);
+    expect(hub.event.slices.every((slice) => !slice.label.includes("X-15"))).toBe(true);
+  });
+
+  it("treats Senior Men Gold and Silver as one category with a post-qualification split", () => {
+    const slices = [
+      { def: { key: "x15-senior-men-gold", label: "Senior Men Gold", series: "x15" as const }, regatta: { totalFleetSize: 10 } },
+      { def: { key: "x15-senior-men-silver", label: "Senior Men Silver", series: "x15" as const }, regatta: { totalFleetSize: 15 } },
+      { def: { key: "x15-senior-women", label: "Senior Women", series: "x15" as const }, regatta: { totalFleetSize: 5 } },
+    ];
+    expect(eventHubCategoryLabel(slices[0].def)).toBe("Senior Men");
+    expect(eventHubSplitLabel(slices[0].def)).toBe("Gold");
+    expect(eventHubSplitLabel(slices[1].def)).toBe("Silver");
+    expect(eventHubCategoryLabel(slices[2].def)).toBe("Senior Women");
+    expect(groupEventHubCategoryTabs(slices).map((tab) => [tab.label, tab.hrefKey, tab.fleetCount, tab.slices.map((slice) => slice.def.key)])).toEqual([
+      ["Senior Men", "x15-senior-men-gold", 25, ["x15-senior-men-gold", "x15-senior-men-silver"]],
+      ["Senior Women", "x15-senior-women", 5, ["x15-senior-women"]],
+    ]);
   });
 });

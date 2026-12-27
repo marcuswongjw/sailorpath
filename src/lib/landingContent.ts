@@ -78,7 +78,7 @@ export function landingAdditionalFleetCount(
 }
 
 export function landingRegattaName(row: Pick<RegattaRecord, "name" | "eventName">): string {
-  const raw = String(row.name || row.eventName || "").trim();
+  const raw = String(row.eventName || row.name || "").trim();
   const stripped = raw
     .replace(
       /\s*\((?:[^)]*\b(?:Optimist|ILCA\s*[467]?|Laser|Gold|Silver|Bronze|Emerald|Open|Main|Intermediate|Green|Newborn|Boys|Girls|Men|Women|Youth|Overall|Fleet|Class\s*[AB]|29er|420|iQFOiL|WindFoil|Windfoil|WingFoil|Wingfoil|Windsurfing|Techno(?:\s*293)?|X-?15)\b[^)]*)\)\s*$/i,

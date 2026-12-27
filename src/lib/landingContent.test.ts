@@ -78,6 +78,10 @@ describe("landing event selection", () => {
     expect(landingRegattaName({ name: "20th Asian Games 2026 (ILCA 6)" })).toBe(
       "20th Asian Games 2026",
     );
+    expect(landingRegattaName({
+      name: "X-15 Asian Cup 2026 (Junior — U15 & U13)",
+      eventName: "X-15 Asian Cup 2026",
+    })).toBe("X-15 Asian Cup 2026");
   });
 });
 

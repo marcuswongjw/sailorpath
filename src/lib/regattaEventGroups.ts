@@ -194,6 +194,89 @@ function formatDay(ymd: string): string {
   return `${Number(day)} ${name} ${year}`;
 }
 
+/** Event pages already name the class, so X-15 tabs keep the division only. */
+export function x15DivisionLabel(division: string | null | undefined): string {
+  const raw = String(division || "Open").trim();
+  return raw.replace(/^x-?15\s+/i, "").trim() || "Open";
+}
+
+function isX15Slice(slice: Pick<RegattaEventSliceDef, "key" | "series">): boolean {
+  return slice.series === "x15" || slice.key.startsWith("x15-");
+}
+
+/**
+ * Senior Men Gold and Silver are one category. The foilers are split into
+ * gold and silver fleets only after qualifications.
+ */
+export function eventHubCategoryLabel(
+  slice: Pick<RegattaEventSliceDef, "key" | "label" | "series">
+): string {
+  const label = isX15Slice(slice) ? x15DivisionLabel(slice.label) : String(slice.label || "").trim();
+  if (isX15Slice(slice) && /^(?:senior men|senior male)(?:\s+(?:gold|silver))?$/i.test(label)) {
+    return "Senior Men";
+  }
+  return label;
+}
+
+export function eventHubSplitLabel(
+  slice: Pick<RegattaEventSliceDef, "key" | "label" | "series">
+): string | null {
+  if (!isX15Slice(slice)) return null;
+  const match = /^(?:senior men|senior male)\s+(gold|silver)$/i.exec(x15DivisionLabel(slice.label));
+  if (!match) return null;
+  return match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+}
+
+type EventHubCategorySlice = {
+  def: Pick<RegattaEventSliceDef, "key" | "label" | "series">;
+  regatta?: { totalFleetSize?: number | null } | null;
+};
+
+export type EventHubCategoryTab<T extends EventHubCategorySlice> = {
+  key: string;
+  label: string;
+  hrefKey: string;
+  slices: T[];
+  fleetCount: number | null;
+};
+
+export function groupEventHubCategoryTabs<T extends EventHubCategorySlice>(
+  slices: T[]
+): EventHubCategoryTab<T>[] {
+  const groups = new Map<string, T[]>();
+  const order: string[] = [];
+  for (const slice of slices) {
+    const label = eventHubCategoryLabel(slice.def);
+    const key = label.toLowerCase();
+    const existing = groups.get(key);
+    if (existing) {
+      existing.push(slice);
+      continue;
+    }
+    groups.set(key, [slice]);
+    order.push(key);
+  }
+  return order.map((key) => {
+    const members = [...groups.get(key)!].sort((left, right) => {
+      const leftSplit = eventHubSplitLabel(left.def);
+      const rightSplit = eventHubSplitLabel(right.def);
+      if (leftSplit === "Gold" && rightSplit !== "Gold") return -1;
+      if (rightSplit === "Gold" && leftSplit !== "Gold") return 1;
+      return left.def.label.localeCompare(right.def.label);
+    });
+    const counts = members
+      .map((slice) => slice.regatta?.totalFleetSize)
+      .filter((count): count is number => typeof count === "number" && count > 0);
+    return {
+      key,
+      label: eventHubCategoryLabel(members[0].def),
+      hrefKey: members[0].def.key,
+      slices: members,
+      fleetCount: counts.length ? counts.reduce((sum, count) => sum + count, 0) : null,
+    };
+  });
+}
+
 function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
   const dividedClass = /^(ilca4|ilca6|29er|420|iqfoil|techno293)-(boys|girls|men|women)$/.exec(fleet);
   if (dividedClass) {
@@ -220,7 +303,7 @@ function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
     };
   }
   if (fleet.startsWith("x15-")) {
-    return { key: fleet, label: `X-15 ${row.division?.trim() || "Open"}`,
+    return { key: fleet, label: x15DivisionLabel(row.division),
       series: "x15", slugIncludes: [row.slug.toLowerCase()] };
   }
   if (fleet === "class-a" || fleet === "class-b" || fleet === "class-c") {

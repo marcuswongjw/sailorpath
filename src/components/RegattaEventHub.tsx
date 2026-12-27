@@ -5,7 +5,7 @@ import { searchSailorsEnhanced } from "@/lib/search";
 import { RegattaFleetPodium } from "@/components/RegattaFleetPodium";
 import { prizeWinnerProfileHandles } from "@/lib/prizeWinnerProfiles";
 import { qualifyingParticipation } from "@/lib/qualifyingParticipation";
-import { withPublishedEventSlices } from "@/lib/regattaEventGroups";
+import { eventHubCategoryLabel, eventHubSplitLabel, groupEventHubCategoryTabs, withPublishedEventSlices } from "@/lib/regattaEventGroups";
 import { nationalRankingLabel } from "@/lib/calendar/publicRegattas";
 import Link from "next/link";
 import { ExternalLink, FileText } from "lucide-react";
@@ -357,7 +357,8 @@ export async function RegattaEventHub({ event: sourceEvent, activeFleet, calenda
       : defaultEventFleetKey(event, slices);
   const active = slices.find((s) => s.def.key === activeKey) ?? slices[0];
   if (!active) return null;
-  const orderedSlices = [...slices].sort((a, b) => compareClassLabels(a.def.label, b.def.label));
+  const categoryTabs = groupEventHubCategoryTabs(slices).sort((a, b) => compareClassLabels(a.label, b.label));
+  const activeCategory = categoryTabs.find((tab) => tab.slices.some((slice) => slice.def.key === active.def.key)) ?? categoryTabs[0];
   const prizeView = prizeViewForSlice(event, active);
   let staticProfileHandles: Record<string, string> = {};
   if (!active.regatta) {
@@ -384,7 +385,7 @@ export async function RegattaEventHub({ event: sourceEvent, activeFleet, calenda
         dates={event.datesText}
         venue={event.venue}
         organiser={event.organizer}
-        classes={event.slices.map((slice) => slice.label)}
+        classes={event.slices.map((slice) => eventHubCategoryLabel(slice))}
         status={hasPublishedResults ? "Results available" : "Event overview"}
         registrationUrl={event.registrationUrl}
         noticeBoardUrl={event.officialNoticeBoardUrl}
@@ -415,13 +416,12 @@ export async function RegattaEventHub({ event: sourceEvent, activeFleet, calenda
           className="sp-tabs-scroll border-b border-[var(--sp-cool-veil)]"
           role="tablist"
         >
-          {orderedSlices.map((slice) => {
-            const isActive = slice.def.key === active.def.key;
-            const fleetCount = slice.regatta?.totalFleetSize;
+          {categoryTabs.map((tab) => {
+            const isActive = tab.key === activeCategory?.key;
             return (
               <Link prefetch={false}
-                key={slice.def.key}
-                href={`/regattas/${encodeURIComponent(event.slug)}/results/${encodeURIComponent(slice.def.key)}`}
+                key={tab.key}
+                href={`/regattas/${encodeURIComponent(event.slug)}/results/${encodeURIComponent(tab.hrefKey)}`}
                 role="tab"
                 aria-current={isActive ? "page" : undefined}
                 aria-selected={isActive}
@@ -436,17 +436,41 @@ export async function RegattaEventHub({ event: sourceEvent, activeFleet, calenda
                 `}
               >
                 <span className="text-[13px] leading-tight">
-                  {slice.def.label}
+                  {tab.label}
                 </span>
-                {fleetCount ? (
+                {tab.fleetCount ? (
                   <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${isActive ? "bg-[var(--sp-aqua-mist)] text-[#2D6A6F]" : "bg-[var(--sp-sailcloth)] text-[var(--sp-slate-soft)]"}`}>
-                    {fleetCount}
+                    {tab.fleetCount}
                   </span>
                 ) : null}
               </Link>
             );
           })}
         </nav>
+        {activeCategory && activeCategory.slices.length > 1 && (
+          <nav aria-label={`${activeCategory.label} fleets`} className="flex flex-wrap gap-2 pt-1">
+            {activeCategory.slices.map((slice) => {
+              const isActive = slice.def.key === active.def.key;
+              const splitLabel = eventHubSplitLabel(slice.def) || slice.def.label;
+              return (
+                <Link
+                  prefetch={false}
+                  key={slice.def.key}
+                  href={`/regattas/${encodeURIComponent(event.slug)}/results/${encodeURIComponent(slice.def.key)}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex min-h-9 items-center rounded-full px-2.5 py-1 text-xs font-bold ${
+                    isActive
+                      ? "bg-harbour text-white"
+                      : "bg-aqua-mist text-harbour hover:bg-harbour hover:text-white"
+                  }`}
+                >
+                  {splitLabel}
+                  {slice.regatta?.totalFleetSize ? ` · ${slice.regatta.totalFleetSize}` : ""}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
         <p className="text-xs font-semibold text-[var(--sp-slate-soft)]">
           {sliceStatusText(active)}
         </p>

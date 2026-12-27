@@ -5,7 +5,7 @@ import { COUNTRIES } from "@/lib/countries";
 import { normalizeHandle, validateHandle } from "@/lib/handles";
 import { ordinal } from "@/lib/profileAnalytics";
 import type { RegattaRecord } from "@/lib/ranking";
-import { hubHrefForClassSlug } from "@/lib/regattaEventGroups";
+import { eventHubCategoryLabel, hubHrefForClassSlug } from "@/lib/regattaEventGroups";
 import {
   REGATTA_EVENTS,
   type RegattaEventDef,
@@ -437,7 +437,7 @@ export function resultSheetFromEventSlice(
 export function eventHubShare(event: RegattaEventDef): ResultSheetShare {
   const dates = eventDatesFromText(event.datesText);
   const year = yearFromText(event.name) ?? yearFromText(event.datesText);
-  const classes = classDisplayLabels(event.slices.map((slice) => slice.label));
+  const classes = classDisplayLabels(event.slices.map((slice) => eventHubCategoryLabel(slice)));
   const description = classes.length
     ? `Published results for ${event.name}. Classes: ${classes.join(", ")}.`
     : `Published results for ${event.name}.`;

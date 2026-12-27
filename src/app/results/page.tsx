@@ -1,5 +1,5 @@
 import { Pagination, pageNumber } from "@/components/Pagination";
-import { classFilterLabel, classFilterMatches, classFilterOptions, sailingClassDisplayLabel } from "@/lib/classPresentation";
+import { classFilterLabel, classFilterMatches, classFilterOptions, compareClassLabels, sailingClassDisplayLabel } from "@/lib/classPresentation";
 import { eventMatchesQuery } from "@/lib/eventSearch";
 import { resultCoverageLabel } from "@/lib/resultCardStatus";
 import type { Metadata } from "next";
@@ -58,6 +58,23 @@ function groupVisibleResults(visible: PublicRegatta[], all: PublicRegatta[]) {
 
 function fleetChipLabel(row: PublicRegatta) {
   return sailingClassDisplayLabel(row.boatClass) || row.division || "Scorecard";
+}
+
+function classChipLabel(row: PublicRegatta) {
+  return classFilterLabel(row.boatClass) || row.boatClass || "Scorecard";
+}
+
+function uniqueClassChips(fleets: PublicRegatta[]) {
+  const chips: { label: string; row: PublicRegatta }[] = [];
+  const seen = new Set<string>();
+  for (const fleet of fleets) {
+    const label = classChipLabel(fleet);
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    chips.push({ label, row: fleet });
+  }
+  return chips.sort((left, right) => compareClassLabels(left.label, right.label));
 }
 
 export default async function ResultsPage({ searchParams }: Props) {
@@ -174,6 +191,7 @@ export default async function ResultsPage({ searchParams }: Props) {
           const row = fleets[0]!;
           const groupedEvent = fleets.length > 1;
           const title = groupedEvent ? landingRegattaName(row) : row.name;
+          const classChips = groupedEvent ? uniqueClassChips(fleets) : [];
           const cardHref = groupedEvent ? hubHrefFor(row, rows) : hrefFor(row, rows);
           return (
             <article key={landingEventGroupKey(row, rows)} className="rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50 hover:shadow-sm">
@@ -194,14 +212,14 @@ export default async function ResultsPage({ searchParams }: Props) {
               </Link>
               {groupedEvent && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {fleets.map((fleet) => (
+                  {classChips.map((chip) => (
                     <Link
                       prefetch={false}
-                      key={fleet.id}
-                      href={hrefFor(fleet, rows)}
+                      key={chip.label}
+                      href={hrefFor(chip.row, rows)}
                       className="inline-flex min-h-9 items-center rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour hover:bg-harbour hover:text-white"
                     >
-                      {fleetChipLabel(fleet)}
+                      {chip.label}
                     </Link>
                   ))}
                 </div>
