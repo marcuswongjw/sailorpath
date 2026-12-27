@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { DbOffline } from "@/components/DbOffline";
 import { GoldSailorsRegister } from "@/components/GoldSailorsRegister";
-import { listSailors } from "@/lib/queries";
+import { listGoldSailorsRegister } from "@/lib/queries";
 import { DbUnavailableError } from "@/db";
 import { getAuthContext } from "@/lib/auth";
 
@@ -18,7 +18,7 @@ export default async function GoldSailorsPage() {
 
   let sailors;
   try {
-    sailors = await listSailors();
+    sailors = await listGoldSailorsRegister();
   } catch (e) {
     return (
       <DbOffline
@@ -28,7 +28,7 @@ export default async function GoldSailorsPage() {
   }
 
   // Gold register: anyone with a gold entry (including those with drop date)
-  const goldSailors = sailors.filter((s) => Boolean(s.goldEntryDate));
+  const goldSailors = [...sailors];
   goldSailors.sort((a, b) => {
     // Dropped (have drop date) after active
     const aDrop = a.dropDate ? 1 : 0;

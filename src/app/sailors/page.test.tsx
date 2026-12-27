@@ -1,11 +1,14 @@
 /** @vitest-environment jsdom */
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SailorSearchResult } from "@/lib/search";
-import type { SailorDirectoryParams } from "@/lib/sailorDirectory";
+import { directoryFilters, type SailorDirectoryParams } from "@/lib/sailorDirectory";
 
 vi.mock("@/lib/search", () => ({ searchSailorsEnhanced: vi.fn() }));
 import { searchSailorsEnhanced } from "@/lib/search";
+import { loadSailorDirectoryPage } from "@/lib/loadSailorDirectoryPage";
+import { SailorDirectoryView } from "@/components/SailorDirectoryView";
 import SailorsPage from "./page";
 
 const search = vi.mocked(searchSailorsEnhanced);
@@ -17,7 +20,12 @@ const sailors: SailorSearchResult[] = Array.from({ length: 501 }, (_, i) => ({
 
 async function page(params: SailorDirectoryParams = {}) {
   const container = document.createElement("div");
-  container.innerHTML = renderToStaticMarkup(await SailorsPage({ searchParams: Promise.resolve(params) }));
+  try {
+    const state = await loadSailorDirectoryPage(params);
+    container.innerHTML = renderToStaticMarkup(<SailorDirectoryView {...state} />);
+  } catch {
+    container.innerHTML = renderToStaticMarkup(<SailorDirectoryView unavailable params={params} filters={directoryFilters(params)} />);
+  }
   return container;
 }
 
@@ -72,5 +80,13 @@ describe("sailor directory", () => {
     expect(html.textContent).toContain("Public Club · NZL · Optimist Gold");
     expect(html.textContent).toContain("ILCA: 224245 · Board: 15");
     expect(html.querySelector("nav[aria-label='Sailor directory pages']")).toBeNull();
+  });
+
+  it("keeps the cacheable directory page independent of request query strings", async () => {
+    const source = readFileSync("src/app/sailors/page.tsx", "utf8");
+    expect(source).not.toContain("searchParams");
+    expect(source).toContain("revalidate = 3600");
+    const html = renderToStaticMarkup(await SailorsPage());
+    expect(html).toContain("Find a sailor");
   });
 });

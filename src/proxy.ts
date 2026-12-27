@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAdminHost } from "@/lib/adminHost";
 import { getAuthCookieOptions } from "@/lib/supabase/cookie-options";
+import { calendarPastResultsHref } from "@/lib/publicRouteRedirects";
 
 const PUBLIC_SINGLE_SEGMENT_PATHS = new Set([
   "about",
@@ -132,6 +133,10 @@ export function hasUsableSupabaseUrl(value: string): boolean {
 export async function proxy(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const pathname = request.nextUrl.pathname;
+  if (pathname === "/calendar" && request.nextUrl.searchParams.get("view") === "past") {
+    const params = Object.fromEntries(request.nextUrl.searchParams.entries());
+    return NextResponse.redirect(new URL(calendarPastResultsHref(params), request.url), 308);
+  }
   if (pathname === "/_next/image") {
     const source = request.nextUrl.searchParams.get("url") || "";
     if (/athlete-portraits|\/api\/sailors\/[^/]+\/photo|\/avatars\//i.test(source)) {

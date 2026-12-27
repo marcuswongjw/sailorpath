@@ -1,7 +1,9 @@
 import { eventMatchesQuery } from "@/lib/eventSearch";
 import { resultCoverageLabel } from "@/lib/resultCardStatus";
+import { prizeNameKey } from "@/lib/prizeNameKey";
+import { decodeServerSnapshot, encodeServerSnapshot } from "@/lib/serverSnapshotCodec";
 import { unstable_cache } from "next/cache";
-import { asc } from "drizzle-orm";
+import { and, asc, ilike, or, sql, type SQL } from "drizzle-orm";
 import { db, withDatabaseRetry } from "@/db";
 import {
   CACHE_TAG_FLEET_RANKINGS,
@@ -181,38 +183,127 @@ export type PublicSearchDirectoryRow = {
  * the same privacy-safe cache rather than issuing an additional database query
  * on each search request.
  */
+async function loadSearchSailorDirectory(): Promise<PublicSearchDirectoryRow[]> {
+  const [sailorRows, aliasRows] = await withDatabaseRetry(
+    () =>
+      Promise.all([
+        db.select(searchSailorColumns).from(sailors).orderBy(asc(sailors.name)),
+        db
+          .select({
+            sailorId: sailorAliases.sailorId,
+            aliasName: sailorAliases.aliasName,
+          })
+          .from(sailorAliases),
+      ]),
+    { label: "search.directory" }
+  );
+  const aliasesBySailor = new Map<string, string[]>();
+  for (const a of aliasRows) {
+    const list = aliasesBySailor.get(a.sailorId) || [];
+    list.push(a.aliasName);
+    aliasesBySailor.set(a.sailorId, list);
+  }
+  return sailorRows.map((row) => ({
+    ...row,
+    aliases: aliasesBySailor.get(row.id),
+  }));
+}
+
+/**
+ * The mapped directory is about 2.8 MB of JSON, over the 2 MB Data Cache item
+ * limit. Store the same gzip/base64 snapshot used by ranking boards.
+ */
 const getCachedSearchSailorDirectory = unstable_cache(
-  async (): Promise<PublicSearchDirectoryRow[]> => {
-    const [sailorRows, aliasRows] = await withDatabaseRetry(
-      () =>
-        Promise.all([
-          db.select(searchSailorColumns).from(sailors).orderBy(asc(sailors.name)),
-          db
-            .select({
-              sailorId: sailorAliases.sailorId,
-              aliasName: sailorAliases.aliasName,
-            })
-            .from(sailorAliases),
-        ]),
-      { label: "search.directory" }
-    );
-    const aliasesBySailor = new Map<string, string[]>();
-    for (const a of aliasRows) {
-      const list = aliasesBySailor.get(a.sailorId) || [];
-      list.push(a.aliasName);
-      aliasesBySailor.set(a.sailorId, list);
-    }
-    return sailorRows.map((row) => ({
-      ...row,
-      aliases: aliasesBySailor.get(row.id),
-    }));
-  },
-  ["public-sailor-search-directory-v3"],
+  async (): Promise<string> => encodeServerSnapshot(await loadSearchSailorDirectory()),
+  ["public-sailor-search-directory-v4-compressed"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_FLEET_RANKINGS],
   }
 );
+
+async function readCachedSearchSailorDirectory(): Promise<PublicSearchDirectoryRow[]> {
+  return decodeServerSnapshot<PublicSearchDirectoryRow[]>(await getCachedSearchSailorDirectory());
+}
+
+export type PublicSailorIdentity = {
+  sailorName: string;
+  handle: string;
+  sailorId: string;
+  sailNumber: string | null;
+};
+
+/**
+ * Resolve a handful of prize-winner names without loading the full directory.
+ * Matching still happens in prizeWinnerProfileHandles.
+ */
+function likeLiteral(value: string): string {
+  return value.replace(/[\\%_]/g, "\\$&");
+}
+
+function sailDigits(value: string): string {
+  return value.replace(/[^0-9]/g, "");
+}
+
+export async function lookupPublicSailorIdentities(
+  names: readonly string[],
+  sailNumbers: readonly string[]
+): Promise<PublicSailorIdentity[]> {
+  const uniqueNames = [...new Set(names.map((name) => name.trim()).filter(Boolean))];
+  const digits = [...new Set(sailNumbers.map(sailDigits).filter(Boolean))];
+  if (!uniqueNames.length && !digits.length) return [];
+
+  const filters: SQL[] = [];
+  for (const name of uniqueNames) {
+    const tokens = prizeNameKey(name).split(" ").filter((token) => token.length >= 2);
+    if (tokens.length >= 2) {
+      const nameMatch = and(...tokens.map((token) => ilike(sailors.name, `%${likeLiteral(token)}%`)));
+      const aliasMatch = and(...tokens.map((token) => ilike(sailorAliases.aliasName, `%${likeLiteral(token)}%`)));
+      if (nameMatch) filters.push(nameMatch);
+      if (aliasMatch) filters.push(aliasMatch);
+    } else {
+      const key = (tokens[0] || name).toLowerCase();
+      filters.push(sql`lower(${sailors.name}) = ${key}`);
+      filters.push(sql`lower(${sailorAliases.aliasName}) = ${key}`);
+    }
+  }
+  for (const digit of digits) {
+    filters.push(sql`regexp_replace(coalesce(${sailors.sailNumber}, ''), '[^0-9]', '', 'g') = ${digit}`);
+    filters.push(sql`regexp_replace(coalesce(${sailors.sailNumberIlca4}, ''), '[^0-9]', '', 'g') = ${digit}`);
+    filters.push(sql`regexp_replace(coalesce(${sailors.boardNumber}, ''), '[^0-9]', '', 'g') = ${digit}`);
+  }
+
+  const rows = await withDatabaseRetry(
+    () =>
+      db
+        .select({
+          sailorId: sailors.id,
+          sailorName: sailors.name,
+          handle: sailors.handle,
+          sailNumber: sailors.sailNumber,
+          sailNumberIlca4: sailors.sailNumberIlca4,
+          boardNumber: sailors.boardNumber,
+        })
+        .from(sailors)
+        .leftJoin(sailorAliases, sql`${sailorAliases.sailorId} = ${sailors.id}`)
+        .where(or(...filters)),
+    { label: "search.winner-identities" }
+  );
+
+  const seen = new Set<string>();
+  const people: PublicSailorIdentity[] = [];
+  for (const row of rows) {
+    if (seen.has(row.sailorId)) continue;
+    seen.add(row.sailorId);
+    people.push({
+      sailorName: row.sailorName,
+      handle: row.handle,
+      sailorId: row.sailorId,
+      sailNumber: row.sailNumber || row.sailNumberIlca4 || row.boardNumber,
+    });
+  }
+  return people;
+}
 
 function includesFolded(value: string | null | undefined, query: string): boolean {
   return Boolean(value && query && value.toLowerCase().includes(query.toLowerCase()));
@@ -303,7 +394,7 @@ export async function searchSailorsEnhanced(
   const q = (f.query || "").trim();
   const parsed = parseSearchQuery(q);
   const period = currentPeriodFromSgToday();
-  const rows = await getCachedSearchSailorDirectory();
+  const rows = await readCachedSearchSailorDirectory();
 
   // Map and score
   const scored: SailorSearchResult[] = [];

@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 afterEach(cleanup);
 vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 vi.mock("@/lib/queries", () => ({ getCachedPublicRegattas: vi.fn(async () => []), getResultsForRegatta: async () => [] }));
-vi.mock("@/lib/search", () => ({ searchSailorsEnhanced: async () => [] }));
+vi.mock("@/lib/search", () => ({ lookupPublicSailorIdentities: async () => [] }));
 vi.mock("@/db", () => ({ DbUnavailableError: class extends Error {} }));
 vi.mock("@/components/RegattasBackLink", () => ({ RegattasBackLink: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a> }));
 import { RegattaEventHub } from "./RegattaEventHub";

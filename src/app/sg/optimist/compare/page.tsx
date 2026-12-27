@@ -1,5 +1,5 @@
+import { Suspense } from "react";
 import { CompareSailorsView } from "@/components/CompareSailorsView";
-import type { Period } from "@/lib/ranking";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,32 +7,12 @@ export const metadata: Metadata = {
   description: "Compare two sailors across Singapore Optimist ranking regattas.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
-export default async function ComparePage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    fleet?: string;
-    year?: string;
-    half?: string;
-    a?: string;
-    b?: string;
-    sailor?: string;
-  }>;
-}) {
-  const sp = await searchParams;
-  const fleet = sp.fleet === "Silver" ? "Silver" : "Gold";
-  const year = Number(sp.year) || 2026;
-  const half = (sp.half === "Jan-Jun" ? "Jan-Jun" : "Jul-Dec") as Period["half"];
-
+export default function ComparePage() {
   return (
-    <CompareSailorsView
-      initialFleet={fleet}
-      initialYear={year}
-      initialHalf={half}
-      initialA={sp.a ?? sp.sailor}
-      initialB={sp.b}
-    />
+    <Suspense fallback={null}>
+      <CompareSailorsView />
+    </Suspense>
   );
 }

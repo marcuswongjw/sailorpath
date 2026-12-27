@@ -96,6 +96,7 @@ import {
   inArray,
   or,
   and,
+  isNotNull,
   sql,
 } from "drizzle-orm";
 
@@ -332,18 +333,150 @@ export async function getSailorByHandle(handle: string) {
   }, "public.sailor.lookup");
 }
 
+/** Columns a public profile, share card, and series standing actually read. */
+const publicSailorColumns = {
+  id: sailors.id,
+  name: sailors.name,
+  handle: sailors.handle,
+  sailNumber: sailors.sailNumber,
+  sailNumberIlca4: sailors.sailNumberIlca4,
+  boardNumber: sailors.boardNumber,
+  ilca4NationalList: sailors.ilca4NationalList,
+  ilca6NationalList: sailors.ilca6NationalList,
+  club: sailors.club,
+  school: sailors.school,
+  nationality: sailors.nationality,
+  nationalityFromSail: sailors.nationalityFromSail,
+  avatarUrl: sailors.avatarUrl,
+  bio: sailors.bio,
+  showSchoolOnPublicProfile: sailors.showSchoolOnPublicProfile,
+  showEquipmentOnPublicProfile: sailors.showEquipmentOnPublicProfile,
+  showProfilePhotoOnPublicProfile: sailors.showProfilePhotoOnPublicProfile,
+  showSocialLinksOnPublicProfile: sailors.showSocialLinksOnPublicProfile,
+  showSailingMilestonesOnPublicProfile: sailors.showSailingMilestonesOnPublicProfile,
+  gender: sailors.gender,
+  currentFleet: sailors.currentFleet,
+  instagram: sailors.instagram,
+  dob: sailors.dob,
+  goldEntryDate: sailors.goldEntryDate,
+  silverEntryDate: sailors.silverEntryDate,
+  dropDate: sailors.dropDate,
+  hullBrand: sailors.hullBrand,
+  sailMake: sailors.sailMake,
+  foilBrand: sailors.foilBrand,
+  mast: sailors.mast,
+  sailingJourney: sailors.sailingJourney,
+  parentId: sailors.parentId,
+};
+
+function mapPublicSailor(
+  row: { [K in keyof typeof publicSailorColumns]: (typeof sailors.$inferSelect)[K] }
+): SailorMapped {
+  return mapSailor({
+    ...(row as typeof sailors.$inferSelect),
+    facebook: null,
+    nationalSquadStatus: null,
+    natSquadStatusJan25: null,
+    natSquadStatusJul25: null,
+    natSquadStatusJan26: null,
+    natSquadStatusJul26: null,
+    natSquadStatusJan27: null,
+    natSquadStatusJul27: null,
+    histRankingJun24: null,
+    histRankingDec24: null,
+    histRankingJun25: null,
+    histRankingDec25: null,
+    histRankingJun26: null,
+    histRankingDec26: null,
+    worlds: null,
+    european: null,
+    asian: null,
+    seaGames: null,
+    weight: null,
+    isPublicWeight: false,
+    isPublicDob: false,
+    isPublicEquipment: false,
+    equipmentNotes: null,
+    hullBrandIlca4: null,
+    sailMakeIlca4: null,
+    foilBrandIlca4: null,
+    mastIlca4: null,
+    equipmentNotesIlca4: null,
+    ilca7NationalList: null,
+    ownerRelation: null,
+  } as typeof sailors.$inferSelect);
+}
+
+async function lookupPublicSailorByHandle(handle: string) {
+  const h = String(handle || "").trim().toLowerCase();
+  if (!h) return null;
+
+  const [row] = await db
+    .select(publicSailorColumns)
+    .from(sailors)
+    .where(eq(sailors.handle, h))
+    .limit(1);
+  if (row) return mapPublicSailor(row);
+
+  const [alias] = await db
+    .select({ sailorId: sailorAliases.sailorId })
+    .from(sailorAliases)
+    .where(eq(sailorAliases.aliasName, h))
+    .limit(1);
+  if (!alias) return null;
+
+  const [viaAlias] = await db
+    .select(publicSailorColumns)
+    .from(sailors)
+    .where(eq(sailors.id, alias.sailorId))
+    .limit(1);
+  return viaAlias ? mapPublicSailor(viaAlias) : null;
+}
+
+export async function getPublicSailorByHandle(handle: string) {
+  return withDb(() => lookupPublicSailorByHandle(handle), "public.sailor.lookup");
+}
+
 /** Public profile lookup. Owners and admins bypass this and read fresh. */
 export const getCachedSailorByHandle = unstable_cache(
-  async (handle: string) => getSailorByHandle(handle),
-  ["sailor-by-handle-v4"],
+  async (handle: string) => getPublicSailorByHandle(handle),
+  ["sailor-by-handle-v5-public"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_FLEET_RANKINGS],
   }
 );
 
+const publicRegattaColumns = {
+  id: regattas.id,
+  name: regattas.name,
+  slug: regattas.slug,
+  date: regattas.date,
+  totalFleetSize: regattas.totalFleetSize,
+  division: regattas.division,
+  raceCount: regattas.raceCount,
+  geography: regattas.geography,
+  boatClass: regattas.boatClass,
+  countsForRanking: regattas.countsForRanking,
+  venue: regattas.venue,
+  endDate: regattas.endDate,
+  norUrl: regattas.norUrl,
+  registrationUrl: regattas.registrationUrl,
+  officialResultsUrl: regattas.officialResultsUrl,
+  officialResultsSourceName: regattas.officialResultsSourceName,
+  isSelectionTrial: regattas.isSelectionTrial,
+  selectionEventId: regattas.selectionEventId,
+  eventId: regattas.eventId,
+  organizer: regattas.organizer,
+  scheduleNotes: regattas.scheduleNotes,
+};
+
+type PublicRegattaRow = {
+  [K in keyof typeof publicRegattaColumns]: (typeof regattas.$inferSelect)[K];
+};
+
 function mapRegattaRow(
-  r: typeof regattas.$inferSelect,
+  r: PublicRegattaRow,
   event?: { slug: string | null; name: string | null }
 ): RegattaRecord {
   return {
@@ -373,6 +506,25 @@ function mapRegattaRow(
   };
 }
 
+async function attachImportedEntryCounts(
+  mapped: RegattaRecord[],
+  regattaIds?: string[]
+): Promise<RegattaRecord[]> {
+  const counts = await db
+    .select({
+      regattaId: regattaResults.regattaId,
+      count: sql<number>`count(*) filter (where not coalesce(${regattaResults.isOverseasCommitment}, false))::int`,
+    })
+    .from(regattaResults)
+    .where(regattaIds?.length ? inArray(regattaResults.regattaId, regattaIds) : undefined)
+    .groupBy(regattaResults.regattaId);
+  const countBySheet = new Map(counts.map((row) => [row.regattaId, row.count]));
+  return mapped.map((row) => ({
+    ...row,
+    importedEntryCount: countBySheet.get(row.id) ?? 0,
+  }));
+}
+
 export async function listRegattas(options?: { includeAll?: boolean }) {
   return withDb(async () => {
     const base = db
@@ -393,16 +545,47 @@ export async function listRegattas(options?: { includeAll?: boolean }) {
             )
           )
           .orderBy(desc(regattas.date));
-    const counts = await db.select({ regattaId: regattaResults.regattaId, count: sql<number>`count(*) filter (where not coalesce(${regattaResults.isOverseasCommitment}, false))::int` })
-      .from(regattaResults).groupBy(regattaResults.regattaId);
-    const countBySheet = new Map(counts.map((row) => [row.regattaId, row.count]));
-    const mapped: RegattaRecord[] = rows.map((row) => ({
-      ...mapRegattaRow(row.regatta, { slug: row.eventSlug, name: row.eventName }),
-      importedEntryCount: countBySheet.get(row.regatta.id) ?? 0,
-    }));
-    mapped.push(...missingFallbackSheets(mapped, ILCA6_STATIC_REGATTAS));
-    mapped.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-    return mapped;
+    const mapped: RegattaRecord[] = rows.map((row) =>
+      mapRegattaRow(row.regatta, { slug: row.eventSlug, name: row.eventName })
+    );
+    const withCounts = await attachImportedEntryCounts(
+      mapped,
+      rows.map((row) => row.regatta.id)
+    );
+    withCounts.push(...missingFallbackSheets(withCounts, ILCA6_STATIC_REGATTAS));
+    withCounts.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    return withCounts;
+  }, "public.regattas.list");
+}
+
+/** Cached public list: only the columns public pages render. */
+export async function listPublicRegattas() {
+  return withDb(async () => {
+    const rows = await db
+      .select({
+        ...publicRegattaColumns,
+        eventSlug: regattaEvents.slug,
+        eventName: regattaEvents.name,
+      })
+      .from(regattas)
+      .leftJoin(regattaEvents, eq(regattas.eventId, regattaEvents.id))
+      .where(
+        or(
+          eq(regattas.status, "published"),
+          sql`${regattas.status} IS NULL`
+        )
+      )
+      .orderBy(desc(regattas.date));
+    const mapped: RegattaRecord[] = rows.map((row) =>
+      mapRegattaRow(row, { slug: row.eventSlug, name: row.eventName })
+    );
+    const withCounts = await attachImportedEntryCounts(
+      mapped,
+      rows.map((row) => row.id)
+    );
+    withCounts.push(...missingFallbackSheets(withCounts, ILCA6_STATIC_REGATTAS));
+    withCounts.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    return withCounts;
   }, "public.regattas.list");
 }
 
@@ -880,43 +1063,53 @@ function seriesStandingFromBoard(
  */
 export async function getSailorSeriesStanding(
   sailorId: string,
-  period: Period = currentPeriodFromSgToday()
+  period: Period = currentPeriodFromSgToday(),
+  knownSailor?: Pick<
+    SailorRecord,
+    | "id"
+    | "name"
+    | "handle"
+    | "sailNumber"
+    | "club"
+    | "nationality"
+    | "goldEntryDate"
+    | "silverEntryDate"
+    | "dropDate"
+    | "currentFleet"
+  > | null
 ): Promise<SeriesStanding | null> {
-  // Cheap subject lookup only — full board comes from cache
-  const meRow = await withDb(async () => {
-    const [row] = await db
-      .select({
-        id: sailors.id,
-        name: sailors.name,
-        handle: sailors.handle,
-        sailNumber: sailors.sailNumber,
-        club: sailors.club,
-        school: sailors.school,
-        nationality: sailors.nationality,
-        gender: sailors.gender,
-        dob: sailors.dob,
-        goldEntryDate: sailors.goldEntryDate,
-        silverEntryDate: sailors.silverEntryDate,
-        dropDate: sailors.dropDate,
-        currentFleet: sailors.currentFleet,
-        natSquadStatusJan25: sailors.natSquadStatusJan25,
-        natSquadStatusJul25: sailors.natSquadStatusJul25,
-        natSquadStatusJan26: sailors.natSquadStatusJan26,
-        natSquadStatusJul26: sailors.natSquadStatusJul26,
-        natSquadStatusJan27: sailors.natSquadStatusJan27,
-        natSquadStatusJul27: sailors.natSquadStatusJul27,
-        nationalSquadStatus: sailors.nationalSquadStatus,
-      })
-      .from(sailors)
-      .where(eq(sailors.id, sailorId))
-      .limit(1);
-    if (!row) return null;
-    const n = normalizeSgSeriesMembership(row.currentFleet);
-    return {
-      ...row,
-      currentFleet: n || row.currentFleet,
-    } as SailorRecord;
-  });
+  const meRow = knownSailor?.id === sailorId
+    ? (() => {
+        const n = normalizeSgSeriesMembership(knownSailor.currentFleet);
+        return {
+          ...knownSailor,
+          currentFleet: n || knownSailor.currentFleet,
+        } as SailorRecord;
+      })()
+    : await withDb(async () => {
+        const [row] = await db
+          .select({
+            id: sailors.id,
+            name: sailors.name,
+            handle: sailors.handle,
+            sailNumber: sailors.sailNumber,
+            club: sailors.club,
+            nationality: sailors.nationality,
+            goldEntryDate: sailors.goldEntryDate,
+            silverEntryDate: sailors.silverEntryDate,
+            dropDate: sailors.dropDate,
+            currentFleet: sailors.currentFleet,
+          })
+          .from(sailors)
+          .where(eq(sailors.id, sailorId))
+          .limit(1);
+        if (!row) return null;
+        const n = normalizeSgSeriesMembership(row.currentFleet);
+        return {
+          ...row,
+          currentFleet: n || row.currentFleet,
+        } as SailorRecord;
+      });
   if (!meRow) return null;
 
   const fleetInfo = resolveSailorFleet(meRow, period);
@@ -1778,10 +1971,48 @@ export function latestRankingRegattaIdForFleet(
  * Shared 120s cache for public regattas list — speeds up directory pages.
  */
 export const getCachedPublicRegattas = unstable_cache(
-  async (): Promise<RegattaRecord[]> => listRegattas(),
-  ["public-regattas-list-v12-source-entries"],
+  async (): Promise<RegattaRecord[]> => listPublicRegattas(),
+  ["public-regattas-list-v13-public-columns"],
   { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_PUBLIC_REGATTAS] }
 );
+
+const goldSailorRegisterColumns = {
+  id: sailors.id,
+  name: sailors.name,
+  handle: sailors.handle,
+  sailNumber: sailors.sailNumber,
+  dob: sailors.dob,
+  gender: sailors.gender,
+  dropDate: sailors.dropDate,
+  goldEntryDate: sailors.goldEntryDate,
+  currentFleet: sailors.currentFleet,
+  natSquadStatusJan25: sailors.natSquadStatusJan25,
+  natSquadStatusJul25: sailors.natSquadStatusJul25,
+  natSquadStatusJan26: sailors.natSquadStatusJan26,
+  natSquadStatusJul26: sailors.natSquadStatusJul26,
+  natSquadStatusJan27: sailors.natSquadStatusJan27,
+  natSquadStatusJul27: sailors.natSquadStatusJul27,
+  histRankingJun24: sailors.histRankingJun24,
+  histRankingDec24: sailors.histRankingDec24,
+  histRankingJun25: sailors.histRankingJun25,
+  histRankingDec25: sailors.histRankingDec25,
+  histRankingJun26: sailors.histRankingJun26,
+  histRankingDec26: sailors.histRankingDec26,
+  worlds: sailors.worlds,
+  european: sailors.european,
+  asian: sailors.asian,
+  seaGames: sailors.seaGames,
+};
+
+export async function listGoldSailorsRegister() {
+  return withDb(async () => {
+    return db
+      .select(goldSailorRegisterColumns)
+      .from(sailors)
+      .where(isNotNull(sailors.goldEntryDate))
+      .orderBy(asc(sailors.name));
+  }, "admin.gold-sailors.list");
+}
 
 export async function getUpcomingRegattas(
   asOfDate?: string

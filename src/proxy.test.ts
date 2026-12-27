@@ -53,6 +53,14 @@ describe("proxy routing", () => {
   });
 });
 
+describe("legacy calendar past view", () => {
+  it("redirects /calendar?view=past to published results", async () => {
+    const response = await proxy(new NextRequest("https://sailorpath.com/calendar?view=past&class=optimist&year=2025"));
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe("https://sailorpath.com/results?class=optimist&year=2025");
+  });
+});
+
 describe("private logbook page boundary", () => {
   it.each(["/logbook", "/logbook/new", "/logbook/session-id"])(
     "keeps %s private even without auth cookies",

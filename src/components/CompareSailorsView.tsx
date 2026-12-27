@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { Period, RankedSailor } from "@/lib/ranking";
 import { overallRankOnBoard } from "@/lib/ranking";
@@ -33,16 +34,22 @@ export function CompareSailorsView({
   initialA?: string;
   initialB?: string;
 }) {
-  const [fleet, setFleet] = useState<"Gold" | "Silver">(initialFleet);
+  const searchParams = useSearchParams();
+  const urlFleet = searchParams.get("fleet") === "Silver" ? "Silver" : initialFleet;
+  const urlYear = Number(searchParams.get("year")) || initialYear;
+  const urlHalf = (searchParams.get("half") === "Jan-Jun" ? "Jan-Jun" : searchParams.get("half") === "Jul-Dec" ? "Jul-Dec" : initialHalf) as Period["half"] | undefined;
+  const urlA = searchParams.get("a") || searchParams.get("sailor") || initialA;
+  const urlB = searchParams.get("b") || initialB;
+  const [fleet, setFleet] = useState<"Gold" | "Silver">(urlFleet);
   const [period, setPeriod] = useState<Period>(() => {
-    if (initialYear != null && initialHalf) {
-      return { year: initialYear, half: initialHalf };
+    if (urlYear != null && urlHalf) {
+      return { year: urlYear, half: urlHalf };
     }
     return DEFAULT_PERIOD;
   });
   const [ranked, setRanked] = useState<RankedSailor[]>([]);
-  const [aId, setAId] = useState(initialA || "");
-  const [bId, setBId] = useState(initialB || "");
+  const [aId, setAId] = useState(urlA || "");
+  const [bId, setBId] = useState(urlB || "");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

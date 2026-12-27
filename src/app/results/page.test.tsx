@@ -7,7 +7,14 @@ vi.mock("@/lib/queries", () => ({
 }));
 
 import { getCachedPublicRegattas } from "@/lib/queries";
+import { publishedResultsView, type ResultsFilters } from "@/lib/publishedResults";
+import { PublishedResultsView } from "@/components/PublishedResultsView";
 import ResultsPage from "./page";
+
+async function renderResults(filters: ResultsFilters = {}) {
+  const rows = await getPublicRegattas();
+  return renderToStaticMarkup(<PublishedResultsView state={publishedResultsView(rows, filters)} />);
+}
 
 const getPublicRegattas = vi.mocked(getCachedPublicRegattas);
 
@@ -34,8 +41,7 @@ describe("results directory", () => {
       },
     ] as Awaited<ReturnType<typeof getCachedPublicRegattas>>);
 
-    const page = await ResultsPage({ searchParams: Promise.resolve({}) });
-    const html = renderToStaticMarkup(page);
+    const html = await renderResults();
 
     expect(html).toContain("Test Regatta");
     expect(html).toContain("12 sailors in source fleet · 4 races");
@@ -46,7 +52,7 @@ describe("results directory", () => {
       { id: "euromed-opti", slug: "euromed-opti", name: "Euromed 2026 — Optimist", eventSlug: "euromed-2026", eventName: "Euromed 2026", date: "2026-04-10", boatClass: "Optimist", totalFleetSize: 40, raceCount: 8 },
       { id: "euromed-ilca", slug: "euromed-ilca", name: "Euromed 2026 — ILCA 4", eventSlug: "euromed-2026", eventName: "Euromed 2026", date: "2026-04-10", boatClass: "ILCA 4", totalFleetSize: 18, raceCount: 8 },
     ]);
-    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const html = await renderResults();
     const container = document.createElement("div");
     container.innerHTML = html;
     expect(container.querySelectorAll("h2")).toHaveLength(1);
@@ -65,7 +71,7 @@ describe("results directory", () => {
       { id: "x15-junior", slug: "x15-asian-cup-2026-junior", name: "X-15 Asian Cup 2026 (Junior — U15 & U13)", eventSlug: "x15-asian-cup-2026", eventName: "X-15 Asian Cup 2026", date: "2026-12-18", boatClass: "X-15", division: "U15 and U13", totalFleetSize: 7, raceCount: 4 },
       { id: "x15-gold", slug: "x15-asian-cup-2026-senior-men-gold", name: "X-15 Asian Cup 2026 (Senior Men — Gold Fleet)", eventSlug: "x15-asian-cup-2026", eventName: "X-15 Asian Cup 2026", date: "2026-12-18", boatClass: "X-15", division: "Senior Men Gold", totalFleetSize: 10, raceCount: 4 },
     ]);
-    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const html = await renderResults();
     const container = document.createElement("div");
     container.innerHTML = html;
     const titles = [...container.querySelectorAll("h2")].map((heading) => heading.textContent);
@@ -82,14 +88,14 @@ describe("results directory", () => {
     getPublicRegattas.mockResolvedValue(["Wingfoil (U19)", "WingFoil", "WindFoil", "ILCA", "ILCA 4", "ILCA 6", "ILCA 7"].map((boatClass, index) => ({
       id: `display-${index}`, slug: `display-${index}`, name: `Class Event ${index}`, boatClass, date: "2020-01-01", totalFleetSize: 20,
     })));
-    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const html = await renderResults();
     expect(html).toContain("WingFoil (U19)");
     expect(html).not.toContain("Wingfoil (U19)");
     const container = document.createElement("div");
     container.innerHTML = html;
     expect(container.querySelectorAll('option[value="WingFoil"]')).toHaveLength(1);
     expect(container.querySelector('option[value="ILCA"]')?.textContent).toBe("ILCA (all)");
-    const filtered = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({ class: "ilca" }) }));
+    const filtered = await renderResults({ class: "ilca" });
     const filteredContainer = document.createElement("div");
     filteredContainer.innerHTML = filtered;
     expect(filteredContainer.querySelectorAll("h2")).toHaveLength(4);
@@ -98,7 +104,7 @@ describe("results directory", () => {
 
   it("shows partial coverage without provisional or final source labels", async () => {
     getPublicRegattas.mockResolvedValue([{ id: "partial", slug: "partial", name: "Partial Cup", date: "2026-01-01", totalFleetSize: 48, importedEntryCount: 46, scheduleNotes: "46 of 48 entries imported; 2 awaiting identity review. Provisional results." }]);
-    const html = renderToStaticMarkup(await ResultsPage({ searchParams: Promise.resolve({}) }));
+    const html = await renderResults();
     expect(html).toContain("Partial import: 46 of 48 entries shown · 2 await identity review");
     expect(html).not.toContain("Organiser: Provisional");
     expect(html).not.toContain("Organiser: Final");
@@ -107,7 +113,7 @@ describe("results directory", () => {
   it("does not represent a database outage as an empty result set", async () => {
     getPublicRegattas.mockRejectedValueOnce(new Error("database unavailable"));
 
-    const page = await ResultsPage({ searchParams: Promise.resolve({}) });
+    const page = await ResultsPage();
     const html = renderToStaticMarkup(page);
 
     expect(html).toContain("Results are temporarily unavailable");
@@ -121,9 +127,8 @@ describe("results directory", () => {
       { id: "th", slug: "th", name: "Thailand event", date: "2025-09-10", geography: "THA", boatClass: "Optimist", totalFleetSize: 12 },
       { id: "future", slug: "future", name: "Future event", date: "2099-09-10", geography: "MAS", boatClass: "420", totalFleetSize: 12 },
     ]);
-    const page = await ResultsPage({ searchParams: Promise.resolve({}) });
     const container = document.createElement("div");
-    container.innerHTML = renderToStaticMarkup(page);
+    container.innerHTML = await renderResults();
 
     const optionLabels = (name: string) => Array.from(
       container.querySelectorAll(`select[name="${name}"] option`),
@@ -140,7 +145,7 @@ describe("results directory", () => {
     const names = ["WindFoil", "Windsurfing", "Windsurfing LT", "WingFoil", "iQFOiL"];
     getPublicRegattas.mockResolvedValue(names.map((boatClass) => ({id: boatClass, slug: boatClass.toLowerCase().replaceAll(" ", "-"), name: `Fleet ${boatClass}`, boatClass, date: "2026-01-01", totalFleetSize: 12})));
     for (const selected of names) {
-      const html = renderToStaticMarkup(await ResultsPage({searchParams: Promise.resolve({class: selected})}));
+      const html = await renderResults({ class: selected });
       const container = document.createElement("div");
       container.innerHTML = html;
       expect([...container.querySelectorAll("h2")].map((heading) => heading.textContent)).toEqual([`Fleet ${selected}`]);
@@ -155,11 +160,8 @@ describe("results directory", () => {
       { id: "year", slug: "year", name: "Harbour Previous", date: "2024-09-10", geography: "SGP", boatClass: "ILCA 4", totalFleetSize: 12 },
       { id: "search", slug: "search", name: "Other Event", date: "2025-09-10", geography: "SGP", boatClass: "ILCA 4", totalFleetSize: 12 },
     ]);
-    const page = await ResultsPage({
-      searchParams: Promise.resolve({ country: "Singapore", class: "ilca4", year: "2025", q: "Harbour" }),
-    });
     const container = document.createElement("div");
-    container.innerHTML = renderToStaticMarkup(page);
+    container.innerHTML = await renderResults({ country: "Singapore", class: "ilca4", year: "2025", q: "Harbour" });
 
     expect(Array.from(container.querySelectorAll("h2"), (heading) => heading.textContent)).toEqual(["Harbour Open"]);
     expect(container.querySelector<HTMLSelectElement>('select[name="country"]')?.value).toBe("SGP");
