@@ -35,10 +35,32 @@ describe("AsianOptimistIndexView", () => {
     const sailor = { ...entry, qualifierResults: [{ ...result, regattaSlug: "test-silver-scorecard" }] };
     render(<AsianOptimistIndexView entries={[sailor]} qualifiers={source ? [source] : []} />);
     expect(screen.getAllByText(/Score breakdown/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Points = grade/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Points = Ceiling/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Points = grade/)).not.toBeInTheDocument();
     expect(screen.getAllByText(/Season Points:/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "SailorPath results", hidden: true }).some(
       (link) => link.getAttribute("href") === "/sg/optimist/regattas/test-silver-scorecard"
     )).toBe(true);
+  });
+
+  it("shows stored V2 Asian championship points in the score breakdown", () => {
+    const entry = createAsianOptimistIndexProvisionalEntries()[0];
+    const sailor = {
+      ...entry,
+      overallPlace: 9,
+      anchorPoints: 135.19,
+      countedResultsCount: 3,
+      scoredQualifiers: [],
+      qualifierResults: [],
+    };
+    render(
+      <AsianOptimistIndexView
+        entries={[sailor]}
+        qualifiers={[]}
+        totalFleetSize={131}
+      />
+    );
+    expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/140\.84 points/)).not.toBeInTheDocument();
   });
 });

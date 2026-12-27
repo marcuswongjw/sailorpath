@@ -207,6 +207,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
     birthYear: number | null;
     sailNumber: string;
     anchorPlace: number | null;
+    anchorPoints: number | null;
     anchorTotalPoints: number | null;
     anchorNetPoints: number | null;
     candidates: CandidateScoredResult[];
@@ -310,6 +311,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
             birthYear,
             sailNumber,
             anchorPlace: null,
+            anchorPoints: null,
             anchorTotalPoints: null,
             anchorNetPoints: null,
             candidates: [],
@@ -319,6 +321,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
         if (isAnchor) {
           acc.anchorPlace = effectiveRank;
+          acc.anchorPoints = points;
           acc.anchorTotalPoints = row.totalScore;
           acc.anchorNetPoints = row.nettScore;
         }
@@ -424,6 +427,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       eligibleStarts: acc.candidates.length,
       countedResultsCount: optimalSubset.length,
       hostCountryCount,
+      anchorPoints: acc.anchorPoints,
       qualifierResults,
       scoredQualifiers: qualifierResults.filter((q) => q.counted),
       preciseScore,
@@ -482,7 +486,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v2"],
+  ["asian-optimist-index-live-v2-anchor-points"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],

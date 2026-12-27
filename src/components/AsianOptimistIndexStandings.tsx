@@ -38,9 +38,9 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
 }) {
   const anchor = qualifiers.find((source) => source.sailorPathRegattaSlug === anchorSlug);
   const results = [
-    ...(sailor.overallPlace != null && totalFleetSize > 0 ? [{
+    ...(sailor.overallPlace != null && totalFleetSize > 0 && sailor.anchorPoints != null ? [{
       id: "anchor", name: anchorName, grade: 150, rank: sailor.overallPlace,
-      fleet: totalFleetSize, points: 150 * (totalFleetSize - sailor.overallPlace + 1) / totalFleetSize,
+      fleet: totalFleetSize, points: sailor.anchorPoints,
       counted: sailor.countedResultsCount > sailor.scoredQualifiers.length,
       slug: anchorSlug, officialUrl: anchor?.officialResultsUrl,
     }] : []),
@@ -58,7 +58,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
   return (
     <details className="mt-2 text-left text-xs font-normal text-charcoal">
       <summary className="cursor-pointer font-bold text-harbour">Score breakdown ({results.length})</summary>
-      <p className="mt-2 text-slate-soft">Points = grade × (fleet − place + 1) ÷ fleet. The total uses unrounded points.</p>
+      <p className="mt-2 text-slate-soft">Points = Ceiling × ((N_eff − place + 1) ÷ N_eff)^1.65 × Race × Recency. The total uses unrounded points.</p>
       <ul className="mt-2 space-y-2">
         {results.map((result) => (
           <li key={result.id} className="rounded-lg border border-cool-veil bg-white p-2">

@@ -1440,6 +1440,8 @@ export type AsianOptimistIndexProvisionalEntry = AsianOptimistIndexEntry & {
   eligibleStarts: number;
   countedResultsCount: number;
   hostCountryCount: number;
+  /** V2 Index points for the Asian & Oceanian Championship finish, when recorded. */
+  anchorPoints: number | null;
   /** Every verified qualifying finish, shown as a rank in the public table. */
   qualifierResults: AsianOptimistIndexQualifierScore[];
   /** The subset of qualifierResults that contributes to the current score. */
@@ -1741,6 +1743,7 @@ export function createAsianOptimistIndexProvisionalEntries(
       eligibleStarts: allCandidates.length,
       countedResultsCount: optimalSubset.length,
       hostCountryCount,
+      anchorPoints: entry.overallPlace != null ? anchorPoints : null,
       qualifierResults: [...markedQualifiers].sort(
         (a, b) =>
           a.qualifier.id.localeCompare(b.qualifier.id) ||
