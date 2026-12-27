@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { DbOffline } from "@/components/DbOffline";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { JsonLd } from "@/components/JsonLd";
-import { SailorProfileSession } from "@/components/sailor-profile/SailorProfileSession";
+import { SailorProfileView } from "@/components/SailorProfileView";
 import { loadShareSailor, loadShareSailorResults } from "@/lib/publicShareData";
 import { profilePageJsonLd, sailorShareModel, shareMetadata } from "@/lib/publicSeo";
 import { DbUnavailableError } from "@/db";
@@ -107,16 +107,14 @@ export default async function SailorProfilePage({
         </section>
       </div>
     }>
-      <SailorPublicProfileDetails sailor_handle={sailor_handle} initialSailor={sailor} />
+      <SailorPublicProfileDetails initialSailor={sailor} />
     </Suspense>
   );
 }
 
 async function SailorPublicProfileDetails({
-  sailor_handle,
   initialSailor,
 }: {
-  sailor_handle: string;
   initialSailor: NonNullable<Awaited<ReturnType<typeof loadShareSailor>>>;
 }) {
   let view;
@@ -166,9 +164,7 @@ async function SailorPublicProfileDetails({
           </div>
         }
       >
-        <Suspense fallback={null}>
-          <SailorProfileSession handle={sailor_handle} publicView={view} />
-        </Suspense>
+        <SailorProfileView {...view} />
       </ErrorBoundary>
     </>
   );

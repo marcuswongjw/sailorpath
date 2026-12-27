@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { SailorDirectoryClient } from "@/components/SailorDirectoryClient";
 import { SailorDirectoryView } from "@/components/SailorDirectoryView";
+import { UrlHtmlRefresh } from "@/components/UrlHtmlRefresh";
 import { loadSailorDirectoryPage } from "@/lib/loadSailorDirectoryPage";
 
 export const metadata: Metadata = {
@@ -11,6 +10,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 const emptyFilters = { query: "", fleet: "all", club: "", nationality: "", type: "sailors" as const };
+const directoryKeys = ["q", "query", "fleet", "club", "nationality", "page"] as const;
 
 export default async function SailorsPage() {
   let initial: Awaited<ReturnType<typeof loadSailorDirectoryPage>> | null = null;
@@ -19,12 +19,12 @@ export default async function SailorsPage() {
   } catch {
     initial = null;
   }
-  const fallback = initial
-    ? <SailorDirectoryView {...initial} />
-    : <SailorDirectoryView unavailable filters={emptyFilters} />;
   return (
-    <Suspense fallback={fallback}>
-      <SailorDirectoryClient initial={initial || { unavailable: true, filters: emptyFilters }} />
-    </Suspense>
+    <>
+      <div id="sailors-page">
+        {initial ? <SailorDirectoryView {...initial} /> : <SailorDirectoryView unavailable filters={emptyFilters} />}
+      </div>
+      <UrlHtmlRefresh targetId="sailors-page" endpoint="/search/fragment?view=sailors" keys={directoryKeys} />
+    </>
   );
 }

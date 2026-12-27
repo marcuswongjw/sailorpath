@@ -47,8 +47,8 @@ vi.mock("@/lib/publicSeo", () => ({
   sailorShareModel: () => ({}),
   shareMetadata: () => ({}),
 }));
-vi.mock("@/components/sailor-profile/SailorProfileSession", () => ({
-  SailorProfileSession: function TestProfileSession() { return null; },
+vi.mock("@/components/SailorProfileView", () => ({
+  SailorProfileView: function TestProfileView() { return null; },
 }));
 vi.mock("@/components/DbOffline", () => ({
   DbOffline: function TestOffline() { return null; },
@@ -61,7 +61,7 @@ vi.mock("@/components/JsonLd", () => ({
 }));
 
 import Page from "./page";
-import { SailorProfileSession } from "@/components/sailor-profile/SailorProfileSession";
+import { SailorProfileView } from "@/components/SailorProfileView";
 import { loadSailorProfileSession } from "@/lib/sailorProfileSession";
 
 const handle = "fixture-sailor";
@@ -102,7 +102,7 @@ type Element = ReactElement<Record<string, unknown>>;
 
 function findSession(element: unknown): Element | null {
   if (!isValidElement<Record<string, unknown>>(element)) return null;
-  if (element.type === SailorProfileSession) return element;
+  if (element.type === SailorProfileView) return element;
   const children = element.props.children;
   for (const child of Array.isArray(children) ? children : [children]) {
     const found = findSession(child);
@@ -121,7 +121,7 @@ async function loadPublicPage() {
   ) => Promise<unknown>)(child.props);
   const session = findSession(details);
   expect(session, "the public profile remains available").not.toBeNull();
-  return { shell, props: session!.props.publicView as Record<string, unknown> };
+  return { shell, props: session!.props as Record<string, unknown> };
 }
 
 function expectPublicOnly(props: Record<string, unknown>) {

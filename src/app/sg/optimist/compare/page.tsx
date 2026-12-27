@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { CompareSailorsView } from "@/components/CompareSailorsView";
 import type { Metadata } from "next";
 
@@ -10,9 +9,5 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function ComparePage() {
-  return (
-    <Suspense fallback={null}>
-      <CompareSailorsView />
-    </Suspense>
-  );
+  return <CompareSailorsView />;
 }

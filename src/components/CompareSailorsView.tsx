@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { Period, RankedSailor } from "@/lib/ranking";
 import { overallRankOnBoard } from "@/lib/ranking";
@@ -21,20 +20,46 @@ function scoreCell(s?: { score: number; isDNS?: boolean; isOverseasCommitment?: 
   return String(s.score);
 }
 
-export function CompareSailorsView({
-  initialFleet = "Gold",
-  initialYear,
-  initialHalf,
-  initialA,
-  initialB,
-}: {
+function subscribeToLocationSearch(onStoreChange: () => void) {
+  window.addEventListener("popstate", onStoreChange);
+  return () => window.removeEventListener("popstate", onStoreChange);
+}
+
+function useLocationSearch() {
+  return useSyncExternalStore(
+    subscribeToLocationSearch,
+    () => window.location.search,
+    () => ""
+  );
+}
+
+export function CompareSailorsView(props: {
   initialFleet?: "Gold" | "Silver";
   initialYear?: number;
   initialHalf?: Period["half"];
   initialA?: string;
   initialB?: string;
 }) {
-  const searchParams = useSearchParams();
+  const search = useLocationSearch();
+  return <CompareSailorsBody key={search} search={search} {...props} />;
+}
+
+function CompareSailorsBody({
+  search,
+  initialFleet = "Gold",
+  initialYear,
+  initialHalf,
+  initialA,
+  initialB,
+}: {
+  search: string;
+  initialFleet?: "Gold" | "Silver";
+  initialYear?: number;
+  initialHalf?: Period["half"];
+  initialA?: string;
+  initialB?: string;
+}) {
+  const searchParams = new URLSearchParams(search);
   const urlFleet = searchParams.get("fleet") === "Silver" ? "Silver" : initialFleet;
   const urlYear = Number(searchParams.get("year")) || initialYear;
   const urlHalf = (searchParams.get("half") === "Jan-Jun" ? "Jan-Jun" : searchParams.get("half") === "Jul-Dec" ? "Jul-Dec" : initialHalf) as Period["half"] | undefined;

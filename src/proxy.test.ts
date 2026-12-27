@@ -53,6 +53,30 @@ describe("proxy routing", () => {
   });
 });
 
+describe("signed-in sailor profile rewrite", () => {
+  it("rewrites a cookied profile request to the private session page", async () => {
+    expect(
+      unstable_doesMiddlewareMatch({
+        config,
+        nextConfig: {},
+        url: "/sailors/fixture-sailor",
+      })
+    ).toBe(true);
+    const request = new NextRequest("https://sailorpath.com/sailors/fixture-sailor?edit=1", {
+      headers: { cookie: "sailorpath-public-auth.0=fixture" },
+    });
+    const response = await proxy(request);
+    expect(response.headers.get("x-middleware-rewrite")).toContain("/sailors/fixture-sailor/session");
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store, max-age=0");
+  });
+
+  it("leaves anonymous profile requests on the public page", async () => {
+    const response = await proxy(new NextRequest("https://sailorpath.com/sailors/fixture-sailor"));
+    expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(response.headers.get("Cache-Control")).toBeNull();
+  });
+});
+
 describe("legacy calendar past view", () => {
   it("redirects /calendar?view=past to published results", async () => {
     const response = await proxy(new NextRequest("https://sailorpath.com/calendar?view=past&class=optimist&year=2025"));

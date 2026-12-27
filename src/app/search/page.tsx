@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { SearchPageClient } from "@/components/search/SearchPageClient";
 import { SearchResultsView } from "@/components/search/SearchResultsView";
+import { UrlHtmlRefresh } from "@/components/UrlHtmlRefresh";
 import { unifiedSearch, type RegattaSearchResult, type SailorSearchResult } from "@/lib/search";
 
 export const revalidate = 3600;
@@ -12,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const emptyQuery = { q: "", fleet: "all", club: "", nationality: "" };
+const searchKeys = ["q", "query", "fleet", "club", "nationality"] as const;
 
 export default async function SearchPage() {
   let sailors: SailorSearchResult[] = [];
@@ -31,13 +31,11 @@ export default async function SearchPage() {
   }
 
   return (
-    <Suspense fallback={<SearchResultsView query={emptyQuery} sailors={sailors} regattas={regattas} unavailable={unavailable} />}>
-      <SearchPageClient
-        initialQuery={emptyQuery}
-        initialSailors={sailors}
-        initialRegattas={regattas}
-        initialUnavailable={unavailable}
-      />
-    </Suspense>
+    <>
+      <div id="search-page">
+        <SearchResultsView query={emptyQuery} sailors={sailors} regattas={regattas} unavailable={unavailable} />
+      </div>
+      <UrlHtmlRefresh targetId="search-page" endpoint="/search/fragment?view=search" keys={searchKeys} />
+    </>
   );
 }
