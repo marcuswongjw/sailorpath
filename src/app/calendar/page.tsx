@@ -1,8 +1,7 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
 import { DbOffline } from "@/components/DbOffline";
 import { RegattaCalendarClient } from "@/components/calendar/RegattaCalendarClient";
-import { calendarPastResultsHref } from "@/lib/publicRouteRedirects";
 import { getPublicCalendarData } from "@/lib/calendar/publicCalendar";
 import { PENDING_REGATTAS } from "@/lib/calendar/pendingRegattas";
 
@@ -14,27 +13,7 @@ export const metadata: Metadata = {
     "Find Singapore and international sailing regattas, dates, venues, and available Notices of Race and registration links.",
 };
 
-type CalendarPageProps = {
-  searchParams?: Promise<{
-    event?: string;
-    class?: string;
-    view?: string;
-    region?: string;
-    q?: string;
-    trials?: string;
-    ranking?: string;
-    year?: string;
-  }>;
-};
-
-export default async function CalendarPage(props: CalendarPageProps) {
-  const searchParams = props.searchParams ? await props.searchParams : undefined;
-  if (searchParams?.view === "past") {
-    permanentRedirect(calendarPastResultsHref(searchParams));
-  }
-  const initialClass = searchParams?.class || "all";
-  const initialTimelineTab = searchParams?.view === "past" ? "past" : "upcoming";
-
+export default async function CalendarPage() {
   let calendar;
   try {
     calendar = await getPublicCalendarData();
@@ -44,18 +23,12 @@ export default async function CalendarPage(props: CalendarPageProps) {
   const { allRegattas, resultSheetsByEvent } = calendar;
 
   return (
-    <RegattaCalendarClient
-      regattas={allRegattas}
-      pendingRegattas={PENDING_REGATTAS}
-      resultSheetsByEvent={resultSheetsByEvent}
-      initialRanking={searchParams?.ranking}
-      initialYear={searchParams?.year}
-      initialRegion={searchParams?.region}
-      initialSearch={searchParams?.q}
-      initialTrialOnly={searchParams?.trials === "1"}
-      initialEvent={searchParams?.event}
-      initialClass={initialClass}
-      initialTimelineTab={initialTimelineTab}
-    />
+    <Suspense fallback={null}>
+      <RegattaCalendarClient
+        regattas={allRegattas}
+        pendingRegattas={PENDING_REGATTAS}
+        resultSheetsByEvent={resultSheetsByEvent}
+      />
+    </Suspense>
   );
 }

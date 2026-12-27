@@ -64,7 +64,9 @@ describe("limitSearchResults", () => {
 
 describe("public search projection", () => {
   it("caches one minimal public sailor directory for all public filters", () => {
-    expect(source).toContain("getCachedSearchSailorDirectory()");
+    expect(source).toContain("readCachedSearchSailorDirectory()");
+    expect(source).toContain("encodeServerSnapshot");
+    expect(source).toContain("public-sailor-search-directory-v4-compressed");
     expect(source).toContain("sailorMatchesPublicSearch");
     expect(source).not.toContain(".where(and(...conditions))");
   });
@@ -72,7 +74,7 @@ describe("public search projection", () => {
   it("does not read or filter private school, squad, DOB, weight, or equipment fields", () => {
     const projection = source.slice(
       source.indexOf("const searchSailorColumns"),
-      source.indexOf("const getCachedSearchSailorDirectory")
+      source.indexOf("async function loadSearchSailorDirectory")
     );
     for (const privateField of [
       "school:",

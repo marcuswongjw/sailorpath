@@ -5,7 +5,7 @@ import { disciplineLabel, openingProfileClass } from "@/lib/boardProfile";
 import { loadShareSailor, loadShareSailorResults } from "@/lib/publicShareData";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 export const alt = "SailorPath sailor profile";
 export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";

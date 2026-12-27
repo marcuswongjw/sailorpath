@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAdminHost } from "@/lib/adminHost";
 import { getAuthCookieOptions } from "@/lib/supabase/cookie-options";
+import { calendarPastResultsHref } from "@/lib/publicRouteRedirects";
 
 const PUBLIC_SINGLE_SEGMENT_PATHS = new Set([
   "about",
@@ -132,6 +133,27 @@ export function hasUsableSupabaseUrl(value: string): boolean {
 export async function proxy(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const pathname = request.nextUrl.pathname;
+  if (pathname === "/calendar" && request.nextUrl.searchParams.get("view") === "past") {
+    const params = Object.fromEntries(request.nextUrl.searchParams.entries());
+    return NextResponse.redirect(new URL(calendarPastResultsHref(params), request.url), 308);
+  }
+  const sailorProfile = pathname.match(/^\/sailors\/([^/]+)\/?$/);
+  if (
+    sailorProfile &&
+    requestHasAuthSession(request.cookies.getAll().map((cookie) => cookie.name))
+  ) {
+    const sessionUrl = request.nextUrl.clone();
+    sessionUrl.pathname = `/sailors/${sailorProfile[1]}/session`;
+    const response = NextResponse.rewrite(sessionUrl);
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return response;
+  }
+  if (/^\/sailors\/[^/]+\/session\/?$/.test(pathname)) {
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
+  }
   if (pathname === "/_next/image") {
     const source = request.nextUrl.searchParams.get("url") || "";
     if (/athlete-portraits|\/api\/sailors\/[^/]+\/photo|\/avatars\//i.test(source)) {
@@ -254,6 +276,7 @@ export const config = {
     "/following/:path*",
     "/coach-tools",
     "/sg/optimist/goldsailors/:path*",
+    "/sailors/:path*",
     "/:sailor_handle",
   ],
 };

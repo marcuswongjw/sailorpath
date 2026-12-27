@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { EventFacts } from "@/components/EventFacts";
 import { PendingRegattaCards } from "@/components/calendar/PendingRegattaCards";
@@ -212,18 +213,27 @@ export function RegattaCalendarClient({
   initialTrialOnly = false,
   initialTimelineTab = "upcoming",
 }: RegattaCalendarClientProps) {
+  const searchParams = useSearchParams();
+  const urlClass = searchParams.get("class") || initialClass;
+  const urlRegion = searchParams.get("region") || initialRegion;
+  const urlSearch = searchParams.get("q") ?? initialSearch;
+  const urlEvent = searchParams.get("event") || initialEvent;
+  const urlRanking = searchParams.get("ranking") || initialRanking;
+  const urlYear = searchParams.get("year") || initialYear;
+  const urlTrialOnly = searchParams.has("trials") ? searchParams.get("trials") === "1" : initialTrialOnly;
+  const urlTimelineTab = searchParams.get("view") === "past" ? "past" : initialTimelineTab;
 
-  const [selectedEvent, setSelectedEvent] = useState(initialEvent);
-  const [selectedClass, setSelectedClass] = useState<string>(classFilterKey(initialClass));
-  const [selectedRegion, setSelectedRegion] = useState<string>(initialRegion);
+  const [selectedEvent, setSelectedEvent] = useState(urlEvent);
+  const [selectedClass, setSelectedClass] = useState<string>(classFilterKey(urlClass));
+  const [selectedRegion, setSelectedRegion] = useState<string>(urlRegion);
   const [timelineTab, setTimelineTab] = useState<"upcoming" | "past">(
-    initialTimelineTab
+    urlTimelineTab
   );
-  const [filterTrialOnly, setFilterTrialOnly] = useState<boolean>(initialTrialOnly);
-  const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
+  const [filterTrialOnly, setFilterTrialOnly] = useState<boolean>(urlTrialOnly);
+  const [searchQuery, setSearchQuery] = useState<string>(urlSearch);
 
-  const [rankingFilter, setRankingFilter] = useState(initialRanking);
-  const [selectedYear, setSelectedYear] = useState(initialYear);
+  const [rankingFilter, setRankingFilter] = useState(urlRanking);
+  const [selectedYear, setSelectedYear] = useState(urlYear);
   const activeFilterCount = [selectedClass !== "all", selectedRegion !== "all", filterTrialOnly, selectedYear !== "all", rankingFilter !== "all"].filter(Boolean).length;
   const canFilterRanking = selectedRegion === "Singapore" && ["optimist", "ilca4", "ilca6"].includes(selectedClass);
 

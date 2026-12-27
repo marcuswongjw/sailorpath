@@ -1,7 +1,7 @@
 import { hasOverallPrizeWinners } from "@/lib/regattaPrizes";
 import { connection } from "next/server";
 import { compareClassLabels } from "@/lib/classPresentation";
-import { searchSailorsEnhanced } from "@/lib/search";
+import { lookupPublicSailorIdentities } from "@/lib/search";
 import { RegattaFleetPodium } from "@/components/RegattaFleetPodium";
 import { prizeWinnerProfileHandles } from "@/lib/prizeWinnerProfiles";
 import { qualifyingParticipation } from "@/lib/qualifyingParticipation";
@@ -362,13 +362,15 @@ export async function RegattaEventHub({ event: sourceEvent, activeFleet, calenda
   const prizeView = prizeViewForSlice(event, active);
   let staticProfileHandles: Record<string, string> = {};
   if (!active.regatta) {
-    const directory = await searchSailorsEnhanced({}).catch(() => []);
-    const people = directory.map((person) => ({ sailorName: person.name, handle: person.handle, sailorId: person.id, sailNumber: person.sailNumber }));
     const board = getStaticBoardRegatta(active.def);
     const winners = [
       ...(prizeView?.fleets.flatMap((fleet) => fleet.categories.flatMap((category) => category.winners)) || []),
       ...(board?.results?.slice(0, 3).map((row) => ({ sailorName: row.name, sailNumber: row.sailNumber, rank: row.rank, prizeTitle: "" })) || []),
     ];
+    const people = await lookupPublicSailorIdentities(
+      winners.flatMap((winner) => winner.sailorName.split("/").map((name) => name.trim())),
+      winners.map((winner) => winner.sailNumber || "").filter(Boolean)
+    ).catch(() => []);
     staticProfileHandles = prizeWinnerProfileHandles(winners, people);
   }
 

@@ -33,20 +33,20 @@ beforeEach(() => {
 
 describe("public calendar deletion state", () => {
   it("does not restore a deleted built-in entry when its database row is absent", async () => {
-    const html = renderToStaticMarkup(await CalendarPage({}));
+    const html = renderToStaticMarkup(await CalendarPage());
     expect(html).not.toContain("Euromarina");
     expect(html).toContain("Palamós");
   });
 
   it("shows an event explicitly recreated in admin", async () => {
     state.events = [{ slug: "xix-euromarina-optimist-trophy-2027", name: "Recreated trophy", startDate: "2027-01-20" }];
-    const html = renderToStaticMarkup(await CalendarPage({}));
+    const html = renderToStaticMarkup(await CalendarPage());
     expect(html).toContain("Recreated trophy");
   });
 
   it("shows an unavailable state rather than resurrecting events when deletion records cannot load", async () => {
     state.deletionReadFails = true;
-    const html = renderToStaticMarkup(await CalendarPage({}));
+    const html = renderToStaticMarkup(await CalendarPage());
     expect(html).toContain("Calendar is temporarily unavailable");
     expect(html).not.toContain("Euromarina");
   });

@@ -14,8 +14,6 @@ const m = vi.hoisted(() => ({
   follow: vi.fn(),
 }));
 
-// Mock only I/O and unrelated rendering. The page, its async details component,
-// access policy and public/private projections are the real implementations.
 vi.mock("next/headers", () => ({ cookies: m.cookies }));
 vi.mock("next/navigation", () => ({
   notFound: () => { throw new Error("NOT_FOUND"); },
@@ -50,7 +48,7 @@ vi.mock("@/lib/publicSeo", () => ({
   shareMetadata: () => ({}),
 }));
 vi.mock("@/components/SailorProfileView", () => ({
-  SailorProfileView: function TestProfile() { return null; },
+  SailorProfileView: function TestProfileView() { return null; },
 }));
 vi.mock("@/components/DbOffline", () => ({
   DbOffline: function TestOffline() { return null; },
@@ -64,6 +62,7 @@ vi.mock("@/components/JsonLd", () => ({
 
 import Page from "./page";
 import { SailorProfileView } from "@/components/SailorProfileView";
+import { loadSailorProfileSession } from "@/lib/sailorProfileSession";
 
 const handle = "fixture-sailor";
 const cachedSailor = {
@@ -101,38 +100,28 @@ const privateEquipmentHistory = [{ notes: "PRIVATE_EQUIPMENT_HISTORY" }];
 
 type Element = ReactElement<Record<string, unknown>>;
 
-function findProfile(element: unknown): Element | null {
+function findSession(element: unknown): Element | null {
   if (!isValidElement<Record<string, unknown>>(element)) return null;
   if (element.type === SailorProfileView) return element;
   const children = element.props.children;
   for (const child of Array.isArray(children) ? children : [children]) {
-    const found = findProfile(child);
+    const found = findSession(child);
     if (found) return found;
   }
   return null;
 }
 
-async function loadShell(): Promise<Element> {
-  return await Page({
+async function loadPublicPage() {
+  const shell = await Page({
     params: Promise.resolve({ sailor_handle: handle }),
-    searchParams: Promise.resolve({ edit: "1", claim: "1" }),
   }) as unknown as Element;
-}
-
-async function loadDetails(shell: Element): Promise<Record<string, unknown>> {
-  // Invoke the exact async Server Component returned by the canonical page.
-  // Inspect the actual props sent into the client, rather than hidden DOM.
   const child = shell.props.children as Element;
   const details = await (child.type as (
     props: Record<string, unknown>
   ) => Promise<unknown>)(child.props);
-  const profile = findProfile(details);
-  expect(profile, "the public profile remains available").not.toBeNull();
-  return profile!.props;
-}
-
-async function loadProfile() {
-  return loadDetails(await loadShell());
+  const session = findSession(details);
+  expect(session, "the public profile remains available").not.toBeNull();
+  return { shell, props: session!.props as Record<string, unknown> };
 }
 
 function expectPublicOnly(props: Record<string, unknown>) {
@@ -203,7 +192,40 @@ beforeEach(() => {
   }));
 });
 
-describe("canonical profile current-authority privacy boundary", () => {
+describe("canonical public profile HTML", () => {
+  it("never reads cookies, auth, or a fresh owner row while rendering public HTML", async () => {
+    const { props } = await loadPublicPage();
+    expectPublicOnly(props);
+    expect(m.cached).toHaveBeenCalledWith(handle);
+    expect(m.cookies).not.toHaveBeenCalled();
+    expect(m.auth).not.toHaveBeenCalled();
+    expect(m.fresh).not.toHaveBeenCalled();
+    expect(m.claim).not.toHaveBeenCalled();
+  });
+
+  it("keeps the streamed shell public-safe before any authority resolves", async () => {
+    const shell = await Page({
+      params: Promise.resolve({ sailor_handle: handle }),
+    }) as unknown as Element;
+    const markup = renderToStaticMarkup(shell.props.fallback as ReactElement);
+    expect(markup).toContain(cachedSailor.name);
+    expect(markup).not.toContain("PRIVATE_");
+    expect(markup).not.toContain(cachedSailor.dob);
+    expect(m.auth).not.toHaveBeenCalled();
+    expect(m.fresh).not.toHaveBeenCalled();
+    expect(m.claim).not.toHaveBeenCalled();
+    expect(m.observations).not.toHaveBeenCalled();
+    expect(m.equipment).not.toHaveBeenCalled();
+  });
+});
+
+describe("private profile session current-authority boundary", () => {
+  async function loadProfile() {
+    const props = await loadSailorProfileSession(handle, { edit: "1", claim: "1" });
+    expect(props, "the public profile remains available").not.toBeNull();
+    return props as unknown as Record<string, unknown>;
+  }
+
   it("denies revoked A private fields and extras when cached A is now owned by B", async () => {
     const props = await loadProfile();
     expectPublicOnly(props);
@@ -258,7 +280,7 @@ describe("canonical profile current-authority privacy boundary", () => {
     m.fresh.mockReturnValue(new Promise<typeof freshSailor>((resolve) => {
       resolveFresh = resolve;
     }));
-    const pending = loadDetails(await loadShell());
+    const pending = loadProfile();
     await vi.waitFor(() => expect(m.fresh).toHaveBeenCalledWith(handle));
     expect(m.claim).not.toHaveBeenCalled();
     expect(m.observations).not.toHaveBeenCalled();
@@ -272,7 +294,7 @@ describe("canonical profile current-authority privacy boundary", () => {
     m.claim.mockReturnValue(new Promise<boolean>((resolve) => {
       resolveClaim = resolve;
     }));
-    const pending = loadDetails(await loadShell());
+    const pending = loadProfile();
     await vi.waitFor(() => expect(m.claim).toHaveBeenCalled());
     expect(m.observations).not.toHaveBeenCalled();
     expect(m.equipment).not.toHaveBeenCalled();
@@ -327,18 +349,5 @@ describe("canonical profile current-authority privacy boundary", () => {
     expect(m.auth).not.toHaveBeenCalled();
     expect(m.fresh).not.toHaveBeenCalled();
     expect(m.claim).not.toHaveBeenCalled();
-  });
-
-  it("keeps the streamed shell public-safe before any authority resolves", async () => {
-    const shell = await loadShell();
-    const markup = renderToStaticMarkup(shell.props.fallback as ReactElement);
-    expect(markup).toContain(cachedSailor.name);
-    expect(markup).not.toContain("PRIVATE_");
-    expect(markup).not.toContain(cachedSailor.dob);
-    expect(m.auth).not.toHaveBeenCalled();
-    expect(m.fresh).not.toHaveBeenCalled();
-    expect(m.claim).not.toHaveBeenCalled();
-    expect(m.observations).not.toHaveBeenCalled();
-    expect(m.equipment).not.toHaveBeenCalled();
   });
 });
