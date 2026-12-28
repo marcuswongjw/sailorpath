@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AsianOptimistIndexView } from "@/components/AsianOptimistIndexView";
 import { getLiveAsianOptimistIndexData } from "@/lib/asianOptimistIndexLive";
 import { shareMetadata } from "@/lib/publicSeo";
+import { getCachedPublicRegattas } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,10 @@ export default async function AsianOptimistIndexPage(
   props: AsianOptimistIndexPageProps
 ) {
   const filters = props.searchParams ? await props.searchParams : undefined;
-  const liveData = await getLiveAsianOptimistIndexData();
+  const [liveData, publishedRegattas] = await Promise.all([
+    getLiveAsianOptimistIndexData(),
+    getCachedPublicRegattas().catch(() => []),
+  ]);
 
   return (
     <AsianOptimistIndexView
@@ -37,6 +41,7 @@ export default async function AsianOptimistIndexPage(
       calculatedAt={liveData.calculatedAt}
       latestEventDate={liveData.latestEventDate}
       totalFleetSize={liveData.totalFleetSize}
+      publishedRegattas={publishedRegattas}
       filters={filters}
     />
   );

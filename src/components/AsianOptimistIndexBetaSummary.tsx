@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { AsianIndexTable } from "@/components/AsianIndexTable";
 import {
   ASIAN_INDEX_CHECK_LABELS,
@@ -10,7 +10,6 @@ import {
   ASIAN_INDEX_SELECTION_LIMITS,
   type AsianIndexGrade,
 } from "@/lib/asianOptimistIndexBeta";
-import { ASIAN_OPTIMIST_INDEX_SOURCE_PDF_URL } from "@/lib/asianOptimistIndex";
 import {
   formatAsianIndexDateRange,
   type AsianOptimistIndexQualifierSource,
@@ -84,7 +83,7 @@ export function AsianOptimistIndexBetaSummary({
             <div className="rounded-xl bg-sailcloth p-3.5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Formula (V2)</p>
               <p className="mt-1">
-                <code className="font-bold text-harbour">Ceiling × ((N − P + 1) ÷ N)^1.65 × Race × Recency</code>
+                <code className="font-bold text-harbour">Ceiling × ((N_eff − P + 1) ÷ N_eff)^1.65 × Race × Recency</code>
               </p>
             </div>
             <div className="rounded-xl bg-sailcloth p-3.5">
@@ -129,15 +128,6 @@ export function AsianOptimistIndexBetaSummary({
             >
               Read full methodology →
             </Link>
-            <a
-              href={ASIAN_OPTIMIST_INDEX_SOURCE_PDF_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-harbour hover:text-racing-deep hover:underline"
-            >
-              2025 baseline PDF
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </details>

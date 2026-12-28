@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Pagination, pageNumber } from "./Pagination";
 import type { AsianOptimistIndexProvisionalEntry } from "@/lib/asianOptimistIndexScoring";
 import type { AsianOptimistIndexQualifierSource } from "@/lib/asianOptimistIndexQualifiers";
+import { asianIndexResultsHref } from "@/lib/asianOptimistIndexResultsHref";
+import type { RegattaRecord } from "@/lib/ranking";
 
 export type AsianOptimistIndexFilterState = {
   page?: string;
@@ -40,12 +42,13 @@ function rankClass(rank: number): string {
   return "bg-sailcloth text-harbour";
 }
 
-function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchorSlug }: {
+function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchorSlug, publishedRegattas }: {
   sailor: AsianOptimistIndexProvisionalEntry;
   qualifiers: readonly AsianOptimistIndexQualifierSource[];
   totalFleetSize: number;
   anchorName: string;
   anchorSlug: string;
+  publishedRegattas: readonly RegattaRecord[];
 }) {
   const anchor = qualifiers.find((source) => source.sailorPathRegattaSlug === anchorSlug);
   const results = [
@@ -82,7 +85,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
               {result.counted ? "Counted" : "Not counted (selection limits)"}
             </p>
             <p className="mt-1 flex flex-wrap gap-x-3">
-              {result.slug ? <Link prefetch={false} href={`/sg/optimist/regattas/${result.slug}`} className="font-bold underline">SailorPath results</Link> : null}
+              {result.slug ? <Link prefetch={false} href={asianIndexResultsHref(result.slug, publishedRegattas)} className="font-bold underline">SailorPath results</Link> : null}
               {result.officialUrl ? <a href={result.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline">Source</a> : null}
             </p>
           </li>
@@ -126,6 +129,7 @@ export function AsianOptimistIndexStandings({
   latestEventDate = asOf,
   totalFleetSize,
   qualifiers = [],
+  publishedRegattas = [],
   filters = {},
 }: {
   entries: AsianOptimistIndexProvisionalEntry[];
@@ -135,6 +139,7 @@ export function AsianOptimistIndexStandings({
   latestEventDate?: string;
   totalFleetSize: number;
   qualifiers?: readonly AsianOptimistIndexQualifierSource[];
+  publishedRegattas?: readonly RegattaRecord[];
   filters?: AsianOptimistIndexFilterState;
 }) {
   const anchorSource = qualifiers.find((event) =>
@@ -311,7 +316,7 @@ export function AsianOptimistIndexStandings({
                   </div>
                 </div>
 
-                <div className="pl-10"><ScoreBreakdown sailor={sailor} qualifiers={qualifiers} totalFleetSize={totalFleetSize} anchorName={anchorName} anchorSlug={anchorSlug} /></div>
+                <div className="pl-10"><ScoreBreakdown sailor={sailor} qualifiers={qualifiers} totalFleetSize={totalFleetSize} anchorName={anchorName} anchorSlug={anchorSlug} publishedRegattas={publishedRegattas} /></div>
               </article>
             );
           })
@@ -366,7 +371,7 @@ export function AsianOptimistIndexStandings({
               {g200Cols.map((qualifier) => (
                 <th key={qualifier.id} scope="col" className="sticky top-[34px] z-20 min-w-[82px] whitespace-nowrap border-b-2 border-cool-veil bg-[#e7eef3] px-2.5 py-2.5 text-center font-extrabold text-harbour">
                   {qualifier.regattaSlug ? (
-                    <Link href={`/sg/optimist/regattas/${qualifier.regattaSlug}`} className="hover:text-racing-deep hover:underline">
+                    <Link href={asianIndexResultsHref(qualifier.regattaSlug, publishedRegattas)} className="hover:text-racing-deep hover:underline">
                       {qualifier.shortName}
                     </Link>
                   ) : (
@@ -376,7 +381,7 @@ export function AsianOptimistIndexStandings({
               ))}
               {hasAnchor ? (
                 <th scope="col" className="sticky top-[34px] z-20 min-w-[82px] whitespace-nowrap border-b-2 border-cool-veil bg-[#f0f4f4] px-2.5 py-2.5 text-center font-extrabold text-harbour">
-                  <Link href={`/sg/optimist/regattas/${anchorSlug}`} className="hover:text-racing-deep hover:underline">{anchorName}</Link>
+                  <Link href={asianIndexResultsHref(anchorSlug, publishedRegattas)} className="hover:text-racing-deep hover:underline">{anchorName}</Link>
                 </th>
               ) : null}
               {nonG200Cols.map((qualifier) => {
@@ -387,7 +392,7 @@ export function AsianOptimistIndexStandings({
                 return (
                   <th key={qualifier.id} scope="col" className={`sticky top-[34px] z-20 min-w-[82px] whitespace-nowrap border-b-2 border-cool-veil ${bg} px-2.5 py-2.5 text-center font-extrabold text-harbour`}>
                     {qualifier.regattaSlug ? (
-                      <Link href={`/sg/optimist/regattas/${qualifier.regattaSlug}`} className="hover:text-racing-deep hover:underline">
+                      <Link href={asianIndexResultsHref(qualifier.regattaSlug, publishedRegattas)} className="hover:text-racing-deep hover:underline">
                         {qualifier.shortName}
                       </Link>
                     ) : (
@@ -420,7 +425,7 @@ export function AsianOptimistIndexStandings({
                   <div className="mt-0.5 text-xs text-slate-soft">
                     {sailor.nationality} · {sailor.sailNumber}
                   </div>
-                  <ScoreBreakdown sailor={sailor} qualifiers={qualifiers} totalFleetSize={totalFleetSize} anchorName={anchorName} anchorSlug={anchorSlug} />
+                  <ScoreBreakdown sailor={sailor} qualifiers={qualifiers} totalFleetSize={totalFleetSize} anchorName={anchorName} anchorSlug={anchorSlug} publishedRegattas={publishedRegattas} />
                   {sailor.profileReview ? (
                     <span
                       title={sailor.profileReview.reason}

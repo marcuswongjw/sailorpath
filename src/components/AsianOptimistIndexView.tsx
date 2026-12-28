@@ -17,6 +17,8 @@ import {
   formatAsianIndexDateRange,
   type AsianOptimistIndexQualifierSource,
 } from "@/lib/asianOptimistIndexQualifiers";
+import { asianIndexResultsHref } from "@/lib/asianOptimistIndexResultsHref";
+import type { RegattaRecord } from "@/lib/ranking";
 
 function rankClass(rank: number): string {
   if (rank === 1) return "bg-racing-orange text-white";
@@ -35,6 +37,7 @@ export function AsianOptimistIndexView({
   calculatedAt = asOf,
   latestEventDate = asOf,
   totalFleetSize = ASIAN_OPTIMIST_INDEX_EVENT.totalFleetSize,
+  publishedRegattas = [],
   filters,
 }: {
   entries: AsianOptimistIndexProvisionalEntry[];
@@ -44,6 +47,7 @@ export function AsianOptimistIndexView({
   calculatedAt?: string;
   latestEventDate?: string;
   totalFleetSize?: number;
+  publishedRegattas?: readonly RegattaRecord[];
   filters?: AsianOptimistIndexFilterState;
 }) {
   const leaders = entries.slice(0, 3);
@@ -116,6 +120,7 @@ export function AsianOptimistIndexView({
           latestEventDate={latestEventDate}
           totalFleetSize={totalFleetSize}
           qualifiers={qualifiers}
+          publishedRegattas={publishedRegattas}
           filters={filters}
         />
       </section>
@@ -162,7 +167,7 @@ export function AsianOptimistIndexView({
                   </a>
                   {qualifier.sailorPathRegattaSlug ? (
                     <Link
-                      href={`/sg/optimist/regattas/${qualifier.sailorPathRegattaSlug}`}
+                      href={asianIndexResultsHref(qualifier.sailorPathRegattaSlug, publishedRegattas)}
                       className="inline-flex min-h-9 items-center rounded-lg bg-harbour px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-harbour-mid"
                     >
                       Results

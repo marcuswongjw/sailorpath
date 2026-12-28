@@ -10,7 +10,10 @@ import {
   ASIAN_INDEX_PATH,
   ASIAN_INDEX_SELECTION_LIMITS,
   asianIndexPointsV2,
+  asianIndexRecencyWeight,
 } from "@/lib/asianOptimistIndexBeta";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "SailorPath Asian and Oceania Optimist Index Methodology | SailorPath",
@@ -64,54 +67,69 @@ function Bullets({ items }: { items: readonly React.ReactNode[] }) {
 const fmt = (value: number) => value.toFixed(2);
 
 const EXAMPLE_1 = [
-  ["Worlds", 200, 284, 33, 69, 12, false, "Count (1 of 3)"],
-  ["Asian & Oceanian Championship", 150, 131, 1, 21, 10, false, "Count (2 of 3)"],
-  ["Regatta of Champions (R.O.C.)", 150, 45, 8, 22, 14, true, "Count (3 of 3; N_eff = 150)"],
-  ["Regional Open (Home)", 75, 106, 2, 6, 11, false, "Outside Best 3"],
+  ["Worlds", 200, 284, 33, 69, 12, false, "2026-06-28", "Count (1 of 3)"],
+  ["Asian & Oceanian Championship", 150, 131, 1, 21, 10, false, "2026-12-19", "Count (2 of 3)"],
+  ["Regatta of Champions (R.O.C.)", 150, 45, 8, 22, 14, true, "2026-11-14", "Count (3 of 3; N_eff = 150)"],
+  ["Regional Open (Home)", 75, 106, 2, 6, 11, false, "2026-03-17", "Outside Best 3"],
 ] as const;
 
 const EXAMPLE_2 = [
-  ["Asian & Oceanian Championship", 150, 131, 8, 21, 10, false, "Count (1 of 3)"],
-  ["Singapore Open (SYSC)", 75, 106, 3, 6, 11, false, "Count (2 of 3)"],
-  ["Hong Kong Open (HKODA)", 75, 53, 4, 8, 9, false, "Count (3 of 3)"],
-  ["Hong Kong Race Week", 75, 77, 10, 7, 9, false, "Excluded by Regional Open host cap"],
-  ["National Championship", 40, 83, 2, 7, 6, false, "Outside Best 3"],
+  ["Asian & Oceanian Championship", 150, 131, 8, 21, 10, false, "2026-12-19", "Count (1 of 3)"],
+  ["Singapore Open (SYSC)", 75, 106, 3, 6, 11, false, "2026-03-17", "Count (2 of 3)"],
+  ["Hong Kong Open (HKODA)", 75, 53, 4, 8, 9, false, "2026-10-19", "Count (3 of 3)"],
+  ["Hong Kong Race Week", 75, 77, 10, 7, 9, false, "2026-02-01", "Excluded by Regional Open host cap"],
+  ["National Championship (50–70)", 40, 83, 2, 7, 6, false, "2026-09-13", "Outside Best 3"],
 ] as const;
 
-function exampleRows(
-  rows: readonly (readonly [string, 200 | 150 | 75 | 40, number, number, number, number, boolean, string])[]
-) {
-  return rows.map(([name, grade, n, p, mnas, races, isRoc, treatment]) => [
-    name,
-    n,
-    p,
-    fmt(
-      asianIndexPointsV2({
-        grade,
-        starters: n,
-        place: p,
-        verifiedMnas: mnas,
-        raceCount: races,
-        isInviteOnlyElite: isRoc,
-      })
-    ),
-    treatment,
-  ]);
+type ExampleRow = readonly [string, 200 | 150 | 75 | 40, number, number, number, number, boolean, string, string];
+
+function examplePoints(row: ExampleRow, now?: Date) {
+  const [, grade, n, p, mnas, races, isRoc, endDate] = row;
+  return asianIndexPointsV2({
+    grade,
+    starters: n,
+    place: p,
+    verifiedMnas: mnas,
+    raceCount: races,
+    isInviteOnlyElite: isRoc,
+    endDate: now ? endDate : undefined,
+    now,
+  });
+}
+
+function exampleRows(rows: readonly ExampleRow[], now: Date) {
+  return rows.map((row) => {
+    const [name, , n, p, , , , endDate, treatment] = row;
+    return [
+      name,
+      n,
+      p,
+      fmt(examplePoints(row)),
+      `${asianIndexRecencyWeight(endDate, now).toFixed(3)}×`,
+      fmt(examplePoints(row, now)),
+      treatment,
+    ];
+  });
+}
+
+function formatMethodologyDate(date: Date) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 const COMPARISON_PLACES = [1, 10, 25, 50, 75, 100] as const;
 
 export default function AsianOptimistIndexMethodologyPage() {
-  const ex1Sum = EXAMPLE_1.slice(0, 3).reduce(
-    (sum, [, grade, n, p, mnas, races, isRoc]) =>
-      sum + asianIndexPointsV2({ grade, starters: n, place: p, verifiedMnas: mnas, raceCount: races, isInviteOnlyElite: isRoc }),
-    0
-  );
-  const ex2Sum = EXAMPLE_2.slice(0, 3).reduce(
-    (sum, [, grade, n, p, mnas, races, isRoc]) =>
-      sum + asianIndexPointsV2({ grade, starters: n, place: p, verifiedMnas: mnas, raceCount: races, isInviteOnlyElite: isRoc }),
-    0
-  );
+  const now = new Date();
+  const asOf = formatMethodologyDate(now);
+  const ex1Sum = EXAMPLE_1.slice(0, 3).reduce((sum, row) => sum + examplePoints(row), 0);
+  const ex1LiveSum = EXAMPLE_1.slice(0, 3).reduce((sum, row) => sum + examplePoints(row, now), 0);
+  const ex2Sum = EXAMPLE_2.slice(0, 3).reduce((sum, row) => sum + examplePoints(row), 0);
+  const ex2LiveSum = EXAMPLE_2.slice(0, 3).reduce((sum, row) => sum + examplePoints(row, now), 0);
 
   return (
     <div className="min-h-screen bg-sailcloth pb-16">
@@ -242,7 +260,9 @@ export default function AsianOptimistIndexMethodologyPage() {
                 <strong>Depth-adjusted ceilings:</strong> Worlds = <code>200</code>; Continental &amp; R.O.C. ={" "}
                 <code>150</code>; Regional Opens = <code>75 + 15 × min(1, N/100) + 10 × min(1, MNAs/10)</code> (capped
                 at <code>100</code>); National Championships = <code>50 + 20 × min(1, N/80)</code> (capped at{" "}
-                <code>70</code>).
+                <code>70</code>). A 0.9× ceiling factor for boys or girls Grade 75 fleets under 40
+                starters is unused on the live register, because Regional Opens require at least 40
+                starters.
               </>,
               <>
                 <strong>Race-count weight:</strong> Events with <code>4+</code> completed races score at{" "}
@@ -283,28 +303,36 @@ export default function AsianOptimistIndexMethodologyPage() {
         </Section>
 
         <Section id="examples" title="5. Worked examples">
-          <Sub title="Example 1: Championship sailor with 3 elite starts (0–180 days, 1.00× recency)" />
+          <p>
+            These worked examples were published with V2 on 21 December 2026. The 1.00× columns keep
+            that publication recency. Live recency and live points are calculated as of {asOf}.
+          </p>
+          <Sub title="Example 1: Championship sailor with 3 elite starts" />
           <AsianIndexTable
-            caption="Example 1 results and treatment"
-            headers={["Result", "N", "P", "V2 Points", "Treatment"]}
-            rows={exampleRows(EXAMPLE_1)}
-            numericColumns={[1, 2, 3]}
+            caption="Example 1 results, publication points, and live recency"
+            headers={["Result", "N", "P", "1.00× Points", "Live recency", "Live points", "Treatment"]}
+            rows={exampleRows(EXAMPLE_1, now)}
+            numericColumns={[1, 2, 3, 4, 5]}
           />
           <p>
-            Sum of unrounded Best-3 scores → displayed Season Points: <strong>{fmt(ex1Sum)}</strong>.
-            These example points use 1.00× recency. Live Season Points taper after 180 days, so a Worlds
-            finish from 28 June 2026 is already below this example total.
+            Sum of unrounded Best-3 scores at 1.00× recency → displayed Season Points:{" "}
+            <strong>{fmt(ex1Sum)}</strong>. As of {asOf}, the same Best 3 with live recency is{" "}
+            <strong>{fmt(ex1LiveSum)}</strong>. A Worlds finish from 28 June 2026 is already below
+            the publication total.
           </p>
 
           <Sub title="Example 2: Regional open circuit sailor with host cap" />
           <AsianIndexTable
-            caption="Example 2 results and treatment"
-            headers={["Result", "N", "P", "V2 Points", "Treatment"]}
-            rows={exampleRows(EXAMPLE_2)}
-            numericColumns={[1, 2, 3]}
+            caption="Example 2 results, publication points, and live recency"
+            headers={["Result", "N", "P", "1.00× Points", "Live recency", "Live points", "Treatment"]}
+            rows={exampleRows(EXAMPLE_2, now)}
+            numericColumns={[1, 2, 3, 4, 5]}
           />
           <p>
-            Sum of unrounded Best-3 scores → displayed Season Points: <strong>{fmt(ex2Sum)}</strong>.
+            Sum of unrounded Best-3 scores at 1.00× recency → displayed Season Points:{" "}
+            <strong>{fmt(ex2Sum)}</strong>. As of {asOf}, the same Best 3 with live recency is{" "}
+            <strong>{fmt(ex2LiveSum)}</strong>. The national row uses the V2 50–70 ceiling; 68.61
+            is not a 40-point national score.
           </p>
 
           <Sub title="V2 points comparison across tiers (100-boat fleet, 1.00× recency)" />
@@ -342,7 +370,7 @@ export default function AsianOptimistIndexMethodologyPage() {
               [
                 "V1.1 (Beta)",
                 "16 November 2026",
-                "Promoted Worlds to Grade 200 (max 1); retained Continentals and added R.O.C. at Grade 150 (max 2); combined Gold+Silver qualifying-split fleets (Kosmos 122, Eastern Seaboard 135); moved standings to live DB scoring; added symmetric Power Rating (Elo), 90-day Form, and U13 / Next-Gen (2014+).",
+                "Promoted Worlds to Grade 200 (max 1); retained Continentals and added R.O.C. at Grade 150 (max 2); combined Gold+Silver qualifying-split fleets (Kosmos 122, Eastern Seaboard 135); moved standings to live DB scoring. Power Rating, 90-day Form, and U13 / Next-Gen views were drafted in the scoring library and are not shown on the live V2 Index.",
               ],
               [
                 "V2 (Beta)",
@@ -353,6 +381,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "V2.1 (Beta)",
                 "27 December 2026",
                 "Published one Gold/Silver rule: combine every qualifying-split fleet (Eastern Seaboard 135, Kosmos 122, LYSC 99, Australian Open 90, New Zealand Open 86) and keep ranking/pathway Gold fleets separate (SYSC, SNSC). Intermediate and other development fleets stay unscored.",
+              ],
+              [
+                "V2.2 (Beta)",
+                "28 December 2026",
+                "Showed the calculation date, recency weights, unconfirmed ages, and unknown sex on the live Index; published HKODA as Hong Kong's Grade 75 open and the three recency clocks; date-stamped the worked examples and showed live recency beside them; labelled national example points as 50–70; linked Index results to canonical event-hub sheets.",
               ],
             ]}
           />

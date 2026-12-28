@@ -12,4 +12,17 @@ describe("Asian Optimist Index methodology page", () => {
     expect(html).toContain("leaves the Index 12 months after its end date");
     expect(html).toContain("that newer edition replaces it");
   });
+
+  it("date-stamps the worked examples and labels national points as 50–70", () => {
+    const html = renderToStaticMarkup(<AsianOptimistIndexMethodologyPage />);
+
+    expect(html).toContain("published with V2 on 21 December 2026");
+    expect(html).toContain("Live recency");
+    expect(html).toContain("National Championship (50–70)");
+    expect(html).toContain("68.61");
+    expect(html).toContain("is not a 40-point national score");
+    expect(html).toContain("V2.2 (Beta)");
+    expect(html).not.toContain("added symmetric Power Rating");
+    expect(html).toContain("0.9× ceiling factor");
+  });
 });

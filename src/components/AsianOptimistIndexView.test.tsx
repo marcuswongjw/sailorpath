@@ -58,6 +58,40 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.getByText("Hong Kong, Japan, UAE, Oman and other Asian & Oceanian national championships")).toBeInTheDocument();
     expect(screen.getByText(/One-off events leave after 12 months/)).toBeInTheDocument();
     expect(screen.getByText(/then stays at 80%/)).toBeInTheDocument();
+    expect(screen.getByText(/N_eff − P \+ 1/)).toBeInTheDocument();
+    expect(screen.queryByText("2025 baseline PDF")).not.toBeInTheDocument();
+  });
+
+  it("links registered Index sheets to the canonical event-hub results path", () => {
+    render(
+      <AsianOptimistIndexView
+        entries={createAsianOptimistIndexProvisionalEntries().slice(0, 1)}
+        qualifiers={[
+          {
+            id: "snsc-gold-sep-26-2026-09-11",
+            name: "Singapore National Sailing Championships 2026 — Optimist Gold",
+            hostCountry: "Singapore",
+            startDate: "2026-09-11",
+            endDate: "2026-09-13",
+            officialResultsUrl: "https://example.test/snsc",
+            officialResultsSourceName: "Official SNSC classification",
+            sailorPathRegattaSlug: "singapore-national-sailing-championships-2026-gold",
+            usesSailorPathResults: true,
+            resultCount: 83,
+            resultStatus: "verified",
+            grade: 40,
+            hostNoc: "SGP",
+            verifiedMnas: 7,
+            raceCount: 6,
+          },
+        ]}
+      />
+    );
+
+    expect(screen.getByRole("link", { name: "Results" })).toHaveAttribute(
+      "href",
+      "/regattas/snsc-2026/results/optimist-gold"
+    );
   });
 
   it("shows the score calculation, selection status and the sailor's actual split-fleet scorecard", () => {
