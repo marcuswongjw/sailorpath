@@ -62,7 +62,7 @@ const internationalLinks = [
   ["/results?class=Optimist", "All published Optimist results"],
   ["/regattas/2026-optimist-world-championship", "2026 Optimist World Championship"],
   ["/regattas/2026-optimist-asian-oceania-championship", "2026 Optimist Asian & Oceanian Championship"],
-  ["/optimist/asian-index", "Asian and Oceania Optimist Index, V2 (Beta)"],
+  ["/optimist/asian-index", "Asian and Oceania Optimist Index, V2"],
   ["/optimist/asian-index/methodology", "Index methodology"],
 ] as const;
 
@@ -284,7 +284,7 @@ export default async function OptimistClassHub() {
                 fleets. Gold is the ranking fleet for sailors who have entered Gold. Silver is the
                 development ranking fleet. Both use Best 3 of 5. Selection trials are available to
                 registered members. The SailorPath Asian and Oceania Optimist Index is an
-                independent SailorPath initiative, not an official index. It is currently in beta version.
+                independent SailorPath initiative, not an official index.
                 {resultsNote ? ` ${resultsNote}` : ""}
               </p>
             </div>

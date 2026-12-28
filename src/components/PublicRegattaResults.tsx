@@ -659,7 +659,7 @@ export function PublicRegattaResults({
           {hasUnclaimedRows && (
             <p className="rounded-xl border border-cool-veil bg-aqua-mist/40 px-3.5 py-2 text-xs text-charcoal">
               <span className="font-bold text-harbour-shadow">Is this you or your child?</span>{" "}
-              Select <span className="font-semibold text-harbour">Claim profile</span> next to a sailor’s name to verify and manage their profile.
+              Select <span className="font-semibold text-harbour">Claim profile</span> next to a sailor’s name to verify their profile, track rankings, and get notified when new results publish.
             </p>
           )}
           <ResultScoringGuide codes={results.flatMap((result) => result.raceResults.map((race) => race.scoringCode || ""))} hasDnsEntries={results.some((result) => result.isDns && !result.isOverseasCommitment)} hasOverseasEntries={results.some((result) => result.isOverseasCommitment)} />

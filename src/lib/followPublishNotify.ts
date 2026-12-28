@@ -27,26 +27,48 @@ export async function notifyFollowersOfPublishedRegatta(input: {
   boatClass: string | null;
 }): Promise<{ sent: number; skipped: number; failed: number }> {
   try {
-    const rows = await db
-      .select({
-        sailorId: regattaResults.sailorId,
-        place: regattaResults.rank,
-        sailorName: sailors.name,
-        sailorHandle: sailors.handle,
-        followerProfileId: followedSailors.followerProfileId,
-        followerEmail: profiles.email,
-        notifyFollowedResults: profiles.notifyFollowedResults,
-      })
-      .from(regattaResults)
-      .innerJoin(sailors, eq(regattaResults.sailorId, sailors.id))
-      .innerJoin(followedSailors, eq(followedSailors.sailorId, sailors.id))
-      .innerJoin(profiles, eq(profiles.id, followedSailors.followerProfileId))
-      .where(eq(regattaResults.regattaId, input.regattaId));
+    const [followerRows, claimedOwnerEmailRows] = await Promise.all([
+      db
+        .select({
+          sailorId: regattaResults.sailorId,
+          place: regattaResults.rank,
+          sailorName: sailors.name,
+          sailorHandle: sailors.handle,
+          followerProfileId: followedSailors.followerProfileId,
+          followerEmail: profiles.email,
+          notifyFollowedResults: profiles.notifyFollowedResults,
+        })
+        .from(regattaResults)
+        .innerJoin(sailors, eq(regattaResults.sailorId, sailors.id))
+        .innerJoin(followedSailors, eq(followedSailors.sailorId, sailors.id))
+        .innerJoin(profiles, eq(profiles.id, followedSailors.followerProfileId))
+        .where(eq(regattaResults.regattaId, input.regattaId)),
+      db
+        .select({
+          sailorId: regattaResults.sailorId,
+          place: regattaResults.rank,
+          sailorName: sailors.name,
+          sailorHandle: sailors.handle,
+          followerProfileId: profiles.id,
+          followerEmail: profiles.email,
+          notifyFollowedResults: profiles.notifyFollowedResults,
+        })
+        .from(regattaResults)
+        .innerJoin(sailors, eq(regattaResults.sailorId, sailors.id))
+        .innerJoin(profiles, eq(profiles.id, sailors.parentId))
+        .where(
+          and(
+            eq(regattaResults.regattaId, input.regattaId),
+            isNotNull(sailors.parentId)
+          )
+        ),
+    ]);
 
     const finishers: PublishedFinisher[] = [];
     const seen = new Set<string>();
+    const seenPairs = new Set<string>();
     const follows: FollowerLink[] = [];
-    for (const row of rows) {
+    for (const row of [...followerRows, ...claimedOwnerEmailRows]) {
       if (!seen.has(row.sailorId)) {
         seen.add(row.sailorId);
         finishers.push({
@@ -56,6 +78,9 @@ export async function notifyFollowersOfPublishedRegatta(input: {
           place: row.place,
         });
       }
+      const pairKey = `${row.followerProfileId}:${row.sailorId}`;
+      if (seenPairs.has(pairKey)) continue;
+      seenPairs.add(pairKey);
       follows.push({
         followerProfileId: row.followerProfileId,
         followerEmail: row.followerEmail,

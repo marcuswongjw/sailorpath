@@ -31,6 +31,7 @@ export function OptimistSelectionView({
   const isLoggedIn = Boolean(email);
 
   const [selectedYear, setSelectedYear] = useState<SelectionYear>("2026");
+  const [series2027Tab, setSeries2027Tab] = useState<"majors" | "bodrum">("majors");
   const [activeTab, setActiveTab] = useState<Tab>("asian");
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const [selectedSailorId, setSelectedSailorId] = useState<string | null>(null);
@@ -58,6 +59,7 @@ export function OptimistSelectionView({
     combinedScores,
     perthCamp,
     campaigns,
+    season2027,
   } = initialData;
 
   // Claimed athlete detection
@@ -855,9 +857,141 @@ export function OptimistSelectionView({
         </div>
       )}
 
-      {/* ── 2027 Selection Policies ── */}
+      {/* ── 2027 Selection Tracker & Policies ── */}
       {selectedYear === "2027" && (
-        <div role="tabpanel" aria-labelledby="opti-year-2027">
+        <div role="tabpanel" aria-labelledby="opti-year-2027" className="space-y-6">
+          {season2027 && (
+            <section
+              aria-labelledby="opti-2027-live-tracker"
+              className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-5 shadow-xs space-y-4"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--sp-harbour-teal)]">
+                    2027 Live Selection Tracker
+                  </p>
+                  <h2
+                    id="opti-2027-live-tracker"
+                    className="text-base sm:text-lg font-black text-[var(--sp-harbour-shadow)]"
+                  >
+                    {series2027Tab === "majors"
+                      ? "Worlds Part A · Europeans · ROC Kosmos Series (CSC + Pulau Ujong + SYSC)"
+                      : "Bodrum Europe Training Camp Series (CSC + 23rd SAFYC)"}
+                  </h2>
+                </div>
+                <div className="inline-flex items-center gap-1 rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)] p-1 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setSeries2027Tab("majors")}
+                    className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${
+                      series2027Tab === "majors"
+                        ? "bg-[var(--sp-harbour-teal)] text-white"
+                        : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
+                    }`}
+                  >
+                    Worlds / Euros / Kosmos
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSeries2027Tab("bodrum")}
+                    className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${
+                      series2027Tab === "bodrum"
+                        ? "bg-[var(--sp-harbour-teal)] text-white"
+                        : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
+                    }`}
+                  >
+                    Bodrum Camp
+                  </button>
+                </div>
+              </div>
+
+              {(() => {
+                const activeSeries =
+                  series2027Tab === "majors" ? season2027.majors : season2027.bodrum;
+                return (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {activeSeries.matched.map((ev, idx) => {
+                        const hasRegatta = Boolean(ev.regatta);
+                        return (
+                          <div
+                            key={ev.def.id}
+                            className={`rounded-xl border p-3 flex items-start gap-2.5 ${
+                              hasRegatta
+                                ? "border-emerald-500/30 bg-emerald-50/50"
+                                : "border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]"
+                            }`}
+                          >
+                            <span
+                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black ${
+                                hasRegatta
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-[var(--sp-warm-white)] border border-[var(--sp-cool-veil)] text-[var(--sp-slate-soft)]"
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-xs font-bold text-[var(--sp-harbour-shadow)] truncate">
+                                  {ev.def.label}
+                                </p>
+                                <span
+                                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                    hasRegatta
+                                      ? "bg-emerald-100 text-emerald-800"
+                                      : "bg-[var(--sp-warm-white)] border border-[var(--sp-cool-veil)] text-[var(--sp-slate-soft)]"
+                                  }`}
+                                >
+                                  {hasRegatta ? "Scored" : "Scheduled"}
+                                </span>
+                              </div>
+                              <p className="text-xs text-[var(--sp-slate-soft)] mt-0.5">
+                                {ev.def.dateFrom} to {ev.def.dateTo}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {activeSeries.combinedScores.length > 0 ? (
+                      <div className="rounded-xl border border-[var(--sp-cool-veil)] overflow-hidden">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-xs border-collapse">
+                            <thead className="bg-[var(--sp-sailcloth)] text-[11px] uppercase tracking-wider text-[var(--sp-slate-soft)]">
+                              <tr>
+                                <th className="px-3 py-2.5 w-10">#</th>
+                                <th className="px-3 py-2.5">Sailor</th>
+                                <th className="px-3 py-2.5 text-center">Gender</th>
+                                <th className="px-3 py-2.5 text-center">Born</th>
+                                <th className="px-3 py-2.5 text-right">Nett</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[var(--sp-cool-veil)]">
+                              {activeSeries.combinedScores.slice(0, 15).map((row, i) => (
+                                <tr key={row.sailorId}>
+                                  <td className="px-3 py-2 font-mono text-[var(--sp-slate-soft)]">#{i + 1}</td>
+                                  <td className="px-3 py-2 font-bold text-[var(--sp-harbour-shadow)]">{row.name}</td>
+                                  <td className="px-3 py-2 text-center">{row.gender || "—"}</td>
+                                  <td className="px-3 py-2 text-center font-mono">{row.birthYear || "—"}</td>
+                                  <td className="px-3 py-2 text-right font-mono font-bold text-[var(--sp-harbour-shadow)]">{row.combinedScore}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[var(--sp-slate-soft)]">
+                        Live combined standings will populate automatically once CSC Optimist Championships (23–24 January 2027) results are published.
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
+            </section>
+          )}
           <SelectionPolicy2027Panel policy={OPTIMIST_2027_SELECTION_POLICY} />
         </div>
       )}

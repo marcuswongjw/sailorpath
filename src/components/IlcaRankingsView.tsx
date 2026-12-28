@@ -15,7 +15,7 @@ import {
 import { Trophy, Calendar, RefreshCw, Filter, RotateCcw, Lock } from "lucide-react";
 import { trackClientUsage } from "@/lib/clientUsage";
 import { bestThreeSelectedIndexes } from "@/lib/bestThreeSelection";
-import { formatRankingMonthYear } from "@/lib/datesSg";
+import { formatRankingMonthYear, formatYmdInSg } from "@/lib/datesSg";
 import { knownBirthYearLabel } from "@/lib/age";
 import { mobileRegattaBadge } from "@/components/FleetRankingsView";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
@@ -34,8 +34,10 @@ export function getIlcaIntakeOptions(now = new Date()): Array<{
   year: number;
   label: string;
 }> {
-  let year = now.getFullYear();
-  let half: "Jul-Dec" | "Jan-Jun" = now.getMonth() >= 6 ? "Jul-Dec" : "Jan-Jun";
+  const sgYmd = formatYmdInSg(now);
+  let year = Number(sgYmd.slice(0, 4));
+  const month = Number(sgYmd.slice(5, 7));
+  let half: "Jul-Dec" | "Jan-Jun" = month >= 7 ? "Jul-Dec" : "Jan-Jun";
   const list: Array<{ kind: IlcaIntakeKind; year: number; label: string }> = [];
 
   while (year >= ILCA_INTAKE_MIN_YEAR) {

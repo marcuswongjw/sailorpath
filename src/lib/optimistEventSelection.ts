@@ -459,3 +459,105 @@ export function selectPerthCamp(ranked: CombinedSelectionRow[]): { picks: PerthP
   takeBucket(2015, 2, 2, "by2015", "Born 2015 · top 2 boys & top 2 girls");
   return { picks, notes };
 }
+
+/** 2027 SSF Optimist Gold Fleet qualifying events (Policy amended 23 Dec 2026). */
+export const OPTIMIST_2027_BODRUM_EVENTS: SelectionEventDef[] = [
+  {
+    id: "opti-csc-2027",
+    label: "CSC Optimist Championships 2027",
+    dateFrom: "2027-01-23",
+    dateTo: "2027-01-24",
+    nameIncludes: ["csc optimist", "changi sailing club optimist"],
+  },
+  {
+    id: "opti-safyc-2027",
+    label: "23rd SAFYC Regatta (Optimist)",
+    dateFrom: "2027-02-13",
+    dateTo: "2027-02-14",
+    nameIncludes: ["safyc", "23rd safyc"],
+  },
+];
+
+export const OPTIMIST_2027_MAJOR_EVENTS: SelectionEventDef[] = [
+  {
+    id: "opti-csc-2027",
+    label: "CSC Optimist Championships 2027",
+    dateFrom: "2027-01-23",
+    dateTo: "2027-01-24",
+    nameIncludes: ["csc optimist", "changi sailing club optimist"],
+  },
+  {
+    id: "opti-pulau-ujong-2027",
+    label: "Pulau Ujong Regatta 2027",
+    dateFrom: "2027-02-20",
+    dateTo: "2027-02-21",
+    nameIncludes: ["pulau ujong"],
+  },
+  {
+    id: "opti-sysc-2027",
+    label: "Singapore Youth Sailing Championships 2027",
+    dateFrom: "2027-03-13",
+    dateTo: "2027-03-15",
+    nameIncludes: ["singapore youth sailing", "sysc"],
+  },
+];
+
+export type QuotaPick2027 = CombinedSelectionRow & {
+  slot: string;
+};
+
+/** 2027 Bodrum Europe Training Camp: top 5 males and top 5 females across CSC + SAFYC. */
+export function selectBodrumCamp2027(ranked: CombinedSelectionRow[]): QuotaPick2027[] {
+  const boys = ranked.filter((r) => r.gender === "M").slice(0, 5).map((r, i) => ({
+    ...r,
+    slot: `Boy #${i + 1}`,
+  }));
+  const girls = ranked.filter((r) => r.gender === "F").slice(0, 5).map((r, i) => ({
+    ...r,
+    slot: `Girl #${i + 1}`,
+  }));
+  return [...boys, ...girls].sort(compareCombinedSelectionRows);
+}
+
+/** 2027 IODA Optimist World Championship Part A: top male and top female across CSC + Pulau Ujong + SYSC. */
+export function selectWorldsPartA2027(ranked: CombinedSelectionRow[]): QuotaPick2027[] {
+  const topBoy = ranked.find((r) => r.gender === "M");
+  const topGirl = ranked.find((r) => r.gender === "F");
+  const picks: QuotaPick2027[] = [];
+  if (topBoy) picks.push({ ...topBoy, slot: "Top male (Part A)" });
+  if (topGirl) picks.push({ ...topGirl, slot: "Top female (Part A)" });
+  return picks.sort(compareCombinedSelectionRows);
+}
+
+/**
+ * 2027 IODA Optimist European Championship (amended 23 Dec 2026):
+ * Top male & top female + top male & top female born in 2015 or later.
+ * Sailors selected for Europeans are not eligible for Worlds (and vice versa).
+ */
+export function selectEuropeans2027(
+  ranked: CombinedSelectionRow[],
+  excludedSailorIds: ReadonlySet<string> = new Set()
+): QuotaPick2027[] {
+  const pool = ranked.filter((r) => !excludedSailorIds.has(r.sailorId));
+  const used = new Set<string>();
+  const picks: QuotaPick2027[] = [];
+
+  const take = (
+    gender: "M" | "F",
+    slot: string,
+    predicate: (r: CombinedSelectionRow) => boolean = () => true
+  ) => {
+    const match = pool.find((r) => r.gender === gender && !used.has(r.sailorId) && predicate(r));
+    if (match) {
+      used.add(match.sailorId);
+      picks.push({ ...match, slot });
+    }
+  };
+
+  take("M", "Top male (Open)");
+  take("F", "Top female (Open)");
+  take("M", "Top male (Born 2015+)", (r) => r.birthYear != null && r.birthYear >= 2015);
+  take("F", "Top female (Born 2015+)", (r) => r.birthYear != null && r.birthYear >= 2015);
+
+  return picks.sort(compareCombinedSelectionRows);
+}

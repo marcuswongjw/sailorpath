@@ -36,13 +36,13 @@ describe("AsianOptimistIndexView", () => {
 
     expect(
       screen.getByText(
-        "An independent beta index of Optimist results for sailors representing Asian and Oceanian national authorities. Event and sailor details remain under review."
+        "An independent index of verified Optimist results for sailors representing Asian and Oceanian national authorities."
       )
     ).toBeInTheDocument();
     expect(screen.queryByText(/Optimist · V1 \(Beta\) methodology/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Fixed cohort/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Standings · V1 \(Beta\)/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/V2 \(Beta\) · 5 sailors · Calculated 18 October 2026 · Latest result 18 October 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/V2 · 5 sailors · Calculated 18 October 2026 · Latest result 18 October 2026/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Standings" })).toBeInTheDocument();
     expect(container.querySelector("table")).not.toBeNull();
     expect(container.querySelector("summary h1, summary h2, summary h3")).toBeNull();

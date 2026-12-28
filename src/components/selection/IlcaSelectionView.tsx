@@ -27,14 +27,14 @@ import {
 import { ILCA4_2027_SELECTION_POLICY } from "@/lib/selectionPolicies2027";
 import { SelectionPolicy2027Panel } from "@/components/selection/SelectionPolicy2027Panel";
 
-type SelectionTab = "eastern" | "asian" | "njts" | "scoreboard" | "policy" | "policies2027";
+type SelectionYear = "2026" | "2027";
+type SelectionTab = "eastern" | "asian" | "njts" | "scoreboard" | "policy";
 const ILCA4_TABS: readonly SelectionTab[] = [
   "eastern",
   "asian",
   "njts",
   "scoreboard",
   "policy",
-  "policies2027",
 ];
 
 export interface IlcaSelectionViewProps {
@@ -86,6 +86,7 @@ export function IlcaSelectionView({
     }
   }, [isLoggedIn, sailorList.length, reloadTick]);
 
+  const [selectedYear, setSelectedYear] = useState<SelectionYear>("2026");
   const [activeTab, setActiveTab] = useState<SelectionTab>("eastern");
   const tabRefs = useRef<Partial<Record<SelectionTab, HTMLButtonElement | null>>>({});
   const [selectedSailorId, setSelectedSailorId] = useState<string | null>(null);
@@ -413,7 +414,47 @@ export function IlcaSelectionView({
           </div>
         </div>
 
-        {/* ── Selection Series Progress Banner ── */}
+        {/* ── Selection Year Selector (2026 vs 2027) ── */}
+        <div
+          role="tablist"
+          aria-label="ILCA 4 selection year"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-cool-veil bg-sailcloth p-1"
+        >
+          <button
+            id="ilca4-year-2026"
+            type="button"
+            role="tab"
+            aria-selected={selectedYear === "2026"}
+            onClick={() => setSelectedYear("2026")}
+            className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${
+              selectedYear === "2026"
+                ? "bg-harbour-shadow text-white shadow-xs"
+                : "text-slate-soft hover:text-charcoal"
+            }`}
+          >
+            <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>2026 Selection</span>
+          </button>
+          <button
+            id="ilca4-year-2027"
+            type="button"
+            role="tab"
+            aria-selected={selectedYear === "2027"}
+            onClick={() => setSelectedYear("2027")}
+            className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors ${
+              selectedYear === "2027"
+                ? "bg-harbour-shadow text-white shadow-xs"
+                : "text-slate-soft hover:text-charcoal"
+            }`}
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>2027 Policies (4)</span>
+          </button>
+        </div>
+
+        {/* ── Selection Series Progress Banner (2026) ── */}
+        {selectedYear === "2026" && (
+        <>
         <div className="pt-2 border-t border-cool-veil">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <p className="text-[12px] font-bold text-slate-soft uppercase tracking-wider">
@@ -470,7 +511,7 @@ export function IlcaSelectionView({
           </div>
         </div>
 
-        {/* ── Tab Navigation ── */}
+        {/* ── Tab Navigation (2026) ── */}
         <div
           role="tablist"
           aria-label="ILCA 4 selection sections"
@@ -562,26 +603,13 @@ export function IlcaSelectionView({
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Policy Guidelines</span>
           </button>
-          <button
-            ref={(el) => { tabRefs.current.policies2027 = el; }}
-            id="ilca4-tab-policies2027"
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "policies2027"}
-            tabIndex={activeTab === "policies2027" ? 0 : -1}
-            onClick={() => setActiveTab("policies2027")}
-            className={`flex items-center gap-1.5 rounded-xl border-b-2 px-3.5 py-2 text-xs font-bold transition-all shrink-0 cursor-pointer ${
-              activeTab === "policies2027"
-                ? "bg-sky-500 border-sky-700 text-white shadow-xs"
-                : "border-transparent bg-sailcloth text-slate-soft hover:text-charcoal hover:bg-cool-veil/50"
-            }`}
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>2027 Policies (4)</span>
-          </button>
         </div>
+        </>
+        )}
       </div>
 
+      {selectedYear === "2026" && (
+      <>
       {/* ── Claimed Sailor Spotlight Banner (Logged-In User) ── */}
       {mySailor && (
         <div className="rounded-2xl border border-sky-500/30 bg-sky-500/5 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
@@ -1419,11 +1447,14 @@ export function IlcaSelectionView({
           </div>
         </div>
       )}
+      </>
+      )}
+
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {/* TAB 6: 2027 SELECTION POLICIES                                        */}
+      {/* 2027 SELECTION POLICIES                                               */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
-      {activeTab === "policies2027" && (
-        <div role="tabpanel" aria-labelledby="ilca4-tab-policies2027">
+      {selectedYear === "2027" && (
+        <div role="tabpanel" aria-labelledby="ilca4-year-2027">
           <SelectionPolicy2027Panel policy={ILCA4_2027_SELECTION_POLICY} />
         </div>
       )}

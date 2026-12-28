@@ -15,7 +15,7 @@
  */
 
 import { ageYears, birthYear } from "@/lib/age";
-import { toYmd } from "@/lib/datesSg";
+import { formatYmdInSg, toYmd } from "@/lib/datesSg";
 import { isSingleFleetClass } from "@/lib/countries";
 import {
   isSailorOnIlca4NationalList,
@@ -417,10 +417,12 @@ export function defaultIlcaIntake(now = new Date()): {
   kind: IlcaIntakeKind;
   year: number;
 } {
-  const y = now.getFullYear();
-  // In Jan–Jun (months 0–5), competition in H1 leads to the July intake of current year (cutoff: 30 June Y).
-  // In Jul–Dec (months 6–11), competition in H2 leads to the January intake of next year (cutoff: 31 Dec Y).
-  if (now.getMonth() < 6) {
+  const sgYmd = formatYmdInSg(now);
+  const y = Number(sgYmd.slice(0, 4));
+  const month = Number(sgYmd.slice(5, 7)); // 1..12 in Asia/Singapore
+  // In Jan–Jun (months 1–6), competition in H1 leads to the July intake of current year (cutoff: 30 June Y).
+  // In Jul–Dec (months 7–12), competition in H2 leads to the January intake of next year (cutoff: 31 Dec Y).
+  if (month <= 6) {
     return { kind: "july", year: y };
   }
   return { kind: "january", year: y + 1 };
