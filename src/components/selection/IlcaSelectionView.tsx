@@ -26,6 +26,8 @@ import {
 } from "@/lib/ilcaSelection";
 import { ILCA4_2027_SELECTION_POLICY } from "@/lib/selectionPolicies2027";
 import { SelectionPolicy2027Panel } from "@/components/selection/SelectionPolicy2027Panel";
+import { Ilca2027LiveTracker } from "@/components/selection/Ilca2027LiveTracker";
+import type { Ilca2027SelectionPayload } from "@/lib/ilca2027Selection";
 
 type SelectionYear = "2026" | "2027";
 type SelectionTab = "eastern" | "asian" | "njts" | "scoreboard" | "policy";
@@ -40,11 +42,13 @@ const ILCA4_TABS: readonly SelectionTab[] = [
 export interface IlcaSelectionViewProps {
   initialSailors?: IlcaTrialSailor[];
   isAuthenticated?: boolean;
+  season2027?: Ilca2027SelectionPayload;
 }
 
 export function IlcaSelectionView({
   initialSailors = [],
   isAuthenticated: initialIsAuthenticated,
+  season2027,
 }: IlcaSelectionViewProps = {}) {
   const account = useAccountOptional();
   const email = account?.email;
@@ -1454,7 +1458,8 @@ export function IlcaSelectionView({
       {/* 2027 SELECTION POLICIES                                               */}
       {/* ═════════════════════════════════════════════════════════════════════ */}
       {selectedYear === "2027" && (
-        <div role="tabpanel" aria-labelledby="ilca4-year-2027">
+        <div role="tabpanel" aria-labelledby="ilca4-year-2027" className="space-y-6">
+          {season2027 && <Ilca2027LiveTracker data={season2027} />}
           <SelectionPolicy2027Panel policy={ILCA4_2027_SELECTION_POLICY} />
         </div>
       )}

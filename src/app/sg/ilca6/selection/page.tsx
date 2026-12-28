@@ -1,5 +1,6 @@
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Ilca6SelectionView } from "@/components/selection/Ilca6SelectionView";
+import { getCachedIlca2027SelectionData } from "@/lib/ilca2027Selection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,10 +9,14 @@ export const metadata: Metadata = {
     "Official Singapore Sailing Federation 2027 ILCA 6 selection policies for Langkawi International Regatta, China Training Camp, Kieler Woche, ILCA 6 Youth World Championships, and Eastern Seaboard Regatta.",
 };
 
-export default function Ilca6SelectionPage() {
+export const dynamic = "force-dynamic";
+
+export default async function Ilca6SelectionPage() {
+  const season2027 = await getCachedIlca2027SelectionData("ILCA 6").catch(() => undefined);
+
   return (
     <ErrorBoundary>
-      <Ilca6SelectionView />
+      <Ilca6SelectionView season2027={season2027} />
     </ErrorBoundary>
   );
 }

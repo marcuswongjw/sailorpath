@@ -4,8 +4,14 @@ import Link from "next/link";
 import { FileText, Trophy } from "lucide-react";
 import { ILCA6_2027_SELECTION_POLICY } from "@/lib/selectionPolicies2027";
 import { SelectionPolicy2027Panel } from "@/components/selection/SelectionPolicy2027Panel";
+import { Ilca2027LiveTracker } from "@/components/selection/Ilca2027LiveTracker";
+import type { Ilca2027SelectionPayload } from "@/lib/ilca2027Selection";
 
-export function Ilca6SelectionView() {
+export function Ilca6SelectionView({
+  season2027,
+}: {
+  season2027?: Ilca2027SelectionPayload;
+} = {}) {
   const policy = ILCA6_2027_SELECTION_POLICY;
 
   return (
@@ -78,6 +84,9 @@ export function Ilca6SelectionView() {
           </div>
         </div>
       </header>
+
+      {/* 2027 Live Selection Tracker */}
+      {season2027 && <Ilca2027LiveTracker data={season2027} />}
 
       {/* 2027 Policy Breakdown */}
       <SelectionPolicy2027Panel policy={policy} />
