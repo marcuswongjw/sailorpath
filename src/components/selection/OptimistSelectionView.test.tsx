@@ -227,7 +227,7 @@ describe("OptimistSelectionView", () => {
     expect(screen.getByText("Rank #1 of 2")).toBeInTheDocument();
   });
 
-  it("renders all 6 Optimist 2027 selection campaigns when clicking the 2027 Policies tab", () => {
+  it("renders all 6 Optimist 2027 selection campaigns when switching to the 2027 year tab", () => {
     mockUseAccount.mockReturnValue({
       email: "member@example.com",
       owned: [],
@@ -236,9 +236,12 @@ describe("OptimistSelectionView", () => {
 
     render(<OptimistSelectionView initialData={mockPayload} />);
 
-    fireEvent.click(screen.getByRole("tab", { name: /2027 Policies/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /2027 Selection/i }));
 
+    expect(screen.queryByText("SSF Selection Trials")).not.toBeInTheDocument();
     expect(screen.getByText("2027 Selection Policy for Optimist")).toBeInTheDocument();
+    expect(screen.getByText(/Amended 23 December 2026/)).toBeInTheDocument();
+    expect(screen.getByText("Born in 2015 or later")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: "23rd Langkawi International Regatta 2027" })
     ).toBeInTheDocument();

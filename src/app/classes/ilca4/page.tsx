@@ -42,7 +42,7 @@ const pathwayRigs = [
     sailArea: "5.76 m²",
     role: "Youth pathway & Women’s Olympic single-handed class",
     current: false,
-    href: "/sg/ilca6",
+    href: "/classes/ilca6",
   },
   {
     rig: "ILCA 7",
@@ -50,7 +50,7 @@ const pathwayRigs = [
     sailArea: "7.06 m²",
     role: "Full-rig Men’s Olympic single-handed class",
     current: false,
-    href: "/results?class=ILCA%207",
+    href: "/classes/ilca7",
   },
 ] as const;
 

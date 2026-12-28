@@ -55,13 +55,15 @@ describe("Optimist class hub", () => {
     expect(html).toContain("1 published sheet");
     expect(html).toContain("Latest 20 Dec 2026");
     expect(html).toContain('href="/sg/optimist/gold"');
+    expect(html).toContain("Singapore Optimist Gold Ranking");
     expect(html).toContain('href="/sg/optimist/silver"');
+    expect(html).toContain("Singapore Optimist Silver Ranking");
     expect(html).toContain('href="/sg/optimist/selection"');
     expect(html).toContain('href="/optimist/asian-index"');
     expect(html).toContain("Asian and Oceania Optimist Index, V2 (Beta)");
     expect(html).not.toContain("V1.1");
     expect(html).toContain('href="/optimist/asian-index/methodology"');
-    expect(html).toContain("2026 Singapore Optimist selection trials (member access)");
+    expect(html).toContain("Singapore Optimist selection trials (member access)");
     expect(html).toContain("Gold is the ranking fleet for sailors who have entered Gold");
     expect(html).toContain("Silver is the development ranking fleet");
     expect(html).toContain(

@@ -112,6 +112,13 @@ describe("2027 SSF selection policies", () => {
     expect(optiWorlds?.pathways).toHaveLength(2);
     expect(optiWorlds?.pathways[1].restrictionNote).toContain("30 March 2027");
 
+    // Optimist European Championship 2027 amended 23 Dec 2026: born in 2015 or later
+    expect(OPTIMIST_2027_SELECTION_POLICY.issuedDate).toContain("Amended 23 December 2026");
+    const optiEuropeans = OPTIMIST_2027_SELECTION_POLICY.campaigns.find(
+      (c) => c.id === "opti-europeans-2027-campaign"
+    );
+    expect(optiEuropeans?.pathways[0].quotas[1].ageRule).toBe("Born in 2015 or later");
+
     // Optimist Perth Camp 2027 ranking date & birth years 2014/2015/2016
     const optiPerth = OPTIMIST_2027_SELECTION_POLICY.campaigns.find(
       (c) => c.id === "opti-perth-camp-2027-campaign"

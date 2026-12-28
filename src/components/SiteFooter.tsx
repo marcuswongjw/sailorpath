@@ -49,34 +49,6 @@ export function SiteFooter() {
           className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sailcloth/90"
         >
           <Link
-            href="/results"
-            prefetch={false}
-            className="hover:text-white hover:underline transition-colors"
-          >
-            Results
-          </Link>
-          <Link
-            href="/rankings"
-            prefetch={false}
-            className="hover:text-white hover:underline transition-colors"
-          >
-            Rankings
-          </Link>
-          <Link
-            href="/sailors"
-            prefetch={false}
-            className="hover:text-white hover:underline transition-colors"
-          >
-            Sailors
-          </Link>
-          <Link
-            href="/calendar"
-            prefetch={false}
-            className="hover:text-white hover:underline transition-colors"
-          >
-            Calendar
-          </Link>
-          <Link
             href="/classes"
             prefetch={false}
             className="hover:text-white hover:underline transition-colors"

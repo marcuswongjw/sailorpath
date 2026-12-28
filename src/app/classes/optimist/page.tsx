@@ -67,9 +67,9 @@ const internationalLinks = [
 ] as const;
 
 const singaporeLinks = [
-  ["/sg/optimist/gold", "Singapore Optimist Gold, Best 3 of 5"],
-  ["/sg/optimist/silver", "Singapore Optimist Silver, Best 3 of 5"],
-  ["/sg/optimist/selection", "2026 Singapore Optimist selection trials (member access)"],
+  ["/sg/optimist/gold", "Singapore Optimist Gold Ranking"],
+  ["/sg/optimist/silver", "Singapore Optimist Silver Ranking"],
+  ["/sg/optimist/selection", "Singapore Optimist selection trials (member access)"],
 ] as const;
 
 async function optimistHubData(): Promise<{

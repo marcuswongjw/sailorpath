@@ -21,6 +21,8 @@ describe("class directory", () => {
     expect(html).toContain('href="/classes/x15"');
     expect(html).toContain('href="/classes/optimist"');
     expect(html).toContain('href="/classes/ilca4"');
+    expect(html).toContain('href="/classes/ilca6"');
+    expect(html).toContain('href="/classes/ilca7"');
     expect(html.indexOf("Class guides")).toBeLessThan(html.indexOf("Classes with published results"));
     expect(html).not.toContain('href="/classes/ilca"');
     expect(html).not.toContain("Singapore standings and results");

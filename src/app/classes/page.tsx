@@ -36,6 +36,20 @@ const hubs = [
     status: "Class",
     note: "The youth single-handed dinghy pathway class, with ILCA age bands, Singapore standings, member selection, and published ILCA 4 results.",
   },
+  {
+    href: "/classes/ilca6",
+    name: "ILCA 6",
+    className: "ILCA 6",
+    status: "Class",
+    note: "The Women’s Olympic single-handed dinghy and youth pathway class (5.76 m² rig), with Singapore standings, 2027 selection policies, and published ILCA 6 results.",
+  },
+  {
+    href: "/classes/ilca7",
+    name: "ILCA 7",
+    className: "ILCA 7",
+    status: "Class",
+    note: "The Men’s Olympic full-rig single-handed dinghy (7.06 m² rig), with class history, Singapore standings, and published ILCA 7 results.",
+  },
 ] as const;
 
 function sheetCountLabel(count: number): string {

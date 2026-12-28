@@ -38,7 +38,8 @@ describe("results directory", () => {
     const html = renderToStaticMarkup(page);
 
     expect(html).toContain("Test Regatta");
-    expect(html).toContain("12 sailors in source fleet · 4 races");
+    expect(html).toContain("Optimist");
+    expect(html).not.toContain("sailors in source fleet");
   });
 
   it("groups fleets from the same parent event onto one card", async () => {

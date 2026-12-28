@@ -21,10 +21,9 @@ describe("SiteFooter", () => {
     expect(html).not.toContain('href="/classes/x15"');
     expect(html).not.toContain('href="/classes/x-15"');
     expect(html).not.toContain("X-15");
-    expect(html).toContain('href="/results"');
-    expect(html).toContain('href="/rankings"');
-    expect(html).toContain('href="/calendar"');
-    expect(html).toContain("Rankings");
-    expect(html).toContain("Calendar");
+    expect(html).not.toContain('href="/results"');
+    expect(html).not.toContain('href="/rankings"');
+    expect(html).not.toContain('href="/sailors"');
+    expect(html).not.toContain('href="/calendar"');
   });
 });

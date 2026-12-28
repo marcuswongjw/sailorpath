@@ -191,39 +191,29 @@ export default async function ResultsPage({ searchParams }: Props) {
           const row = fleets[0]!;
           const groupedEvent = fleets.length > 1;
           const title = groupedEvent ? landingRegattaName(row) : row.name;
-          const classChips = groupedEvent ? uniqueClassChips(fleets) : [];
+          const classChips = groupedEvent
+            ? uniqueClassChips(fleets)
+            : [{ label: fleetChipLabel(row), row }];
           const cardHref = groupedEvent ? hubHrefFor(row, rows) : hrefFor(row, rows);
           return (
             <article key={landingEventGroupKey(row, rows)} className="rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50 hover:shadow-sm">
               <Link prefetch={false} href={cardHref} className="block">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h2 className="text-lg font-bold text-harbour-shadow">{title}</h2>
-                    <p className="mt-1 text-sm text-slate-soft">{formatShortDate(row.date)} · {row.venue || "Venue pending"}</p>
-                  </div>
-                  {!groupedEvent && (
-                    <span className="rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour">{fleetChipLabel(row)}</span>
-                  )}
-                </div>
+                <h2 className="text-lg font-bold text-harbour-shadow">{title}</h2>
+                <p className="mt-1 text-sm text-slate-soft">{formatShortDate(row.date)} · {row.venue || "Venue pending"}</p>
                 {!groupedEvent && resultCoverageLabel(row) && <p className="mt-2 text-sm text-charcoal">{resultCoverageLabel(row)}</p>}
-                {!groupedEvent && (
-                  <p className="mt-3 text-sm text-charcoal">{row.totalFleetSize || 0} sailors in source fleet · {row.raceCount || 0} races</p>
-                )}
               </Link>
-              {groupedEvent && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {classChips.map((chip) => (
-                    <Link
-                      prefetch={false}
-                      key={chip.label}
-                      href={hrefFor(chip.row, rows)}
-                      className="inline-flex min-h-9 items-center rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour hover:bg-harbour hover:text-white"
-                    >
-                      {chip.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {classChips.map((chip) => (
+                  <Link
+                    prefetch={false}
+                    key={chip.label}
+                    href={hrefFor(chip.row, rows)}
+                    className="inline-flex min-h-9 items-center rounded-full bg-aqua-mist px-2.5 py-1 text-xs font-bold text-harbour hover:bg-harbour hover:text-white"
+                  >
+                    {chip.label}
+                  </Link>
+                ))}
+              </div>
             </article>
           );
         }) : (

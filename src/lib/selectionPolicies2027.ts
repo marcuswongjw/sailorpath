@@ -710,7 +710,7 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
   classId: "optimist",
   classLabel: "Optimist",
   authority: "Singapore Sailing Federation",
-  issuedDate: "13 November 2026",
+  issuedDate: "13 November 2026 (Amended 23 December 2026)",
   policyHref: "/sg/optimist/selection",
   summary:
     "Six 2027 international and training camp campaigns covering 23rd Langkawi International Regatta, 15th Bodrum International Optimist Regatta (Europe Training Camp), IODA Optimist World Championship, IODA Optimist European Championship, ROC Kosmos, and Perth Training Camp.",
@@ -840,7 +840,7 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
             },
             {
               selectionEventId: "opti-safyc-2027",
-              name: "23rd SAFYC Regatta",
+              name: "23rd SAFYC Regatta (Optimist)",
               dates: "13 to 14 February 2027",
               calendarSlug: "23rd-safyc-regatta-2027",
             },
@@ -948,7 +948,7 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
             },
             {
               label: "Top male and top female",
-              ageRule: "Born in 2014 or later",
+              ageRule: "Born in 2015 or later",
             },
           ],
           scoringRule: "Lowest combined race scores",
