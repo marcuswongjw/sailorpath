@@ -393,6 +393,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "28 December 2026",
                 "Designated 38th Phuket King's Cup 2026 Optimist as a Thailand Grade 75 open (59 starters, 10 races, 6 MNAs) after the official notice-board HTML matched the published sheet. Dropped Japan from the open national-championship nomination list now that All Japan 2026 is scored.",
               ],
+              [
+                "V2.3",
+                "28 December 2026",
+                "Graduated the V2 Index out of Beta across SailorPath while retaining the independent non-IODA governance note and live source-backed recomputation.",
+              ],
             ]}
           />
         </Section>

@@ -430,7 +430,7 @@ export default async function HomePage() {
           <div>
             <h2 id="asian-index-heading" className="text-2xl font-semibold text-harbour-shadow">Asian &amp; Oceania Optimist Index</h2>
             <p className="mt-3 text-sm leading-6 text-slate-soft">
-              Explore an independent beta index built from published results using Season Points across four designated event tiers. It is not an official IODA or national-federation ranking.
+              Explore an independent index built from published results using Season Points across four designated event tiers. It is not an official IODA or national-federation ranking.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/optimist/asian-index" className="sp-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold">
