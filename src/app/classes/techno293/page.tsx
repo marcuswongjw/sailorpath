@@ -32,26 +32,26 @@ const divisions = [
   },
   {
     division: "Under 15 (U15)",
-    sail: "6.8 m²",
+    sail: "6.8 m² and/or 5.8 m²",
     notes: "Core junior championship division across regional and World events",
   },
   {
     division: "Under 17 (U17)",
-    sail: "7.8 m²",
+    sail: "7.8 m² and/or 6.8 m²",
     notes: "Youth Olympic Games and senior youth pathway division before iQFOiL",
   },
   {
     division: "Techno 293 Plus",
     sail: "8.5 m²",
-    notes: "Open/senior racing class using the same 293 cm hull with a larger sail",
+    notes: "Open racing on the same 293 cm hull; 7.8 m² or 6.8 m² may be registered as a change-down sail",
   },
 ] as const;
 
 const history = [
   {
-    year: "2006",
+    year: "2005",
     title: "World Sailing youth one-design",
-    body: "The Techno 293 One Design became the global youth windsurfing class, giving clubs a durable, affordable 205-litre board with a retractable daggerboard for light-to-strong wind racing.",
+    body: "The Techno 293 One Design was adopted as a World Sailing class in 2005, giving clubs a durable 205-litre board with a retractable daggerboard for light-to-strong wind racing.",
     href: t293ClassHref,
     source: "Techno 293 Class",
   },

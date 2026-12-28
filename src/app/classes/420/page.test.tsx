@@ -31,6 +31,7 @@ describe("420 class hub", () => {
     expect(html).toContain("420");
     expect(html).toContain("4.20 m");
     expect(html).toContain("10.25 m²");
+    expect(html).toContain("2.8 · 9.0 m²");
     expect(html).toContain("Christian Maury");
     expect(html).toContain("1 published sheet");
     expect(html).toContain("Latest 6 Sep 2026");

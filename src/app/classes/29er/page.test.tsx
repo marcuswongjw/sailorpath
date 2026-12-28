@@ -30,8 +30,9 @@ describe("29er class hub", () => {
     const html = renderToStaticMarkup(await Class29erHub());
     expect(html).toContain("29er");
     expect(html).toContain("4.45 m");
-    expect(html).toContain("13.19 m²");
-    expect(html).toContain("16.8 m²");
+    expect(html).toContain("12.5 m²");
+    expect(html).toContain("15.00 m²");
+    expect(html).toContain("1997");
     expect(html).toContain("Julian Bethwaite");
     expect(html).toContain("1 published sheet");
     expect(html).toContain("Latest 6 Sep 2026");

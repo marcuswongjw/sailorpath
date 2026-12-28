@@ -22,7 +22,7 @@ const ilcaYouthWorldsHref =
 
 const quickFacts = [
   { label: "Hull length", value: "4.23 m", detail: "Shared ILCA one-design hull" },
-  { label: "Sail area", value: "4.70 m²", detail: "35% smaller than ILCA 7" },
+  { label: "Sail area", value: "4.70 m²", detail: "About 33% smaller than ILCA 7" },
   { label: "Rig setup", value: "Pre-bent lower mast", detail: "Swap lower mast & sail to step up" },
   { label: "Youth bands", value: "Under 16 & Under 18", detail: "Plus open racing for lighter sailors" },
 ] as const;
@@ -65,7 +65,7 @@ const history = [
   {
     year: "4.7 rig",
     title: "A lighter pathway rig",
-    body: "The ILCA 4 uses the same hull with a short pre-bent lower mast and a 4.70 m² sail, 35% smaller than the ILCA 7. ILCA describes it as the rig for lighter sailors graduating from Optimist.",
+    body: "The ILCA 4 uses the same hull with a short pre-bent lower mast and a 4.70 m² sail, about 33% smaller than the ILCA 7. ILCA describes it as the rig for lighter sailors graduating from Optimist.",
     href: ilcaHandbookHref,
     source: "ILCA handbook",
   },

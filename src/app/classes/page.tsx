@@ -65,6 +65,13 @@ const hubs = [
     note: "The global youth one-design windsurfing pathway class (U13, U15, U17), with Singapore series links and published Techno 293 results.",
   },
   {
+    href: "/classes/wingfoil",
+    name: "WingFoil",
+    className: "WingFoil",
+    status: "Class",
+    note: "Handheld wing, board, and hydrofoil racing, with Formula Wing and Open class rules, Singapore series links, and published WingFoil results.",
+  },
+  {
     href: "/classes/29er",
     name: "29er",
     className: "29er",

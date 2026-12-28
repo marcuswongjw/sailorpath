@@ -20,6 +20,7 @@ describe("public sitemap", () => {
     expect(urls).toContain("https://sailorpath.com/classes");
     expect(urls).toContain("https://sailorpath.com/classes/x15");
     expect(urls).toContain("https://sailorpath.com/classes/optimist");
+    expect(urls).toContain("https://sailorpath.com/classes/wingfoil");
     expect(urls).not.toContain("https://sailorpath.com/classes/x-15");
     expect(urls.some((url) => url.includes("/log-"))).toBe(false);
     expect(urls.some((url) => url.startsWith("https://sailorpath.com/admin"))).toBe(false);

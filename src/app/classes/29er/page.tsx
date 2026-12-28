@@ -19,14 +19,14 @@ const class29erHref = "https://www.29er.org/";
 
 const quickFacts = [
   { label: "Hull length", value: "4.45 m", detail: "High-performance double-handed skiff" },
-  { label: "Upwind sail area", value: "13.19 m²", detail: "Mainsail & self-tacking jib" },
-  { label: "Asymmetric spinnaker", value: "16.8 m²", detail: "Retractable bowsprit gennaker" },
+  { label: "Upwind sail area", value: "12.5 m²", detail: "Mainsail & self-tacking jib" },
+  { label: "Asymmetric spinnaker", value: "15.00 m²", detail: "Retractable bowsprit gennaker" },
   { label: "Crew setup", value: "2 sailors · 1 trapeze", detail: "Youth pathway to 49er & 49erFX" },
 ] as const;
 
 const history = [
   {
-    year: "1998",
+    year: "1997",
     title: "Designed by Julian Bethwaite",
     body: "Australian designer Julian Bethwaite created the 29er as a smaller, accessible youth skiff built on the same high-speed planing principles as the Olympic 49er.",
     href: class29erHref,
@@ -250,8 +250,8 @@ export default async function Class29erHub() {
           <p className="text-xs font-bold uppercase tracking-wider text-harbour">The boat</p>
           <h2 className="mt-2 text-lg font-black text-harbour-shadow">Strict one-design skiff</h2>
           <p className="mt-2 text-sm leading-6 text-slate-soft">
-            At 4.45 m long with a 13.19 m² upwind sail plan (fully battened mainsail and self-tacking jib)
-            plus a 16.8 m² asymmetric spinnaker on a retractable bowsprit, the 29er planes quickly
+            At 4.45 m long with a 12.5 m² upwind sail plan (fully battened mainsail and self-tacking jib)
+            plus a 15.00 m² asymmetric spinnaker on a retractable bowsprit, the 29er planes quickly
             both upwind and downwind with the crew on a single trapeze.
           </p>
         </article>

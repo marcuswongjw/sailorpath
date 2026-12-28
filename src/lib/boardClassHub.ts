@@ -22,6 +22,7 @@ export type BoardClassDefinition = {
   hasSpecialistScorecards: boolean;
   hasSeriesStandings: boolean;
   hasClassSpecifications: boolean;
+  classGuideHref: string;
 };
 
 export const BOARD_CLASS_DEFINITIONS: Record<
@@ -40,6 +41,7 @@ export const BOARD_CLASS_DEFINITIONS: Record<
     hasSpecialistScorecards: true,
     hasSeriesStandings: true,
     hasClassSpecifications: false,
+    classGuideHref: "/classes/wingfoil",
   },
   techno293: {
     key: "techno293",
@@ -53,6 +55,7 @@ export const BOARD_CLASS_DEFINITIONS: Record<
     hasSpecialistScorecards: true,
     hasSeriesStandings: true,
     hasClassSpecifications: true,
+    classGuideHref: "/classes/techno293",
   },
   iqfoil: {
     key: "iqfoil",
@@ -66,6 +69,7 @@ export const BOARD_CLASS_DEFINITIONS: Record<
     hasSpecialistScorecards: false,
     hasSeriesStandings: false,
     hasClassSpecifications: false,
+    classGuideHref: "/classes/iqfoil",
   },
 };
 

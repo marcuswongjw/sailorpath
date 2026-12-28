@@ -20,6 +20,7 @@ import {
   getPublishedScorecardRegattas,
   type PublicClassRegattaRow,
 } from "@/lib/publicDataLoader";
+import { mergeBoardClassResultRows } from "@/lib/boardClassHub";
 import { ClassRegattaListTable } from "@/components/common/ClassRegattaListTable";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
 import { BoardClassHeader } from "@/components/board/BoardClassHeader";
@@ -122,7 +123,12 @@ export function WingfoilView({
       }),
     [publishedRegattas]
   );
-  const publishedResultRows = initialPublishedRows || publishedScorecardRows;
+  const publishedResultRows = useMemo(() => {
+    const canonicalRows = (initialPublishedRows || []).filter(
+      (row) => row.source?.kind !== "special_scorecard"
+    );
+    return mergeBoardClassResultRows(canonicalRows, publishedScorecardRows);
+  }, [initialPublishedRows, publishedScorecardRows]);
   const calendarRows = initialCalendarRows || getClassRegattas("wingfoil");
 
   return (
@@ -325,43 +331,45 @@ export function WingfoilView({
             return (
               <div className="hidden md:block rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full table-fixed text-left text-xs">
                     <thead className="bg-[var(--sp-sailcloth)] border-b border-[var(--sp-cool-veil)] text-[12px] uppercase tracking-wider text-[var(--sp-slate-soft)] font-bold">
                       <tr>
-                        <th className="px-4 py-3 w-12 text-center">Rank</th>
-                        <th className="px-4 py-3 min-w-[12rem]">Racer / Sailor</th>
-                        <th className="px-2 py-3 text-center">Sail #</th>
-                        <th className="px-2 py-3 text-center">Gender</th>
-                        <th className="px-3 py-3 min-w-[10rem]">School &amp; Club</th>
+                        <th className="w-14 px-3 py-3 text-center">Rank</th>
+                        <th className="w-[18%] px-3 py-3">Racer / Sailor</th>
+                        <th className="w-16 px-2 py-3 text-center">Sail #</th>
+                        <th className="w-16 px-2 py-3 text-center">Gender</th>
+                        <th className="w-[16%] px-3 py-3">School &amp; Club</th>
                         {Array.from({ length: maxRaces }).map((_, i) => (
-                          <th key={i} className="px-2 py-3 text-center w-9">
+                          <th key={i} className="w-14 px-1 py-3 text-center whitespace-nowrap">
                             R{i + 1}
                           </th>
                         ))}
-                        <th className="px-3 py-3 text-right">Gross</th>
-                        <th className="px-4 py-3 text-right font-black text-[var(--sp-harbour-shadow)]">Nett</th>
+                        <th className="w-16 px-2 py-3 text-right">Gross</th>
+                        <th className="w-16 px-3 py-3 text-right font-black text-[var(--sp-harbour-shadow)]">Nett</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--sp-cool-veil)] font-sans">
                       {displayResults.map((racer) => (
                         <tr key={racer.rank + racer.name} className="hover:bg-[var(--sp-sailcloth)]/50 transition-colors">
-                          <td className="px-4 py-3 text-center">
-                            <RankMedalBadge
-                              rank={racer.rank}
-                              nonPodiumClassName="font-mono font-bold text-[var(--sp-harbour-teal)]"
-                            />
+                          <td className="px-3 py-3 text-center align-middle">
+                            <span className="inline-flex justify-center">
+                              <RankMedalBadge
+                                rank={racer.rank}
+                                nonPodiumClassName="font-mono font-bold text-[var(--sp-harbour-teal)]"
+                              />
+                            </span>
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3 py-3 align-middle">
                             <p className="font-bold text-[var(--sp-harbour-shadow)]">{racer.name}</p>
                             <p className="text-[13px] text-[var(--sp-slate-soft)]">{normalizeWingfoilCategory(racer.ageCategory)}</p>
                           </td>
-                          <td className="px-2 py-3 text-center font-mono text-[var(--sp-charcoal-slate)]">
+                          <td className="px-2 py-3 text-center align-middle font-mono text-[var(--sp-charcoal-slate)]">
                             {racer.sailNumber}
                           </td>
-                          <td className="px-2 py-3 text-center font-semibold text-[var(--sp-slate-soft)]">
+                          <td className="px-2 py-3 text-center align-middle font-semibold text-[var(--sp-slate-soft)]">
                             {racer.gender}
                           </td>
-                          <td className="px-3 py-3 min-w-[10rem]">
+                          <td className="px-3 py-3 align-middle">
                             <p className="text-[var(--sp-charcoal-slate)] font-medium truncate">{racer.club}</p>
                             <p className="text-[13px] text-[var(--sp-slate-soft)] truncate">{racer.schoolName}</p>
                           </td>
@@ -377,7 +385,7 @@ export function WingfoilView({
                             return (
                               <td
                                 key={i}
-                                className={`px-2 py-3 text-center font-mono text-xs ${
+                                className={`px-1 py-3 text-center align-middle font-mono text-xs whitespace-nowrap ${
                                   r.isDiscarded
                                     ? "line-through text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30"
                                     : r.score === 1
@@ -392,10 +400,10 @@ export function WingfoilView({
                               </td>
                             );
                           })}
-                          <td className="px-3 py-3 text-right font-mono text-[var(--sp-slate-soft)]">
+                          <td className="px-2 py-3 text-right align-middle font-mono text-[var(--sp-slate-soft)]">
                             {racer.grossScore}
                           </td>
-                          <td className="px-4 py-3 text-right font-mono font-black text-sm text-[var(--sp-harbour-shadow)]">
+                          <td className="px-3 py-3 text-right align-middle font-mono font-black text-sm text-[var(--sp-harbour-shadow)]">
                             {racer.nettScore}
                           </td>
                         </tr>
@@ -418,7 +426,7 @@ export function WingfoilView({
                     </tbody>
                   </table>
                 </div>
-                <div className="border-t border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/40 px-4 py-2 text-[13px] text-[var(--sp-slate-soft)] flex items-center justify-between">
+                <div className="border-t border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/40 px-4 py-2 text-[13px] text-[var(--sp-slate-soft)] flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                   <span>Scoring: Low points win. {activeRegatta.scoringSystem || "Discards applied after 4+ races."}</span>
                   <span>RDG = Redress · DNF = Did Not Finish · DSQ = Disqualified · DNC = Did Not Compete</span>
                 </div>

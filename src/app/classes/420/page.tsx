@@ -19,8 +19,8 @@ const class420Href = "https://www.420sailing.org/";
 
 const quickFacts = [
   { label: "Hull length", value: "4.20 m", detail: "Named for its 4.20 m overall length" },
-  { label: "Upwind sail area", value: "10.25 m²", detail: "Mainsail & jib" },
-  { label: "Spinnaker", value: "Symmetrical", detail: "Pole-flown spinnaker + single trapeze" },
+  { label: "Mainsail", value: "10.25 m²", detail: "Class association listed area" },
+  { label: "Jib & spinnaker", value: "2.8 · 9.0 m²", detail: "Headsail and symmetrical spinnaker" },
   { label: "Crew setup", value: "2 sailors", detail: "Classic youth pathway to Olympic 470" },
 ] as const;
 
@@ -250,9 +250,9 @@ export default async function Class420Hub() {
           <p className="text-xs font-bold uppercase tracking-wider text-harbour">The boat</p>
           <h2 className="mt-2 text-lg font-black text-harbour-shadow">Classic trapeze &amp; spinnaker dinghy</h2>
           <p className="mt-2 text-sm leading-6 text-slate-soft">
-            At 4.20 m overall with 10.25 m² of upwind sail area, a single trapeze, and a symmetrical
-            spinnaker flown on a spinnaker pole, the 420 teaches precision boat-handling, rig tuning,
-            and tactical fleet racing for two-person crews.
+            At 4.20 m overall, the International 420 Class Association lists a 10.25 m² mainsail,
+            2.8 m² headsail, and 9.0 m² symmetrical spinnaker. A single trapeze and pole-flown
+            spinnaker make it a two-person trainer for boat-handling, rig tuning, and fleet racing.
           </p>
         </article>
         <article className="rounded-2xl border border-cool-veil bg-warm-white p-5">

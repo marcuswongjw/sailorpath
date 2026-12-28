@@ -20,9 +20,14 @@ export function BoardClassHeader({ classKey }: { classKey: BoardClassKey }) {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-slate">{definition.policyDescription}</p>
           </div>
         </div>
-        <Link href={definition.calendarHref} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-harbour/30 px-4 text-sm font-bold text-harbour hover:bg-sailcloth focus-visible:outline-2 focus-visible:outline-harbour">
-          View class calendar
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Link href={definition.classGuideHref} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-harbour/30 px-4 text-sm font-bold text-harbour hover:bg-sailcloth focus-visible:outline-2 focus-visible:outline-harbour">
+            Class guide
+          </Link>
+          <Link href={definition.calendarHref} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-harbour/30 px-4 text-sm font-bold text-harbour hover:bg-sailcloth focus-visible:outline-2 focus-visible:outline-harbour">
+            View class calendar
+          </Link>
+        </div>
       </div>
     </header>
   );
