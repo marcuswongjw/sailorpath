@@ -38,6 +38,7 @@ describe("29er class hub", () => {
     expect(html).toContain("SNSC 2026 — 29er");
     expect(html).toContain('href="/results?class=29er"');
     expect(html).toContain('href="/classes/420"');
+    expect(html).toContain("/classes/29er/29er-gennaker-2021.jpg");
     expect(html).not.toContain("<table");
   });
 });

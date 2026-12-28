@@ -36,6 +36,7 @@ describe("iQFOiL class hub", () => {
     expect(html).toContain('href="/sg/iqfoil"');
     expect(html).toContain('href="/classes/techno293"');
     expect(html).toContain('href="/results?class=iQFOiL"');
+    expect(html).toContain("/classes/iqfoil/iqfoil-brest-2023.jpg");
     expect(html).not.toContain("<table");
   });
 });

@@ -5,7 +5,6 @@ import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
-import { ClassSilhouetteIcon } from "@/components/ui/ClassSilhouetteIcon";
 
 export const metadata: Metadata = {
   title: "29er class hub | SailorPath",
@@ -88,7 +87,7 @@ export default async function Class29erHub() {
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
       {/* HERO & QUICK FACTS */}
       <header className="overflow-hidden rounded-3xl border border-harbour/15 bg-harbour-shadow text-sailcloth shadow-md">
-        <div className="grid gap-6 px-5 py-6 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="grid gap-6 px-5 py-6 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-[1.08fr_1fr] lg:items-center">
           <div className="min-w-0">
             <span className="inline-flex rounded-full border border-soft-aqua/30 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-soft-aqua">
               Class hub · Youth One-Design Skiff
@@ -141,34 +140,48 @@ export default async function Class29erHub() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-soft-aqua/25 bg-white/5 p-6 shadow-inner space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-soft-aqua/30 bg-white/10 text-soft-aqua">
-                <ClassSilhouetteIcon boatClass="29er" className="h-9 w-9 text-soft-aqua" />
-              </span>
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-soft-aqua/25 bg-white/5 shadow-inner">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-harbour sm:aspect-[3/2]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- LCP hero image with explicit dimensions and high fetchpriority */}
+              <img
+                src="/classes/29er/29er-gennaker-2021.jpg"
+                alt="29er youth skiffs racing downwind under asymmetric spinnakers with crews on trapeze"
+                fetchPriority="high"
+                width="1280"
+                height="748"
+                className="block h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-harbour-shadow/95 via-harbour-shadow/25 to-transparent" />
               {results ? (
-                <div className="text-right">
-                  <p className="text-lg font-black text-sailcloth">
+                <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span className="rounded-full bg-soft-aqua px-2.5 py-1 text-[11px] font-bold text-harbour-shadow shadow-xs sm:px-3 sm:text-xs">
                     {results.sheetCount} published {results.sheetCount === 1 ? "sheet" : "sheets"}
-                  </p>
+                  </span>
                   {results.latestDate ? (
-                    <p className="text-xs font-semibold text-soft-aqua">
+                    <span className="rounded-full bg-harbour-shadow/85 px-2.5 py-1 text-[11px] font-semibold text-sailcloth backdrop-blur-xs sm:px-3 sm:text-xs">
                       Latest {formatShortDate(results.latestDate)}
-                    </p>
+                    </span>
                   ) : null}
                 </div>
               ) : null}
+              <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:left-4">
+                <p className="text-xs font-semibold text-soft-aqua">
+                  29er fleet racing downwind under gennakers · Photo: Mef.ellingen / Wikimedia Commons (CC BY-SA 4.0)
+                </p>
+              </div>
             </div>
-            <p className="text-xs leading-5 text-soft-aqua/90">
-              Published double-handed 29er regatta scorecards with connected helm and crew records.
-            </p>
-            <Link
-              href="/results?class=29er"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-soft-aqua px-4 py-2.5 text-xs font-bold text-harbour-shadow transition hover:bg-sailcloth sm:text-sm"
-            >
-              Browse 29er results
-              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-            </Link>
+            <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-soft-aqua/90">
+                Published 29er regatta scorecards with connected helm &amp; crew records
+              </p>
+              <Link
+                href="/results?class=29er"
+                className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-soft-aqua px-4 py-2 text-xs font-bold text-harbour-shadow transition hover:bg-sailcloth sm:w-auto sm:text-sm"
+              >
+                Browse results
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+            </div>
           </div>
         </div>
 

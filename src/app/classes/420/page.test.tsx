@@ -37,6 +37,7 @@ describe("420 class hub", () => {
     expect(html).toContain("SNSC 2026 — 420");
     expect(html).toContain('href="/results?class=420"');
     expect(html).toContain('href="/classes/29er"');
+    expect(html).toContain("/classes/420/420-spain-racing.jpg");
     expect(html).not.toContain("<table");
   });
 });
