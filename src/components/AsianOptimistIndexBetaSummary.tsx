@@ -9,33 +9,66 @@ import {
   ASIAN_INDEX_PROPOSED_REGISTER,
   ASIAN_INDEX_SELECTION_LIMITS,
   type AsianIndexGrade,
-  type AsianIndexRegisterEntry,
 } from "@/lib/asianOptimistIndexBeta";
 import { ASIAN_OPTIMIST_INDEX_SOURCE_PDF_URL } from "@/lib/asianOptimistIndex";
+import {
+  formatAsianIndexDateRange,
+  type AsianOptimistIndexQualifierSource,
+} from "@/lib/asianOptimistIndexQualifiers";
 
-function registerRows(grade: AsianIndexGrade) {
-  return ASIAN_INDEX_PROPOSED_REGISTER.filter((entry) => entry.grade === grade).map(
-    (entry: AsianIndexRegisterEntry) => [
-      <span key="event">
-        {entry.name}
-        {entry.id === "lysc-2026-gold" || entry.id === "youth-thailand-national-2026" ? (
-          <span className="mt-1 block text-xs font-normal text-slate-soft">{entry.note}</span>
-        ) : null}
-      </span>,
-      entry.host,
-      entry.dates,
-      entry.starters ?? "—",
+const REGISTER_HEADERS = ["Event", "Host", "Dates", "Starters", "MNAs", "Races", "Status"] as const;
+const NOMINATION_HEADERS = ["Event", "Host", "Dates", "Starters", "MNAs", "Check"] as const;
+
+function liveRegisterRows(qualifiers: readonly AsianOptimistIndexQualifierSource[], grade: AsianIndexGrade) {
+  return qualifiers
+    .filter((entry) => entry.grade === grade)
+    .map((entry) => [
+      entry.name,
+      entry.hostNoc || entry.hostCountry,
+      formatAsianIndexDateRange(entry.startDate, entry.endDate),
+      entry.resultCount ?? "—",
       entry.verifiedMnas ?? "—",
+      entry.raceCount ?? "—",
       <span key="status" className="font-semibold text-harbour">
-        {ASIAN_INDEX_CHECK_LABELS[entry.check]}
+        {entry.resultStatus === "verified" ? "Scored" : entry.resultStatus === "scheduled" ? "Scheduled" : "Awaiting final"}
       </span>,
-    ],
-  );
+    ]);
 }
 
-const REGISTER_HEADERS = ["Event", "Host", "Dates", "Starters", "MNAs", "Check"] as const;
+function normalizeEventName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 
-export function AsianOptimistIndexBetaSummary() {
+function isSameRegisterEvent(liveName: string, proposedName: string) {
+  const live = normalizeEventName(liveName);
+  const proposed = normalizeEventName(proposedName);
+  if (live.includes(proposed) || proposed.includes(live)) return true;
+  return live.includes("asian") && live.includes("oceanian") && proposed.includes("asian") && proposed.includes("oceanian");
+}
+
+function nominationRows(qualifiers: readonly AsianOptimistIndexQualifierSource[]) {
+  const liveIds = new Set(qualifiers.map((entry) => entry.id));
+  return ASIAN_INDEX_PROPOSED_REGISTER.filter((entry) => {
+    if (entry.check !== "open" && entry.check !== "unverified") return false;
+    if (liveIds.has(entry.id)) return false;
+    return !qualifiers.some((live) => isSameRegisterEvent(live.name, entry.name));
+  }).map((entry) => [
+    entry.name,
+    entry.host,
+    entry.dates,
+    entry.starters ?? "—",
+    entry.verifiedMnas ?? "—",
+    <span key="status" className="font-semibold text-harbour">
+      {ASIAN_INDEX_CHECK_LABELS[entry.check]}
+    </span>,
+  ]);
+}
+
+export function AsianOptimistIndexBetaSummary({
+  qualifiers = [],
+}: {
+  qualifiers?: readonly AsianOptimistIndexQualifierSource[];
+}) {
   return (
     <section
       aria-label="Scoring rules and event register"
@@ -115,42 +148,37 @@ export function AsianOptimistIndexBetaSummary() {
           2026–27 event register &amp; nominations
         </summary>
         <div className="border-t border-cool-veil px-5 py-4 space-y-5">
-          <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">Grade 200 · World Championship (max 1)</p>
-            <AsianIndexTable
-              caption="Proposed Grade 200 world championship"
-              headers={REGISTER_HEADERS}
-              rows={registerRows(200)}
-              numericColumns={[3, 4]}
-            />
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">Grade 150 · Championships (max 2)</p>
-            <AsianIndexTable
-              caption="Proposed Grade 150 championships"
-              headers={REGISTER_HEADERS}
-              rows={registerRows(150)}
-              numericColumns={[3, 4]}
-            />
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">Grade 75 · International Opens (max 1 per host country)</p>
-            <AsianIndexTable
-              caption="Proposed Grade 75 international opens"
-              headers={REGISTER_HEADERS}
-              rows={registerRows(75)}
-              numericColumns={[3, 4]}
-            />
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">50–70 · National Championships (max 1)</p>
-            <AsianIndexTable
-              caption="Proposed 50–70 national championships"
-              headers={REGISTER_HEADERS}
-              rows={registerRows(40)}
-              numericColumns={[3, 4]}
-            />
-          </div>
+          {([
+            [200, "Grade 200 · World Championship (max 1)", "Live Grade 200 world championship"],
+            [150, "Grade 150 · Championships (max 2)", "Live Grade 150 championships"],
+            [75, "Grade 75 · International Opens (max 1 per host country)", "Live Grade 75 international opens"],
+            [40, "50–70 · National Championships (max 1)", "Live 50–70 national championships"],
+          ] as const).map(([grade, heading, caption]) => {
+            const rows = liveRegisterRows(qualifiers, grade);
+            if (rows.length === 0) return null;
+            return (
+              <div key={grade}>
+                <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">{heading}</p>
+                <AsianIndexTable
+                  caption={caption}
+                  headers={REGISTER_HEADERS}
+                  rows={rows}
+                  numericColumns={[3, 4, 5]}
+                />
+              </div>
+            );
+          })}
+          {nominationRows(qualifiers).length > 0 ? (
+            <div>
+              <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">Open nominations</p>
+              <AsianIndexTable
+                caption="Events still open for nomination or awaiting verification"
+                headers={NOMINATION_HEADERS}
+                rows={nominationRows(qualifiers)}
+                numericColumns={[3, 4]}
+              />
+            </div>
+          ) : null}
           <p className="text-xs leading-5 text-slate-soft">
             Associations, clubs, coaches, and parents may nominate Grade 75 opens and national championships before racing with event dates, Notice of Race, and fleet format.
           </p>

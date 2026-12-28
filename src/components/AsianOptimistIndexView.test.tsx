@@ -11,7 +11,26 @@ describe("AsianOptimistIndexView", () => {
     const { container } = render(
       <AsianOptimistIndexView
         entries={entries}
-        qualifiers={[...ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS]}
+        qualifiers={[
+          ...ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS,
+          {
+            id: "2026-iod-asian-oceanian",
+            name: "2026 Optimist Asian & Oceanian Championship",
+            hostCountry: "Sri Lanka",
+            startDate: "2026-12-12",
+            endDate: "2026-12-19",
+            officialResultsUrl: "https://example.test/aoc",
+            officialResultsSourceName: "Official AOC classification",
+            sailorPathRegattaSlug: "2026-optimist-asian-oceanian-championship-overall",
+            usesSailorPathResults: true,
+            resultCount: 131,
+            resultStatus: "verified",
+            grade: 150,
+            hostNoc: "SRI",
+            verifiedMnas: 21,
+            raceCount: 10,
+          },
+        ]}
       />
     );
 
@@ -31,6 +50,10 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.queryByText(/top-5 results/)).not.toBeInTheDocument();
     expect(screen.queryByText(/max 1\/country\/yr/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Grade 40/)).not.toBeInTheDocument();
+    expect(screen.getByText("Live Grade 200 world championship")).toBeInTheDocument();
+    expect(screen.getAllByText("5th Langkawi International Youth Sailing Championship — Optimist Gold").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/not currently published in SailorPath/)).not.toBeInTheDocument();
+    expect(screen.queryByText("2026 IODA Asian & Oceanian Championship")).not.toBeInTheDocument();
   });
 
   it("shows the score calculation, selection status and the sailor's actual split-fleet scorecard", () => {

@@ -167,7 +167,7 @@ export function AsianOptimistIndexView({
         </div>
       </section>
 
-      <AsianOptimistIndexBetaSummary />
+      <AsianOptimistIndexBetaSummary qualifiers={qualifiers} />
     </main>
   );
 }

@@ -469,6 +469,9 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       resultCount: ev.fleetSize,
       resultStatus: ev.resultStatus as "verified" | "awaiting_final" | "scheduled",
       grade: ev.grade ?? undefined,
+      hostNoc: ev.hostNoc,
+      verifiedMnas: ev.verifiedMnas,
+      raceCount: ev.raceCount,
     }));
 
   const asOf = latestEventDate
@@ -486,7 +489,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v2-anchor-points"],
+  ["asian-optimist-index-live-v2-register"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],

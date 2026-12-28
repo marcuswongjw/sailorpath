@@ -14,6 +14,9 @@ export type AsianOptimistIndexQualifierSource = {
   resultCount: number | null;
   resultStatus: "verified" | "awaiting_final" | "scheduled";
   grade?: number;
+  hostNoc?: string | null;
+  verifiedMnas?: number | null;
+  raceCount?: number | null;
 };
 
 /**
@@ -38,6 +41,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 284,
     resultStatus: "verified",
+    grade: 200,
   },
   {
     id: "optimist-europeans-2026",
@@ -53,6 +57,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 292,
     resultStatus: "verified",
+    grade: 150,
   },
   {
     id: "lysc-2026-optimist-gold",
@@ -69,6 +74,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 50,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "langkawi-international-regatta-perdana-2026",
@@ -85,6 +91,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: false,
     resultCount: 59,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "sysc-2026-gold",
@@ -98,6 +105,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 106,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "thailand-international-sailing-championships-2026",
@@ -113,6 +121,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: false,
     resultCount: 65,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "snsc-gold-sep-26-2026-09-11",
@@ -126,6 +135,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 83,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "hong-kong-race-week-2026-optimist-main",
@@ -141,6 +151,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 77,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "youth-thailand-national-sailing-championship-2026-optimist",
@@ -157,6 +168,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 58,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "2026-musto-australian-optimist-championship-optimist-gold",
@@ -173,6 +185,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 45,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "2026-toyota-new-zealand-optimist-national-championship-optimist-gold",
@@ -189,6 +202,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 43,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "eastern-seaboard-regatta-2026",
@@ -203,6 +217,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 135,
     resultStatus: "verified",
+    grade: 75,
   },
   {
     id: "taiwan-presidents-cup-2026-optimist",
@@ -216,6 +231,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 72,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "yai-junior-national-championship-2023-optimist",
@@ -229,6 +245,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 32,
     resultStatus: "verified",
+    grade: 40,
   },
   {
     id: "ksaf-presidents-cup-youth-nationals-2026-optimist",
@@ -243,6 +260,7 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     usesSailorPathResults: true,
     resultCount: 38,
     resultStatus: "verified",
+    grade: 40,
   },
 ] as const satisfies readonly AsianOptimistIndexQualifierSource[];
 
