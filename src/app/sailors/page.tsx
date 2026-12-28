@@ -35,6 +35,12 @@ export default async function SailorsPage({ searchParams }: { searchParams: Prom
         {filters.fleet === "ilca4" ? (
           <p className="mt-2 text-sm leading-6 text-slate-soft">Showing sailors with an ILCA 4 sail number, national-list place, or published ILCA 4 result.</p>
         ) : null}
+        {filters.fleet === "ilca6" ? (
+          <p className="mt-2 text-sm leading-6 text-slate-soft">Showing sailors on the ILCA 6 national list or with a published ILCA 6 result.</p>
+        ) : null}
+        {filters.fleet === "ilca7" ? (
+          <p className="mt-2 text-sm leading-6 text-slate-soft">Showing sailors with a published ILCA 7 result.</p>
+        ) : null}
       </header>
 
       <Form key={directoryHref(filters, results.page)} action="/sailors" role="search" className="space-y-4 rounded-2xl border border-cool-veil bg-warm-white p-4 sm:p-5">
@@ -50,6 +56,8 @@ export default async function SailorsPage({ searchParams }: { searchParams: Prom
               <option value="gold">Optimist Gold</option>
               <option value="silver">Optimist Silver</option>
               <option value="ilca4">ILCA 4</option>
+              <option value="ilca6">ILCA 6</option>
+              <option value="ilca7">ILCA 7</option>
               <option value="guest">Outside Singapore fleets</option>
             </select>
           </label>

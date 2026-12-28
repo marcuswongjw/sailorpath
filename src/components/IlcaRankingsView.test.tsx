@@ -398,7 +398,7 @@ describe("IlcaRankingsView request consistency", () => {
       expectBoardBusy(false);
       expect(screen.getByRole("link", { name: "ILCA 4" })).toHaveAttribute("href", "/sg/ilca4");
       expect(screen.getByRole("link", { name: "ILCA 6" })).toHaveAttribute("href", "/sg/ilca6");
-      expect(screen.getByRole("link", { name: "ILCA 7" })).toHaveAttribute("href", "/sg/ilca7");
+      expect(screen.queryByRole("link", { name: "ILCA 7" })).not.toBeInTheDocument();
     }
   );
 

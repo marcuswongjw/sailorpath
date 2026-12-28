@@ -1,0 +1,222 @@
+{
+  "officialSource": {
+    "url": "https://www.racingrulesofsailing.org/documents/212815",
+    "title": "GP3 Final Results.pdf — 2026 SW Monsoon Grand Prix Series 3, Wingfoil Fleet",
+    "noticeBoardUrl": "https://www.racingrulesofsailing.org/documents/14698/event",
+    "combinedSourceUrl": "https://www.racingrulesofsailing.org/documents/212816",
+    "combinedSourceTitle": "Wingfoil Combined Series Final Results.pdf",
+    "visuallyReviewed": true,
+    "finalAsOf": "0:30 on 19 October 2026"
+  },
+  "event": {
+    "slug": "sw-monsoon-series-gp3-2026",
+    "startDate": "2026-10-10",
+    "endDate": "2026-10-11",
+    "venue": "National Sailing Centre, Singapore",
+    "organizer": "Singapore Sailing Federation & Windsurfing Association Singapore"
+  },
+  "sheet": {
+    "slug": "sw-monsoon-series-gp3-2026",
+    "name": "2026 SW Monsoon Grand Prix 3 (Round 3 of 3)",
+    "boatClass": "WingFoil",
+    "division": "Open",
+    "raceCount": 3,
+    "totalFleetSize": 12,
+    "countsForRanking": false,
+    "status": "published"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "name": "Victoria Natasha Chew",
+      "sailOrBoardNumber": "1",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "F",
+      "nationality": "SGP",
+      "grossScore": 5,
+      "nettScore": 5,
+      "races": [
+        { "raceNumber": 1, "score": 1, "code": null, "discarded": false },
+        { "raceNumber": 2, "score": 2, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 2, "code": null, "discarded": false }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Ange Chew",
+      "sailOrBoardNumber": "15",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 10,
+      "nettScore": 10,
+      "races": [
+        { "raceNumber": 1, "score": 3, "code": null, "discarded": false },
+        { "raceNumber": 2, "score": 3, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 4, "code": null, "discarded": false }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Ryo En Hua Bateman",
+      "sailOrBoardNumber": "23",
+      "club": "Windsurfing Association of Singapore",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 12,
+      "nettScore": 12,
+      "races": [
+        { "raceNumber": 1, "score": 5, "code": null, "discarded": false },
+        { "raceNumber": 2, "score": 4, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 3, "code": null, "discarded": false }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Malo Pichoir",
+      "sailOrBoardNumber": "5",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 16,
+      "nettScore": 16,
+      "races": [
+        { "raceNumber": 1, "score": 2, "code": null, "discarded": false },
+        { "raceNumber": 2, "score": 1, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 13, "code": "DNF", "discarded": false }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Mason Qifeng Lau",
+      "sailOrBoardNumber": "8",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 17,
+      "nettScore": 17,
+      "races": [
+        { "raceNumber": 1, "score": 4, "code": null, "discarded": false },
+        { "raceNumber": 2, "score": 8, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 5, "code": null, "discarded": false }
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Ryusai Hatano",
+      "sailOrBoardNumber": "46",
+      "club": "PAssion Wave",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 21,
+      "nettScore": 21,
+      "races": [
+        { "raceNumber": 1, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 2, "score": 7, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 1, "code": null, "discarded": false }
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Kate En Rui Bateman",
+      "sailOrBoardNumber": "21",
+      "club": "Windsurfing Association of Singapore",
+      "school": "CHIJ Secondary (Toa Payoh)",
+      "gender": "F",
+      "nationality": "SGP",
+      "grossScore": 31,
+      "nettScore": 31,
+      "races": [
+        { "raceNumber": 1, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 2, "score": 5, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 13, "code": "DNF", "discarded": false }
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Ker Wan Chew",
+      "sailOrBoardNumber": "18",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 32,
+      "nettScore": 32,
+      "races": [
+        { "raceNumber": 1, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 2, "score": 6, "code": null, "discarded": false },
+        { "raceNumber": 3, "score": 13, "code": "DNF", "discarded": false }
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Cyrus Jing Yi Chiam",
+      "sailOrBoardNumber": "2",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 39,
+      "nettScore": 39,
+      "races": [
+        { "raceNumber": 1, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 2, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 3, "score": 13, "code": "DNF", "discarded": false }
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Tan Herng Yee",
+      "sailOrBoardNumber": "33",
+      "club": "SAF Yacht Club",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 39,
+      "nettScore": 39,
+      "races": [
+        { "raceNumber": 1, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 2, "score": 13, "code": "DNF", "discarded": false },
+        { "raceNumber": 3, "score": 13, "code": "DNF", "discarded": false }
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Damien Gay",
+      "sailOrBoardNumber": "40",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 42,
+      "nettScore": 42,
+      "races": [
+        { "raceNumber": 1, "score": 14, "code": "DNC", "discarded": false },
+        { "raceNumber": 2, "score": 14, "code": "DNC", "discarded": false },
+        { "raceNumber": 3, "score": 14, "code": "DNC", "discarded": false }
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Xavier Lau",
+      "sailOrBoardNumber": "42",
+      "club": "Constant Wind",
+      "school": null,
+      "gender": "M",
+      "nationality": "SGP",
+      "grossScore": 42,
+      "nettScore": 42,
+      "races": [
+        { "raceNumber": 1, "score": 14, "code": "DNC", "discarded": false },
+        { "raceNumber": 2, "score": 14, "code": "DNC", "discarded": false },
+        { "raceNumber": 3, "score": 14, "code": "DNC", "discarded": false }
+      ]
+    }
+  ]
+}

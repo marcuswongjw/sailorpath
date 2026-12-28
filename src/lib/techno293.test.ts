@@ -46,9 +46,10 @@ describe("Techno 293 data and utilities", () => {
     expect(normalizeTechno293SailorName("  Eunice Yi Ning Tan  ")).toBe("eunice yi ning tan");
   });
 
-  it("includes SW GP1 and GP2 completed official results", () => {
+  it("includes SW GP1, GP2, and GP3 completed official results", () => {
     const gp1 = SINGAPORE_TECHNO293_REGATTAS.find((r) => r.id === "techno-sw-gp1-2026");
     const gp2 = SINGAPORE_TECHNO293_REGATTAS.find((r) => r.id === "techno-sw-gp2-2026");
+    const gp3 = SINGAPORE_TECHNO293_REGATTAS.find((r) => r.id === "techno-sw-gp3-2026");
 
     expect(gp1).toBeDefined();
     expect(gp1?.status).toBe("Completed");
@@ -61,6 +62,13 @@ describe("Techno 293 data and utilities", () => {
     expect(gp2?.results).toHaveLength(8);
     expect(gp2?.results?.[0].name).toBe("Trevor Ng");
     expect(gp2?.results?.[0].nettScore).toBe(10.0);
+
+    expect(gp3).toBeDefined();
+    expect(gp3?.status).toBe("Completed");
+    expect(gp3?.results).toHaveLength(8);
+    expect(gp3?.results?.[0].name).toBe("Addy Armand Anuar");
+    expect(gp3?.results?.[0].nettScore).toBe(9.0);
+    expect(gp3?.results?.[0].races).toHaveLength(7);
   });
 
   it("includes NE GP1, GP2, and GP3 completed official results", () => {

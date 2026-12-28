@@ -1,5 +1,5 @@
 /**
- * X-15 Performance Index — v1.0 (Beta)
+ * X-15 Performance Index — v1.0
  *
  * Replaces the v0.2 additive Best-6 points model with a calendar-aware,
  * strength-of-field Performance Index designed for the 2026–2027 X-15 circuit:
@@ -110,7 +110,7 @@ export const X15_RANKING_LADDERS: readonly X15LadderDefinition[] = [
 ] as const;
 
 export const X15_INDEX_BETA_NOTICE =
-  "Beta Notice: The X-15 Performance Index is a peak-anchored, strength-of-field rolling index (best 3 results across an 18-month window) designed to compare riders fairly across uneven regional calendars.";
+  "The X-15 Performance Index is a peak-anchored, strength-of-field rolling index (best 3 results across an 18-month window) designed to compare riders fairly across uneven regional calendars.";
 
 export function normalizeX15Ladder(rawDivision: string | null | undefined): X15LadderKey | null {
   if (!rawDivision) return null;

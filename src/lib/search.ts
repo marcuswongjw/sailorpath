@@ -14,6 +14,7 @@ import { sailingClassKeyOf } from "@/lib/classRegistry";
 import { currentPeriodFromSgToday } from "@/lib/datesSg";
 import { resolveSailorFleet, type SailorRecord } from "@/lib/ranking";
 import { isInSgSeries } from "@/lib/seriesMembership";
+import { isOnIlca6NationalListByName } from "@/lib/ilca6NationalList";
 import { classResultsHref } from "@/lib/calendar/calendarResultLinks";
 
 /**
@@ -148,6 +149,7 @@ const searchSailorColumns = {
   sailNumberIlca4: sailors.sailNumberIlca4,
   boardNumber: sailors.boardNumber,
   ilca4NationalList: sailors.ilca4NationalList,
+  ilca6NationalList: sailors.ilca6NationalList,
   club: sailors.club,
   nationality: sailors.nationality,
   goldEntryDate: sailors.goldEntryDate,
@@ -169,7 +171,10 @@ export type PublicSearchDirectoryRow = {
   sailNumberIlca4: string | null;
   boardNumber: string | null;
   ilca4NationalList: boolean | null;
+  ilca6NationalList: boolean | null;
   hasIlca4Result?: boolean;
+  hasIlca6Result?: boolean;
+  hasIlca7Result?: boolean;
   club: string;
   nationality: string | null;
   goldEntryDate: string | null;
@@ -190,23 +195,49 @@ export function isIlca4DirectorySailor(
   );
 }
 
-async function publishedIlca4SailorIds(): Promise<Set<string>> {
+/** ILCA 6 directory membership: national-list flag, official list name, or a published ILCA 6 result. */
+export function isIlca6DirectorySailor(
+  row: Pick<PublicSearchDirectoryRow, "name" | "ilca6NationalList" | "hasIlca6Result">
+): boolean {
+  if (row.ilca6NationalList === true) return true;
+  if (row.ilca6NationalList === false) return Boolean(row.hasIlca6Result);
+  return isOnIlca6NationalListByName(row.name) || Boolean(row.hasIlca6Result);
+}
+
+/** ILCA 7 directory membership: a published ILCA 7 result. */
+export function isIlca7DirectorySailor(
+  row: Pick<PublicSearchDirectoryRow, "hasIlca7Result">
+): boolean {
+  return Boolean(row.hasIlca7Result);
+}
+
+async function publishedClassSailorIds(
+  classKeys: readonly string[]
+): Promise<Map<string, Set<string>>> {
+  const idsByClass = new Map(classKeys.map((key) => [key, new Set<string>()]));
   try {
-    const sheetIds = (await getCachedPublicRegattas())
-      .filter((row) => sailingClassKeyOf(row.boatClass) === "ilca4")
-      .map((row) => row.id);
-    if (!sheetIds.length) return new Set();
+    const sheets = (await getCachedPublicRegattas()).filter((row) =>
+      classKeys.includes(sailingClassKeyOf(row.boatClass) || "")
+    );
+    if (!sheets.length) return idsByClass;
+    const classBySheet = new Map(
+      sheets.map((row) => [row.id, sailingClassKeyOf(row.boatClass) || ""])
+    );
     const resultRows = await withDatabaseRetry(
       () =>
         db
-          .select({ sailorId: regattaResults.sailorId })
+          .select({ sailorId: regattaResults.sailorId, regattaId: regattaResults.regattaId })
           .from(regattaResults)
-          .where(inArray(regattaResults.regattaId, sheetIds)),
-      { label: "search.ilca4Results" }
+          .where(inArray(regattaResults.regattaId, sheets.map((row) => row.id))),
+      { label: "search.ilcaResults" }
     );
-    return new Set(resultRows.map((row) => row.sailorId));
+    for (const row of resultRows) {
+      const classKey = classBySheet.get(row.regattaId);
+      if (classKey) idsByClass.get(classKey)?.add(row.sailorId);
+    }
+    return idsByClass;
   } catch {
-    return new Set();
+    return idsByClass;
   }
 }
 
@@ -217,7 +248,7 @@ async function publishedIlca4SailorIds(): Promise<Set<string>> {
  */
 const getCachedSearchSailorDirectory = unstable_cache(
   async (): Promise<PublicSearchDirectoryRow[]> => {
-    const [[sailorRows, aliasRows], ilca4SailorIds] = await Promise.all([
+    const [[sailorRows, aliasRows], ilcaSailorIds] = await Promise.all([
       withDatabaseRetry(
         () =>
           Promise.all([
@@ -231,7 +262,7 @@ const getCachedSearchSailorDirectory = unstable_cache(
           ]),
         { label: "search.directory" }
       ),
-      publishedIlca4SailorIds(),
+      publishedClassSailorIds(["ilca4", "ilca6", "ilca7"]),
     ]);
     const aliasesBySailor = new Map<string, string[]>();
     for (const a of aliasRows) {
@@ -241,11 +272,13 @@ const getCachedSearchSailorDirectory = unstable_cache(
     }
     return sailorRows.map((row) => ({
       ...row,
-      hasIlca4Result: ilca4SailorIds.has(row.id),
+      hasIlca4Result: ilcaSailorIds.get("ilca4")?.has(row.id) ?? false,
+      hasIlca6Result: ilcaSailorIds.get("ilca6")?.has(row.id) ?? false,
+      hasIlca7Result: ilcaSailorIds.get("ilca7")?.has(row.id) ?? false,
       aliases: aliasesBySailor.get(row.id),
     }));
   },
-  ["public-sailor-search-directory-v4-ilca4-results"],
+  ["public-sailor-search-directory-v5-ilca-results"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_FLEET_RANKINGS, CACHE_TAG_PUBLIC_REGATTAS],
@@ -359,6 +392,7 @@ export async function searchSailorsEnhanced(
       sailNumberIlca4: row.sailNumberIlca4,
       boardNumber: row.boardNumber,
       ilca4NationalList: row.ilca4NationalList,
+      ilca6NationalList: row.ilca6NationalList,
       club: row.club,
       school: null,
       nationality: row.nationality,
@@ -385,6 +419,12 @@ export async function searchSailorsEnhanced(
     if (fleetFilterCheck === "gold" && activeFleet !== "Gold") continue;
     if (fleetFilterCheck === "silver" && activeFleet !== "Silver") continue;
     if ((fleetFilterCheck === "ilca" || fleetFilterCheck === "ilca4") && !isIlca4DirectorySailor(row)) {
+      continue;
+    }
+    if (fleetFilterCheck === "ilca6" && !isIlca6DirectorySailor(row)) {
+      continue;
+    }
+    if (fleetFilterCheck === "ilca7" && !isIlca7DirectorySailor(row)) {
       continue;
     }
     if (fleetFilterCheck === "guest" && (isInSgSeries(s) && activeFleet != null)) continue;

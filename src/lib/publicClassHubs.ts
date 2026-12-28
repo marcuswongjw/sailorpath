@@ -12,7 +12,7 @@ export const PUBLIC_CLASS_DIRECTORY_LINKS: Record<string, readonly PublicClassDi
   ],
   "ILCA 4": [{ href: "/sg/ilca4", label: "Singapore ILCA 4 ranking" }],
   "ILCA 6": [{ href: "/sg/ilca6", label: "Singapore ILCA 6 ranking" }],
-  "ILCA 7": [{ href: "/sg/ilca7", label: "Singapore ILCA 7 ranking" }],
+  "ILCA 7": [{ href: "/results?class=ILCA%207&country=SGP", label: "Singapore ILCA 7 results" }],
   WingFoil: [{ href: "/sg/wingfoil", label: "Singapore WingFoil series" }],
   "Techno 293": [{ href: "/sg/techno293", label: "Singapore Techno 293 series" }],
   iQFOiL: [{ href: "/sg/iqfoil", label: "Singapore iQFOiL results" }],

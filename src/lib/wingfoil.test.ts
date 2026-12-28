@@ -16,6 +16,44 @@ import {
   type WingfoilRegatta,
 } from "./wingfoil";
 
+describe("SW Monsoon GP3 2026 official results", () => {
+  it("publishes the visually reviewed GP3 Wingfoil Fleet sheet", () => {
+    const gp3 = SINGAPORE_WINGFOIL_REGATTAS.find(
+      (row) => row.id === "sw-monsoon-series-gp3-2026"
+    );
+    expect(gp3).toMatchObject({
+      status: "Completed",
+      scoringSystem: "3 races, 0 discards (Appendix A)",
+    });
+    expect(gp3?.results).toHaveLength(12);
+    expect(gp3?.results?.[0]).toMatchObject({
+      rank: 1,
+      name: "Victoria Natasha Chew",
+      sailNumber: "1",
+      grossScore: 5,
+      nettScore: 5,
+    });
+    expect(gp3?.results?.find((row) => row.name === "Malo Pichoir")).toMatchObject({
+      rank: 4,
+      nettScore: 16,
+    });
+    expect(gp3?.results?.find((row) => row.name === "Tan Herng Yee")).toMatchObject({
+      rank: 9,
+      sailNumber: "33",
+      nettScore: 39,
+    });
+    for (const row of gp3?.results ?? []) {
+      expect(row.races).toHaveLength(3);
+      const gross = row.races.reduce((sum, race) => sum + race.score, 0);
+      const nett = row.races
+        .filter((race) => !race.isDiscarded)
+        .reduce((sum, race) => sum + race.score, 0);
+      expect(gross).toBe(row.grossScore);
+      expect(nett).toBe(row.nettScore);
+    }
+  });
+});
+
 describe("reviewed historical identities", () => {
   it("keeps young male wingfoiler Ange Chew distinct from Angel Chew", () => {
     const rows = SINGAPORE_WINGFOIL_REGATTAS.flatMap(regatta => regatta.results ?? [])

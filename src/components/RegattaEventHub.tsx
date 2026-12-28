@@ -44,7 +44,7 @@ function seriesPageHref(series: RegattaEventSliceDef["series"]): string | null {
   if (series === "techno293") return "/sg/techno293";
   if (series === "ilca4") return "/sg/ilca4";
   if (series === "ilca6") return "/sg/ilca6";
-  if (series === "ilca7") return "/sg/ilca7";
+  if (series === "ilca7") return "/classes/ilca7";
   if (series === "optimist") return "/sg/optimist/gold";
   if (series === "29er") return "/regattas";
   if (series === "iqfoil") return "/sg/iqfoil";

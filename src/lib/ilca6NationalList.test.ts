@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  collapseIlca6SailorsByIdentity,
   isOnIlca6NationalListByName,
   isSailorOnIlca6NationalList,
   isSingaporeNationality,
@@ -22,6 +23,42 @@ describe("isOnIlca6NationalListByName", () => {
 
   it("rejects unknown sailors", () => {
     expect(isOnIlca6NationalListByName("Not On List")).toBe(false);
+  });
+
+  it("matches unique shortened and expanded list names", () => {
+    expect(isOnIlca6NationalListByName("Austin Yeo")).toBe(true);
+    expect(isOnIlca6NationalListByName("Keira Marie Carlyle")).toBe(true);
+    expect(isOnIlca6NationalListByName("Sarah Yong")).toBe(true);
+    expect(isOnIlca6NationalListByName("Angela Sabbatino")).toBe(false);
+  });
+});
+
+describe("collapseIlca6SailorsByIdentity", () => {
+  it("keeps one live profile for shortened, reversed, and expanded list names", () => {
+    const { sailors, canonicalIdBySailorId } = collapseIlca6SailorsByIdentity(
+      [
+        { id: "11111111-1111-4111-8111-111111111111", name: "Austin Yeo Jia Yu" },
+        { id: "sailor-ilca6-austin-yeo", name: "Austin Yeo" },
+        { id: "sailor-ilca6-austin-jia-yu-yeo", name: "Austin Jia Yu Yeo" },
+        { id: "22222222-2222-4222-8222-222222222222", name: "Keira Carlyle" },
+        { id: "sailor-ilca6-keira-marie-carlyle", name: "Keira Marie Carlyle" },
+      ],
+      new Map([
+        ["11111111-1111-4111-8111-111111111111", 8],
+        ["22222222-2222-4222-8222-222222222222", 24],
+      ])
+    );
+
+    expect(sailors.map((sailor) => sailor.name).sort()).toEqual([
+      "Austin Yeo Jia Yu",
+      "Keira Carlyle",
+    ]);
+    expect(canonicalIdBySailorId.get("sailor-ilca6-austin-yeo")).toBe(
+      "11111111-1111-4111-8111-111111111111"
+    );
+    expect(canonicalIdBySailorId.get("sailor-ilca6-keira-marie-carlyle")).toBe(
+      "22222222-2222-4222-8222-222222222222"
+    );
   });
 });
 

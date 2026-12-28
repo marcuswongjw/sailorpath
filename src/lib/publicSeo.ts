@@ -31,7 +31,6 @@ export const HUB_SITEMAP_PATHS = [
   "/sg/optimist/selection",
   "/sg/ilca4",
   "/sg/ilca6",
-  "/sg/ilca7",
   "/sg/wingfoil",
   "/sg/techno293",
   "/sg/iqfoil",

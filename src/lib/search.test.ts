@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { isIlca4DirectorySailor, limitSearchResults, parseSearchQuery } from "./search";
+import { isIlca4DirectorySailor, isIlca6DirectorySailor, isIlca7DirectorySailor, limitSearchResults, parseSearchQuery } from "./search";
 
 const source = readFileSync(new URL("./search.ts", import.meta.url), "utf8");
 
@@ -68,6 +68,20 @@ describe("ILCA 4 directory membership", () => {
     expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: "224245" })).toBe(true);
     expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: null, hasIlca4Result: true })).toBe(true);
     expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: "  ", hasIlca4Result: false })).toBe(false);
+  });
+});
+
+describe("ILCA 6 and ILCA 7 directory membership", () => {
+  it("keeps ILCA 6 sailors from the national list or a published ILCA 6 result", () => {
+    expect(isIlca6DirectorySailor({ name: "Kenan Kee Zen Tan", ilca6NationalList: null, hasIlca6Result: false })).toBe(true);
+    expect(isIlca6DirectorySailor({ name: "Not On List", ilca6NationalList: true, hasIlca6Result: false })).toBe(true);
+    expect(isIlca6DirectorySailor({ name: "Not On List", ilca6NationalList: false, hasIlca6Result: true })).toBe(true);
+    expect(isIlca6DirectorySailor({ name: "Not On List", ilca6NationalList: false, hasIlca6Result: false })).toBe(false);
+  });
+
+  it("keeps ILCA 7 sailors only when they have a published ILCA 7 result", () => {
+    expect(isIlca7DirectorySailor({ hasIlca7Result: true })).toBe(true);
+    expect(isIlca7DirectorySailor({ hasIlca7Result: false })).toBe(false);
   });
 });
 

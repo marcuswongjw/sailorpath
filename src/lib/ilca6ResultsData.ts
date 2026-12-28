@@ -8,6 +8,8 @@
  */
 
 import type { RegattaRecord, SailorRecord, RegattaResultRecord } from "@/lib/ranking";
+import { nameTokenKey } from "@/lib/nameMatch";
+import { ilca6NationalListIdentity } from "@/lib/ilca6NationalList";
 
 export interface Ilca6RaceScore {
   raceNumber: number;
@@ -2944,9 +2946,16 @@ export function getStaticIlca6RankingsData(): {
 
   for (const { regatta, list } of datasets) {
     for (const c of list) {
-      const id = `sailor-ilca6-${slugifyName(c.sailorName)}`;
-      if (!sailorMap.has(id)) {
-        sailorMap.set(id, {
+      const identity = ilca6NationalListIdentity(c.sailorName);
+      const token = identity || nameTokenKey(c.sailorName) || slugifyName(c.sailorName);
+      const existing = sailorMap.get(token);
+      const id = existing?.id ?? `sailor-ilca6-${slugifyName(c.sailorName)}`;
+      if (existing && c.sailorName.length > existing.name.length) {
+        existing.name = c.sailorName;
+        existing.handle = slugifyName(c.sailorName);
+      }
+      if (!existing) {
+        sailorMap.set(token, {
           id,
           name: c.sailorName,
           handle: slugifyName(c.sailorName),
@@ -2955,7 +2964,7 @@ export function getStaticIlca6RankingsData(): {
           sailNumber: c.sailNumber,
           club: c.club,
           school: c.schoolName,
-          ilca6NationalList: true,
+          ilca6NationalList: identity != null,
           currentFleet: "Series",
           goldEntryDate: null,
           silverEntryDate: null,

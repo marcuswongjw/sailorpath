@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "How the rankings work | SailorPath",
   description:
-    "Understand SailorPath scoring for Singapore Optimist and ILCA (ILCA 4, ILCA 6, ILCA 7) national ranking series, plus the Asian & Oceania Optimist Index.",
+    "Understand SailorPath scoring for Singapore Optimist and ILCA (ILCA 4, ILCA 6) national ranking series, plus the Asian & Oceania Optimist Index.",
 };
 
 /** Pure static content — no request-time data. */
@@ -24,8 +24,8 @@ export default function HowRankingsWorkPage() {
           How rankings work
         </h1>
         <p className="text-sm text-[var(--sp-charcoal-slate)] leading-relaxed">
-          How SailorPath calculates Singapore Optimist and ILCA 4, ILCA 6 and
-          ILCA 7 standings, with links to the separate Asian &amp; Oceania
+          How SailorPath calculates Singapore Optimist and ILCA 4 and ILCA 6
+          standings, with links to the separate Asian &amp; Oceania
           Optimist Index. A published regatta result does not automatically
           count towards a ranking series.
         </p>
@@ -86,7 +86,7 @@ export default function HowRankingsWorkPage() {
       </section>
 
       <section className="space-y-3 rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-5 sm:p-6 shadow-xs">
-        <h2 className="text-lg font-bold text-[var(--sp-harbour-shadow)]">ILCA national series &amp; rankings (ILCA 4, ILCA 6, ILCA 7)</h2>
+        <h2 className="text-lg font-bold text-[var(--sp-harbour-shadow)]">ILCA national series &amp; rankings (ILCA 4, ILCA 6)</h2>
         <ul className="space-y-2 text-sm text-[var(--sp-charcoal-slate)] leading-relaxed list-disc pl-5">
           <li>
             <strong className="text-[var(--sp-harbour-shadow)]">High Ranking Points</strong> —
@@ -99,8 +99,7 @@ export default function HowRankingsWorkPage() {
           </li>
           <li>
             <strong className="text-[var(--sp-harbour-shadow)]">National list</strong> — ILCA 4 and ILCA 6
-            display sailors verified on the official national list rosters. ILCA 7 standings
-            are computed from open regatta performance.
+            display sailors verified on the official national list rosters.
           </li>
           <li>
             <strong className="text-[var(--sp-harbour-shadow)]">Sailor records</strong> —
@@ -121,18 +120,12 @@ export default function HowRankingsWorkPage() {
           >
             ILCA 6 standings →
           </Link>
-          <Link
-            href="/sg/ilca7"
-            className="text-[var(--sp-harbour-teal)] font-semibold hover:underline"
-          >
-            ILCA 7 standings →
-          </Link>
         </div>
       </section>
 
       <section className="space-y-3 rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-5 sm:p-6 shadow-xs">
         <h2 className="text-lg font-bold text-[var(--sp-harbour-shadow)]">
-          Asian &amp; Oceania Optimist Index (V2)
+          Asian &amp; Oceania Optimist Index (V2.3)
         </h2>
         <p className="text-sm text-[var(--sp-charcoal-slate)] leading-relaxed">
           The Asian &amp; Oceania Optimist Index scores age-eligible Asian and Oceanian

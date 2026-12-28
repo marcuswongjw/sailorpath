@@ -161,7 +161,7 @@ export default async function RankingsHubPage() {
               Asian &amp; Oceania Index
             </h3>
             <p className="text-xs text-[var(--sp-slate-soft)] mt-1.5 leading-relaxed">
-              Season Points (V2) from each sailor&apos;s Best 3 results across World, continental, regional open, and national championship tiers.
+              Season Points (V2.3) from each sailor&apos;s Best 3 results across World, continental, regional open, and national championship tiers.
             </p>
           </Link>
         </div>

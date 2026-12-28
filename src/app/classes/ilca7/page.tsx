@@ -9,7 +9,7 @@ import type { RegattaRecord } from "@/lib/ranking";
 export const metadata: Metadata = {
   title: "ILCA 7 class hub | SailorPath",
   description:
-    "The ILCA 7 (formerly Laser Standard) is the Men’s Olympic single-handed dinghy class. Class overview from ILCA, plus SailorPath Singapore standings and published results.",
+    "The ILCA 7 (formerly Laser Standard) is the Men’s Olympic single-handed dinghy class. Class overview from ILCA, plus published ILCA 7 results.",
   alternates: { canonical: "/classes/ilca7" },
 };
 
@@ -79,7 +79,6 @@ const history = [
 const sailorPathLinks = [
   ["/results?class=ILCA%207", "All published ILCA 7 results worldwide"],
   ["/results?class=ILCA%207&country=SGP", "Singapore ILCA 7 results"],
-  ["/sg/ilca7", "Singapore ILCA 7 National Ranking"],
   ["/sailors?fleet=ilca7", "Browse ILCA 7 sailor directory"],
   ["/classes/ilca6", "ILCA 6 class hub (5.76 m² rig)"],
   ["/classes/ilca4", "ILCA 4 class hub (4.70 m² youth rig)"],
@@ -209,7 +208,7 @@ export default async function Ilca7ClassHub() {
             </div>
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-soft-aqua/90">
-                Singapore ranking &amp; worldwide ILCA 7 scorecards
+                Published ILCA 7 scorecards
               </p>
               <Link
                 href="/results?class=ILCA%207"
@@ -406,8 +405,7 @@ export default async function Ilca7ClassHub() {
           On SailorPath
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-soft">
-          Singapore ILCA 7 National Ranking and published ILCA 7 scorecards from Singapore
-          and worldwide events.
+          Published ILCA 7 scorecards from Singapore and worldwide events.
           {resultsNote ? ` ${resultsNote}` : ""}
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -16,7 +16,7 @@ describe("X-15 class hub", () => {
       asOfDate: "2026-12-22",
       totalEvents: 0,
       totalSheets: 0,
-      betaNotice: "Beta Notice",
+      betaNotice: "The X-15 Performance Index is a peak-anchored rolling index.",
       events: [],
       ladders: { "senior-men": [], women: [], youth: [], junior: [] },
     });
@@ -98,12 +98,20 @@ describe("X-15 class hub", () => {
     expect(html).toContain("Results available");
   });
 
+  it("does not treat a failed results fetch as an empty unpublished season", async () => {
+    load.mockRejectedValue(new Error("db down"));
+    const html = renderToStaticMarkup(await X15ClassHub());
+    expect(html).toContain("Results temporarily unavailable");
+    expect(html).toContain("Published X-15 scorecards are temporarily unavailable.");
+    expect(html).not.toContain("Awaiting reviewed results");
+  });
+
   it("renders the live X-15 Performance Index leaderboard when scored events exist", async () => {
     loadIndex.mockResolvedValue({
       asOfDate: "2026-12-22",
       totalEvents: 2,
       totalSheets: 11,
-      betaNotice: "Beta Notice: Peak-anchored Best-3.",
+      betaNotice: "Peak-anchored Best-3.",
       events: [
         {
           eventSlug: "x15-world-championships-2026",

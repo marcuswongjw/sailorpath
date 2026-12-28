@@ -51,23 +51,27 @@ describe("Techno 293 Series Scoring Engine", () => {
     ).toBe(true);
   });
 
-  it("calculates cumulative series across GP1 and GP2 correctly", () => {
+  it("calculates cumulative series across GP1, GP2, and GP3 correctly", () => {
     const series = calculateTechno293SeriesResults(SINGAPORE_TECHNO293_REGATTAS);
 
-    // GP1 (8 races) + GP2 (9 races) = 17 races
-    expect(series.totalRacesCompleted).toBe(17);
-    expect(series.discardsApplied).toBe(4);
+    // GP1 (8 races) + GP2 (9 races) + GP3 (7 races) = 24 races
+    expect(series.totalRacesCompleted).toBe(24);
+    expect(series.discardsApplied).toBe(5);
     expect(series.competitors.length).toBe(8);
 
-    // Trevor Ng should be 1st overall in series
     const leader = series.competitors[0];
     expect(leader.name).toBe("Trevor Ng");
     expect(leader.rank).toBe(1);
 
-    // Addy Armand Anuar should be 2nd
     const second = series.competitors[1];
     expect(second.name).toBe("Addy Armand Anuar");
     expect(second.rank).toBe(2);
+
+    expect(series.rounds.map((round) => round.status)).toEqual([
+      "Completed",
+      "Completed",
+      "Completed",
+    ]);
   });
 
   it("enforces minimum 3 competitors requirement for division constitution per NoR 4.2", () => {

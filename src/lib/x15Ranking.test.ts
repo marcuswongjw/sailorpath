@@ -219,6 +219,7 @@ describe("x15Ranking v1.0 (X-15 Performance Index)", () => {
       expect(eraLin.indexScore).toBe(491.8);
       expect(kamil.indexScore).toBeGreaterThan(eraLin.indexScore);
       expect(kamil.betaNotice).toBe(X15_INDEX_BETA_NOTICE);
+      expect(kamil.betaNotice).not.toMatch(/beta/i);
     });
 
     it("weights Best 3 as 50% / 30% / 20% and excludes a 4th weaker event", () => {

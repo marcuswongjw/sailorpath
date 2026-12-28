@@ -535,9 +535,9 @@ export const ILCA_POLICY_NOTES = {
   dualSail:
     "Sailors younger than 15 may hold two sail numbers: one Optimist and one ILCA 4. Each is updated from the latest regatta of that class.",
   highPoints:
-    "ILCA 4, ILCA 6, and ILCA 7 use High Ranking Points: in a fleet of N, 1st earns N points, 2nd earns N−1, and so on. Best 3 of the last 5 ranking regattas (higher total is better).",
+    "ILCA 4 and ILCA 6 use High Ranking Points: in a fleet of N, 1st earns N points, 2nd earns N−1, and so on. Best 3 of the last 5 ranking regattas (higher total is better).",
   nationalList:
-    "ILCA 4 and ILCA 6 display sailors verified on their respective official Singapore Sailing Federation national ranking lists. ILCA 7 standings are computed directly from published regatta performance.",
+    "ILCA 4 and ILCA 6 display sailors verified on their respective official Singapore Sailing Federation national ranking lists.",
   squad:
     "ILCA 4 national squad (≤16, SGP nationality only, verified birth year and age ≤17 in intake year). SSF selects from the ranking as of 30 Jun (July intake) or 20 Dec (January intake); the table window follows the half each intake serves. From top 25: top 2 M/F overall, then top 2 M/F in the intake-year-16 bucket, then top 4 M/F in ≤15 bucket; fill remaining with next highest same gender.",
 } as const;

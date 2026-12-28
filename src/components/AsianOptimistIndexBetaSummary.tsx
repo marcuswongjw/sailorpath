@@ -81,7 +81,7 @@ export function AsianOptimistIndexBetaSummary({
         <div className="border-t border-cool-veil px-5 py-4 space-y-5 text-sm leading-6 text-charcoal">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl bg-sailcloth p-3.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Formula (V2)</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Formula (V2.3)</p>
               <p className="mt-1">
                 <code className="font-bold text-harbour">Ceiling × ((N_eff − P + 1) ÷ N_eff)^1.65 × Race × Recency</code>
               </p>

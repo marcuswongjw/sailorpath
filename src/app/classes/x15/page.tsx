@@ -28,7 +28,7 @@ import {
 } from "@/lib/x15";
 import { X15_LISTINGS, X15_OFFICIAL_CALENDAR_URL } from "@/lib/x15Calendar";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "X-15 wingfoil racing, events & results | SailorPath",
   description: "X-15 is World Sailing’s one-design wingfoil class. SailorPath publishes the 2026 Worlds and Asian Cup results, the Performance Index, equipment, and the 2027 calendar.",
@@ -71,6 +71,7 @@ export default async function X15ClassHub() {
   let hasAsianCupResults = false;
   let publishedSheets: RegattaRecord[] = [];
   let indexSnapshot: X15PerformanceIndexSnapshot | null = null;
+  let resultsUnavailable = false;
   try {
     const [regattas, snapshot] = await Promise.all([
       getCachedPublicRegattas(),
@@ -81,16 +82,21 @@ export default async function X15ClassHub() {
     hasAsianCupResults = publishedSheets.some((row) => row.eventSlug === "x15-asian-cup-2026");
     indexSnapshot = snapshot;
   } catch {
+    resultsUnavailable = true;
     hasReviewedResults = false;
   }
-  const status = x15WorldsStatus(today, hasReviewedResults);
-  const asianCupStatus = hasAsianCupResults
-    ? "Results available"
-    : today < "2026-12-18"
-      ? "Upcoming"
-      : today <= "2026-12-20"
-        ? "Racing window"
-        : "Awaiting reviewed results";
+  const status = resultsUnavailable
+    ? "Results temporarily unavailable"
+    : x15WorldsStatus(today, hasReviewedResults);
+  const asianCupStatus = resultsUnavailable
+    ? "Results temporarily unavailable"
+    : hasAsianCupResults
+      ? "Results available"
+      : today < "2026-12-18"
+        ? "Upcoming"
+        : today <= "2026-12-20"
+          ? "Racing window"
+          : "Awaiting reviewed results";
   const confirmedEvents = X15_LISTINGS.filter(
     (item) => item.startDate && item.endDate >= today,
   );
@@ -229,9 +235,11 @@ export default async function X15ClassHub() {
               Published X-15 results
             </h2>
             <p className="mt-1 max-w-2xl text-sm text-slate-soft">
-              {publishedSheets.length
-                ? `${publishedSheets.length} published X-15 ${publishedSheets.length === 1 ? "sheet" : "sheets"} on SailorPath.`
-                : "Published X-15 scorecards will appear here once they are available."}
+              {resultsUnavailable
+                ? "Published X-15 scorecards are temporarily unavailable. Please try again shortly."
+                : publishedSheets.length
+                  ? `${publishedSheets.length} published X-15 ${publishedSheets.length === 1 ? "sheet" : "sheets"} on SailorPath.`
+                  : "Published X-15 scorecards will appear here once they are available."}
             </p>
           </div>
           <Link

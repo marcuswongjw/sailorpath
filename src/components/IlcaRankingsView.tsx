@@ -308,16 +308,6 @@ export function IlcaRankingsView({
         >
           ILCA 6
         </Link>
-        <Link
-          href="/sg/ilca7"
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-colors ${
-            boatClass === "ILCA 7"
-              ? "bg-harbour text-white shadow-xs"
-              : "text-slate-800 hover:text-charcoal hover:bg-sailcloth font-bold"
-          }`}
-        >
-          ILCA 7
-        </Link>
         <span className="w-px h-4 bg-cool-veil mx-0.5" />
         <Link
           href="/sg/ilca/regattas"

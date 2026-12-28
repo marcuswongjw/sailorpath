@@ -422,6 +422,27 @@ describe("calculateWingfoilSeries with sw-monsoon", () => {
     expect(series.competitors[0].nettScore).toBe(2);
   });
 
+  it("includes completed SW Monsoon GP3 and scores 19 series races", () => {
+    const series = calculateWingfoilSeries(SINGAPORE_WINGFOIL_REGATTAS, "sw-monsoon");
+    expect(series.rounds.map((round) => round.id)).toEqual([
+      "sw-monsoon-series-gp1-2026",
+      "sw-monsoon-series-gp2-2026",
+      "sw-monsoon-series-gp3-2026",
+    ]);
+    expect(series.rounds.map((round) => round.status)).toEqual([
+      "Completed",
+      "Completed",
+      "Completed",
+    ]);
+    expect(series.rounds.find((round) => round.id === "sw-monsoon-series-gp3-2026")).toMatchObject({
+      raceCount: 3,
+      attendeeCount: 12,
+    });
+    expect(series.totalRacesCompleted).toBe(19);
+    expect(series.discardsApplied).toBe(4);
+    expect(series.competitors[0]?.name).toBe("Victoria Natasha Chew");
+  });
+
   it("evaluates women division and awards women champion when constituted (>= 3 sailors)", () => {
     const regattaWithWomen: WingfoilRegatta = {
       id: "ne-monsoon-series-gp1-2026",

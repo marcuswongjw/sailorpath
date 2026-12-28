@@ -51,7 +51,7 @@ export function RegattaEventHeader({
       : series === "ilca6"
       ? "/sg/ilca6"
       : series === "ilca7"
-      ? "/sg/ilca7"
+      ? "/classes/ilca7"
       : "/sg/optimist/gold";
   const classLabel =
     series === "ilca4"
@@ -76,7 +76,7 @@ export function RegattaEventHeader({
           href={rankingsHref}
           className="text-[var(--sp-harbour-teal)] hover:underline"
         >
-          {`${classLabel} rankings`}
+          {series === "ilca7" ? "ILCA 7 class hub" : `${classLabel} rankings`}
         </Link>
         <span className="text-[var(--sp-slate-soft)]" aria-hidden>
           /

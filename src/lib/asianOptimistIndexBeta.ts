@@ -7,7 +7,7 @@
  * unless a note says otherwise.
  */
 
-export const ASIAN_INDEX_BETA_VERSION = "V2";
+export const ASIAN_INDEX_BETA_VERSION = "V2.3";
 export const ASIAN_INDEX_BETA_DRAFT_DATE = "21 December 2026";
 export const ASIAN_INDEX_BETA_REVISION = "V2.3";
 export const ASIAN_INDEX_BETA_REVISION_DATE = "28 December 2026";

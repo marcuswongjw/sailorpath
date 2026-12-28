@@ -17,6 +17,7 @@ const QuickSearchModal = dynamic(() =>
 const publicLinks = [
   ["Results", "/results"],
   ["Rankings", "/rankings"],
+  ["Classes", "/classes"],
   ["Sailors", "/sailors"],
   ["Calendar", "/calendar"],
 ] as const;

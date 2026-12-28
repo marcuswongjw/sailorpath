@@ -36,7 +36,8 @@ describe("ILCA 7 class hub", () => {
     expect(html).toContain("1 published sheet");
     expect(html).toContain("Latest 23 Nov 2026");
     expect(html).toContain("2026 All Japan ILCA 7 Championship");
-    expect(html).toContain('href="/sg/ilca7"');
+    expect(html).not.toContain('href="/sg/ilca7"');
+    expect(html).not.toContain("Singapore ranking");
     expect(html).toContain('href="/results?class=ILCA%207&amp;country=SGP"');
     expect(html).toContain('href="/results?class=ILCA%207"');
     expect(html).toContain('href="/sailors?fleet=ilca7"');

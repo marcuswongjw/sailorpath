@@ -68,7 +68,7 @@ export function X15PerformanceIndexSection({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-bold uppercase tracking-wider text-harbour">
-              Live standings · Beta v1.0
+              Live standings · v1.0
             </p>
             <span className="rounded-full bg-aqua-mist px-2.5 py-0.5 text-[11px] font-bold text-harbour">
               {snapshot.totalEvents} scored {snapshot.totalEvents === 1 ? "event" : "events"} ·{" "}

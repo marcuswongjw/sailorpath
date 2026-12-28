@@ -3,6 +3,8 @@ import { toPublicRegattaResult } from "@/lib/publicRegattaResult";
 import { singleFlight } from "@/lib/singleFlight";
 import { publicProfileRegattaCondition } from "@/lib/publicProfileResults";
 import { missingFallbackSheets } from "@/lib/resultSheetIdentity";
+import { nameTokenKey } from "@/lib/nameMatch";
+import { collapseIlca6SailorsByIdentity, ilca6NationalListIdentity } from "@/lib/ilca6NationalList";
 import { unstable_cache } from "next/cache";
 import {
   CACHE_TAG_FLEET_RANKINGS,
@@ -1113,22 +1115,31 @@ async function computeIlcaRankingsBoard(
             division: r.division || "Open",
           });
         }
+        const liveSailorIdByToken = new Map<string, string>();
+        for (const sailor of ilcaSailors) {
+          const token = ilca6NationalListIdentity(sailor.name) || nameTokenKey(sailor.name);
+          if (token && !liveSailorIdByToken.has(token)) liveSailorIdByToken.set(token, sailor.id);
+        }
         for (const s of staticData.sailors) {
-          if (!ilcaSailors.some((is) => is.id === s.id || is.name.toLowerCase() === s.name.toLowerCase())) {
-            ilcaSailors.push({
-              id: s.id,
-              name: s.name,
-              gender: s.gender ?? null,
-              dob: s.dob ?? null,
-              nationality: s.nationality ?? "SGP",
-              sailNumber: s.sailNumber || "",
-              sailNumberIlca4: null,
-              ilca4NationalList: false,
-              ilca6NationalList: s.ilca6NationalList ?? null,
-              club: s.club || "",
-              handle: s.handle || "",
-            });
+          const token = ilca6NationalListIdentity(s.name) || nameTokenKey(s.name);
+          const liveId = token ? liveSailorIdByToken.get(token) : undefined;
+          if (liveId || ilcaSailors.some((is) => is.id === s.id || is.name.toLowerCase() === s.name.toLowerCase())) {
+            continue;
           }
+          ilcaSailors.push({
+            id: s.id,
+            name: s.name,
+            gender: s.gender ?? null,
+            dob: s.dob ?? null,
+            nationality: s.nationality ?? "SGP",
+            sailNumber: s.sailNumber || "",
+            sailNumberIlca4: null,
+            ilca4NationalList: false,
+            ilca6NationalList: s.ilca6NationalList ?? null,
+            club: s.club || "",
+            handle: s.handle || "",
+          });
+          if (token) liveSailorIdByToken.set(token, s.id);
         }
       } else if (boatClass === "ILCA 7") {
         const staticData = getStaticIlca7RankingsData();
@@ -1198,10 +1209,23 @@ async function computeIlcaRankingsBoard(
 
       if (boatClass === "ILCA 6") {
         const staticData = getStaticIlca6RankingsData();
+        const liveSailorIdByToken = new Map<string, string>();
+        for (const sailor of ilcaSailors) {
+          const token = ilca6NationalListIdentity(sailor.name) || nameTokenKey(sailor.name);
+          if (token && !liveSailorIdByToken.has(token)) liveSailorIdByToken.set(token, sailor.id);
+        }
+        const staticSailorById = new Map(staticData.sailors.map((sailor) => [sailor.id, sailor]));
         for (const sr of staticData.results) {
-          if (scoringIds.includes(sr.regattaId) && !ilcaResults.some((r) => r.regattaId === sr.regattaId && r.sailorId === sr.sailorId)) {
+          const staticSailor = staticSailorById.get(sr.sailorId);
+          const sailorId =
+            (staticSailor &&
+              liveSailorIdByToken.get(
+                ilca6NationalListIdentity(staticSailor.name) || nameTokenKey(staticSailor.name)
+              )) ||
+            sr.sailorId;
+          if (scoringIds.includes(sr.regattaId) && !ilcaResults.some((r) => r.regattaId === sr.regattaId && r.sailorId === sailorId)) {
             ilcaResults.push({
-              sailorId: sr.sailorId,
+              sailorId,
               regattaId: sr.regattaId,
               rank: sr.rank,
               isDns: sr.isDns ?? false,
@@ -1224,12 +1248,30 @@ async function computeIlcaRankingsBoard(
         }
       }
 
+      let rankingSailors = ilcaSailors;
+      let rankingResults = ilcaResults;
+      if (boatClass === "ILCA 6") {
+        const resultCountBySailorId = new Map<string, number>();
+        for (const result of ilcaResults) {
+          resultCountBySailorId.set(
+            result.sailorId,
+            (resultCountBySailorId.get(result.sailorId) ?? 0) + 1
+          );
+        }
+        const collapsed = collapseIlca6SailorsByIdentity(ilcaSailors, resultCountBySailorId);
+        rankingSailors = collapsed.sailors;
+        rankingResults = ilcaResults.map((result) => ({
+          ...result,
+          sailorId: collapsed.canonicalIdBySailorId.get(result.sailorId) ?? result.sailorId,
+        }));
+      }
+
       const ranked = computeIlcaRankings(
         boatClass,
         asOf,
-        ilcaSailors,
+        rankingSailors,
         ilcaRegattas,
-        ilcaResults,
+        rankingResults,
         {
           intakeYear: intakeYear ?? Number(asOf.slice(0, 4)),
           restrictToNationalList:
@@ -1254,6 +1296,7 @@ async function computeIlcaRankingsBoard(
           sailNumber: s.sailNumber ?? null,
           sailNumberIlca4: null,
           ilca4NationalList: null,
+          ilca6NationalList: s.ilca6NationalList ?? false,
           club: s.club ?? null,
           handle: s.handle ?? null,
         })),

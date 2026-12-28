@@ -27,7 +27,7 @@ const PUBLIC_RANKING_PATHS = [
   "/sg/ilca4/selection",
   "/sg/ilca6",
   "/sg/ilca6/selection",
-  "/sg/ilca7",
+  "/classes/ilca7",
   "/sg/wingfoil",
   "/sg/techno293",
   "/sg/iqfoil",

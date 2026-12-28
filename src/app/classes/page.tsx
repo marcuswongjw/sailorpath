@@ -48,7 +48,7 @@ const hubs = [
     name: "ILCA 7",
     className: "ILCA 7",
     status: "Class",
-    note: "The Men’s Olympic full-rig single-handed dinghy (7.06 m² rig), with class history, Singapore standings, and published ILCA 7 results.",
+    note: "The Men’s Olympic full-rig single-handed dinghy (7.06 m² rig), with class history and published ILCA 7 results.",
   },
   {
     href: "/classes/iqfoil",

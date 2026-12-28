@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "SailorPath Asian and Oceania Optimist Index Methodology | SailorPath",
   description:
-    "V2 Methodology for the SailorPath Asian and Oceania Optimist Index: Best-3 selection, convex scoring curve, depth-adjusted ceilings, and smooth recency taper.",
+    "V2.3 methodology for the SailorPath Asian and Oceania Optimist Index: Best-3 selection, convex scoring curve, depth-adjusted ceilings, and smooth recency taper.",
   alternates: { canonical: "/optimist/asian-index/methodology" },
 };
 

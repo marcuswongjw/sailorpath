@@ -15,6 +15,8 @@ describe("directory page links", () => {
   it("accepts legacy fleet links and repeated query parameters", () => {
     expect(directoryFilters({ q: [" Ana ", "Lee"], fleet: "ilca4" })).toMatchObject({ query: "Ana", fleet: "ilca4" });
     expect(directoryFilters({ fleet: "ilca" }).fleet).toBe("ilca4");
+    expect(directoryFilters({ fleet: "ilca6" }).fleet).toBe("ilca6");
+    expect(directoryFilters({ fleet: "ilca7" }).fleet).toBe("ilca7");
     expect(directoryFilters({ fleet: "guest" }).fleet).toBe("guest");
     expect(directoryPage(Array.from({ length: 65 }), ["2", "3"]).page).toBe(2);
   });
