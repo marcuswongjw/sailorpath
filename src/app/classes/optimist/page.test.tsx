@@ -35,6 +35,13 @@ describe("Optimist class hub", () => {
     expect(html).toContain("Axel Damgaard");
     expect(html).toContain("1958");
     expect(html).toContain("Denmark");
+    expect(html).toContain("1962");
+    expect(html).toContain("First World Championship");
+    expect(html).toContain("1973");
+    expect(html).toContain("International class");
+    expect(html).toContain(
+      "https://www.optiworld.org/default/news/new/text/2023-worlds-nor-is-posted",
+    );
     expect(html).toContain("31 December of the year");
     expect(html).toContain("IODA championship rule");
     expect(html).toContain("https://www.optiworld.org/");
@@ -43,6 +50,8 @@ describe("Optimist class hub", () => {
     );
     expect(html).toContain('href="/results?class=Optimist"');
     expect(html).toContain("All published Optimist results");
+    expect(html).toContain('href="/regattas/2026-optimist-world-championship"');
+    expect(html).toContain('href="/regattas/2026-optimist-asian-oceania-championship"');
     expect(html).toContain("1 published sheet");
     expect(html).toContain("Latest 20 Dec 2026");
     expect(html).toContain('href="/sg/optimist/gold"');

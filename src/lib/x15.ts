@@ -1,7 +1,7 @@
 import { sailingClassKeyOf } from "@/lib/classRegistry";
 import type { RegattaRecord } from "@/lib/ranking";
 
-export const X15_SOURCE_CHECKED_ON = "9 November 2026";
+export const X15_SOURCE_CHECKED_ON = "28 December 2026";
 
 export const X15_WORLDS_2026 = {
   eventSlug: "x15-world-championships-2026",
@@ -148,7 +148,13 @@ export const X15_HISTORY = [
     date: "4–8 November 2026",
     title: "Inaugural World Championships in Ibiza",
     copy: "107 riders from 24 nations (including 53 youth and junior sailors) gathered at Port Nàutic Ibiza for the first X-15 World Championships.",
-    href: "https://x-15class.org/blog/2026-x-15-world-championships-welcome-107-sailors-from-24-nations/",
+    href: "https://x-15class.org/blog/news/five-inaugural-x-15-world-champions-crowned-in-ibiza/",
+  },
+  {
+    date: "18–20 December 2026",
+    title: "First Asian Cup in Jomtien",
+    copy: "The class closed the 2026 season with the inaugural X-15 Asian Cup at Amara Watersports Club. The class preview listed 63 entered riders from 15 nations.",
+    href: "https://x-15class.org/blog/news/15-nations-to-line-up-at-the-first-x-15-asian-cup/",
   },
 ] as const;
 

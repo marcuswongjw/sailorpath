@@ -21,6 +21,7 @@ describe("class directory", () => {
     expect(html).toContain('href="/classes/x15"');
     expect(html).toContain('href="/classes/optimist"');
     expect(html).toContain('href="/classes/ilca4"');
+    expect(html.indexOf("Class guides")).toBeLessThan(html.indexOf("Classes with published results"));
     expect(html).not.toContain('href="/classes/ilca"');
     expect(html).not.toContain("Singapore standings and results");
     expect(html).not.toContain(">Beta<");
@@ -45,6 +46,7 @@ describe("class directory", () => {
     expect(html).toContain('href="/sg/iqfoil"');
     expect(html).toContain("Singapore iQFOiL results");
     expect(html).toContain("the X-15 Performance Index");
+    expect(html).toContain("1 published sheet");
     expect(html).not.toContain("no SailorPath ranking");
   });
   it("retains guides and explains unavailable results", async () => {

@@ -3,7 +3,7 @@ import type { RegattaCalendarEntry } from "@/lib/calendar/singaporeRegattas2026"
 
 /**
  * Upcoming X-15 events from the class's official calendar:
- * https://x-15class.org/events/ (checked 8 November 2026).
+ * https://x-15class.org/events/ (checked 28 December 2026).
  *
  * Events with published dates become dated calendar cards. Events the class
  * lists only by month, or as TBD, stay in the "Dates to be confirmed" section
@@ -125,7 +125,6 @@ export const X15_LISTINGS: readonly X15Listing[] = [
     notes: "Listed on the official X-15 Class calendar. Venue and entry details are published by the organiser.",
   },
   { slug: "x15-america-one-racing-tour-3-2027", name: "America One Racing Foiling Tour #3", year: "2027", period: "July 2027", venue: "Cascade Locks, Oregon, USA", region: "International", geography: "US" },
-  { slug: "us-wingfoil-nationals-2027", name: "US Wingfoil Nationals", year: "2027", period: "July 2027", venue: "San Francisco, California, USA", region: "International", geography: "US" },
   {
     slug: "x15-peru-exhibition-2027",
     name: "X-15 Peru Exhibition",
@@ -140,6 +139,21 @@ export const X15_LISTINGS: readonly X15Listing[] = [
     officialUrl: X15_OFFICIAL_CALENDAR_URL,
     notes: "Exhibition event listed on the official X-15 Class calendar.",
   },
+  {
+    slug: "us-wingfoil-nationals-2027",
+    name: "US Wingfoil Nationals",
+    year: "2027",
+    period: "15–18 July 2027",
+    startDate: "2027-07-15",
+    endDate: "2027-07-18",
+    venue: "San Francisco, California, USA",
+    region: "International",
+    geography: "US",
+    organizer: "X-15 Class",
+    officialUrl: X15_OFFICIAL_CALENDAR_URL,
+    notes: "Listed with exact dates on the official X-15 Class calendar.",
+  },
+  { slug: "x15-amaala-yacht-club-2027", name: "Amaala Yacht Club", year: "2027", period: "July 2027", venue: "Amaala Yacht Club, Saudi Arabia", region: "International", geography: "SA" },
   {
     slug: "x15-games-scotland-2027",
     name: "X-15 Games Scotland",
@@ -169,25 +183,25 @@ export const X15_LISTINGS: readonly X15Listing[] = [
     notes: "Listed on the official X-15 Class calendar.",
   },
   { slug: "x15-games-uk-2027", name: "X-15 Games UK", year: "2027", period: "Late August 2027", venue: "Portland, United Kingdom", region: "Europe", geography: "GB" },
-  { slug: "x15-south-american-championships-2027", name: "X-15 South American Championships", year: "2027", period: "September 2027", venue: "Búzios, Brazil", region: "International", geography: "BR" },
-  { slug: "x15-world-championships-2027", name: "X-15 World Championships 2027", year: "2027", period: "October 2027", venue: "Soma Bay, Egypt", region: "International", geography: "EG" },
+  {
+    slug: "x15-south-american-championships-2027",
+    name: "X-15 South American Championships",
+    year: "2027",
+    period: "28–31 October 2027",
+    startDate: "2027-10-28",
+    endDate: "2027-10-31",
+    venue: "Buenos Aires, Argentina",
+    region: "International",
+    geography: "AR",
+    organizer: "X-15 Class",
+    officialUrl: X15_OFFICIAL_CALENDAR_URL,
+    notes: "Listed with exact dates on the official X-15 Class calendar.",
+  },
+  { slug: "x15-world-championships-2027", name: "X-15 World Championships 2027", year: "2027", period: "October 2027", venue: "Venue to be confirmed", region: "International", geography: "INT" },
   { slug: "x15-games-hong-kong-2027", name: "X-15 Games Hong Kong", year: "2027", period: "October 2027", venue: "Hong Kong", region: "Asia", geography: "HK" },
   { slug: "x15-european-championships-2027", name: "X-15 European Championships", year: "2027", period: "November 2027", venue: "Ibiza, Spain", region: "Europe", geography: "ES" },
   { slug: "x15-america-one-racing-tour-4-2027", name: "America One Racing Foiling Tour #4", year: "2027", period: "November 2027", venue: "Pensacola, Florida, USA", region: "International", geography: "US" },
-  {
-    slug: "x15-youth-world-championships-2027",
-    name: "X-15 Youth World Championships",
-    year: "2027",
-    period: "10–18 December 2027",
-    startDate: "2027-12-10",
-    endDate: "2027-12-18",
-    venue: "La Palma, Spain",
-    region: "Europe",
-    geography: "ES",
-    organizer: "X-15 Class",
-    officialUrl: X15_OFFICIAL_CALENDAR_URL,
-    notes: "Listed on the official X-15 Class calendar.",
-  },
+  { slug: "x15-youth-world-championships-2027", name: "X-15 Youth World Championships", year: "2027", period: "December 2027 (TBC)", venue: "La Palma, Spain", region: "Europe", geography: "ES" },
   { slug: "x15-games-thailand-2027", name: "X-15 Games Thailand", year: "2027", period: "December 2027", venue: "Thailand", region: "Asia", geography: "TH" },
   { slug: "x15-games-china-2027", name: "X-15 Games China", year: "2027", period: "Date to be announced", venue: "China", region: "Asia", geography: "CN" },
   { slug: "x15-games-france-2027", name: "X-15 Games France", year: "2027", period: "Date to be announced", venue: "Marseille, France", region: "Europe", geography: "FR" },

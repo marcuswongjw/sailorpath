@@ -12,24 +12,48 @@ export const metadata: Metadata = {
   alternates: { canonical: "/classes/optimist" },
 };
 
+export const dynamic = "force-dynamic";
+
 const iodaHistoryHref =
   "https://www.optiworld.org/default/news/new/text/clark-mills-the-designer-of-the-optimist-inducted-into-us-hall-of-fame";
+const iodaAnniversaryHref =
+  "https://www.optiworld.org/default/news/new/text/2023-worlds-nor-is-posted";
 
 const history = [
   {
     year: "1947",
     title: "Clearwater, Florida",
     body: "Clark Mills designed the pram for the Optimist Club after Clifford McKay asked for a cheap boat children could build and sail. Mills gave the design away and took no royalties.",
+    href: iodaHistoryHref,
+    source: "IODA account",
   },
   {
     year: "1958",
     title: "Denmark",
     body: "Axel Damgaard took a boat home to Denmark. The rig was modified, and that boat became the International Optimist.",
+    href: iodaHistoryHref,
+    source: "IODA account",
+  },
+  {
+    year: "1962",
+    title: "First World Championship",
+    body: "IODA records the Optimist World Championship from 1962. The 2023 championship marked the 60th anniversary of that event.",
+    href: iodaAnniversaryHref,
+    source: "IODA notice",
+  },
+  {
+    year: "1973",
+    title: "International class",
+    body: "The Optimist became an IYRU, now World Sailing, international class. IODA marked the 50th anniversary of that recognition in 2023.",
+    href: iodaAnniversaryHref,
+    source: "IODA notice",
   },
 ] as const;
 
 const sailorPathLinks = [
   ["/results?class=Optimist", "All published Optimist results"],
+  ["/regattas/2026-optimist-world-championship", "2026 Optimist World Championship"],
+  ["/regattas/2026-optimist-asian-oceania-championship", "2026 Optimist Asian & Oceanian Championship"],
   ["/sg/optimist/gold", "Singapore Optimist Gold, Best 3 of 5"],
   ["/sg/optimist/silver", "Singapore Optimist Silver, Best 3 of 5"],
   ["/sg/optimist/selection", "2026 Singapore Optimist selection trials (member access)"],
@@ -109,7 +133,7 @@ export default async function OptimistClassHub() {
       <section className="rounded-2xl border border-cool-veil bg-warm-white p-5 sm:p-6" aria-labelledby="optimist-history-heading">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Class history</p>
         <h2 id="optimist-history-heading" className="mt-2 text-2xl font-black text-harbour-shadow">
-          From a Florida pram to the International Optimist
+          From a Florida pram to the world championship class
         </h2>
         <ol className="mt-5 space-y-4 border-l border-cool-veil pl-5">
           {history.map((item) => (
@@ -119,13 +143,13 @@ export default async function OptimistClassHub() {
               <h3 className="mt-0.5 text-sm font-bold text-charcoal">{item.title}</h3>
               <p className="mt-1 text-sm leading-6 text-slate-soft">{item.body}</p>
               <a
-                href={iodaHistoryHref}
+                href={item.href}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-harbour hover:underline"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                IODA account
+                {item.source}
               </a>
             </li>
           ))}
@@ -137,11 +161,12 @@ export default async function OptimistClassHub() {
           On SailorPath
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-soft">
-          Singapore Optimist racing is split into Gold and Silver fleets. Gold is the ranking
-          fleet for sailors who have entered Gold. Silver is the development ranking fleet.
-          Both use Best 3 of 5. Selection trials are available to registered members.
-          The SailorPath Asian and Oceania Optimist Index is an independent SailorPath
-          initiative, not an official index. It is currently in beta version.
+          SailorPath publishes Optimist scorecards from club, national, continental, and
+          world championship racing. Singapore Optimist racing is split into Gold and Silver
+          fleets. Gold is the ranking fleet for sailors who have entered Gold. Silver is the
+          development ranking fleet. Both use Best 3 of 5. Selection trials are available to
+          registered members. The SailorPath Asian and Oceania Optimist Index is an
+          independent SailorPath initiative, not an official index. It is currently in beta version.
           {resultsNote ? ` ${resultsNote}` : ""}
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

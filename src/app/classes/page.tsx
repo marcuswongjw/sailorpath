@@ -18,20 +18,23 @@ const hubs = [
   {
     href: "/classes/x15",
     name: "X-15",
+    className: "X-15",
     status: "Class",
-    note: "Worlds and Asian Championship context, with class history and the X-15 Performance Index.",
+    note: "World Sailing’s one-design wingfoil class, with the completed 2026 Worlds and Asian Cup, published results, and the X-15 Performance Index.",
   },
   {
     href: "/classes/optimist",
     name: "Optimist",
+    className: "Optimist",
     status: "Class",
-    note: "The one-design pram for young sailors, with class history and links to Singapore standings and the Asian & Oceania Optimist Index.",
+    note: "The one-design pram for young sailors, with class history, Singapore Gold and Silver standings, published results, and the Asian & Oceania Optimist Index.",
   },
   {
     href: "/classes/ilca4",
     name: "ILCA 4",
+    className: "ILCA 4",
     status: "Class",
-    note: "The youth single-handed dinghy pathway class, with links to Singapore standings, member selection, and published ILCA 4 results.",
+    note: "The youth single-handed dinghy pathway class, with ILCA age bands, Singapore standings, member selection, and published ILCA 4 results.",
   },
 ] as const;
 
@@ -47,6 +50,7 @@ export default async function ClassesIndexPage() {
   } catch {
     available = false;
   }
+  const summaries = new Map(classes.map((item) => [item.name, item]));
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
       <header className="rounded-3xl border border-harbour/15 bg-harbour-shadow px-6 py-8 text-sailcloth shadow-sm sm:px-10 sm:py-12">
@@ -57,13 +61,44 @@ export default async function ClassesIndexPage() {
           Classes on SailorPath
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-soft-aqua sm:text-lg">
-          Browse published results by class, explore Singapore standings and
-          learn about the boats and boards behind the racing.
+          Open a class guide for the boat, who races it, and the SailorPath
+          results and standings for that class. Classes that do not yet have a
+          guide are listed with their published scorecards below.
         </p>
       </header>
 
+      <section className="space-y-4" aria-label="Class guides">
+        <h2 className="text-2xl font-bold text-harbour-shadow">Class guides</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+        {hubs.map((hub) => {
+          const summary = summaries.get(hub.className);
+          return (
+          <Link
+            key={hub.href}
+            href={hub.href}
+            className="rounded-2xl border border-cool-veil bg-warm-white p-6 shadow-xs hover:border-harbour"
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-harbour">{hub.status}</p>
+            <h3 className="mt-2 text-2xl font-black text-harbour-shadow">{hub.name}</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-soft">{hub.note}</p>
+            {summary ? (
+              <p className="mt-3 text-sm font-semibold text-harbour">
+                {sheetCountLabel(summary.sheetCount)}
+                {summary.latestDate ? ` · Latest ${formatShortDate(summary.latestDate)}` : ""}
+              </p>
+            ) : null}
+          </Link>
+          );
+        })}
+        </div>
+      </section>
+
       <section aria-label="Classes with published results" className="space-y-4">
         <h2 className="text-2xl font-bold text-harbour-shadow">Classes with published results</h2>
+        <p className="max-w-2xl text-sm leading-6 text-slate-soft">
+          These cards cover every class with published scorecards, including
+          classes that do not yet have a guide.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {classes.map((item) => {
             const extraLinks = PUBLIC_CLASS_DIRECTORY_LINKS[item.name] ?? [];
@@ -88,23 +123,6 @@ export default async function ClassesIndexPage() {
           })}
         </div>
         {!classes.length && <p className="text-sm text-slate-soft">{available ? "No published class scorecards are available yet." : "Class results are temporarily unavailable. Please try again shortly."}</p>}
-      </section>
-
-      <section className="space-y-4" aria-label="Class guides">
-        <h2 className="text-2xl font-bold text-harbour-shadow">Class guides</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-        {hubs.map((hub) => (
-          <Link
-            key={hub.href}
-            href={hub.href}
-            className="rounded-2xl border border-cool-veil bg-warm-white p-6 shadow-xs hover:border-harbour"
-          >
-            <p className="text-xs font-bold uppercase tracking-wider text-harbour">{hub.status}</p>
-            <h2 className="mt-2 text-2xl font-black text-harbour-shadow">{hub.name}</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-soft">{hub.note}</p>
-          </Link>
-        ))}
-        </div>
       </section>
     </div>
   );

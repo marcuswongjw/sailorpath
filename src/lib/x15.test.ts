@@ -25,7 +25,10 @@ describe("X-15 results preparation", () => {
     expect(X15_CALENDAR_ENTRIES.length + X15_PENDING_EVENTS.length).toBe(X15_LISTINGS.length);
     expect(X15_CALENDAR_ENTRIES.some((e) => e.slug === "x15-asian-cup-2026")).toBe(true);
     expect(X15_CALENDAR_ENTRIES.some((e) => e.slug === "singapore-open-windsurfing-foiling-2027")).toBe(true);
-    expect(X15_CALENDAR_ENTRIES.some((e) => e.slug === "x15-youth-world-championships-2027")).toBe(true);
+    expect(X15_PENDING_EVENTS.some((e) => e.slug === "x15-youth-world-championships-2027")).toBe(true);
+    expect(X15_CALENDAR_ENTRIES.some((e) => e.slug === "us-wingfoil-nationals-2027")).toBe(true);
+    expect(X15_CALENDAR_ENTRIES.some((e) => e.slug === "x15-south-american-championships-2027")).toBe(true);
+    expect(X15_PENDING_EVENTS.some((e) => e.slug === "x15-amaala-yacht-club-2027")).toBe(true);
     expect(X15_PENDING_EVENTS.some((e) => e.slug === "x15-world-championships-2027")).toBe(true);
     expect(X15_EQUIPMENT_OVERVIEW.divisions).toHaveLength(6);
     expect(X15_NATIONAL_ASSOCIATIONS.some((a) => a.country === "Singapore")).toBe(true);
