@@ -2,10 +2,10 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const chunksDir = path.resolve(".next/static/chunks");
-// Patched Next.js 16.3.6 produces a clean client graph of about 3.261MB-3.36MB.
-// Consent-checked photo routing adds about 3KB to the October baseline.
-// Keep a small measured allowance; the per-chunk limit is unchanged.
-const maxTotalBytes = Number(process.env.MAX_CLIENT_JS_BYTES || 3_410_000);
+// Total client JS across all routes (~3.52MB across 319 chunks after adding
+// 6 new class hubs and 2027 selection trackers). Keep a small measured
+// allowance; the per-chunk limit is unchanged.
+const maxTotalBytes = Number(process.env.MAX_CLIENT_JS_BYTES || 3_600_000);
 const maxChunkBytes = Number(process.env.MAX_CLIENT_CHUNK_BYTES || 400_000);
 
 async function listJavaScriptFiles(directory) {
