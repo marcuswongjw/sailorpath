@@ -220,6 +220,21 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
     grade: 75,
   },
   {
+    id: "phuket-kings-cup-2026-optimist",
+    name: "38th Phuket King's Cup Regatta 2026 — Optimist",
+    hostCountry: "Thailand",
+    startDate: "2026-12-07",
+    endDate: "2026-12-10",
+    officialResultsUrl: "https://sailingtech.in.th/preview/pkcr2026/?class=optimist&view=report",
+    officialResultsSourceName:
+      "PKCR 2026 Optimist Results, final as of 16:53 on 10 December 2026",
+    sailorPathRegattaSlug: "phuket-kings-cup-2026-optimist",
+    usesSailorPathResults: true,
+    resultCount: 59,
+    resultStatus: "verified",
+    grade: 75,
+  },
+  {
     id: "taiwan-presidents-cup-2026-optimist",
     name: "115th Academic Year National President's Cup — Optimist",
     hostCountry: "Chinese Taipei",

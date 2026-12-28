@@ -1,44 +1,20 @@
-export const PUBLIC_CLASS_HUBS = [
-  {
-    name: "Optimist",
-    href: "/sg/optimist/gold",
-    tagline: "Gold and Silver fleet rankings",
-    note: "Standings from published, reviewed class results.",
-  },
-  {
-    name: "ILCA 4",
-    href: "/sg/ilca4",
-    tagline: "Youth national ranking",
-    note: "Singapore ranking and race-by-race results.",
-  },
-  {
-    name: "ILCA 6",
-    href: "/sg/ilca6",
-    tagline: "National high points ranking",
-    note: "Best 3 of 5 events in the current series.",
-  },
-  {
-    name: "ILCA 7",
-    href: "/sg/ilca7",
-    tagline: "Class standings and results",
-    note: "Follow fleet finishes and individual race scores.",
-  },
-  {
-    name: "WingFoil",
-    href: "/sg/wingfoil",
-    tagline: "Sprint slalom standings",
-    note: "Heat finishes and discards across the series.",
-  },
-  {
-    name: "Techno 293",
-    href: "/sg/techno293",
-    tagline: "One Design series standings",
-    note: "Southwest Monsoon series and race scorecards.",
-  },
-  {
-    name: "iQFOiL",
-    href: "/sg/iqfoil",
-    tagline: "Published regatta results",
-    note: "Published scorecards, sailor results and individual race scores.",
-  },
-] as const;
+export type PublicClassDirectoryLink = {
+  href: string;
+  label: string;
+};
+
+/** Extra destinations shown on each /classes card, beyond the class results filter. */
+export const PUBLIC_CLASS_DIRECTORY_LINKS: Record<string, readonly PublicClassDirectoryLink[]> = {
+  Optimist: [
+    { href: "/sg/optimist/gold", label: "Singapore Gold rankings" },
+    { href: "/sg/optimist/silver", label: "Singapore Silver rankings" },
+    { href: "/optimist/asian-index", label: "Asian & Oceania Index" },
+  ],
+  "ILCA 4": [{ href: "/sg/ilca4", label: "Singapore ILCA 4 ranking" }],
+  "ILCA 6": [{ href: "/sg/ilca6", label: "Singapore ILCA 6 ranking" }],
+  "ILCA 7": [{ href: "/sg/ilca7", label: "Singapore ILCA 7 ranking" }],
+  WingFoil: [{ href: "/sg/wingfoil", label: "Singapore WingFoil series" }],
+  "Techno 293": [{ href: "/sg/techno293", label: "Singapore Techno 293 series" }],
+  iQFOiL: [{ href: "/sg/iqfoil", label: "Singapore iQFOiL results" }],
+  "X-15": [{ href: "/classes/x15#index", label: "X-15 Performance Index" }],
+};

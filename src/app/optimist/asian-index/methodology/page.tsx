@@ -3,7 +3,8 @@ import Link from "next/link";
 import { AsianIndexTable } from "@/components/AsianIndexTable";
 import {
   ASIAN_INDEX_BETA_DRAFT_DATE,
-  ASIAN_INDEX_BETA_VERSION,
+  ASIAN_INDEX_BETA_REVISION,
+  ASIAN_INDEX_BETA_REVISION_DATE,
   ASIAN_INDEX_GRADES,
   ASIAN_INDEX_GRADE_75_CRITERIA,
   ASIAN_INDEX_MNA_REGIONS,
@@ -142,15 +143,15 @@ export default function AsianOptimistIndexMethodologyPage() {
             ← SailorPath Asian and Oceania Optimist Index
           </Link>
           <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.18em] text-soft-aqua">
-            Methodology · {ASIAN_INDEX_BETA_VERSION}
+            Methodology · {ASIAN_INDEX_BETA_REVISION}
           </p>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
             Asian &amp; Oceania Optimist Index: Methodology
           </h1>
           <p className="mt-3 text-base leading-7 text-sailcloth">
-            {ASIAN_INDEX_BETA_VERSION}, dated {ASIAN_INDEX_BETA_DRAFT_DATE}. Uses Best-3 selection, a convex scoring
-            curve, depth-adjusted event ceilings, and a smooth recency taper. This is an independent analytical index,
-            not an official IODA or national federation ranking.
+            {ASIAN_INDEX_BETA_REVISION}, dated {ASIAN_INDEX_BETA_REVISION_DATE}. V2 launched on {ASIAN_INDEX_BETA_DRAFT_DATE}.
+            Uses Best-3 selection, a convex scoring curve, depth-adjusted event ceilings, and a smooth recency taper.
+            This is an independent analytical index, not an official IODA or national federation ranking.
           </p>
         </div>
       </header>
@@ -386,6 +387,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "V2.2 (Beta)",
                 "28 December 2026",
                 "Showed the calculation date, recency weights, unconfirmed ages, and unknown sex on the live Index; published HKODA as Hong Kong's Grade 75 open and the three recency clocks; date-stamped the worked examples and showed live recency beside them; labelled national example points as 50–70; linked Index results to canonical event-hub sheets.",
+              ],
+              [
+                "V2.3 (Beta)",
+                "28 December 2026",
+                "Designated 38th Phuket King's Cup 2026 Optimist as a Thailand Grade 75 open (59 starters, 10 races, 6 MNAs) after the official notice-board HTML matched the published sheet. Dropped Japan from the open national-championship nomination list now that All Japan 2026 is scored.",
               ],
             ]}
           />

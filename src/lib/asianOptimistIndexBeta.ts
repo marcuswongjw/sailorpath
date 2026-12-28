@@ -9,6 +9,8 @@
 
 export const ASIAN_INDEX_BETA_VERSION = "V2 (Beta)";
 export const ASIAN_INDEX_BETA_DRAFT_DATE = "21 December 2026";
+export const ASIAN_INDEX_BETA_REVISION = "V2.3 (Beta)";
+export const ASIAN_INDEX_BETA_REVISION_DATE = "28 December 2026";
 export const ASIAN_INDEX_NAME = "SailorPath Asian and Oceania Optimist Index";
 export const ASIAN_INDEX_PATH = "/optimist/asian-index";
 export const ASIAN_INDEX_METHODOLOGY_PATH = `${ASIAN_INDEX_PATH}/methodology`;
@@ -338,13 +340,13 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     id: "phuket-kings-cup",
     name: "Phuket King's Cup",
     host: "THA",
-    dates: "Winter season",
+    dates: "7–10 Dec 2026 · Phuket",
     grade: 75,
-    starters: null,
-    verifiedMnas: null,
-    races: null,
-    check: "open",
-    note: "Open for nomination. Needs entry-list evidence against the 50-sailor and 4-MNA criteria.",
+    starters: 59,
+    verifiedMnas: 6,
+    races: 10,
+    check: "meets",
+    note: "38th Phuket King's Cup 2026 Optimist: 59 starters, 10 races, 6 MNAs. Official notice board links the SailingTech final HTML; no official PDF was published. Shares the Thailand host cap with Thailand International and Eastern Seaboard.",
   },
   {
     id: "mussanah-race-week",
@@ -456,7 +458,7 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
   },
   {
     id: "other-national-championships",
-    name: "Hong Kong, Japan, UAE, Oman and other Asian & Oceanian national championships",
+    name: "Hong Kong, UAE, Oman and other Asian & Oceanian national championships",
     host: "Various",
     dates: "Open for nomination",
     grade: 40,

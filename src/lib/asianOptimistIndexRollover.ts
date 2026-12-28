@@ -24,6 +24,7 @@ export function annualSeriesKey(event: { name: string; indexRole: string; isWorl
     [/hkoda open and national championships?/, "hkoda-open"],
     [/mussanah race week/, "mussanah-race-week"],
     [/eastern seaboard regatta/, "eastern-seaboard"],
+    [/phuket king.?s cup/, "phuket-kings-cup"],
     [/regatta of champions/, "regatta-of-champions"],
     [/r\.o\.c\. kosmos/, "roc-kosmos"],
   ];

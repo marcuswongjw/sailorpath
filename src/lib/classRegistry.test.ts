@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   canonicalBoatClass,
   publishedResultClasses,
+  publishedResultClassSummaries,
   matchesSailingClass,
   requiresExplicitImportMetadata,
   resolveSailingClass,
@@ -14,6 +15,18 @@ describe("classRegistry", () => {
       .map((boatClass) => ({boatClass, raceCount: 3, totalFleetSize: 10}));
     expect(publishedResultClasses([...rows, {boatClass: "Future class", raceCount: 0, totalFleetSize: 0}]))
       .toEqual(["29er", "420", "iQFOiL", "Windfoil", "Windsurfing", "Windsurfing LT", "WingFoil"].sort((a,b) => a.localeCompare(b)));
+  });
+  it("summarises published sheet counts and the latest scored date per class", () => {
+    expect(publishedResultClassSummaries([
+      { boatClass: "Optimist", raceCount: 6, totalFleetSize: 78, date: "2026-10-03", endDate: "2026-10-04" },
+      { boatClass: "Optimist", raceCount: 8, totalFleetSize: 53, date: "2026-09-26" },
+      { boatClass: "iQFoil", raceCount: 12, totalFleetSize: 8, date: "2026-09-06" },
+      { boatClass: "iQFOiL", raceCount: 5, totalFleetSize: 2, date: "2026-03-14" },
+      { boatClass: "Optimist", raceCount: 0, totalFleetSize: 10, date: "2026-12-01" },
+    ])).toEqual([
+      { name: "iQFOiL", sheetCount: 2, latestDate: "2026-09-06" },
+      { name: "Optimist", sheetCount: 2, latestDate: "2026-10-04" },
+    ]);
   });
   it("normalizes approved aliases without merging board disciplines", () => {
     expect(canonicalBoatClass("Laser 4.7")).toBe("ILCA 4");

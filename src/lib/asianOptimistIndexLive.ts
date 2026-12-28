@@ -508,7 +508,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v2-eligibility"],
+  ["asian-optimist-index-live-v2-kings-cup"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],

@@ -22,6 +22,10 @@ describe("Asian Optimist Index methodology page", () => {
     expect(html).toContain("68.61");
     expect(html).toContain("is not a 40-point national score");
     expect(html).toContain("V2.2 (Beta)");
+    expect(html).toContain("V2.3 (Beta)");
+    expect(html).toContain("dated 28 December 2026");
+    expect(html).toContain("V2 launched on 21 December 2026");
+    expect(html).toContain("Phuket King");
     expect(html).not.toContain("added symmetric Power Rating");
     expect(html).toContain("0.9× ceiling factor");
   });

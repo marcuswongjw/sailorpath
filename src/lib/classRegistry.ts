@@ -239,8 +239,46 @@ export function sailingClassAliasRows(): Array<{ token: string; label: string }>
   );
 }
 
+export type PublishedResultClassSummary = {
+  name: string;
+  sheetCount: number;
+  latestDate: string | null;
+};
+
+function publishedSheetDate(row: { date?: string | null; endDate?: string | null }): string | null {
+  const value = String(row.endDate || row.date || "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+}
+
+/** Published scored sheets grouped by canonical class, with volume and latest date. */
+export function publishedResultClassSummaries(
+  rows: readonly {
+    boatClass?: string | null;
+    raceCount?: number | null;
+    totalFleetSize: number;
+    date?: string | null;
+    endDate?: string | null;
+  }[]
+): PublishedResultClassSummary[] {
+  const byClass = new Map<string, { sheetCount: number; latestDate: string | null }>();
+  for (const row of rows) {
+    if ((row.raceCount || 0) <= 0 || row.totalFleetSize <= 0) continue;
+    const name = canonicalBoatClass(row.boatClass);
+    if (!name) continue;
+    const sheetDate = publishedSheetDate(row);
+    const current = byClass.get(name) ?? { sheetCount: 0, latestDate: null };
+    current.sheetCount += 1;
+    if (sheetDate && (!current.latestDate || sheetDate > current.latestDate)) {
+      current.latestDate = sheetDate;
+    }
+    byClass.set(name, current);
+  }
+  return [...byClass.entries()]
+    .map(([name, summary]) => ({ name, ...summary }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** Distinct published classes with scored sheets, independent of featured hubs. */
 export function publishedResultClasses(rows: readonly { boatClass?: string | null; raceCount?: number | null; totalFleetSize: number }[]): string[] {
-  return [...new Set(rows.filter((row) => (row.raceCount || 0) > 0 && row.totalFleetSize > 0)
-    .map((row) => canonicalBoatClass(row.boatClass)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  return publishedResultClassSummaries(rows).map((summary) => summary.name);
 }

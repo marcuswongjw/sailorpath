@@ -24,6 +24,8 @@ describe("Optimist class hub", () => {
     expect(html).toContain('href="/sg/optimist/silver"');
     expect(html).toContain('href="/sg/optimist/selection"');
     expect(html).toContain('href="/optimist/asian-index"');
+    expect(html).toContain("Asian and Oceania Optimist Index, V2 (Beta)");
+    expect(html).not.toContain("V1.1");
     expect(html).toContain('href="/optimist/asian-index/methodology"');
     expect(html).toContain("2026 Singapore Optimist selection trials");
     expect(html).toContain("Singapore Gold and Silver Fleet Ranking.");

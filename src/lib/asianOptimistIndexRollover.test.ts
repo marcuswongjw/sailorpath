@@ -26,6 +26,7 @@ describe("annual Index rollover", () => {
     const nextBoys = event("2026 Optimist European Championship — Boys", "2026-07-31");
     expect(selectActiveIndexEvents([boys, girls, nextBoys], now)).toEqual([girls, nextBoys]);
     expect(annualSeriesKey(event("2026 Asian & Oceanian Championship", "2026-12-19"))).not.toBe(annualSeriesKey(nextBoys));
+    expect(annualSeriesKey(event("38th Phuket King's Cup Regatta 2026 — Optimist", "2026-12-10"))).toBe("phuket-kings-cup:overall");
   });
   it("expires unrecognised events after twelve months", () => {
     expect(selectActiveIndexEvents([event("One-off invitational", "2025-01-01")], now)).toEqual([]);

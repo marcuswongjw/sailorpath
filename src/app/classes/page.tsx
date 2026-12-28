@@ -1,6 +1,7 @@
 import { getCachedPublicRegattas } from "@/lib/queries";
-import { publishedResultClasses } from "@/lib/classRegistry";
-import { PUBLIC_CLASS_HUBS } from "@/lib/publicClassHubs";
+import { publishedResultClassSummaries } from "@/lib/classRegistry";
+import { PUBLIC_CLASS_DIRECTORY_LINKS } from "@/lib/publicClassHubs";
+import { formatShortDate } from "@/lib/dates";
 import { ClassSilhouetteIcon } from "@/components/ui/ClassSilhouetteIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,7 +17,7 @@ const hubs = [
     href: "/classes/x15",
     name: "X-15",
     status: "Beta",
-    note: "Worlds and Asian Championship context, with class history and no SailorPath ranking.",
+    note: "Worlds and Asian Championship context, with class history and the X-15 Performance Index.",
   },
   {
     href: "/classes/optimist",
@@ -32,11 +33,15 @@ const hubs = [
   },
 ] as const;
 
+function sheetCountLabel(count: number): string {
+  return `${count} published ${count === 1 ? "sheet" : "sheets"}`;
+}
+
 export default async function ClassesIndexPage() {
-  let classes: string[] = [];
+  let classes: ReturnType<typeof publishedResultClassSummaries> = [];
   let available = true;
   try {
-    classes = publishedResultClasses(await getCachedPublicRegattas());
+    classes = publishedResultClassSummaries(await getCachedPublicRegattas());
   } catch {
     available = false;
   }
@@ -58,18 +63,24 @@ export default async function ClassesIndexPage() {
       <section aria-label="Classes with published results" className="space-y-4">
         <h2 className="text-2xl font-bold text-harbour-shadow">Classes with published results</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {classes.map((name) => {
-            const hub = PUBLIC_CLASS_HUBS.find((item) => item.name === name);
+          {classes.map((item) => {
+            const extraLinks = PUBLIC_CLASS_DIRECTORY_LINKS[item.name] ?? [];
             return (
-              <article key={name} className="rounded-2xl border border-cool-veil bg-warm-white p-6">
+              <article key={item.name} className="rounded-2xl border border-cool-veil bg-warm-white p-6">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cool-veil bg-sailcloth text-harbour">
-                    <ClassSilhouetteIcon boatClass={name} className="h-6 w-6 text-harbour" />
+                    <ClassSilhouetteIcon boatClass={item.name} className="h-6 w-6 text-harbour" />
                   </span>
-                  <h3 className="text-xl font-bold text-harbour-shadow">{name}</h3>
+                  <h3 className="text-xl font-bold text-harbour-shadow">{item.name}</h3>
                 </div>
-                <Link href={`/results?class=${encodeURIComponent(name)}`} className="mt-3 block text-sm font-semibold text-harbour hover:underline">Browse {name} results</Link>
-                {hub && <Link href={hub.href} className="mt-3 block text-sm font-semibold text-harbour hover:underline">Singapore standings and results</Link>}
+                <p className="mt-3 text-sm text-slate-soft">
+                  {sheetCountLabel(item.sheetCount)}
+                  {item.latestDate ? ` · Latest ${formatShortDate(item.latestDate)}` : ""}
+                </p>
+                <Link href={`/results?class=${encodeURIComponent(item.name)}`} className="mt-3 block text-sm font-semibold text-harbour hover:underline">Browse {item.name} results</Link>
+                {extraLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className="mt-3 block text-sm font-semibold text-harbour hover:underline">{link.label}</Link>
+                ))}
               </article>
             );
           })}
