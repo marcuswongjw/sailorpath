@@ -38,4 +38,16 @@ describe("Asian Optimist Index standings filters", () => {
     expect(unknownBirthYear.length).toBeGreaterThan(0);
     expect(unknownBirthYear.every((entry) => entry.birthYear == null)).toBe(true);
   });
+
+  it("does not treat unknown sex as male", () => {
+    const unknownSex = { ...entries[0], identityKey: "unknown-sex", gender: null };
+    const withUnknown = [...entries, unknownSex];
+
+    expect(filterAsianOptimistIndexEntries(withUnknown, "all", "M", "all").map((entry) => entry.identityKey)).not.toContain(
+      "unknown-sex"
+    );
+    expect(filterAsianOptimistIndexEntries(withUnknown, "all", "unknown", "all").map((entry) => entry.identityKey)).toEqual([
+      "unknown-sex",
+    ]);
+  });
 });

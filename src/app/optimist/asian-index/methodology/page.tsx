@@ -171,7 +171,8 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
           <p>
             The current beta can include sailors whose birth year is not recorded. Their age eligibility is not yet
-            confirmed. Representation, ages, fleet sizes and source evidence remain subject to review.
+            confirmed, and the standings label those rows Unconfirmed. Missing sex is shown as — and is not treated as
+            male. Representation, ages, fleet sizes and source evidence remain subject to review.
           </p>
           <AsianIndexTable
             caption="Eligible Asian and Oceanian MNA codes by region"

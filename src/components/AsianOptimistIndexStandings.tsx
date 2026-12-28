@@ -18,8 +18,14 @@ export type QualifierColumn = {
   readonly regattaSlug?: string | null;
 };
 
-function genderCode(gender: AsianOptimistIndexProvisionalEntry["gender"]): "M" | "F" {
-  return gender === "W" ? "F" : "M";
+function genderCode(gender: AsianOptimistIndexProvisionalEntry["gender"]): "M" | "F" | "—" {
+  if (gender === "W") return "F";
+  if (gender === "M") return "M";
+  return "—";
+}
+
+function birthYearLabel(birthYear: number | null | undefined): string {
+  return birthYear != null ? String(birthYear) : "Unconfirmed";
 }
 
 function publicGradeLabel(grade: number | undefined): string {
@@ -97,7 +103,9 @@ export function filterAsianOptimistIndexEntries(
   const q = query.trim().toLowerCase();
   return entries.filter((entry) => {
     const countryMatches = country === "all" || entry.nationality === country;
-    const genderMatches = gender === "all" || genderCode(entry.gender) === gender;
+    const genderMatches =
+      gender === "all" ||
+      (gender === "unknown" ? entry.gender == null : genderCode(entry.gender) === gender);
     const birthYearMatches =
       birthYear === "all" || String(entry.birthYear ?? "unknown") === birthYear;
     const queryMatches =
@@ -144,7 +152,10 @@ export function AsianOptimistIndexStandings({
   ].sort((a, b) => b - a);
 
   const country = countries.includes(filters.country ?? "") ? filters.country! : "all";
-  const gender = filters.gender === "M" || filters.gender === "F" ? filters.gender : "all";
+  const gender =
+    filters.gender === "M" || filters.gender === "F" || filters.gender === "unknown"
+      ? filters.gender
+      : "all";
   const birthYear =
     filters.birthYear === "unknown" || birthYears.includes(Number(filters.birthYear))
       ? filters.birthYear!
@@ -210,6 +221,7 @@ export function AsianOptimistIndexStandings({
               <option value="all">All</option>
               <option value="M">Boys (M)</option>
               <option value="F">Girls (F)</option>
+              <option value="unknown">Unknown</option>
             </select>
           </label>
           <label className="grid gap-1 text-[11px] font-bold uppercase tracking-wide text-slate-soft">
@@ -243,6 +255,9 @@ export function AsianOptimistIndexStandings({
             ) : null}
           </div>
         </form>
+        <p className="text-xs leading-5 text-slate-soft">
+          YOB Unconfirmed means birth year is not recorded, so age eligibility is not yet confirmed. Sex — means sex is not recorded.
+        </p>
       </div>
 
       {/* Mobile card list: readable without horizontal spreadsheet scrolling */}
@@ -282,7 +297,7 @@ export function AsianOptimistIndexStandings({
                     <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-soft">
                       <span>
                         {sailor.nationality} · {sailor.sailNumber} · {genderCode(sailor.gender)}
-                        {sailor.birthYear ? ` · ${sailor.birthYear}` : ""}
+                        {` · ${birthYearLabel(sailor.birthYear)}`}
                       </span>
                       <span className="font-medium">
                         {sailor.countedResultsCount} counted · {sailor.eligibleStarts} {sailor.eligibleStarts === 1 ? "start" : "starts"}
@@ -417,7 +432,12 @@ export function AsianOptimistIndexStandings({
                 </th>
                 <td className="border-b border-cool-veil px-3 py-3 text-xs font-semibold text-charcoal">{sailor.nationality}</td>
                 <td className="border-b border-cool-veil px-3 py-3 text-xs font-semibold text-charcoal">{genderCode(sailor.gender)}</td>
-                <td className="border-b border-cool-veil px-3 py-3 text-center text-xs font-semibold text-charcoal">{sailor.birthYear ?? "—"}</td>
+                <td
+                  className="border-b border-cool-veil px-3 py-3 text-center text-xs font-semibold text-charcoal"
+                  title={sailor.birthYear == null ? "Birth year not recorded; age eligibility unconfirmed" : undefined}
+                >
+                  {birthYearLabel(sailor.birthYear)}
+                </td>
                 <td className="border-b border-r border-cool-veil px-3 py-3 text-right">
                   <div className="text-base font-extrabold tabular-nums text-harbour">{sailor.provisionalScore.toFixed(2)}</div>
                   <div className="text-[11px] font-medium text-slate-soft">

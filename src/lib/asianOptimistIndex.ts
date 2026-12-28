@@ -15,7 +15,7 @@ import {
  * Asian and Oceanian national authorities represented in the final results.
  */
 
-export type AsianOptimistIndexGender = "M" | "W";
+export type AsianOptimistIndexGender = "M" | "W" | null;
 
 export type AsianOptimistIndexSourceEntry = {
   overallPlace: number | null;

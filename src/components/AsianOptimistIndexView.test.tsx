@@ -94,4 +94,15 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points · 0.990× recency/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/140\.84 points/)).not.toBeInTheDocument();
   });
+
+  it("labels unconfirmed ages and unknown sex on the standings", () => {
+    const entry = createAsianOptimistIndexProvisionalEntries()[0];
+    const sailor = { ...entry, birthYear: null, gender: null };
+    render(<AsianOptimistIndexView entries={[sailor]} qualifiers={[]} />);
+
+    expect(screen.getAllByText("Unconfirmed").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("—").length).toBeGreaterThan(0);
+    expect(screen.getByText(/YOB Unconfirmed means birth year is not recorded/)).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Unknown" })).toBeInTheDocument();
+  });
 });

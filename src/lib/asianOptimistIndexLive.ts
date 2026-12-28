@@ -58,12 +58,15 @@ function normalizeMna(code: string | null | undefined): string {
   return (code ?? "").trim().toUpperCase();
 }
 
-function normalizeGender(g: string | null | undefined): "M" | "W" {
+function normalizeGender(g: string | null | undefined): "M" | "W" | null {
   const v = (g ?? "").trim().toUpperCase();
   if (v === "F" || v === "W" || v === "FEMALE" || v === "GIRL" || v === "GIRLS") {
     return "W";
   }
-  return "M";
+  if (v === "M" || v === "MALE" || v === "BOY" || v === "BOYS") {
+    return "M";
+  }
+  return null;
 }
 
 function tierForGrade(grade: AsianIndexGrade): AsianOptimistIndexQualifierTier {
@@ -208,7 +211,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
     name: string;
     handle: string | null;
     nationality: string;
-    gender: "M" | "W";
+    gender: "M" | "W" | null;
     birthYear: number | null;
     sailNumber: string;
     anchorPlace: number | null;
@@ -303,7 +306,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
         const eventCeiling = Math.round(
           asianIndexEventCeiling(grade, starters, ev.verifiedMnas, isSplitSmallFleet) * 100
         ) / 100;
-        const gender = normalizeGender(row.resultGender ?? row.sailorGender);
+        const gender = normalizeGender(row.resultGender) ?? normalizeGender(row.sailorGender);
         const sailNumber =
           (row.entrySailNumber ?? row.sailorSailNumber ?? "").trim() || mna;
 
@@ -325,6 +328,8 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
             candidates: [],
           };
           sailorMap.set(row.sailorId, acc);
+        } else if (acc.gender == null && gender != null) {
+          acc.gender = gender;
         }
 
         if (isAnchor) {
@@ -503,7 +508,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v2-dates"],
+  ["asian-optimist-index-live-v2-eligibility"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],
