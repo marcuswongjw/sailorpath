@@ -56,6 +56,8 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.queryByText(/not currently published in SailorPath/)).not.toBeInTheDocument();
     expect(screen.queryByText("2026 IODA Asian & Oceanian Championship")).not.toBeInTheDocument();
     expect(screen.getByText("Hong Kong, Japan, UAE, Oman and other Asian & Oceanian national championships")).toBeInTheDocument();
+    expect(screen.getByText(/One-off events leave after 12 months/)).toBeInTheDocument();
+    expect(screen.getByText(/then stays at 80%/)).toBeInTheDocument();
   });
 
   it("shows the score calculation, selection status and the sailor's actual split-fleet scorecard", () => {

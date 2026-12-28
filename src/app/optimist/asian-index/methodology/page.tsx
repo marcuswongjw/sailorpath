@@ -215,6 +215,16 @@ export default function AsianOptimistIndexMethodologyPage() {
             national/regional champions, V2 applies an effective elite field size of <code>N_eff = 150</code> so
             mid-fleet finishes against champions are not penalized like back-of-fleet finishes in an open regatta.
           </p>
+          <Sub title="HKODA Open and National Championships" />
+          <p>
+            The HKODA Open and National Championships is one combined Hong Kong event. The Notice of Race opens the
+            Main Fleet to all Optimist sailors and awards both an Open Championship, open to every Main Fleet
+            competitor, and a National Championship for eligible Hong Kong sailors. The Index scores that Main Fleet
+            once, as Hong Kong&apos;s Grade 75 open, using the recorded open fleet. Intermediate and Green fleets are
+            not scored. Hong Kong currently has no separate designated national championship on the live register, so
+            a Hong Kong sailor&apos;s HKODA result uses the Hong Kong open host cap and cannot also count Hong Kong
+            Race Week.
+          </p>
         </Section>
 
         <Section id="points" title="3. V2 Convex Points, race weight & recency">
@@ -240,10 +250,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 completed races score at <code>0.85×</code> instead of dropping to zero.
               </>,
               <>
-                <strong>Smooth recency taper:</strong> Results count at <code>100%</code> for the first{" "}
-                <code>180</code> days after the event end date, then taper linearly to <code>80%</code> at{" "}
-                <code>365</code> days. Recognised annual series roll over cleanly as soon as the next edition concludes
-                and its verified scorecards are published.
+                <strong>Three clocks:</strong> Results count at <code>100%</code> for the first <code>180</code> days
+                after the event end date, then taper linearly to <code>80%</code> at <code>365</code> days and stay at
+                that <code>80%</code> floor afterwards. A one-off event that is not part of a recognised annual series
+                then leaves the Index 12 months after its end date. A recognised annual series stays until the next
+                edition concludes and its verified scorecards are published, then that newer edition replaces it.
               </>,
               <>
                 <strong>Rounding:</strong> Totals are computed using full precision and rounded to two decimal places

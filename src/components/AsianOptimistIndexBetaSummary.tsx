@@ -89,7 +89,7 @@ export function AsianOptimistIndexBetaSummary({
             </div>
             <div className="rounded-xl bg-sailcloth p-3.5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Best 3 &amp; recency</p>
-              <p className="mt-1">Best 3 eligible results. 100% recency weight for 0–180 days, tapering linearly to 80% at 365 days; annual series roll over when the next edition is verified.</p>
+              <p className="mt-1">Best 3 eligible results. Recency is 100% for 0–180 days, tapers linearly to 80% at 365 days, then stays at 80%. One-off events leave after 12 months; recognised annual series roll over when the next edition is verified.</p>
             </div>
             <div className="rounded-xl bg-sailcloth p-3.5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-soft">Eligibility</p>
