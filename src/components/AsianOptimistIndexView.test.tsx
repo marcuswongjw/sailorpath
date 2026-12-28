@@ -26,6 +26,11 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.getByRole("heading", { name: "Standings" })).toBeInTheDocument();
     expect(container.querySelector("table")).not.toBeNull();
     expect(container.querySelector("summary h1, summary h2, summary h3")).toBeNull();
+    expect(screen.getByText("Highlighted pills indicate counted Best 3 results.")).toBeInTheDocument();
+    expect(screen.getByText(/50–70 · Nationals/)).toBeInTheDocument();
+    expect(screen.queryByText(/top-5 results/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/max 1\/country\/yr/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Grade 40/)).not.toBeInTheDocument();
   });
 
   it("shows the score calculation, selection status and the sailor's actual split-fleet scorecard", () => {

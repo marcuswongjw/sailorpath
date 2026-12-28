@@ -455,7 +455,7 @@ export default async function HomePage() {
               <span className="text-slate-soft">Designated Major International Opens</span>
             </div>
             <div className="flex flex-col justify-between gap-1.5 rounded-lg border border-cool-veil/60 bg-sailcloth/50 px-3.5 py-2.5 sm:flex-col lg:flex-row lg:items-center">
-              <span className="inline-flex w-fit items-center rounded-md bg-aqua-mist px-2 py-0.5 font-bold text-harbour">Grade 40</span>
+              <span className="inline-flex w-fit items-center rounded-md bg-aqua-mist px-2 py-0.5 font-bold text-harbour">50–70</span>
               <span className="text-slate-soft">Designated National Championships</span>
             </div>
           </div>

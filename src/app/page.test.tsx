@@ -245,6 +245,8 @@ describe("public landing page", () => {
     expect(html).toContain('href="/demo/parent"');
     expect(html).toContain('href="/demo/coach"');
     expect(html).toContain("Asian &amp; Oceania Optimist Index");
+    expect(html).toContain("50–70");
+    expect(html).not.toContain("Grade 40");
     expect(html).toContain('href="/optimist/asian-index"');
     expect(html).toContain('href="/optimist/asian-index/methodology"');
     expect(html).not.toContain("Explore sailing classes");

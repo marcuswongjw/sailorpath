@@ -22,6 +22,11 @@ function genderCode(gender: AsianOptimistIndexProvisionalEntry["gender"]): "M" |
   return gender === "W" ? "F" : "M";
 }
 
+function publicGradeLabel(grade: number | undefined): string {
+  if (grade === 40) return "50–70";
+  return grade != null ? `Grade ${grade}` : "";
+}
+
 function rankClass(rank: number): string {
   if (rank === 1) return "bg-racing-orange text-white";
   if (rank === 2) return "bg-harbour-mid text-white";
@@ -63,7 +68,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
         {results.map((result) => (
           <li key={result.id} className="rounded-lg border border-cool-veil bg-white p-2">
             <p className="font-bold text-harbour">{result.name}</p>
-            <p>Grade {result.grade} · Index place {result.rank} of {result.fleet} · {result.points.toFixed(2)} points · {result.counted ? "Counted" : "Not counted (selection limits)"}</p>
+            <p>{publicGradeLabel(result.grade)} · Index place {result.rank} of {result.fleet} · {result.points.toFixed(2)} points · {result.counted ? "Counted" : "Not counted (selection limits)"}</p>
             <p className="mt-1 flex flex-wrap gap-x-3">
               {result.slug ? <Link prefetch={false} href={`/sg/optimist/regattas/${result.slug}`} className="font-bold underline">SailorPath results</Link> : null}
               {result.officialUrl ? <a href={result.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline">Source</a> : null}
@@ -290,7 +295,7 @@ export function AsianOptimistIndexStandings({
 
       {/* Desktop semantic sticky matrix */}
       <div className="hidden items-center justify-between border-t border-cool-veil bg-sailcloth/40 px-4 py-1.5 text-[11px] font-medium text-slate-soft md:flex">
-        <span>Highlighted pills indicate counted top-5 results.</span>
+        <span>Highlighted pills indicate counted Best 3 results.</span>
         <span>Scroll table horizontally for all events →</span>
       </div>
       <div
@@ -323,7 +328,7 @@ export function AsianOptimistIndexStandings({
                 Grade 75 · Opens <span className="normal-case font-medium text-slate-soft">(max 1/host)</span>
               </th> : null}
               {g40Cols.length > 0 ? <th colSpan={g40Cols.length} className="sticky top-0 z-20 whitespace-nowrap border-b border-cool-veil bg-[#faf3e6] px-4 py-2 text-center text-harbour">
-                Grade 40 · Nationals <span className="normal-case font-medium text-slate-soft">(max 1/country/yr)</span>
+                50–70 · Nationals <span className="normal-case font-medium text-slate-soft">(max 1)</span>
               </th> : null}
             </tr>
             <tr className="font-bold">

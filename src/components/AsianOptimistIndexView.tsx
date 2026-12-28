@@ -128,7 +128,7 @@ export function AsianOptimistIndexView({
                     <h3 className="font-bold text-harbour">{qualifier.name}</h3>
                     {qualifier.grade ? (
                       <span className="rounded-full bg-sailcloth px-2 py-0.5 text-[11px] font-bold text-harbour">
-                        Grade {qualifier.grade}
+                        {qualifier.grade === 40 ? "50–70" : `Grade ${qualifier.grade}`}
                       </span>
                     ) : null}
                     {qualifier.resultStatus === "scheduled" ? (

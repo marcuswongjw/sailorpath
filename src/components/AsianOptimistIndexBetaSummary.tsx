@@ -143,16 +143,16 @@ export function AsianOptimistIndexBetaSummary() {
             />
           </div>
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">Grade 40 · National Championships</p>
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-soft">50–70 · National Championships (max 1)</p>
             <AsianIndexTable
-              caption="Proposed Grade 40 national championships"
+              caption="Proposed 50–70 national championships"
               headers={REGISTER_HEADERS}
               rows={registerRows(40)}
               numericColumns={[3, 4]}
             />
           </div>
           <p className="text-xs leading-5 text-slate-soft">
-            Associations, clubs, coaches, and parents may nominate Grade 75 opens and Grade 40 national championships before racing with event dates, Notice of Race, and fleet format.
+            Associations, clubs, coaches, and parents may nominate Grade 75 opens and national championships before racing with event dates, Notice of Race, and fleet format.
           </p>
         </div>
       </details>

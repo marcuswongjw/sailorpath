@@ -392,7 +392,7 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     verifiedMnas: 1,
     races: 3,
     check: "unverified",
-    note: "The recorded scorecard has 58 entries and 3 races, below the 4-race Grade 40 minimum. Excluded from Season Points pending an authoritative final result.",
+    note: "The recorded scorecard has 58 entries and 3 races. V2 scores 3-race national championships at 0.85×.",
   },
   {
     id: "australian-optimist-championship-2026",
