@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/classes" },
 };
 
+export const dynamic = "force-dynamic";
+
 const hubs = [
   {
     href: "/classes/x15",
