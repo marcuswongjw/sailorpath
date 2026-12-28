@@ -16,6 +16,7 @@ import {
   ASIAN_INDEX_MNA_REGIONS,
   asianIndexEventCeiling,
   asianIndexPointsV2,
+  asianIndexRecencyWeight,
   type AsianIndexGrade,
 } from "@/lib/asianOptimistIndexBeta";
 import {
@@ -48,6 +49,8 @@ export type LiveAsianOptimistIndexData = {
   qualifiers: AsianOptimistIndexQualifierSource[];
   qualifierColumns: QualifierColumn[];
   asOf: string;
+  calculatedAt: string;
+  latestEventDate: string;
   totalFleetSize: number;
 };
 
@@ -109,6 +112,8 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       qualifiers: [...fallbackQualifiers],
       qualifierColumns: [...fallbackColumns],
       asOf: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
+      calculatedAt: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
+      latestEventDate: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
       totalFleetSize: 170,
     };
   }
@@ -208,6 +213,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
     sailNumber: string;
     anchorPlace: number | null;
     anchorPoints: number | null;
+    anchorRecencyWeight: number | null;
     anchorTotalPoints: number | null;
     anchorNetPoints: number | null;
     candidates: CandidateScoredResult[];
@@ -282,6 +288,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
           /regatta[- ]of[- ]champions/i.test(ev.id) ||
           /regatta of champions/i.test(ev.name);
         const isSplitSmallFleet = /\b(boys|girls)\b/i.test(ev.id) || /\b(boys|girls)\b/i.test(ev.name);
+        const recencyWeight = asianIndexRecencyWeight(ev.endDate, now);
         const points = asianIndexPointsV2({
           grade,
           starters,
@@ -312,6 +319,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
             sailNumber,
             anchorPlace: null,
             anchorPoints: null,
+            anchorRecencyWeight: null,
             anchorTotalPoints: null,
             anchorNetPoints: null,
             candidates: [],
@@ -322,6 +330,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
         if (isAnchor) {
           acc.anchorPlace = effectiveRank;
           acc.anchorPoints = points;
+          acc.anchorRecencyWeight = recencyWeight;
           acc.anchorTotalPoints = row.totalScore;
           acc.anchorNetPoints = row.nettScore;
         }
@@ -345,6 +354,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
                 rank: effectiveRank,
                 regattaSlug: reg.slug,
                 points,
+                recencyWeight,
                 rawScore: points,
                 cappedScore: points,
                 counted: false,
@@ -428,6 +438,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       countedResultsCount: optimalSubset.length,
       hostCountryCount,
       anchorPoints: acc.anchorPoints,
+      anchorRecencyWeight: acc.anchorRecencyWeight,
       qualifierResults,
       scoredQualifiers: qualifierResults.filter((q) => q.counted),
       preciseScore,
@@ -474,22 +485,25 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
       raceCount: ev.raceCount,
     }));
 
-  const asOf = latestEventDate
+  const latestEventLabel = latestEventDate
     ? formatAsOfDate(new Date(`${latestEventDate}T00:00:00Z`))
     : formatAsOfDate(now);
+  const calculatedAt = formatAsOfDate(now);
 
   return {
     entries,
     qualifiers,
     qualifierColumns: activeColumns,
-    asOf,
+    asOf: calculatedAt,
+    calculatedAt,
+    latestEventDate: latestEventLabel,
     totalFleetSize: anchorFleetSize,
   };
 }
 
 const getCachedLiveAsianOptimistIndexData = unstable_cache(
   computeLiveAsianOptimistIndexData,
-  ["asian-optimist-index-live-v2-split-fleets"],
+  ["asian-optimist-index-live-v2-dates"],
   {
     revalidate: 300,
     tags: [CACHE_TAG_PUBLIC_REGATTAS],
@@ -505,6 +519,8 @@ export async function getLiveAsianOptimistIndexData(): Promise<LiveAsianOptimist
       qualifiers: [...fallbackQualifiers],
       qualifierColumns: [...fallbackColumns],
       asOf: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
+      calculatedAt: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
+      latestEventDate: ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
       totalFleetSize: 170,
     };
   }

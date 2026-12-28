@@ -46,6 +46,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
     ...(sailor.overallPlace != null && totalFleetSize > 0 && sailor.anchorPoints != null ? [{
       id: "anchor", name: anchorName, grade: 150, rank: sailor.overallPlace,
       fleet: totalFleetSize, points: sailor.anchorPoints,
+      recencyWeight: sailor.anchorRecencyWeight,
       counted: sailor.countedResultsCount > sailor.scoredQualifiers.length,
       slug: anchorSlug, officialUrl: anchor?.officialResultsUrl,
     }] : []),
@@ -54,7 +55,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
       return {
         id: result.qualifier.id, name: source?.name ?? result.qualifier.shortName,
         grade: result.qualifier.grade, rank: result.rank, fleet: result.qualifier.fleetSize,
-        points: result.points, counted: result.counted,
+        points: result.points, recencyWeight: result.recencyWeight, counted: result.counted,
         slug: result.regattaSlug ?? source?.sailorPathRegattaSlug, officialUrl: source?.officialResultsUrl,
       };
     }),
@@ -68,7 +69,12 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
         {results.map((result) => (
           <li key={result.id} className="rounded-lg border border-cool-veil bg-white p-2">
             <p className="font-bold text-harbour">{result.name}</p>
-            <p>{publicGradeLabel(result.grade)} · Index place {result.rank} of {result.fleet} · {result.points.toFixed(2)} points · {result.counted ? "Counted" : "Not counted (selection limits)"}</p>
+            <p>
+              {publicGradeLabel(result.grade)} · Index place {result.rank} of {result.fleet} · {result.points.toFixed(2)} points
+              {result.recencyWeight != null ? ` · ${result.recencyWeight.toFixed(2)}× recency` : ""}
+              {" · "}
+              {result.counted ? "Counted" : "Not counted (selection limits)"}
+            </p>
             <p className="mt-1 flex flex-wrap gap-x-3">
               {result.slug ? <Link prefetch={false} href={`/sg/optimist/regattas/${result.slug}`} className="font-bold underline">SailorPath results</Link> : null}
               {result.officialUrl ? <a href={result.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline">Source</a> : null}
@@ -108,6 +114,8 @@ export function AsianOptimistIndexStandings({
   entries,
   qualifierColumns,
   asOf,
+  calculatedAt = asOf,
+  latestEventDate = asOf,
   totalFleetSize,
   qualifiers = [],
   filters = {},
@@ -115,6 +123,8 @@ export function AsianOptimistIndexStandings({
   entries: AsianOptimistIndexProvisionalEntry[];
   qualifierColumns: readonly QualifierColumn[];
   asOf: string;
+  calculatedAt?: string;
+  latestEventDate?: string;
   totalFleetSize: number;
   qualifiers?: readonly AsianOptimistIndexQualifierSource[];
   filters?: AsianOptimistIndexFilterState;
@@ -157,7 +167,7 @@ export function AsianOptimistIndexStandings({
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-extrabold text-harbour sm:text-xl">Standings</h2>
           <p className="text-xs font-semibold text-slate-soft">
-            {filteredEntries.length} {filteredEntries.length === 1 ? "sailor" : "sailors"} · {asOf}
+            {filteredEntries.length} {filteredEntries.length === 1 ? "sailor" : "sailors"} · Calculated {calculatedAt} · Latest result {latestEventDate}
           </p>
         </div>
 

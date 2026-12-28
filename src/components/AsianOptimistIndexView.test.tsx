@@ -42,6 +42,7 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.queryByText(/Optimist · V1 \(Beta\) methodology/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Fixed cohort/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Standings · V1 \(Beta\)/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/V2 \(Beta\) · 5 sailors · Calculated 18 October 2026 · Latest result 18 October 2026/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Standings" })).toBeInTheDocument();
     expect(container.querySelector("table")).not.toBeNull();
     expect(container.querySelector("summary h1, summary h2, summary h3")).toBeNull();
@@ -78,6 +79,7 @@ describe("AsianOptimistIndexView", () => {
       ...entry,
       overallPlace: 9,
       anchorPoints: 135.19,
+      anchorRecencyWeight: 0.99,
       countedResultsCount: 3,
       scoredQualifiers: [],
       qualifierResults: [],
@@ -89,7 +91,7 @@ describe("AsianOptimistIndexView", () => {
         totalFleetSize={131}
       />
     );
-    expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points · 0.99× recency/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/140\.84 points/)).not.toBeInTheDocument();
   });
 });

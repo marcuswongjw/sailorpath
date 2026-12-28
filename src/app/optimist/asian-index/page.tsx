@@ -34,6 +34,8 @@ export default async function AsianOptimistIndexPage(
       qualifiers={liveData.qualifiers}
       qualifierColumns={liveData.qualifierColumns}
       asOf={liveData.asOf}
+      calculatedAt={liveData.calculatedAt}
+      latestEventDate={liveData.latestEventDate}
       totalFleetSize={liveData.totalFleetSize}
       filters={filters}
     />

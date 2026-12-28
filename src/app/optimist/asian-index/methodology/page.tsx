@@ -280,6 +280,8 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
           <p>
             Sum of unrounded Best-3 scores → displayed Season Points: <strong>{fmt(ex1Sum)}</strong>.
+            These example points use 1.00× recency. Live Season Points taper after 180 days, so a Worlds
+            finish from 28 June 2026 is already below this example total.
           </p>
 
           <Sub title="Example 2: Regional open circuit sailor with host cap" />

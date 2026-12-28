@@ -6,7 +6,7 @@ import {
   type QualifierColumn,
 } from "@/components/AsianOptimistIndexStandings";
 import { AsianOptimistIndexBetaSummary } from "@/components/AsianOptimistIndexBetaSummary";
-import { ASIAN_INDEX_METHODOLOGY_PATH } from "@/lib/asianOptimistIndexBeta";
+import { ASIAN_INDEX_BETA_VERSION, ASIAN_INDEX_METHODOLOGY_PATH } from "@/lib/asianOptimistIndexBeta";
 import { ASIAN_OPTIMIST_INDEX_EVENT } from "@/lib/asianOptimistIndex";
 import {
   ASIAN_OPTIMIST_INDEX_DISPLAY_COLUMNS,
@@ -32,6 +32,8 @@ export function AsianOptimistIndexView({
   qualifiers,
   qualifierColumns = INDEX_QUALIFIER_COLUMNS,
   asOf = ASIAN_OPTIMIST_INDEX_PROVISIONAL_RELEASE.asOf,
+  calculatedAt = asOf,
+  latestEventDate = asOf,
   totalFleetSize = ASIAN_OPTIMIST_INDEX_EVENT.totalFleetSize,
   filters,
 }: {
@@ -39,6 +41,8 @@ export function AsianOptimistIndexView({
   qualifiers: AsianOptimistIndexQualifierSource[];
   qualifierColumns?: readonly QualifierColumn[];
   asOf?: string;
+  calculatedAt?: string;
+  latestEventDate?: string;
   totalFleetSize?: number;
   filters?: AsianOptimistIndexFilterState;
 }) {
@@ -55,7 +59,9 @@ export function AsianOptimistIndexView({
             An independent beta index of Optimist results for sailors representing Asian and Oceanian national authorities. Event and sailor details remain under review.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-soft-aqua">
-            <span>{entries.length} sailors · Updated {asOf}</span>
+            <span>
+              {ASIAN_INDEX_BETA_VERSION} · {entries.length} sailors · Calculated {calculatedAt} · Latest result {latestEventDate}
+            </span>
             <Link
               href={ASIAN_INDEX_METHODOLOGY_PATH}
               className="underline underline-offset-4 hover:text-white"
@@ -106,6 +112,8 @@ export function AsianOptimistIndexView({
           entries={entries}
           qualifierColumns={qualifierColumns}
           asOf={asOf}
+          calculatedAt={calculatedAt}
+          latestEventDate={latestEventDate}
           totalFleetSize={totalFleetSize}
           qualifiers={qualifiers}
           filters={filters}

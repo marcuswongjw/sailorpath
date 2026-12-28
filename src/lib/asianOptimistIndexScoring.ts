@@ -1420,6 +1420,8 @@ export type AsianOptimistIndexQualifierScore = {
   regattaSlug?: string;
   rank: number;
   points: number;
+  /** Recency weight applied to this result at calculation time. */
+  recencyWeight?: number;
   counted: boolean;
   dropReason?: string;
   /** Backwards compatibility field matching raw points */
@@ -1442,6 +1444,8 @@ export type AsianOptimistIndexProvisionalEntry = AsianOptimistIndexEntry & {
   hostCountryCount: number;
   /** V2 Index points for the Asian & Oceanian Championship finish, when recorded. */
   anchorPoints: number | null;
+  /** Recency weight applied to the Asian & Oceanian Championship finish. */
+  anchorRecencyWeight: number | null;
   /** Every verified qualifying finish, shown as a rank in the public table. */
   qualifierResults: AsianOptimistIndexQualifierScore[];
   /** The subset of qualifierResults that contributes to the current score. */
@@ -1744,6 +1748,7 @@ export function createAsianOptimistIndexProvisionalEntries(
       countedResultsCount: optimalSubset.length,
       hostCountryCount,
       anchorPoints: entry.overallPlace != null ? anchorPoints : null,
+      anchorRecencyWeight: null,
       qualifierResults: [...markedQualifiers].sort(
         (a, b) =>
           a.qualifier.id.localeCompare(b.qualifier.id) ||
