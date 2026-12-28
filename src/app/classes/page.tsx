@@ -50,6 +50,34 @@ const hubs = [
     status: "Class",
     note: "The Men’s Olympic full-rig single-handed dinghy (7.06 m² rig), with class history, Singapore standings, and published ILCA 7 results.",
   },
+  {
+    href: "/classes/iqfoil",
+    name: "iQFOiL",
+    className: "iQFOiL",
+    status: "Class",
+    note: "The Olympic one-design hydrofoil windsurfing class, with Senior, Youth, and Junior sail divisions and published iQFOiL results.",
+  },
+  {
+    href: "/classes/techno293",
+    name: "Techno 293",
+    className: "Techno 293",
+    status: "Class",
+    note: "The global youth one-design windsurfing pathway class (U13, U15, U17), with Singapore series links and published Techno 293 results.",
+  },
+  {
+    href: "/classes/29er",
+    name: "29er",
+    className: "29er",
+    status: "Class",
+    note: "The youth double-handed high-performance skiff pathway into 49er and 49erFX, with class specs and published 29er results.",
+  },
+  {
+    href: "/classes/420",
+    name: "420",
+    className: "420",
+    status: "Class",
+    note: "The classic youth double-handed trapeze and spinnaker dinghy feeding the Olympic 470, with class specs and published 420 results.",
+  },
 ] as const;
 
 function sheetCountLabel(count: number): string {
@@ -65,6 +93,8 @@ export default async function ClassesIndexPage() {
     available = false;
   }
   const summaries = new Map(classes.map((item) => [item.name, item]));
+  const guideClassNames = new Set<string>(hubs.map((hub) => hub.className));
+  const otherClasses = classes.filter((item) => !guideClassNames.has(item.name));
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
       <header className="rounded-3xl border border-harbour/15 bg-harbour-shadow px-6 py-8 text-sailcloth shadow-sm sm:px-10 sm:py-12">
@@ -110,11 +140,10 @@ export default async function ClassesIndexPage() {
       <section aria-label="Classes with published results" className="space-y-4">
         <h2 className="text-2xl font-bold text-harbour-shadow">Classes with published results</h2>
         <p className="max-w-2xl text-sm leading-6 text-slate-soft">
-          These cards cover every class with published scorecards, including
-          classes that do not yet have a guide.
+          Published scorecards for classes that do not yet have a dedicated guide.
         </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {classes.map((item) => {
+          {otherClasses.map((item) => {
             const extraLinks = PUBLIC_CLASS_DIRECTORY_LINKS[item.name] ?? [];
             return (
               <article key={item.name} className="rounded-2xl border border-cool-veil bg-warm-white p-6">
