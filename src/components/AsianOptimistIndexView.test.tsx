@@ -91,7 +91,7 @@ describe("AsianOptimistIndexView", () => {
         totalFleetSize={131}
       />
     );
-    expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points · 0.99× recency/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Index place 9 of 131 · 135.19 points · 0.990× recency/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/140\.84 points/)).not.toBeInTheDocument();
   });
 });

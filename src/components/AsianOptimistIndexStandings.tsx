@@ -71,7 +71,7 @@ function ScoreBreakdown({ sailor, qualifiers, totalFleetSize, anchorName, anchor
             <p className="font-bold text-harbour">{result.name}</p>
             <p>
               {publicGradeLabel(result.grade)} · Index place {result.rank} of {result.fleet} · {result.points.toFixed(2)} points
-              {result.recencyWeight != null ? ` · ${result.recencyWeight.toFixed(2)}× recency` : ""}
+              {result.recencyWeight != null ? ` · ${result.recencyWeight.toFixed(3)}× recency` : ""}
               {" · "}
               {result.counted ? "Counted" : "Not counted (selection limits)"}
             </p>
