@@ -73,4 +73,12 @@ describe("sailor directory", () => {
     expect(html.textContent).toContain("ILCA: 224245 · Board: 15");
     expect(html.querySelector("nav[aria-label='Sailor directory pages']")).toBeNull();
   });
+
+  it("labels the ILCA 4 fleet filter as ILCA 4 sailors", async () => {
+    search.mockResolvedValueOnce([{ ...sailors[0], sailNumber: "4818", sailNumberIlca4: "224245", boardNumber: null, activeFleet: "Gold" }]);
+    const html = await page({ fleet: "ilca4" });
+    expect(html.textContent).toContain("Showing sailors with an ILCA 4 sail number, national-list place, or published ILCA 4 result.");
+    expect(html.textContent).toContain("Public Club · NZL · ILCA 4");
+    expect(html.querySelector("li")?.textContent).not.toContain("Optimist Gold");
+  });
 });

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { limitSearchResults, parseSearchQuery } from "./search";
+import { isIlca4DirectorySailor, limitSearchResults, parseSearchQuery } from "./search";
 
 const source = readFileSync(new URL("./search.ts", import.meta.url), "utf8");
 
@@ -59,6 +59,15 @@ describe("limitSearchResults", () => {
     expect(source).not.toContain("f.limit ?? 500");
     const directory = readFileSync(new URL("../app/sailors/page.tsx", import.meta.url), "utf8");
     expect(directory).not.toContain("limit: 500");
+  });
+});
+
+describe("ILCA 4 directory membership", () => {
+  it("keeps sailors with an ILCA 4 sail number, national-list place, or published ILCA 4 result", () => {
+    expect(isIlca4DirectorySailor({ ilca4NationalList: true, sailNumberIlca4: null })).toBe(true);
+    expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: "224245" })).toBe(true);
+    expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: null, hasIlca4Result: true })).toBe(true);
+    expect(isIlca4DirectorySailor({ ilca4NationalList: false, sailNumberIlca4: "  ", hasIlca4Result: false })).toBe(false);
   });
 });
 

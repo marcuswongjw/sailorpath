@@ -1,13 +1,34 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/queries", () => ({ getCachedPublicRegattas: vi.fn() }));
+import { getCachedPublicRegattas } from "@/lib/queries";
 import OptimistClassHub, { metadata } from "./page";
 
 describe("Optimist class hub", () => {
-  it("describes the class and links to the existing standings", () => {
+  beforeEach(() => {
+    vi.mocked(getCachedPublicRegattas).mockReset().mockResolvedValue([]);
+  });
+
+  it("describes the class and links to the existing standings", async () => {
     expect(metadata.title).toBe("Optimist class hub | SailorPath");
     expect(metadata.alternates).toEqual({ canonical: "/classes/optimist" });
 
-    const html = renderToStaticMarkup(<OptimistClassHub />);
+    vi.mocked(getCachedPublicRegattas).mockResolvedValue([
+      {
+        id: "opti-1",
+        slug: "opti-1",
+        name: "Asians",
+        boatClass: "Optimist",
+        division: "Open",
+        date: "2026-12-12",
+        endDate: "2026-12-20",
+        totalFleetSize: 131,
+        raceCount: 10,
+      },
+    ]);
+
+    const html = renderToStaticMarkup(await OptimistClassHub());
     expect(html).toContain("Clark Mills");
     expect(html).toContain("Clearwater, Florida");
     expect(html).toContain("1947");
@@ -20,6 +41,10 @@ describe("Optimist class hub", () => {
     expect(html).toContain(
       "https://www.optiworld.org/default/news/new/text/clark-mills-the-designer-of-the-optimist-inducted-into-us-hall-of-fame",
     );
+    expect(html).toContain('href="/results?class=Optimist"');
+    expect(html).toContain("All published Optimist results");
+    expect(html).toContain("1 published sheet");
+    expect(html).toContain("Latest 20 Dec 2026");
     expect(html).toContain('href="/sg/optimist/gold"');
     expect(html).toContain('href="/sg/optimist/silver"');
     expect(html).toContain('href="/sg/optimist/selection"');
@@ -27,8 +52,9 @@ describe("Optimist class hub", () => {
     expect(html).toContain("Asian and Oceania Optimist Index, V2 (Beta)");
     expect(html).not.toContain("V1.1");
     expect(html).toContain('href="/optimist/asian-index/methodology"');
-    expect(html).toContain("2026 Singapore Optimist selection trials");
-    expect(html).toContain("Singapore Gold and Silver Fleet Ranking.");
+    expect(html).toContain("2026 Singapore Optimist selection trials (member access)");
+    expect(html).toContain("Gold is the ranking fleet for sailors who have entered Gold");
+    expect(html).toContain("Silver is the development ranking fleet");
     expect(html).toContain(
       "an independent SailorPath initiative, not an official index. It is currently in beta version.",
     );

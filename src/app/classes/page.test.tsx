@@ -23,6 +23,9 @@ describe("class directory", () => {
     expect(html).toContain('href="/classes/ilca4"');
     expect(html).not.toContain('href="/classes/ilca"');
     expect(html).not.toContain("Singapore standings and results");
+    expect(html).not.toContain(">Beta<");
+    expect(html).toContain("published ILCA 4 results");
+    expect(html).not.toContain("Youth Worlds scorecards");
   });
   it("links Optimist, X-15 and iQFOiL cards to the destinations those classes actually have", async () => {
     vi.mocked(getCachedPublicRegattas).mockResolvedValue([

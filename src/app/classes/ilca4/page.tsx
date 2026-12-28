@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 export const metadata: Metadata = {
   title: "ILCA 4 class hub | SailorPath",
   description:
-    "The ILCA 4 (formerly Laser 4.7) is the youth single-handed dinghy pathway class. Class overview from ILCA, plus SailorPath Singapore standings, selection, and Youth Worlds results.",
+    "The ILCA 4 (formerly Laser 4.7) is the youth single-handed dinghy pathway class. Class overview from ILCA, plus SailorPath Singapore standings, selection, and published results.",
   alternates: { canonical: "/classes/ilca4" },
 };
 
@@ -24,8 +24,8 @@ const history = [
 
 const sailorPathLinks = [
   ["/sg/ilca4", "Singapore ILCA 4 National Ranking (Best 3 of 5)"],
-  ["/sg/ilca4/selection", "Singapore ILCA 4 National Squad selection"],
-  ["/sg/ilca4/regattas", "Singapore ILCA 4 regattas & scorecards"],
+  ["/sg/ilca4/selection", "Singapore ILCA 4 National Squad selection (member access)"],
+  ["/results?class=ILCA%204&country=SGP", "Singapore ILCA 4 results"],
   ["/results?class=ILCA%204", "All published ILCA 4 results worldwide"],
   ["/sailors?fleet=ilca4", "Browse ILCA 4 sailor directory"],
 ] as const;
@@ -106,7 +106,7 @@ export default function Ilca4ClassHub() {
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-soft">
           Singapore ILCA 4 High Ranking Points (Best 3 of 5), National Squad selection
-          tracking, and international Youth World & Asian Championship scorecards.
+          for registered members, and published ILCA 4 scorecards from Singapore and worldwide events.
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sailorPathLinks.map(([href, label]) => (

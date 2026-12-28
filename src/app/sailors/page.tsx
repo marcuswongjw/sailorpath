@@ -32,6 +32,9 @@ export default async function SailorsPage({ searchParams }: { searchParams: Prom
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">Sailors</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-harbour-shadow">Find a sailor</h1>
         <p className="mt-2 text-sm leading-6 text-slate-soft">Search public sailing records by name, sail number or club. Open a profile to explore race results.</p>
+        {filters.fleet === "ilca4" ? (
+          <p className="mt-2 text-sm leading-6 text-slate-soft">Showing sailors with an ILCA 4 sail number, national-list place, or published ILCA 4 result.</p>
+        ) : null}
       </header>
 
       <Form key={directoryHref(filters, results.page)} action="/sailors" role="search" className="space-y-4 rounded-2xl border border-cool-veil bg-warm-white p-4 sm:p-5">
@@ -82,7 +85,7 @@ export default async function SailorsPage({ searchParams }: { searchParams: Prom
                     <div className="min-w-0">
                       <h3 className="break-words text-base font-semibold text-harbour-shadow">{sailor.name}</h3>
                       {numbers.length > 0 && <p className="mt-1 break-words text-sm font-medium text-harbour">{numbers.join(" · ")}</p>}
-                      <p className="mt-1 break-words text-sm text-slate-soft">{[sailor.club, sailor.nationality, sailor.activeFleet ? `Optimist ${sailor.activeFleet}` : null].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-1 break-words text-sm text-slate-soft">{[sailor.club, sailor.nationality, filters.fleet === "ilca4" ? "ILCA 4" : sailor.activeFleet ? `Optimist ${sailor.activeFleet}` : null].filter(Boolean).join(" · ")}</p>
                     </div>
                     <ArrowRight className="h-4 w-4 shrink-0 text-harbour" aria-hidden />
                   </Link></li>;

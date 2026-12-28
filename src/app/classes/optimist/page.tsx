@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { getCachedPublicRegattas } from "@/lib/queries";
+import { publishedResultClassSummaries } from "@/lib/classRegistry";
+import { formatShortDate } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Optimist class hub | SailorPath",
@@ -26,14 +29,32 @@ const history = [
 ] as const;
 
 const sailorPathLinks = [
+  ["/results?class=Optimist", "All published Optimist results"],
   ["/sg/optimist/gold", "Singapore Optimist Gold, Best 3 of 5"],
   ["/sg/optimist/silver", "Singapore Optimist Silver, Best 3 of 5"],
-  ["/sg/optimist/selection", "2026 Singapore Optimist selection trials"],
+  ["/sg/optimist/selection", "2026 Singapore Optimist selection trials (member access)"],
   ["/optimist/asian-index", "Asian and Oceania Optimist Index, V2 (Beta)"],
   ["/optimist/asian-index/methodology", "Index methodology"],
 ] as const;
 
-export default function OptimistClassHub() {
+async function optimistResultsSummary() {
+  try {
+    return publishedResultClassSummaries(await getCachedPublicRegattas()).find(
+      (item) => item.name === "Optimist",
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+export default async function OptimistClassHub() {
+  const results = await optimistResultsSummary();
+  const resultsNote = results
+    ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
+        results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
+      }.`
+    : null;
+
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
       <header className="rounded-3xl border border-harbour/15 bg-harbour-shadow px-6 py-8 text-sailcloth shadow-sm sm:px-10 sm:py-12">
@@ -116,17 +137,22 @@ export default function OptimistClassHub() {
           On SailorPath
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-soft">
-          Singapore Gold and Silver Fleet Ranking. The SailorPath Asian and Oceania Optimist Index
-          is an independent SailorPath initiative, not an official index. It is currently in beta version.
+          Singapore Optimist racing is split into Gold and Silver fleets. Gold is the ranking
+          fleet for sailors who have entered Gold. Silver is the development ranking fleet.
+          Both use Best 3 of 5. Selection trials are available to registered members.
+          The SailorPath Asian and Oceania Optimist Index is an independent SailorPath
+          initiative, not an official index. It is currently in beta version.
+          {resultsNote ? ` ${resultsNote}` : ""}
         </p>
-        <ul className="mt-4 flex flex-wrap gap-3">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sailorPathLinks.map(([href, label]) => (
             <li key={href}>
               <Link
                 href={href}
-                className="inline-flex rounded-xl border border-cool-veil bg-warm-white px-4 py-2.5 text-sm font-bold text-harbour hover:border-harbour"
+                className="flex h-full items-center justify-between rounded-2xl border border-cool-veil bg-warm-white p-4 text-sm font-bold text-harbour-shadow transition hover:border-harbour/35"
               >
-                {label}
+                <span>{label}</span>
+                <span aria-hidden className="text-harbour">→</span>
               </Link>
             </li>
           ))}

@@ -16,7 +16,7 @@ const hubs = [
   {
     href: "/classes/x15",
     name: "X-15",
-    status: "Beta",
+    status: "Class",
     note: "Worlds and Asian Championship context, with class history and the X-15 Performance Index.",
   },
   {
@@ -29,7 +29,7 @@ const hubs = [
     href: "/classes/ilca4",
     name: "ILCA 4",
     status: "Class",
-    note: "The youth single-handed dinghy pathway class, with links to Singapore standings, squad selection, and Youth Worlds scorecards.",
+    note: "The youth single-handed dinghy pathway class, with links to Singapore standings, member selection, and published ILCA 4 results.",
   },
 ] as const;
 
