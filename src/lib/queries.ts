@@ -678,7 +678,7 @@ async function loadResultsForRegatta(
 
 const getCachedResultsForRegatta = unstable_cache(
   loadResultsForRegatta,
-  ["public-regatta-results-v5-flight-labels"],
+  ["public-regatta-results-v6-lake-garda-torboli"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_PUBLIC_REGATTAS, CACHE_TAG_FLEET_RANKINGS],
@@ -1779,7 +1779,7 @@ export function latestRankingRegattaIdForFleet(
  */
 export const getCachedPublicRegattas = unstable_cache(
   async (): Promise<RegattaRecord[]> => listRegattas(),
-  ["public-regattas-list-v12-source-entries"],
+  ["public-regattas-list-v13-lake-garda-torboli"],
   { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_PUBLIC_REGATTAS] }
 );
 

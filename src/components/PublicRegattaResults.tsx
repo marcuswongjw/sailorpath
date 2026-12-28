@@ -54,6 +54,8 @@ function flightBadgeClass(flight: string): string {
   if (f === "gold") return "border-amber-200 bg-amber-50 text-amber-800";
   if (f === "silver") return "border-slate-300 bg-slate-100 text-slate-700";
   if (f === "bronze") return "border-orange-200 bg-orange-50 text-orange-800";
+  if (f === "emerald") return "border-emerald-200 bg-emerald-50 text-emerald-800";
+  if (f === "pearl") return "border-sky-200 bg-sky-50 text-sky-800";
   return "border-cool-veil bg-sailcloth text-charcoal";
 }
 
