@@ -43,7 +43,7 @@ function isSameRegisterEvent(liveName: string, proposedName: string) {
   const live = normalizeEventName(liveName);
   const proposed = normalizeEventName(proposedName);
   if (live.includes(proposed) || proposed.includes(live)) return true;
-  return live.includes("asian") && live.includes("oceanian") && proposed.includes("asian") && proposed.includes("oceanian");
+  return live.includes("asian oceanian championship") && proposed.includes("asian oceanian championship");
 }
 
 function nominationRows(qualifiers: readonly AsianOptimistIndexQualifierSource[]) {

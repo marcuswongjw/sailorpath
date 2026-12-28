@@ -54,6 +54,7 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.getAllByText("5th Langkawi International Youth Sailing Championship — Optimist Gold").length).toBeGreaterThan(0);
     expect(screen.queryByText(/not currently published in SailorPath/)).not.toBeInTheDocument();
     expect(screen.queryByText("2026 IODA Asian & Oceanian Championship")).not.toBeInTheDocument();
+    expect(screen.getByText("Hong Kong, Japan, UAE, Oman and other Asian & Oceanian national championships")).toBeInTheDocument();
   });
 
   it("shows the score calculation, selection status and the sailor's actual split-fleet scorecard", () => {
