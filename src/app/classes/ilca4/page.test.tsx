@@ -45,5 +45,14 @@ describe("ILCA 4 class hub", () => {
     expect(html).not.toContain("50–65 kg");
     expect(html).not.toContain('href="/sg/ilca4/regattas"');
     expect(html).not.toContain("Youth Worlds scorecards");
+    expect(html).not.toContain("<table");
+    expect(html).toContain("/news/snsc-2026-ilca-fleet.webp");
+    expect(html).toContain("/news/australia-youth-championships.jpg");
+    expect(html).toContain("4.23 m");
+    expect(html).toContain("5.76 m²");
+    expect(html).toContain("7.06 m²");
+    expect(html).toContain("The ILCA rig pathway");
+    expect(html).toContain("Published ILCA 4 results");
+    expect(html).toContain("Singapore ILCA Open");
   });
 });

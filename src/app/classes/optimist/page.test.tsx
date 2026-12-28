@@ -72,5 +72,14 @@ describe("Optimist class hub", () => {
     expect(html).not.toContain('href="/classes/optimist/sg/gold"');
     expect(html).not.toContain("<table");
     expect(html).not.toContain("Three Optimist products");
+    expect(html).toContain("/news/cincapura-2026-optimist-fleet.webp");
+    expect(html).toContain("/news/pesta-sukan-2026-optimist.webp");
+    expect(html).toContain("/news/rsyc-optimist-gold-knockout-2026.jpg");
+    expect(html).toContain("/news/optimist-worlds-archive.jpg");
+    expect(html).toContain("2.31 m");
+    expect(html).toContain("3.3 m²");
+    expect(html).toContain("35 kg");
+    expect(html).toContain("Published Optimist results");
+    expect(html).toContain("Asians");
   });
 });
