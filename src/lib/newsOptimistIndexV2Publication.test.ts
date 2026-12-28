@@ -29,7 +29,7 @@ async function createDraft() {
     );`);
   await db.query(
     `INSERT INTO news_articles (slug, title, summary, body, author_display_name, status, published_at)
-     VALUES ($1, 'Old title', 'Old summary', $2, 'SailorPath', 'draft', '2026-12-22T04:00:00Z')`,
+     VALUES ($1, 'Old title', 'Old summary', $2, 'SailorPath', 'draft', '2026-12-28T04:00:00Z')`,
     [SLUG, BODY]
   );
   return db;
@@ -38,6 +38,7 @@ async function createDraft() {
 function pinned(hash: string) {
   return sql
     .replace(REVIEWED_22_DEC_HASH, hash)
+    .replace(REVIEWED_28_DEC_HASH, hash)
     .replace(/SELECT pg_advisory_xact_lock\([^;]+;/, "SELECT 1;")
     .replace(
       /IF \(SELECT encode\(sha256[\s\S]*?END IF;/,
