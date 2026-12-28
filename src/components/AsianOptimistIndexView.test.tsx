@@ -51,7 +51,7 @@ describe("AsianOptimistIndexView", () => {
     expect(screen.queryByText(/max 1\/country\/yr/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Grade 40/)).not.toBeInTheDocument();
     expect(screen.getByText("Live Grade 200 world championship")).toBeInTheDocument();
-    expect(screen.getAllByText("5th Langkawi International Youth Sailing Championship — Optimist Gold").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("5th Langkawi International Youth Sailing Championship — Optimist (Gold & Silver)").length).toBeGreaterThan(0);
     expect(screen.queryByText(/not currently published in SailorPath/)).not.toBeInTheDocument();
     expect(screen.queryByText("2026 IODA Asian & Oceanian Championship")).not.toBeInTheDocument();
     expect(screen.getByText("Hong Kong, Japan, UAE, Oman and other Asian & Oceanian national championships")).toBeInTheDocument();

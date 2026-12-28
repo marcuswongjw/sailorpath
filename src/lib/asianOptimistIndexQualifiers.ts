@@ -61,18 +61,18 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
   },
   {
     id: "lysc-2026-optimist-gold",
-    name: "5th Langkawi International Youth Sailing Championship — Optimist Gold",
+    name: "5th Langkawi International Youth Sailing Championship — Optimist (Gold & Silver)",
     hostCountry: "Malaysia",
     startDate: "2026-06-24",
     endDate: "2026-06-28",
     officialResultsUrl:
       "https://sailorpath.com/results/the-5th-lysc-2026-optimist-final.pdf",
     officialResultsSourceName:
-      "THE 5TH LYSC 2026 _ Optimist.pdf — final results issued 28 June 2026",
+      "THE 5TH LYSC 2026 _ Optimist.pdf — Gold and Silver final results issued 28 June 2026",
     sailorPathRegattaSlug:
       "langkawi-international-youth-sailing-championship-2026-optimist-gold",
     usesSailorPathResults: true,
-    resultCount: 50,
+    resultCount: 99,
     resultStatus: "verified",
     grade: 75,
   },
@@ -172,35 +172,35 @@ export const ASIAN_OPTIMIST_INDEX_2026_QUALIFIERS = [
   },
   {
     id: "2026-musto-australian-optimist-championship-optimist-gold",
-    name: "2026 Musto Australian Optimist Championship — Optimist Gold",
+    name: "2026 Musto Australian Optimist Championship — Optimist (Gold & Silver)",
     hostCountry: "Australia",
     startDate: "2026-01-08",
     endDate: "2026-01-15",
     officialResultsUrl:
       "https://sailingresults.net/sa/results/overall.aspx?ID=82277.3",
     officialResultsSourceName:
-      "Official Australian Optimist Championship Gold final results",
+      "Official Australian Optimist Championship Open Fleet Gold and Silver final results",
     sailorPathRegattaSlug:
       "2026-musto-australian-optimist-championship-optimist-gold",
     usesSailorPathResults: true,
-    resultCount: 45,
+    resultCount: 90,
     resultStatus: "verified",
     grade: 40,
   },
   {
     id: "2026-toyota-new-zealand-optimist-national-championship-optimist-gold",
-    name: "2026 Toyota New Zealand Optimist National Championship — Optimist Gold",
+    name: "2026 Toyota New Zealand Optimist National Championship — Optimist (Gold & Silver)",
     hostCountry: "New Zealand",
     startDate: "2026-04-03",
     endDate: "2026-04-07",
     officialResultsUrl:
       "https://www.sailwave.com/results/NPYC/2026%20Toyota%20NZ%20Optimist%20National%20Championships%20-%20Open%20Fleet.htm",
     officialResultsSourceName:
-      "Official Toyota NZ Optimist National Championship Gold final results",
+      "Official Toyota NZ Optimist National Championship Open Fleet Gold and Silver final results",
     sailorPathRegattaSlug:
       "2026-toyota-new-zealand-optimist-national-championship-optimist-gold",
     usesSailorPathResults: true,
-    resultCount: 43,
+    resultCount: 86,
     resultStatus: "verified",
     grade: 40,
   },

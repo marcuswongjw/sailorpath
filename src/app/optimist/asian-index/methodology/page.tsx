@@ -195,11 +195,19 @@ export default function AsianOptimistIndexMethodologyPage() {
           />
           <Sub title="Qualifying-split fleets & invite-only championships" />
           <p>
-            When an event runs a qualifying series before splitting into Gold and Silver fleets (for example{" "}
-            <strong>Eastern Seaboard</strong> or <strong>R.O.C. Kosmos</strong>), the Index scores the{" "}
+            When an event runs a qualifying series and then splits into Gold and Silver fleets, the Index scores the{" "}
             <strong>combined recorded fleet size</strong> (<code>N = Gold + Silver</code>) with Silver finishers placed
-            continuously behind Gold (<code>Gold 1..G</code>, <code>Silver G+1..G+S</code>). Separate Boys and Girls
-            divisions (for example Europeans and Taiwan President&apos;s Cup) use their own division fleet size.
+            continuously behind Gold (<code>Gold 1..G</code>, <code>Silver G+1..G+S</code>). This rule applies to every
+            qualifying-split event, including <strong>Eastern Seaboard</strong>, <strong>R.O.C. Kosmos</strong>,{" "}
+            <strong>LYSC</strong>, the <strong>Australian Open fleet</strong>, and the{" "}
+            <strong>New Zealand Open fleet</strong>.
+          </p>
+          <p>
+            Gold and Silver fleets that are ranking or pathway divisions, rather than a qualifying split of one
+            championship fleet, stay separate. <strong>SYSC</strong> and <strong>SNSC</strong> score the Optimist Gold
+            championship fleet only. Intermediate, Green, White, and other development fleets are not scored. Separate
+            Boys and Girls divisions (for example Europeans and Taiwan President&apos;s Cup) use their own division
+            fleet size.
           </p>
           <p>
             For the invite-only <strong>Regatta of Champions (R.O.C.)</strong>, where all 45 starters are invited
@@ -326,6 +334,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "V2 (Beta)",
                 "21 December 2026",
                 "Moved from Best-5 linear points to Best-3 convex scoring (((N_eff−P+1)/N_eff)^1.65) to remove regional volume bias and back-of-fleet distortion; added depth-adjusted ceilings for Regional Opens (75–100) and Nationals (50–70); applied effective elite field N_eff = 150 for invite-only R.O.C.; added 0.85× weight for 3-race nationals/opens and smooth 100%→80% recency taper (180–365 days); registered 58th All Japan 2026.",
+              ],
+              [
+                "V2.1 (Beta)",
+                "27 December 2026",
+                "Published one Gold/Silver rule: combine every qualifying-split fleet (Eastern Seaboard 135, Kosmos 122, LYSC 99, Australian Open 90, New Zealand Open 86) and keep ranking/pathway Gold fleets separate (SYSC, SNSC). Intermediate and other development fleets stay unscored.",
               ],
             ]}
           />
