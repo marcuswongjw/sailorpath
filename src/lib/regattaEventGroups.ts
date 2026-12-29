@@ -33,6 +33,7 @@ export function groupSlug(key: string): string {
 }
 
 type GenderDivision = "boys" | "girls" | "men" | "women";
+type FourTwentyDivision = "men-mixed" | "u17";
 
 type Fleet =
   | `x15-${string}`
@@ -41,6 +42,7 @@ type Fleet =
   | "class-b"
   | "class-c"
   | `${"ilca4" | "ilca6" | "29er" | "420" | "iqfoil" | "techno293"}-${GenderDivision}`
+  | `420-${FourTwentyDivision}`
   | "29er"
   | "windfoil"
   | "windsurfing-lt"
@@ -109,6 +111,14 @@ function publicFleet(row: RegattaRecord): Fleet | null {
   if (classKey && ["ilca6", "29er", "420", "iqfoil", "techno293"].includes(classKey) &&
       GENDER_DIVISIONS.has(division as GenderDivision)) {
     return `${classKey}-${division}` as Fleet;
+  }
+  if (classKey === "420") {
+    if (/^(?:men\s*(?:&|\/|and|-)\s*mixed|men\s+mixed)$/.test(division)) {
+      return "420-men-mixed";
+    }
+    if (/^(?:u\s*-?\s*17|under\s*-?\s*17)$/.test(division)) {
+      return "420-u17";
+    }
   }
   if (classKey === "x15") {
     const division = String(row.division || "Open").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -319,6 +329,24 @@ function sliceFor(fleet: Fleet, row: RegattaRecord): RegattaEventSliceDef {
     return { key: "windfoil", label: "Windfoil", series: "windsurfing",
       slugIncludes: [row.slug.toLowerCase()], prizeFleetName: "Windfoil" };
   }
+  if (fleet === "420-men-mixed") {
+    return {
+      key: "420-men-mixed",
+      label: "420 Men & Mixed",
+      series: "420",
+      slugIncludes: [row.slug.toLowerCase()],
+      prizeFleetName: "420 Men & Mixed",
+    };
+  }
+  if (fleet === "420-u17") {
+    return {
+      key: "420-u17",
+      label: "420 U17",
+      series: "420",
+      slugIncludes: [row.slug.toLowerCase()],
+      prizeFleetName: "420 U17",
+    };
+  }
   if (fleet === "420") {
     return {
       key: "420",
@@ -487,10 +515,12 @@ const FLEET_ORDER: Fleet[] = [
   "ilca6-women",
   "ilca7",
   "420",
+  "420-men-mixed",
   "420-boys",
   "420-girls",
   "420-men",
   "420-women",
+  "420-u17",
   "29er",
   "29er-boys",
   "29er-girls",

@@ -664,6 +664,38 @@ describe("Eastern Seaboard 420 crew results", () => {
   });
 });
 
+describe("420 Men & Mixed, Women, and U17 divisions", () => {
+  it("keeps all three 2025 420 Worlds divisions as separate tabs with direct links", () => {
+    const published = [
+      { slug: "2025-420-worlds-men-mixed", division: "Men & Mixed", raceCount: 11, totalFleetSize: 101, key: "420-men-mixed", label: "420 Men & Mixed" },
+      { slug: "2025-420-worlds-women", division: "Women", raceCount: 12, totalFleetSize: 42, key: "420-women", label: "420 Women" },
+      { slug: "2025-420-worlds-u17", division: "U17", raceCount: 12, totalFleetSize: 74, key: "420-u17", label: "420 U17" },
+    ].map(({ slug, division, raceCount, totalFleetSize }) => row({
+      slug,
+      name: `2025 420 World Championships (${division})`,
+      boatClass: "420",
+      division,
+      date: "2025-07-01",
+      raceCount,
+      totalFleetSize,
+      eventSlug: "2025-420-world-championships",
+      eventName: "2025 420 World Championships",
+    }));
+    const hub = savedEventHubForSlug("2025-420-world-championships", published)!;
+    expect(hub.event.slices.map((slice) => slice.key)).toEqual(["420-men-mixed", "420-women", "420-u17"]);
+    expect(hub.event.slices.map((slice) => slice.label)).toEqual(["420 Men & Mixed", "420 Women", "420 U17"]);
+    const resolved = resolveEventSlices(hub.event, published);
+    for (const [slug, key] of [
+      ["2025-420-worlds-men-mixed", "420-men-mixed"],
+      ["2025-420-worlds-women", "420-women"],
+      ["2025-420-worlds-u17", "420-u17"],
+    ] as const) {
+      expect(hubHrefForClassSlug(slug, published)).toBe(`/regattas/2025-420-world-championships?fleet=${key}`);
+      expect(resolved.find((slice) => slice.def.key === key)?.regatta?.slug).toBe(slug);
+    }
+  });
+});
+
 
 describe("ILCA 4 separately scored boys and girls fleets", () => {
   it("keeps both scorecards and direct links when they share one boat class", () => {
