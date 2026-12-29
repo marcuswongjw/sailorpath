@@ -400,7 +400,7 @@ async function computeLiveAsianOptimistIndexData(): Promise<LiveAsianOptimistInd
           pointsContribution: isCounted ? q.points : 0,
           dropReason: isCounted
             ? undefined
-            : "Dropped by V2.3 selection limits (host cap, 1-national cap, or Best 3 limit)",
+            : "Dropped by V3 selection limits (host cap, 1-national cap, or Best 3 limit)",
         };
       })
       .sort((a, b) => a.qualifier.id.localeCompare(b.qualifier.id) || a.rank - b.rank);

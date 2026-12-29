@@ -125,7 +125,7 @@ export default function HowRankingsWorkPage() {
 
       <section className="space-y-3 rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-5 sm:p-6 shadow-xs">
         <h2 className="text-lg font-bold text-[var(--sp-harbour-shadow)]">
-          Asian &amp; Oceania Optimist Index (V2.3)
+          Asian &amp; Oceania Optimist Index (V3)
         </h2>
         <p className="text-sm text-[var(--sp-charcoal-slate)] leading-relaxed">
           The Asian &amp; Oceania Optimist Index scores age-eligible Asian and Oceanian

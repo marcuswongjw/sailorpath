@@ -83,7 +83,7 @@ describe("Asian Optimist Index (Beta) reference data", () => {
     for (const entry of ASIAN_INDEX_PROPOSED_REGISTER.filter(
       (item) => item.grade === 75 && item.check === "meets"
     )) {
-      expect(entry.starters ?? 0).toBeGreaterThanOrEqual(ASIAN_INDEX_GRADE_75_CRITERIA.registeredSailors);
+      expect(entry.starters ?? 0).toBeGreaterThanOrEqual(ASIAN_INDEX_GRADE_75_CRITERIA.starters);
       expect(entry.verifiedMnas ?? 0).toBeGreaterThanOrEqual(ASIAN_INDEX_GRADE_75_CRITERIA.verifiedMnas);
     }
   });

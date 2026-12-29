@@ -63,7 +63,7 @@ const internationalLinks = [
   ["/results?class=Optimist", "All published Optimist results"],
   ["/regattas/2026-optimist-world-championship", "2026 Optimist World Championship"],
   ["/regattas/2026-optimist-asian-oceania-championship", "2026 Optimist Asian & Oceanian Championship"],
-  ["/optimist/asian-index", "Asian and Oceania Optimist Index, V2.3"],
+  ["/optimist/asian-index", "Asian and Oceania Optimist Index, V3"],
   ["/optimist/asian-index/methodology", "Index methodology"],
 ] as const;
 

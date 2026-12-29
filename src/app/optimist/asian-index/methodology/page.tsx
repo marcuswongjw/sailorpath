@@ -19,14 +19,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "SailorPath Asian and Oceania Optimist Index Methodology | SailorPath",
   description:
-    "V2.3 methodology for the SailorPath Asian and Oceania Optimist Index: Best-3 selection, convex scoring curve, depth-adjusted ceilings, and smooth recency taper.",
+    "V3 methodology for the SailorPath Asian and Oceania Optimist Index: Best-3 selection, convex scoring curve, depth-adjusted ceilings, and smooth recency taper.",
   alternates: { canonical: "/optimist/asian-index/methodology" },
 };
 
 const SECTIONS = [
   ["purpose", "1. Overview & eligibility"],
   ["grades", "2. Event tiers, ceilings & split fleets"],
-  ["points", "3. V2 Convex Points, race weight & recency"],
+  ["points", "3. Convex Points, race weight & recency"],
   ["selection", "4. Best-3 selection limits & ties"],
   ["examples", "5. Worked examples"],
   ["revisions", "6. Governance & revision log"],
@@ -149,9 +149,11 @@ export default function AsianOptimistIndexMethodologyPage() {
             Asian &amp; Oceania Optimist Index: Methodology
           </h1>
           <p className="mt-3 text-base leading-7 text-sailcloth">
-            {ASIAN_INDEX_BETA_REVISION}, dated {ASIAN_INDEX_BETA_REVISION_DATE}. V2 launched on {ASIAN_INDEX_BETA_DRAFT_DATE}.
-            Uses Best-3 selection, a convex scoring curve, depth-adjusted event ceilings, and a smooth recency taper.
+            {ASIAN_INDEX_BETA_REVISION}, dated {ASIAN_INDEX_BETA_REVISION_DATE}. This is the 2026 year-end edition.
+            V2 launched on {ASIAN_INDEX_BETA_DRAFT_DATE}. V3 keeps that Best-3 formula, convex scoring curve,
+            depth-adjusted event ceilings, and smooth recency taper.
             This is an independent analytical index, not an official IODA or national federation ranking.
+            On 1 January 2027 the ranking year advances, so sailors born in 2011 age out of the Optimist Index.
           </p>
         </div>
       </header>
@@ -202,7 +204,7 @@ export default function AsianOptimistIndexMethodologyPage() {
 
         <Section id="grades" title="2. Event tiers, ceilings & split fleets">
           <p>
-            V2 uses four designated event tiers with depth-adjusted point ceilings so larger, more international opens
+            The Index uses four designated event tiers with depth-adjusted point ceilings so larger, more international opens
             and deeper national championships earn proportionally higher maximum points than smaller fleets. Regional
             opens require at least {ASIAN_INDEX_GRADE_75_CRITERIA.starters} starters across{" "}
             {ASIAN_INDEX_GRADE_75_CRITERIA.verifiedMnas}+ MNAs and {ASIAN_INDEX_GRADE_75_CRITERIA.completedRaces}+
@@ -231,7 +233,7 @@ export default function AsianOptimistIndexMethodologyPage() {
           </p>
           <p>
             For the invite-only <strong>Regatta of Champions (R.O.C.)</strong>, where all 45 starters are invited
-            national/regional champions, V2 applies an effective elite field size of <code>N_eff = 150</code> so
+            national/regional champions, the Index applies an effective elite field size of <code>N_eff = 150</code> so
             mid-fleet finishes against champions are not penalized like back-of-fleet finishes in an open regatta.
           </p>
           <Sub title="HKODA Open and National Championships" />
@@ -246,7 +248,7 @@ export default function AsianOptimistIndexMethodologyPage() {
           </p>
         </Section>
 
-        <Section id="points" title="3. V2 Convex Points, race weight & recency">
+        <Section id="points" title="3. Convex Points, race weight & recency">
           <p className="rounded-lg bg-warm-white p-4 text-center text-lg font-extrabold text-harbour">
             Points = Ceiling × ((N_eff − P + 1) ÷ N_eff)^1.65 × RaceWeight × RecencyWeight
           </p>
@@ -288,7 +290,7 @@ export default function AsianOptimistIndexMethodologyPage() {
         <Section id="selection" title="4. Best-3 selection limits & ties">
           <p>
             To eliminate regional calendar-volume bias between sailors who can attend 6+ regional opens and sailors from
-            countries that primarily race Worlds, Continentals, and their National Championship, V2 counts each
+            countries that primarily race Worlds, Continentals, and their National Championship, the Index counts each
             sailor&apos;s highest-scoring <strong>Best 3</strong> combination satisfying all five rules:
           </p>
           <ol className="list-decimal space-y-1.5 pl-5">
@@ -332,13 +334,13 @@ export default function AsianOptimistIndexMethodologyPage() {
           <p>
             Sum of unrounded Best-3 scores at 1.00× recency → displayed Season Points:{" "}
             <strong>{fmt(ex2Sum)}</strong>. As of {asOf}, the same Best 3 with live recency is{" "}
-            <strong>{fmt(ex2LiveSum)}</strong>. The national row uses the V2 50–70 ceiling; 68.61
+            <strong>{fmt(ex2LiveSum)}</strong>. The national row uses the 50–70 ceiling; 68.61
             is not a 40-point national score.
           </p>
 
-          <Sub title="V2 points comparison across tiers (100-boat fleet, 1.00× recency)" />
+          <Sub title="Points comparison across tiers (100-boat fleet, 1.00× recency)" />
           <AsianIndexTable
-            caption="V2 points by place in a 100-starter competition (10 MNAs for Regional Open)"
+            caption="Points by place in a 100-starter competition (10 MNAs for Regional Open)"
             headers={["Place", "Worlds (200)", "Continental (150)", "Regional Open (100)", "National (70)"]}
             rows={COMPARISON_PLACES.map((place) => [
               place,
@@ -397,6 +399,11 @@ export default function AsianOptimistIndexMethodologyPage() {
                 "V2.3",
                 "28 December 2026",
                 "Graduated the V2 Index out of Beta across SailorPath while retaining the independent non-IODA governance note and live source-backed recomputation.",
+              ],
+              [
+                "V3",
+                "30 December 2026",
+                "First stable year-end edition after V2.3. Best-3 formula unchanged. Proposed-register notes aligned with the live scored register, including the 2026 Asian & Oceanian Championship, Mussanah Race Week, and Thailand Youth Nationals. Standings remain on the 2026 age year until 1 January 2027, when sailors born in 2011 age out.",
               ],
             ]}
           />

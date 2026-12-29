@@ -1,16 +1,16 @@
 /**
- * SailorPath Asian and Oceania Optimist Index — methodology V1 (Beta) constants.
+ * SailorPath Asian and Oceania Optimist Index constants.
  *
- * This defines the rolling 12-month methodology (V1 Beta) and candidate event
+ * This defines the rolling 12-month Best-3 methodology and candidate event
  * register for Asian and Oceanian Optimist sailors. Figures come from
  * SailorPath's imported official result sheets (starters and verified MNAs)
  * unless a note says otherwise.
  */
 
-export const ASIAN_INDEX_BETA_VERSION = "V2.3";
+export const ASIAN_INDEX_BETA_VERSION = "V3";
 export const ASIAN_INDEX_BETA_DRAFT_DATE = "21 December 2026";
-export const ASIAN_INDEX_BETA_REVISION = "V2.3";
-export const ASIAN_INDEX_BETA_REVISION_DATE = "28 December 2026";
+export const ASIAN_INDEX_BETA_REVISION = "V3";
+export const ASIAN_INDEX_BETA_REVISION_DATE = "30 December 2026";
 export const ASIAN_INDEX_NAME = "SailorPath Asian and Oceania Optimist Index";
 export const ASIAN_INDEX_PATH = "/optimist/asian-index";
 export const ASIAN_INDEX_METHODOLOGY_PATH = `${ASIAN_INDEX_PATH}/methodology`;
@@ -217,25 +217,13 @@ export type AsianIndexRegisterEntry = {
  */
 export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] = [
   {
-    id: "2025-iod-asian-oceanian",
-    name: "2025 IODA Asian & Oceanian Championship",
-    host: "OMA",
-    dates: "25 Oct – 1 Nov 2025 · Mussanah",
-    grade: 150,
-    starters: 170,
-    verifiedMnas: null,
-    races: 7,
-    check: "meets_pending_verification",
-    note: "Baseline 2025/26 cycle anchor. Reached its 12-month final-race anniversary on 1 Nov 2026; retained in the current beta baseline pending the December 2026 championship in Colombo.",
-  },
-  {
     id: "2026-iod-worlds",
     name: "2026 IODA World Championship",
     host: "MAR",
     dates: "18–28 Jun 2026 · Tangier",
     grade: 200,
     starters: 284,
-    verifiedMnas: null,
+    verifiedMnas: 69,
     races: 12,
     check: "meets",
     note: "World Championship Grade 200. Counts until 28 Jun 2027. At most one Grade 200 result per sailor.",
@@ -250,7 +238,19 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     verifiedMnas: null,
     races: 8,
     check: "meets",
-    note: "Continental championship candidate scored in separate Boys (170 starters) and Girls (122 starters) premier divisions.",
+    note: "Continental championship scored in separate Boys (170 starters) and Girls (122 starters) premier divisions.",
+  },
+  {
+    id: "2026-roc",
+    name: "2026 Chesva Regatta of Champions — The R.O.C.",
+    host: "CYP",
+    dates: "11–14 Nov 2026 · Cyprus",
+    grade: 150,
+    starters: 45,
+    verifiedMnas: 22,
+    races: 14,
+    check: "meets",
+    note: "Invite-only championship scored on an effective elite field of 150.",
   },
   {
     id: "2026-iod-asian-oceanian",
@@ -258,11 +258,11 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     host: "SRI",
     dates: "12–19 Dec 2026 · Colombo",
     grade: 150,
-    starters: null,
-    verifiedMnas: null,
-    races: null,
-    check: "open",
-    note: "Pending verification. Scores only once the official final classification is confirmed.",
+    starters: 131,
+    verifiedMnas: 21,
+    races: 10,
+    check: "meets",
+    note: "Official final classification scored. This edition replaced the 2025 Mussanah championship.",
   },
   {
     id: "lirp-2026-gold",
@@ -285,7 +285,7 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     starters: 99,
     verifiedMnas: 7,
     races: 10,
-    check: "meets_pending_verification",
+    check: "meets",
     note: "Qualifying-split Open fleet: Gold 50 + Silver 49 = 99 starters. Combined classification is scored.",
   },
   {
@@ -297,8 +297,8 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     starters: 65,
     verifiedMnas: 4,
     races: 12,
-    check: "meets_pending_verification",
-    note: "Meets the criteria only if all four MNAs hold (THA, MAS, CHN, HKG). Ten entries have no recorded nationality and must be resolved first.",
+    check: "meets",
+    note: "Meets the live open gate with 65 starters, 4 verified MNAs, and 12 completed races. Shares the Thailand host cap with Eastern Seaboard and King's Cup.",
   },
   {
     id: "sysc-2026-gold",
@@ -331,10 +331,10 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     dates: "28 Oct – 1 Nov 2026 · Pattaya",
     grade: 75,
     starters: 135,
-    verifiedMnas: 6,
+    verifiedMnas: 10,
     races: 8,
     check: "meets",
-    note: "68 Gold + 67 Silver starters published on SailorPath across THA, SGP, MAS, HKG, CHN, and TPE (8 completed races). Shares the Thailand host cap with the Thailand International.",
+    note: "Qualifying-split Gold and Silver fleets scored as one combined 135-starter classification, with 10 verified MNAs and 8 completed races. Shares the Thailand host cap with Thailand International and King's Cup.",
   },
   {
     id: "phuket-kings-cup",
@@ -349,16 +349,40 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     note: "38th Phuket King's Cup 2026 Optimist: 59 starters, 10 races, 6 MNAs. Official notice board links the SailingTech final HTML; no official PDF was published. Shares the Thailand host cap with Thailand International and Eastern Seaboard.",
   },
   {
-    id: "mussanah-race-week",
-    name: "Mussanah Race Week",
-    host: "OMA",
-    dates: "Open for nomination",
+    id: "roc-kosmos-2026",
+    name: "2026 The R.O.C. Kosmos — Optimist (Gold & Silver)",
+    host: "GRE",
+    dates: "8–15 Jul 2026 · Kosmos",
     grade: 75,
-    starters: null,
-    verifiedMnas: null,
-    races: null,
-    check: "open",
-    note: "Open for nomination. Needs a Notice of Race and entry evidence.",
+    starters: 122,
+    verifiedMnas: 12,
+    races: 19,
+    check: "meets",
+    note: "Designated non-regional open. Qualifying-split Gold and Silver fleets are scored as one combined 122-starter classification.",
+  },
+  {
+    id: "mussanah-race-week",
+    name: "Mussanah Race Week 2026 (Optimist)",
+    host: "OMA",
+    dates: "15–22 Oct 2026 · Mussanah",
+    grade: 75,
+    starters: 46,
+    verifiedMnas: 7,
+    races: 12,
+    check: "meets",
+    note: "Meets the live open gate with 46 starters, 7 verified MNAs, and 12 completed races.",
+  },
+  {
+    id: "hkoda-2026-optimist-main",
+    name: "HKODA Open and National Championships 2026 — Optimist Main",
+    host: "HKG",
+    dates: "17–19 Oct 2026 · Hong Kong",
+    grade: 75,
+    starters: 53,
+    verifiedMnas: 8,
+    races: 9,
+    check: "meets",
+    note: "Scored once as Hong Kong's Grade 75 open. Shares the Hong Kong host cap with Hong Kong Race Week.",
   },
   {
     id: "snsc-2026-gold",
@@ -368,7 +392,7 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     grade: 40,
     starters: 83,
     verifiedMnas: 7,
-    races: 9,
+    races: 6,
     check: "meets",
     note: "Scores the Optimist Gold championship fleet. SNSC Gold and Silver are ranking/pathway fleets that raced on separate weekends.",
   },
@@ -391,10 +415,10 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     dates: "18–20 Sep 2026 · Sattahip",
     grade: 40,
     starters: 58,
-    verifiedMnas: 1,
+    verifiedMnas: 2,
     races: 3,
-    check: "unverified",
-    note: "The recorded scorecard has 58 entries and 3 races. V2 scores 3-race national championships at 0.85×.",
+    check: "meets",
+    note: "The recorded scorecard has 58 entries and 3 races. Three-race national championships score at 0.85×.",
   },
   {
     id: "australian-optimist-championship-2026",
@@ -433,18 +457,6 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     note: "National championship recognized by Chinese Taipei Sailing Association (CTSA). 44 Boys + 28 Girls starters.",
   },
   {
-    id: "yai-junior-national-championship-2023",
-    name: "YAI Junior National Sailing Championship 2023 (Optimist)",
-    host: "IND",
-    dates: "2023 · India",
-    grade: 40,
-    starters: 32,
-    verifiedMnas: 1,
-    races: 10,
-    check: "meets",
-    note: "National championship recognized by the Yachting Association of India (YAI). 32 starters, 10 completed races.",
-  },
-  {
     id: "ksaf-presidents-cup-youth-nationals-2026",
     name: "2026 KSAF President's Cup National Youth Sailing Championships (Optimist)",
     host: "KOR",
@@ -455,6 +467,18 @@ export const ASIAN_INDEX_PROPOSED_REGISTER: readonly AsianIndexRegisterEntry[] =
     races: 8,
     check: "meets",
     note: "National youth sailing championships organized by the Korea Sailing Federation (대한요트협회 / KSAF). 38 starters, 8 completed races.",
+  },
+  {
+    id: "all-japan-optimist-2026",
+    name: "58th All Japan Optimist Sailing Championship 2026",
+    host: "JPN",
+    dates: "20–23 Nov 2026 · Hayama",
+    grade: 40,
+    starters: 90,
+    verifiedMnas: 3,
+    races: 4,
+    check: "meets",
+    note: "Japan's designated national championship. 90 starters and 4 completed races.",
   },
   {
     id: "other-national-championships",
