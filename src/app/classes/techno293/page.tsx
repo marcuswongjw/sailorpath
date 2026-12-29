@@ -253,7 +253,7 @@ export default async function Techno293ClassHub() {
           </Link>
         </div>
 
-        <ClassHubRecentScorecards cards={recentCards} />
+        <ClassHubRecentScorecards cards={recentCards} classLabel="Techno 293" />
       </section>
 
       {/* DIVISIONS & SAILS */}

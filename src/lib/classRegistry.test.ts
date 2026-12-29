@@ -41,13 +41,17 @@ describe("classRegistry", () => {
     expect(resolveSailingClass("Windfoil")?.key).not.toBe("wingfoil");
     expect(resolveSailingClass("iQFOiL")?.key).not.toBe("wingfoil");
     expect(resolveSailingClass("Techno 293")?.key).not.toBe("iqfoil");
+    expect(resolveSailingClass("49erFX")?.key).toBe("49erfx");
+    expect(resolveSailingClass("49er")?.key).toBe("49er");
+    expect(canonicalBoatClass("49erfx")).toBe("49erFX");
+    expect(canonicalBoatClass("49er")).toBe("49er");
   });
 
   it("keeps ranking policy limited to the implemented classes", () => {
     expect(supportsNationalRanking("Optimist")).toBe(true);
     expect(supportsNationalRanking("ILCA 4")).toBe(true);
     expect(supportsNationalRanking("ILCA 6")).toBe(true);
-    for (const boatClass of ["ILCA 7", "iQFOiL", "WingFoil", "Techno 293"]) {
+    for (const boatClass of ["ILCA 7", "iQFOiL", "WingFoil", "Techno 293", "49er", "49erFX"]) {
       expect(supportsNationalRanking(boatClass)).toBe(false);
       expect(requiresExplicitImportMetadata(boatClass)).toBe(true);
     }

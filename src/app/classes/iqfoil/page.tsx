@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { getCachedPublicRegattas } from "@/lib/queries";
-import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
+import { publishedResultClassSummaries } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
-import type { RegattaRecord } from "@/lib/ranking";
+import {
+  canonicalClassHubCards,
+  mergeClassHubCards,
+  type ClassHubRecentCard,
+} from "@/lib/classHubRecentResults";
+import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
 import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
@@ -87,33 +92,26 @@ const sailorPathLinks = [
 
 async function iqfoilHubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
-  recentSheets: RegattaRecord[];
+  recentCards: ClassHubRecentCard[];
 }> {
   try {
     const regattas = await getCachedPublicRegattas();
     const summary = publishedResultClassSummaries(regattas).find(
       (item) => item.name === "iQFOiL",
     );
-    const recentSheets = regattas
-      .filter(
-        (row) =>
-          sailingClassKeyOf(row.boatClass) === "iqfoil" &&
-          (row.importedEntryCount ?? row.totalFleetSize) > 0,
-      )
-      .sort(
-        (a, b) =>
-          (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
-          a.name.localeCompare(b.name),
-      )
-      .slice(0, 6);
-    return { summary, recentSheets };
+    const recentCards = mergeClassHubCards(
+      canonicalClassHubCards(regattas, "iqfoil"),
+      [],
+      6,
+    );
+    return { summary, recentCards };
   } catch {
-    return { summary: undefined, recentSheets: [] };
+    return { summary: undefined, recentCards: [] };
   }
 }
 
 export default async function IqfoilClassHub() {
-  const { summary: results, recentSheets } = await iqfoilHubData();
+  const { summary: results, recentCards } = await iqfoilHubData();
   const resultsNote = results
     ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
         results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
@@ -260,25 +258,7 @@ export default async function IqfoilClassHub() {
           </Link>
         </div>
 
-        {recentSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {recentSheets.map((sheet) => (
-              <li key={sheet.slug}>
-                <Link
-                  href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
-                  className="flex h-full flex-col rounded-2xl border border-cool-veil bg-warm-white p-4 transition hover:border-harbour/60"
-                >
-                  <span className="text-sm font-bold text-harbour-shadow">{sheet.name}</span>
-                  <span className="mt-1 text-xs text-slate-soft">
-                    {formatShortDate(sheet.endDate || sheet.date)}
-                    {sheet.totalFleetSize ? ` · ${sheet.totalFleetSize} sailors` : ""}
-                    {sheet.raceCount ? ` · ${sheet.raceCount} ${sheet.raceCount === 1 ? "race" : "races"}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ClassHubRecentScorecards cards={recentCards} classLabel="iQFOiL" />
       </section>
 
       {/* DIVISIONS & SAILS */}

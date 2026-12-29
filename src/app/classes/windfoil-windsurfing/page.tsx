@@ -244,7 +244,7 @@ export default async function WindfoilClassHub() {
             Browse Windfoil results <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </div>
-        <ClassHubRecentScorecards cards={recentCards} />
+        <ClassHubRecentScorecards cards={recentCards} classLabel="Windfoil" />
       </section>
 
       <section id="divisions" aria-labelledby="windfoil-divisions-heading" className="scroll-mt-20 space-y-5 sm:scroll-mt-24">

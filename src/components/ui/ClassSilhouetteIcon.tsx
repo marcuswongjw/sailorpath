@@ -70,7 +70,7 @@ export function ClassSilhouetteIcon({
     );
   }
 
-  if (key.includes("iqfoil")) {
+  if (key.includes("iqfoil") || key.includes("windfoil")) {
     // iQFOiL: high-aspect windsurf sail with wishbone boom + deep hydrofoil
     return (
       <svg
@@ -100,7 +100,7 @@ export function ClassSilhouetteIcon({
     );
   }
 
-  if (key.includes("techno")) {
+  if (key.includes("techno") || key.includes("windsurf")) {
     // Techno 293: windsurfer longboard with wishbone boom & daggerboard/fin
     return (
       <svg

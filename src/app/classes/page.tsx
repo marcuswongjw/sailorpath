@@ -3,6 +3,7 @@ import { publishedResultClassSummaries } from "@/lib/classRegistry";
 import { PUBLIC_CLASS_DIRECTORY_LINKS } from "@/lib/publicClassHubs";
 import { formatShortDate } from "@/lib/dates";
 import { ClassSilhouetteIcon } from "@/components/ui/ClassSilhouetteIcon";
+import { ClassDirectoryGrid, type ClassDirectoryHubItem } from "@/components/classes/ClassDirectoryGrid";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -19,77 +20,88 @@ const hubs = [
     href: "/classes/x15",
     name: "X-15",
     className: "X-15",
-    status: "Class",
+    discipline: "foiling",
+    disciplineTag: "Foiling & wing",
     note: "World Sailing’s one-design wingfoil class, with the completed 2026 Worlds and Asian Cup, published results, and the X-15 Performance Index.",
   },
   {
     href: "/classes/optimist",
     name: "Optimist",
     className: "Optimist",
-    status: "Class",
+    discipline: "dinghy",
+    disciplineTag: "Single-handed dinghy",
     note: "The one-design pram for young sailors, with class history, Singapore Gold and Silver standings, published results, and the Asian & Oceania Optimist Index.",
   },
   {
     href: "/classes/ilca4",
     name: "ILCA 4",
     className: "ILCA 4",
-    status: "Class",
+    discipline: "dinghy",
+    disciplineTag: "Single-handed dinghy",
     note: "The youth single-handed dinghy pathway class, with ILCA age bands, Singapore standings, member selection, and published ILCA 4 results.",
   },
   {
     href: "/classes/ilca6",
     name: "ILCA 6",
     className: "ILCA 6",
-    status: "Class",
+    discipline: "dinghy",
+    disciplineTag: "Single-handed dinghy",
     note: "The Women’s Olympic single-handed dinghy and youth pathway class (5.76 m² rig), with Singapore standings, 2027 selection policies, and published ILCA 6 results.",
   },
   {
     href: "/classes/ilca7",
     name: "ILCA 7",
     className: "ILCA 7",
-    status: "Class",
+    discipline: "dinghy",
+    disciplineTag: "Single-handed dinghy",
     note: "The Men’s Olympic full-rig single-handed dinghy (7.06 m² rig), with class history and published ILCA 7 results.",
   },
   {
     href: "/classes/iqfoil",
     name: "iQFOiL",
     className: "iQFOiL",
-    status: "Class",
+    discipline: "windsurfing",
+    disciplineTag: "Windsurfing",
     note: "The Olympic one-design hydrofoil windsurfing class, with Senior, Youth, and Junior sail divisions and published iQFOiL results.",
   },
   {
     href: "/classes/techno293",
     name: "Techno 293",
     className: "Techno 293",
-    status: "Class",
+    discipline: "windsurfing",
+    disciplineTag: "Windsurfing",
     note: "The global youth one-design windsurfing pathway class (U13, U15, U17), with Singapore series links and published Techno 293 results.",
   },
   {
     href: "/classes/wingfoil",
     name: "WingFoil",
     className: "WingFoil",
-    status: "Class",
+    discipline: "foiling",
+    disciplineTag: "Foiling & wing",
     note: "Handheld wing, board, and hydrofoil racing, with Formula Wing and Open class rules, Singapore series links, and published WingFoil results.",
   },
   {
     href: "/classes/windfoil-windsurfing",
     name: "Windfoil",
     className: "Windfoil",
-    status: "Class",
+    discipline: "foiling",
+    disciplineTag: "Foiling & wing",
     note: "Hydrofoil windsurfing with a mast and sail, with Formula Windsurfing Foil Division rules and published Windfoil results.",
   },
   {
     href: "/classes/29er",
     name: "29er",
     className: "29er",
-    status: "Class",
+    discipline: "double",
+    disciplineTag: "Double-handed",
     note: "The youth double-handed high-performance skiff pathway into 49er and 49erFX, with class specs and published 29er results.",
   },
   {
     href: "/classes/420",
     name: "420",
     className: "420",
-    status: "Class",
+    discipline: "double",
+    disciplineTag: "Double-handed",
     note: "The classic youth double-handed trapeze and spinnaker dinghy feeding the Olympic 470, with class specs and published 420 results.",
   },
 ] as const;
@@ -109,6 +121,19 @@ export default async function ClassesIndexPage() {
   const summaries = new Map(classes.map((item) => [item.name, item]));
   const guideClassNames = new Set<string>(hubs.map((hub) => hub.className));
   const otherClasses = classes.filter((item) => !guideClassNames.has(item.name));
+  const hubItems: ClassDirectoryHubItem[] = hubs.map((hub) => {
+    const summary = summaries.get(hub.className);
+    return {
+      href: hub.href,
+      name: hub.name,
+      className: hub.className,
+      discipline: hub.discipline,
+      disciplineTag: hub.disciplineTag,
+      note: hub.note,
+      sheetCountLabel: summary ? sheetCountLabel(summary.sheetCount) : null,
+      latestDateLabel: summary?.latestDate ? formatShortDate(summary.latestDate) : null,
+    };
+  });
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
       <header className="rounded-3xl border border-harbour/15 bg-harbour-shadow px-6 py-8 text-sailcloth shadow-sm sm:px-10 sm:py-12">
@@ -127,28 +152,7 @@ export default async function ClassesIndexPage() {
 
       <section className="space-y-4" aria-label="Class guides">
         <h2 className="text-2xl font-bold text-harbour-shadow">Class guides</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-        {hubs.map((hub) => {
-          const summary = summaries.get(hub.className);
-          return (
-          <Link
-            key={hub.href}
-            href={hub.href}
-            className="rounded-2xl border border-cool-veil bg-warm-white p-6 shadow-xs hover:border-harbour"
-          >
-            <p className="text-xs font-bold uppercase tracking-wider text-harbour">{hub.status}</p>
-            <h3 className="mt-2 text-2xl font-black text-harbour-shadow">{hub.name}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-soft">{hub.note}</p>
-            {summary ? (
-              <p className="mt-3 text-sm font-semibold text-harbour">
-                {sheetCountLabel(summary.sheetCount)}
-                {summary.latestDate ? ` · Latest ${formatShortDate(summary.latestDate)}` : ""}
-              </p>
-            ) : null}
-          </Link>
-          );
-        })}
-        </div>
+        <ClassDirectoryGrid hubs={hubItems} />
       </section>
 
       <section aria-label="Classes with published results" className="space-y-4">

@@ -4,7 +4,12 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
-import type { RegattaRecord } from "@/lib/ranking";
+import {
+  canonicalClassHubCards,
+  mergeClassHubCards,
+  type ClassHubRecentCard,
+} from "@/lib/classHubRecentResults";
+import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
 import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
@@ -51,7 +56,7 @@ const sailorPathLinks = [
 
 async function class420HubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
-  recentSheets: RegattaRecord[];
+  recentCards: ClassHubRecentCard[];
   hasSingaporeSheets: boolean;
 }> {
   try {
@@ -67,21 +72,19 @@ async function class420HubData(): Promise<{
     const hasSingaporeSheets = matching.some(
       (row) => (row.geography || "").toUpperCase() === "SGP",
     );
-    const recentSheets = matching
-      .sort(
-        (a, b) =>
-          (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
-          a.name.localeCompare(b.name),
-      )
-      .slice(0, 6);
-    return { summary, recentSheets, hasSingaporeSheets };
+    const recentCards = mergeClassHubCards(
+      canonicalClassHubCards(regattas, "420", { unitLabel: "boats" }),
+      [],
+      6,
+    );
+    return { summary, recentCards, hasSingaporeSheets };
   } catch {
-    return { summary: undefined, recentSheets: [], hasSingaporeSheets: false };
+    return { summary: undefined, recentCards: [], hasSingaporeSheets: false };
   }
 }
 
 export default async function Class420Hub() {
-  const { summary: results, recentSheets, hasSingaporeSheets } = await class420HubData();
+  const { summary: results, recentCards, hasSingaporeSheets } = await class420HubData();
   const visibleSailorPathLinks = sailorPathLinks.filter(
     ([href]) => hasSingaporeSheets || !href.includes("country=SGP"),
   );
@@ -231,25 +234,7 @@ export default async function Class420Hub() {
           </Link>
         </div>
 
-        {recentSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {recentSheets.map((sheet) => (
-              <li key={sheet.slug}>
-                <Link
-                  href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
-                  className="flex h-full flex-col rounded-2xl border border-cool-veil bg-warm-white p-4 transition hover:border-harbour/60"
-                >
-                  <span className="text-sm font-bold text-harbour-shadow">{sheet.name}</span>
-                  <span className="mt-1 text-xs text-slate-soft">
-                    {formatShortDate(sheet.endDate || sheet.date)}
-                    {sheet.totalFleetSize ? ` · ${sheet.totalFleetSize} boats` : ""}
-                    {sheet.raceCount ? ` · ${sheet.raceCount} ${sheet.raceCount === 1 ? "race" : "races"}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ClassHubRecentScorecards cards={recentCards} classLabel="420" />
       </section>
 
       {/* THE BOAT & PATHWAY */}

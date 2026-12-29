@@ -65,4 +65,19 @@ describe("class directory", () => {
     expect(html).toContain("Class results are temporarily unavailable");
     expect(html).toContain("X-15");
   });
+
+  it("renders discipline filter buttons with counts and silhouette icons in Class guides", async () => {
+    const html = renderToStaticMarkup(await ClassesIndexPage());
+    const guidesSection = html.slice(
+      html.indexOf('aria-label="Class guides"'),
+      html.indexOf('aria-label="Classes with published results"'),
+    );
+    expect(guidesSection).toContain("Filter class guides by discipline");
+    expect(guidesSection).toContain("All");
+    expect(guidesSection).toContain("Single-Handed Dinghy");
+    expect(guidesSection).toContain("Double-Handed");
+    expect(guidesSection).toContain("Windsurfing");
+    expect(guidesSection).toContain("Foiling &amp; Wing");
+    expect(guidesSection).toContain("<svg");
+  });
 });

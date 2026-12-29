@@ -13,8 +13,9 @@ import {
 import { getCachedPublicRegattas } from "@/lib/queries";
 import { getCachedX15PerformanceIndex, type X15PerformanceIndexSnapshot } from "@/lib/x15IndexData";
 import { X15PerformanceIndexSection } from "@/components/X15PerformanceIndexSection";
+import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
 import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
-import { formatShortDate } from "@/lib/dates";
+import { canonicalClassHubCards, mergeClassHubCards } from "@/lib/classHubRecentResults";
 import type { RegattaRecord } from "@/lib/ranking";
 import {
   X15_ASIANS_2026,
@@ -102,6 +103,11 @@ export default async function X15ClassHub() {
     (item) => item.startDate && item.endDate >= today,
   );
   const provisionalEvents = X15_LISTINGS.filter((item) => !item.startDate);
+  const recentCards = mergeClassHubCards(
+    canonicalClassHubCards(publishedSheets, "x15", { unitLabel: "riders" }),
+    [],
+    6,
+  );
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
@@ -250,25 +256,12 @@ export default async function X15ClassHub() {
             Browse X-15 results <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </div>
-        {publishedSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {publishedSheets.slice(0, 6).map((sheet) => (
-              <li key={sheet.slug}>
-                <Link
-                  href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
-                  className="flex h-full flex-col rounded-2xl border border-cool-veil bg-warm-white p-4 transition hover:border-harbour/60"
-                >
-                  <span className="text-sm font-bold text-harbour-shadow">{sheet.name}</span>
-                  <span className="mt-1 text-xs text-slate-soft">
-                    {formatShortDate(sheet.endDate || sheet.date)}
-                    {sheet.totalFleetSize ? ` · ${sheet.totalFleetSize} riders` : ""}
-                    {sheet.raceCount ? ` · ${sheet.raceCount} ${sheet.raceCount === 1 ? "race" : "races"}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ClassHubRecentScorecards
+          cards={recentCards}
+          classLabel="X-15"
+          unavailable={resultsUnavailable}
+          unavailableMessage="Published X-15 scorecards are temporarily unavailable. Please try again shortly."
+        />
       </section>
 
       {/* 2026 CHAMPIONSHIP */}

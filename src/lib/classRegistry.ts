@@ -20,7 +20,9 @@ export type SailingClassKey =
   | "windsurfing-lt"
   | "windsurfing"
   | "29er"
-  | "420";
+  | "420"
+  | "49er"
+  | "49erfx";
 
 export type SailingClassDefinition = {
   key: SailingClassKey;
@@ -116,6 +118,20 @@ export const SAILING_CLASS_REGISTRY: readonly SailingClassDefinition[] = [
     supportsNationalRanking: false,
     fixedOpenDivision: true,
   },
+  {
+    key: "49er",
+    label: "49er",
+    aliases: ["49er"],
+    supportsNationalRanking: false,
+    fixedOpenDivision: true,
+  },
+  {
+    key: "49erfx",
+    label: "49erFX",
+    aliases: ["49erfx"],
+    supportsNationalRanking: false,
+    fixedOpenDivision: true,
+  },
 ] as const;
 
 export function normalizeSailingClassToken(value: string | null | undefined): string {
@@ -153,6 +169,8 @@ function tokenMatchesDefinition(token: string, definition: SailingClassDefinitio
     return token.startsWith("windsurfing") && !token.startsWith("windsurfinglt");
   }
   if (definition.key === "29er") return token.startsWith("29er");
+  if (definition.key === "49erfx") return token.startsWith("49erfx");
+  if (definition.key === "49er") return token.startsWith("49er") && !token.startsWith("49erfx");
 
   return definition.aliases.some((alias) => token === alias);
 }
@@ -177,6 +195,8 @@ export function resolveSailingClass(
     "windsurfing",
     "techno293",
     "29er",
+    "49erfx",
+    "49er",
     "420",
     "optimist",
   ];

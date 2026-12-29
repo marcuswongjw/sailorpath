@@ -261,7 +261,7 @@ export default async function WingfoilClassHub() {
           </Link>
         </div>
 
-        <ClassHubRecentScorecards cards={recentCards} />
+        <ClassHubRecentScorecards cards={recentCards} classLabel="WingFoil" />
       </section>
 
       <section id="divisions" aria-labelledby="wingfoil-divisions-heading" className="scroll-mt-20 space-y-5 sm:scroll-mt-24">

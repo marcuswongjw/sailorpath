@@ -11,10 +11,15 @@ export type ClassHubRecentCard = {
   sortDate: string;
 };
 
-function cardMeta(date: string, fleetSize?: number | null, raceCount?: number | null): string {
+function cardMeta(
+  date: string,
+  fleetSize?: number | null,
+  raceCount?: number | null,
+  unitLabel = "sailors",
+): string {
   return [
     date ? formatShortDate(date) : null,
-    fleetSize ? `${fleetSize} sailors` : null,
+    fleetSize ? `${fleetSize} ${unitLabel}` : null,
     raceCount ? `${raceCount} ${raceCount === 1 ? "race" : "races"}` : null,
   ]
     .filter(Boolean)
@@ -24,6 +29,7 @@ function cardMeta(date: string, fleetSize?: number | null, raceCount?: number | 
 export function canonicalClassHubCards(
   regattas: readonly RegattaRecord[],
   classKey: SailingClassKey,
+  options?: { unitLabel?: string },
 ): ClassHubRecentCard[] {
   return regattas
     .filter(
@@ -37,7 +43,7 @@ export function canonicalClassHubCards(
         key: `canonical:${row.slug}`,
         href: `/regattas/${encodeURIComponent(row.eventSlug || row.slug)}`,
         name: row.name,
-        meta: cardMeta(sortDate, row.totalFleetSize, row.raceCount),
+        meta: cardMeta(sortDate, row.totalFleetSize, row.raceCount, options?.unitLabel),
         sortDate,
       };
     });
