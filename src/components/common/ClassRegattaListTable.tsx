@@ -66,6 +66,7 @@ export function ClassRegattaListTable({ regattas, classNameTitle }: ClassRegatta
               <a href={row.canonicalHref} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-4 hover:bg-sailcloth focus-visible:outline-2 focus-visible:outline-harbour sm:grid-cols-[minmax(0,1.5fr)_12.5rem_10.5rem_1.25rem] sm:px-5">
                 <div className="min-w-0">
                   <span className="block text-sm font-bold text-harbour-shadow group-hover:text-harbour">{row.name}</span>
+                  <span className="mt-1 block text-xs font-semibold tabular-nums text-slate-soft sm:hidden">{row.datesText}</span>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-soft">
                     {row.venue && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />{row.venue}</span>}
                     {row.roundLabel && <span>{row.seriesLink?.seriesName ? `${row.seriesLink.seriesName} · ` : ""}{row.roundLabel}</span>}
