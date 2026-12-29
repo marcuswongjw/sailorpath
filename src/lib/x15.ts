@@ -50,7 +50,7 @@ export const X15_EQUIPMENT_OVERVIEW = {
   board: "82L Lite Tech (all divisions)",
   defaultFrontFoil: "880 cm² front wing (optional 560 cm² and 1200 cm²)",
   tailAndFuselage: "200 cm² tail wing · 69 cm fuselage · angled rake shims permitted",
-  evolutionPolicy: "Two-year equipment evolution cycle; previous-generation masts, wings and foils remain class-legal for 2026 competition.",
+  evolutionPolicy: "Two-year equipment evolution cycle; under the 2026 class rules, previous-generation masts, wings and foils remain class-legal for competition.",
   equipmentUrl: "https://x-15class.org/equipment/",
   rulesUrl: "https://x-15class.org/rules/",
   hardwareCards: [

@@ -13,6 +13,7 @@ import {
   type ClassHubRecentCard,
 } from "@/lib/classHubRecentResults";
 import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "WingFoil class hub | SailorPath",
@@ -118,69 +119,109 @@ export default async function WingfoilClassHub() {
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
       <header className="overflow-hidden rounded-3xl border border-harbour/15 bg-harbour-shadow text-sailcloth shadow-md">
-        <div className="px-5 py-6 sm:px-10 sm:py-10">
-          <span className="inline-flex rounded-full border border-soft-aqua/30 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-soft-aqua">
-            Class hub · Wing, board &amp; hydrofoil
-          </span>
-          <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:mt-4 sm:text-5xl">
-            WingFoil
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-soft-aqua sm:text-base sm:leading-7">
-            WingFoil racing uses a handheld wing, a board, and a hydrofoil. SailorPath
-            publishes Singapore monsoon-series scorecards and other WingFoil results.
-            There is no national ranking for this class. X-15 is the separate one-design
-            wingfoil class.
-          </p>
-
-          <nav
-            aria-label="On this WingFoil page"
-            className="-mx-5 mt-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 text-xs font-bold sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:text-sm"
-          >
-            {[
-              ["#results", "Published results"],
-              ["#divisions", "Classes & equipment"],
-              ["#history", "Class rules"],
-              ["#sailorpath", "On SailorPath"],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="inline-flex min-h-10 shrink-0 items-center rounded-xl border border-soft-aqua/30 bg-white/10 px-3.5 py-2 text-sailcloth transition hover:border-soft-aqua hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={iwsaHref}
-              target="_blank"
-              rel="noreferrer"
-              className="sp-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
-            >
-              <ExternalLink className="h-4 w-4" />
-              IWSA WingFoil Racing
-            </a>
-            <Link
-              href="/sg/wingfoil"
-              className="inline-flex items-center gap-2 rounded-xl border border-soft-aqua/40 px-4 py-2.5 text-sm font-bold text-sailcloth hover:bg-white/10"
-            >
-              Singapore series
-            </Link>
-            <Link
-              href="/classes"
-              className="inline-flex items-center gap-2 rounded-xl border border-soft-aqua/40 px-4 py-2.5 text-sm font-bold text-sailcloth hover:bg-white/10"
-            >
-              All classes
-            </Link>
-          </div>
-          {publishedCount ? (
-            <p className="mt-5 text-sm font-semibold text-soft-aqua">
-              {publishedCount} published {publishedCount === 1 ? "sheet" : "sheets"}
-              {latestDate ? ` · Latest ${formatShortDate(latestDate)}` : ""}
+        <div className="grid gap-6 px-5 py-6 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-[1.08fr_1fr] lg:items-center">
+          <div className="min-w-0">
+            <span className="inline-flex rounded-full border border-soft-aqua/30 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-soft-aqua">
+              Class hub · Wing, board &amp; hydrofoil
+            </span>
+            <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:mt-4 sm:text-5xl">
+              WingFoil
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-soft-aqua sm:text-base sm:leading-7">
+              WingFoil racing uses a handheld wing, a board, and a hydrofoil. SailorPath
+              publishes Singapore monsoon-series scorecards and other WingFoil results.
+              There is no national ranking for this class. X-15 is the separate one-design
+              wingfoil class.
             </p>
-          ) : null}
+
+            <nav
+              aria-label="On this WingFoil page"
+              className="-mx-5 mt-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 text-xs font-bold sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:text-sm"
+            >
+              {[
+                ["#results", "Published results"],
+                ["#divisions", "Classes & equipment"],
+                ["#history", "Class rules"],
+                ["#sailorpath", "On SailorPath"],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="inline-flex min-h-10 shrink-0 items-center rounded-xl border border-soft-aqua/30 bg-white/10 px-3.5 py-2 text-sailcloth transition hover:border-soft-aqua hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={iwsaHref}
+                target="_blank"
+                rel="noreferrer"
+                className="sp-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
+              >
+                <ExternalLink className="h-4 w-4" />
+                IWSA WingFoil Racing
+              </a>
+              <Link
+                href="/sg/wingfoil"
+                className="inline-flex items-center gap-2 rounded-xl border border-soft-aqua/40 px-4 py-2.5 text-sm font-bold text-sailcloth hover:bg-white/10"
+              >
+                Singapore series
+              </Link>
+              <Link
+                href="/classes"
+                className="inline-flex items-center gap-2 rounded-xl border border-soft-aqua/40 px-4 py-2.5 text-sm font-bold text-sailcloth hover:bg-white/10"
+              >
+                All classes
+              </Link>
+            </div>
+          </div>
+
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-soft-aqua/25 bg-white/5 shadow-inner">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-harbour sm:aspect-[3/2]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- LCP hero image with explicit dimensions and high fetchpriority */}
+              <img
+                src="/classes/wingfoil/wingfoil-maui.jpg"
+                alt="Rider wingfoiling across ocean swell in Maui, Hawaii"
+                fetchPriority="high"
+                width="1280"
+                height="854"
+                className="block h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-harbour-shadow/95 via-harbour-shadow/25 to-transparent" />
+              {publishedCount ? (
+                <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span className="rounded-full bg-soft-aqua px-2.5 py-1 text-[11px] font-bold text-harbour-shadow shadow-xs sm:px-3 sm:text-xs">
+                    {publishedCount} published {publishedCount === 1 ? "sheet" : "sheets"}
+                  </span>
+                  {latestDate ? (
+                    <span className="rounded-full bg-harbour-shadow/85 px-2.5 py-1 text-[11px] font-semibold text-sailcloth backdrop-blur-xs sm:px-3 sm:text-xs">
+                      Latest {formatShortDate(latestDate)}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+              <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:left-4">
+                <p className="text-xs font-semibold text-soft-aqua">
+                  Wingfoiling in Maui, Hawaii · Photo: Kirt Edblom / Wikimedia Commons (CC BY-SA 2.0)
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-soft-aqua/90">
+                Singapore WingFoil series &amp; published international scorecards
+              </p>
+              <Link
+                href="/results?class=WingFoil"
+                className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-soft-aqua px-4 py-2 text-xs font-bold text-harbour-shadow transition hover:bg-sailcloth sm:w-auto sm:text-sm"
+              >
+                Browse results
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+            </div>
+          </div>
         </div>
 
         <dl
@@ -308,6 +349,13 @@ export default async function WingfoilClassHub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: iwsaHref, label: "IWSA WingFoil Racing", external: true },
+          { href: "/calendar?class=wingfoil", label: "WingFoil calendar" },
+        ]}
+      />
     </div>
   );
 }

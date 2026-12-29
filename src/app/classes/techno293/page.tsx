@@ -13,6 +13,7 @@ import {
   type ClassHubRecentCard,
 } from "@/lib/classHubRecentResults";
 import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "Techno 293 class hub | SailorPath",
@@ -66,7 +67,7 @@ const history = [
   {
     year: "2010–2026",
     title: "Youth Olympic Games & global pathway",
-    body: "Techno 293 has served as the Youth Olympic Games windsurfing equipment (including Singapore 2010, Nanjing 2014, Buenos Aires 2018, and Dakar 2026) and remains the primary stepping stone into iQFOiL.",
+    body: "Techno 293 has served as the Youth Olympic Games windsurfing equipment (Singapore 2010, Nanjing 2014, Buenos Aires 2018 on Techno 293+, and Dakar 2026) and remains the primary stepping stone into iQFOiL.",
     href: t293ClassHref,
     source: "Techno 293 Class",
   },
@@ -333,6 +334,13 @@ export default async function Techno293ClassHub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: t293ClassHref, label: "Techno 293 Class", external: true },
+          { href: "/results?class=Techno%20293", label: "Techno 293 results" },
+        ]}
+      />
     </div>
   );
 }

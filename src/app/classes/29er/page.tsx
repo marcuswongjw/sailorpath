@@ -5,6 +5,7 @@ import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "29er class hub | SailorPath",
@@ -26,9 +27,9 @@ const quickFacts = [
 
 const history = [
   {
-    year: "1997",
+    year: "1997–1998",
     title: "Designed by Julian Bethwaite",
-    body: "Australian designer Julian Bethwaite created the 29er as a smaller, accessible youth skiff built on the same high-speed planing principles as the Olympic 49er.",
+    body: "Australian designer Julian Bethwaite designed the 29er in 1997 (first built in 1998) as a smaller, accessible youth skiff built on the same high-speed planing principles as the Olympic 49er.",
     href: class29erHref,
     source: "International 29er Class",
   },
@@ -51,32 +52,39 @@ const sailorPathLinks = [
 async function class29erHubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
   recentSheets: RegattaRecord[];
+  hasSingaporeSheets: boolean;
 }> {
   try {
     const regattas = await getCachedPublicRegattas();
     const summary = publishedResultClassSummaries(regattas).find(
       (item) => item.name === "29er",
     );
-    const recentSheets = regattas
-      .filter(
-        (row) =>
-          sailingClassKeyOf(row.boatClass) === "29er" &&
-          (row.importedEntryCount ?? row.totalFleetSize) > 0,
-      )
+    const matching = regattas.filter(
+      (row) =>
+        sailingClassKeyOf(row.boatClass) === "29er" &&
+        (row.importedEntryCount ?? row.totalFleetSize) > 0,
+    );
+    const hasSingaporeSheets = matching.some(
+      (row) => (row.geography || "").toUpperCase() === "SGP",
+    );
+    const recentSheets = matching
       .sort(
         (a, b) =>
           (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
           a.name.localeCompare(b.name),
       )
       .slice(0, 6);
-    return { summary, recentSheets };
+    return { summary, recentSheets, hasSingaporeSheets };
   } catch {
-    return { summary: undefined, recentSheets: [] };
+    return { summary: undefined, recentSheets: [], hasSingaporeSheets: false };
   }
 }
 
 export default async function Class29erHub() {
-  const { summary: results, recentSheets } = await class29erHubData();
+  const { summary: results, recentSheets, hasSingaporeSheets } = await class29erHubData();
+  const visibleSailorPathLinks = sailorPathLinks.filter(
+    ([href]) => hasSingaporeSheets || !href.includes("country=SGP"),
+  );
   const resultsNote = results
     ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
         results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
@@ -307,7 +315,7 @@ export default async function Class29erHub() {
           {resultsNote ? ` ${resultsNote}` : ""}
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {sailorPathLinks.map(([href, label]) => (
+          {visibleSailorPathLinks.map(([href, label]) => (
             <li key={href}>
               <Link
                 href={href}
@@ -320,6 +328,13 @@ export default async function Class29erHub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: class29erHref, label: "International 29er Class", external: true },
+          { href: "/results?class=29er", label: "29er results" },
+        ]}
+      />
     </div>
   );
 }

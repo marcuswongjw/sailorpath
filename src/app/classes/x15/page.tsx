@@ -13,6 +13,7 @@ import {
 import { getCachedPublicRegattas } from "@/lib/queries";
 import { getCachedX15PerformanceIndex, type X15PerformanceIndexSnapshot } from "@/lib/x15IndexData";
 import { X15PerformanceIndexSection } from "@/components/X15PerformanceIndexSection";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
 import {
@@ -250,8 +251,8 @@ export default async function X15ClassHub() {
           </Link>
         </div>
         {publishedSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {publishedSheets.map((sheet) => (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {publishedSheets.slice(0, 6).map((sheet) => (
               <li key={sheet.slug}>
                 <Link
                   href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
@@ -286,11 +287,11 @@ export default async function X15ClassHub() {
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-harbour-shadow">
                 {/* eslint-disable-next-line @next/next/no-img-element -- Below-the-fold event card image with lazy loading and explicit dimensions */}
                 <img
-                  src="/classes/x15/asian-training-fleet.jpg"
-                  alt="Four X-15 wingfoil racers foiling in close formation during championship racing"
+                  src="/classes/x15/ibiza-worlds-2026.jpg"
+                  alt="X-15 wingfoil racers competing at the inaugural 2026 X-15 World Championships in Ibiza, Spain"
                   loading="lazy"
                   width="1200"
-                  height="1060"
+                  height="800"
                   className="block h-full w-full object-cover"
                 />
                 <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 sm:gap-2">
@@ -738,18 +739,12 @@ export default async function X15ClassHub() {
         </div>
       </section>
 
-      <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-cool-veil pt-6 text-sm">
-        <OfficialLink href={X15_OFFICIAL_CALENDAR_URL}>Official class calendar</OfficialLink>
-        <Link href="/calendar?class=x15" className="inline-flex min-h-10 items-center font-semibold text-harbour hover:underline">
-          X-15 regatta calendar
-        </Link>
-        <Link href="/classes" className="inline-flex min-h-10 items-center font-semibold text-harbour hover:underline">
-          Explore all classes
-        </Link>
-        <Link href="/support" className="inline-flex min-h-10 items-center font-semibold text-harbour hover:underline">
-          Suggest a correction
-        </Link>
-      </footer>
+      <ClassHubFooter
+        links={[
+          { href: X15_OFFICIAL_CALENDAR_URL, label: "Official class calendar", external: true },
+          { href: "/calendar?class=x15", label: "X-15 regatta calendar" },
+        ]}
+      />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "iQFOiL class hub | SailorPath",
@@ -362,6 +363,13 @@ export default async function IqfoilClassHub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: iqfoilClassHref, label: "iQFOiL Class", external: true },
+          { href: "/results?class=iQFOiL", label: "iQFOiL results" },
+        ]}
+      />
     </div>
   );
 }

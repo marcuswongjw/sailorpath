@@ -5,6 +5,7 @@ import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "420 class hub | SailorPath",
@@ -19,7 +20,7 @@ const class420Href = "https://www.420sailing.org/";
 
 const quickFacts = [
   { label: "Hull length", value: "4.20 m", detail: "Named for its 4.20 m overall length" },
-  { label: "Mainsail", value: "10.25 m²", detail: "Class association listed area" },
+  { label: "Upwind sail area", value: "10.25 m²", detail: "7.45 m² mainsail + 2.8 m² jib" },
   { label: "Jib & spinnaker", value: "2.8 · 9.0 m²", detail: "Headsail and symmetrical spinnaker" },
   { label: "Crew setup", value: "2 sailors", detail: "Classic youth pathway to Olympic 470" },
 ] as const;
@@ -51,32 +52,39 @@ const sailorPathLinks = [
 async function class420HubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
   recentSheets: RegattaRecord[];
+  hasSingaporeSheets: boolean;
 }> {
   try {
     const regattas = await getCachedPublicRegattas();
     const summary = publishedResultClassSummaries(regattas).find(
       (item) => item.name === "420",
     );
-    const recentSheets = regattas
-      .filter(
-        (row) =>
-          sailingClassKeyOf(row.boatClass) === "420" &&
-          (row.importedEntryCount ?? row.totalFleetSize) > 0,
-      )
+    const matching = regattas.filter(
+      (row) =>
+        sailingClassKeyOf(row.boatClass) === "420" &&
+        (row.importedEntryCount ?? row.totalFleetSize) > 0,
+    );
+    const hasSingaporeSheets = matching.some(
+      (row) => (row.geography || "").toUpperCase() === "SGP",
+    );
+    const recentSheets = matching
       .sort(
         (a, b) =>
           (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
           a.name.localeCompare(b.name),
       )
       .slice(0, 6);
-    return { summary, recentSheets };
+    return { summary, recentSheets, hasSingaporeSheets };
   } catch {
-    return { summary: undefined, recentSheets: [] };
+    return { summary: undefined, recentSheets: [], hasSingaporeSheets: false };
   }
 }
 
 export default async function Class420Hub() {
-  const { summary: results, recentSheets } = await class420HubData();
+  const { summary: results, recentSheets, hasSingaporeSheets } = await class420HubData();
+  const visibleSailorPathLinks = sailorPathLinks.filter(
+    ([href]) => hasSingaporeSheets || !href.includes("country=SGP"),
+  );
   const resultsNote = results
     ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
         results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
@@ -250,9 +258,10 @@ export default async function Class420Hub() {
           <p className="text-xs font-bold uppercase tracking-wider text-harbour">The boat</p>
           <h2 className="mt-2 text-lg font-black text-harbour-shadow">Classic trapeze &amp; spinnaker dinghy</h2>
           <p className="mt-2 text-sm leading-6 text-slate-soft">
-            At 4.20 m overall, the International 420 Class Association lists a 10.25 m² mainsail,
-            2.8 m² headsail, and 9.0 m² symmetrical spinnaker. A single trapeze and pole-flown
-            spinnaker make it a two-person trainer for boat-handling, rig tuning, and fleet racing.
+            At 4.20 m overall, the International 420 carries a 10.25 m² combined upwind sail area
+            (7.45 m² mainsail and 2.8 m² headsail) plus a 9.0 m² symmetrical spinnaker. A single
+            trapeze and pole-flown spinnaker make it a two-person trainer for boat-handling, rig
+            tuning, and fleet racing.
           </p>
         </article>
         <article className="rounded-2xl border border-cool-veil bg-warm-white p-5">
@@ -307,7 +316,7 @@ export default async function Class420Hub() {
           {resultsNote ? ` ${resultsNote}` : ""}
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {sailorPathLinks.map(([href, label]) => (
+          {visibleSailorPathLinks.map(([href, label]) => (
             <li key={href}>
               <Link
                 href={href}
@@ -320,6 +329,13 @@ export default async function Class420Hub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: class420Href, label: "International 420 Class", external: true },
+          { href: "/results?class=420", label: "420 results" },
+        ]}
+      />
     </div>
   );
 }

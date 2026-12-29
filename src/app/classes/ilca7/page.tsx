@@ -5,6 +5,7 @@ import { getCachedPublicRegattas } from "@/lib/queries";
 import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
 import type { RegattaRecord } from "@/lib/ranking";
+import { ClassHubFooter } from "@/components/classes/ClassHubFooter";
 
 export const metadata: Metadata = {
   title: "ILCA 7 class hub | SailorPath",
@@ -422,6 +423,13 @@ export default async function Ilca7ClassHub() {
           ))}
         </ul>
       </section>
+
+      <ClassHubFooter
+        links={[
+          { href: "/results?class=ILCA%207", label: "ILCA 7 results" },
+          { href: "/calendar?class=ilca7", label: "ILCA 7 calendar" },
+        ]}
+      />
     </div>
   );
 }
