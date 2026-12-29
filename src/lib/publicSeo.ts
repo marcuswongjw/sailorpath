@@ -32,6 +32,7 @@ export const HUB_SITEMAP_PATHS = [
   "/classes/iqfoil",
   "/classes/techno293",
   "/classes/wingfoil",
+  "/classes/windfoil-windsurfing",
   "/classes/29er",
   "/classes/420",
   "/sg/optimist/gold",

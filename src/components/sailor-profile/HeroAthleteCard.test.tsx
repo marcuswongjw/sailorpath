@@ -167,7 +167,7 @@ describe("HeroAthleteCard", () => {
         screen.getByRole("group", { name: "15 Optimist regattas" })
       ).getByText("15")
     ).toBeInTheDocument();
-    expect(screen.getByText("Optimist regattas logged")).toBeInTheDocument();
+    expect(screen.getByText("Optimist logged")).toBeInTheDocument();
     expect(screen.getByText("6 awards")).toBeInTheDocument();
     expect(screen.getByText("View awards")).toBeInTheDocument();
     expect(

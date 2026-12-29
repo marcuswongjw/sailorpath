@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { getCachedPublicRegattas } from "@/lib/queries";
-import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
+import { publishedResultClassSummaries } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
-import type { RegattaRecord } from "@/lib/ranking";
+import { loadPublicBoardClassData } from "@/lib/boardClassPublicData";
+import {
+  canonicalClassHubCards,
+  classHubResultsNote,
+  mergeClassHubCards,
+  specialistClassHubCards,
+  type ClassHubRecentCard,
+} from "@/lib/classHubRecentResults";
+import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
 
 export const metadata: Metadata = {
   title: "Techno 293 class hub | SailorPath",
@@ -73,38 +81,36 @@ const sailorPathLinks = [
 
 async function techno293HubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
-  recentSheets: RegattaRecord[];
+  recentCards: ClassHubRecentCard[];
+  publishedCount: number;
+  latestDate: string | null;
 }> {
-  try {
-    const regattas = await getCachedPublicRegattas();
-    const summary = publishedResultClassSummaries(regattas).find(
-      (item) => item.name === "Techno 293",
-    );
-    const recentSheets = regattas
-      .filter(
-        (row) =>
-          sailingClassKeyOf(row.boatClass) === "techno293" &&
-          (row.importedEntryCount ?? row.totalFleetSize) > 0,
-      )
-      .sort(
-        (a, b) =>
-          (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
-          a.name.localeCompare(b.name),
-      )
-      .slice(0, 6);
-    return { summary, recentSheets };
-  } catch {
-    return { summary: undefined, recentSheets: [] };
-  }
+  const [regattas, boardData] = await Promise.all([
+    getCachedPublicRegattas().catch(() => []),
+    loadPublicBoardClassData("techno293").catch(() => null),
+  ]);
+  const summary = publishedResultClassSummaries(regattas).find(
+    (item) => item.name === "Techno 293",
+  );
+  const allCards = mergeClassHubCards(
+    canonicalClassHubCards(regattas, "techno293"),
+    specialistClassHubCards(boardData?.publishedRows || []),
+  );
+  return {
+    summary,
+    recentCards: allCards.slice(0, 6),
+    publishedCount: allCards.length || summary?.sheetCount || 0,
+    latestDate: allCards[0]?.sortDate || summary?.latestDate || null,
+  };
 }
 
 export default async function Techno293ClassHub() {
-  const { summary: results, recentSheets } = await techno293HubData();
-  const resultsNote = results
-    ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
-        results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
+  const { recentCards, publishedCount, latestDate } = await techno293HubData();
+  const resultsNote = publishedCount
+    ? `${publishedCount} published ${publishedCount === 1 ? "sheet" : "sheets"}${
+        latestDate ? ` · Latest ${formatShortDate(latestDate)}` : ""
       }.`
-    : null;
+    : classHubResultsNote(recentCards);
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
@@ -175,14 +181,14 @@ export default async function Techno293ClassHub() {
                 className="block h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-harbour-shadow/95 via-harbour-shadow/25 to-transparent" />
-              {results ? (
+              {publishedCount ? (
                 <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="rounded-full bg-soft-aqua px-2.5 py-1 text-[11px] font-bold text-harbour-shadow shadow-xs sm:px-3 sm:text-xs">
-                    {results.sheetCount} published {results.sheetCount === 1 ? "sheet" : "sheets"}
+                    {publishedCount} published {publishedCount === 1 ? "sheet" : "sheets"}
                   </span>
-                  {results.latestDate ? (
+                  {latestDate ? (
                     <span className="rounded-full bg-harbour-shadow/85 px-2.5 py-1 text-[11px] font-semibold text-sailcloth backdrop-blur-xs sm:px-3 sm:text-xs">
-                      Latest {formatShortDate(results.latestDate)}
+                      Latest {formatShortDate(latestDate)}
                     </span>
                   ) : null}
                 </div>
@@ -246,25 +252,7 @@ export default async function Techno293ClassHub() {
           </Link>
         </div>
 
-        {recentSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {recentSheets.map((sheet) => (
-              <li key={sheet.slug}>
-                <Link
-                  href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
-                  className="flex h-full flex-col rounded-2xl border border-cool-veil bg-warm-white p-4 transition hover:border-harbour/60"
-                >
-                  <span className="text-sm font-bold text-harbour-shadow">{sheet.name}</span>
-                  <span className="mt-1 text-xs text-slate-soft">
-                    {formatShortDate(sheet.endDate || sheet.date)}
-                    {sheet.totalFleetSize ? ` · ${sheet.totalFleetSize} sailors` : ""}
-                    {sheet.raceCount ? ` · ${sheet.raceCount} ${sheet.raceCount === 1 ? "race" : "races"}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ClassHubRecentScorecards cards={recentCards} />
       </section>
 
       {/* DIVISIONS & SAILS */}

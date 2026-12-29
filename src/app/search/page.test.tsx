@@ -59,6 +59,18 @@ describe("search page", () => {
     expect(html).not.toContain("SGP 1639");
   });
 
+  it("hides placeholder club labels on full search results", async () => {
+    search.mockResolvedValue({ sailors: [{
+      id: "murray", name: "Murray Duthie", handle: "murray-duthie",
+      sailNumber: "224252", sailNumberIlca4: null, boardNumber: null, club: "N/A",
+      nationality: "AUS", activeFleet: null, score: 1,
+    }], regattas: [], total: 1 });
+    const html = renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve({ q: "Murray Duthie" }) }));
+    expect(html).toContain("AUS 224252");
+    expect(html).toContain("AUS");
+    expect(html).not.toContain("N/A");
+  });
+
   it("renders regatta-only matches without narrowing the search to sailors", async () => {
     search.mockResolvedValue({ sailors: [], regattas: [{
       id: "cup", name: "NSC Cup", slug: "nsc-cup", date: "2026-08-01",

@@ -19,7 +19,7 @@ export default async function WingfoilPage({ searchParams }: WingfoilPageProps) 
   const params = searchParams ? await searchParams : {};
   const data = await loadPublicBoardClassData("wingfoil");
   const initialTab =
-    params.tab === "results" || params.tab === "series" || params.tab === "regattas"
+    params.tab === "results" || params.tab === "series"
       ? params.tab
       : "scorecards";
   return (

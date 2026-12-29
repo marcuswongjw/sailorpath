@@ -95,9 +95,9 @@ export function ClaimProfileSearch({ claimRef = null }: { claimRef?: string | nu
           type="search"
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
-          placeholder="Type sailor name or sail number (e.g. SGP 4652)"
+          placeholder="Sailor name or sail number"
           aria-label="Search sailor profile to claim"
-          className="sp-input w-full pl-9 text-sm"
+          className="sp-input w-full !pl-9 text-sm"
         />
       </div>
 

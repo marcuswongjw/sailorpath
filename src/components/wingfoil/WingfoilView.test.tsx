@@ -28,23 +28,21 @@ afterEach(() => {
 });
 
 describe("WingfoilView", () => {
-  it("renders the shared WingFoil header and event calendar by default", () => {
+  it("renders the shared WingFoil header and results list by default", () => {
     render(<WingfoilView />);
 
     expect(screen.getByText("WingFoil")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Calendar$/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Calendar$/i })).toBeNull();
     expect(screen.getByRole("button", { name: /^Results$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Series standings$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Race scorecards$/i })).toBeInTheDocument();
-
-    // Default tab is Regattas table
-    expect(screen.getByText("2025 Northeast Monsoon Grand Prix Series 2")).toBeInTheDocument();
+    expect(screen.getByText("Find event results and race scorecards. Some events have more than one result sheet.")).toBeInTheDocument();
   });
 
-  it("verifies Singapore Series and Rules & Format tabs are dropped", () => {
+  it("verifies Singapore Series, Rules & Format, and Calendar tabs are dropped", () => {
     render(<WingfoilView />);
 
-    expect(screen.getByRole("button", { name: /^Calendar$/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Calendar$/i })).toBeNull();
     expect(screen.getByRole("button", { name: /^Results$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Series standings$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Race scorecards$/i })).toBeInTheDocument();
@@ -87,6 +85,9 @@ describe("WingfoilView", () => {
     expect(screen.getByRole("button", { name: /^All$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Men \/ Boys/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Women \/ Girls/i })).toBeInTheDocument();
+    expect(screen.getByText("Recorded podium")).toBeInTheDocument();
+    expect(screen.getAllByText("Total").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Nett").length).toBeGreaterThanOrEqual(1);
   });
 
   it("lists a published scorecard even when it has no event-catalog slice", () => {

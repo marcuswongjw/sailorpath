@@ -28,19 +28,17 @@ afterEach(() => {
 });
 
 describe("Techno293View", () => {
-  it("renders the shared Techno 293 header and event calendar by default", () => {
+  it("renders the shared Techno 293 header and results list by default", () => {
     render(<Techno293View />);
 
     expect(screen.getByText("Techno 293")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Calendar$/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Calendar$/i })).toBeNull();
     expect(screen.getByRole("button", { name: /^Results$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Series standings$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Race scorecards$/i })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Singapore Series/i })).toBeNull();
-    expect(screen.getByRole("button", { name: /Class information/i })).toBeInTheDocument();
-
-    // Default tab is Regattas table
-    expect(screen.getByText("2025 Northeast Monsoon Grand Prix Series 2")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Class information/i })).toBeNull();
+    expect(screen.getByText("Find event results and race scorecards. Some events have more than one result sheet.")).toBeInTheDocument();
   });
 
   it("switches to Overall Championship and displays series leader", () => {
@@ -69,15 +67,8 @@ describe("Techno293View", () => {
 
     // Should show sailor names
     expect(screen.getAllByText(/Trevor Ng/i).length).toBeGreaterThanOrEqual(1);
-  });
-
-  it("switches to Class Specs tab", () => {
-    render(<Techno293View />);
-
-    const specsTab = screen.getByRole("button", { name: /Class information/i });
-    fireEvent.click(specsTab);
-
-    expect(screen.getByText(/Techno 293 One Design Class Overview/i)).toBeInTheDocument();
-    expect(screen.getByText(/Bic Techno 293 One Design/i)).toBeInTheDocument();
+    expect(screen.getByText("Recorded podium")).toBeInTheDocument();
+    expect(screen.getAllByText("Total").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Nett").length).toBeGreaterThanOrEqual(1);
   });
 });

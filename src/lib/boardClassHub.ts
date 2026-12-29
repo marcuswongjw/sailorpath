@@ -48,13 +48,13 @@ export const BOARD_CLASS_DEFINITIONS: Record<
     label: "Techno 293",
     publicHref: "/sg/techno293",
     calendarHref: "/calendar?class=techno293",
-    summary: "Singapore Techno 293 event results, monsoon-series standings, and class information.",
+    summary: "Singapore Techno 293 event results and monsoon-series standings.",
     policyLabel: "Event results and monsoon series",
     policyDescription:
       "Browse event results and monsoon-series standings. These are separate from national rankings.",
     hasSpecialistScorecards: true,
     hasSeriesStandings: true,
-    hasClassSpecifications: true,
+    hasClassSpecifications: false,
     classGuideHref: "/classes/techno293",
   },
   iqfoil: {

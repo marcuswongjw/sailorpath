@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { getCachedPublicRegattas } from "@/lib/queries";
-import { publishedResultClassSummaries, sailingClassKeyOf } from "@/lib/classRegistry";
+import { publishedResultClassSummaries } from "@/lib/classRegistry";
 import { formatShortDate } from "@/lib/dates";
-import type { RegattaRecord } from "@/lib/ranking";
+import { loadPublicBoardClassData } from "@/lib/boardClassPublicData";
+import {
+  canonicalClassHubCards,
+  classHubResultsNote,
+  mergeClassHubCards,
+  specialistClassHubCards,
+  type ClassHubRecentCard,
+} from "@/lib/classHubRecentResults";
+import { ClassHubRecentScorecards } from "@/components/classes/ClassHubRecentScorecards";
 
 export const metadata: Metadata = {
   title: "WingFoil class hub | SailorPath",
@@ -76,38 +84,36 @@ const sailorPathLinks = [
 
 async function wingfoilHubData(): Promise<{
   summary: ReturnType<typeof publishedResultClassSummaries>[number] | undefined;
-  recentSheets: RegattaRecord[];
+  recentCards: ClassHubRecentCard[];
+  publishedCount: number;
+  latestDate: string | null;
 }> {
-  try {
-    const regattas = await getCachedPublicRegattas();
-    const summary = publishedResultClassSummaries(regattas).find(
-      (item) => item.name === "WingFoil",
-    );
-    const recentSheets = regattas
-      .filter(
-        (row) =>
-          sailingClassKeyOf(row.boatClass) === "wingfoil" &&
-          (row.importedEntryCount ?? row.totalFleetSize) > 0,
-      )
-      .sort(
-        (a, b) =>
-          (b.endDate || b.date).localeCompare(a.endDate || a.date) ||
-          a.name.localeCompare(b.name),
-      )
-      .slice(0, 6);
-    return { summary, recentSheets };
-  } catch {
-    return { summary: undefined, recentSheets: [] };
-  }
+  const [regattas, boardData] = await Promise.all([
+    getCachedPublicRegattas().catch(() => []),
+    loadPublicBoardClassData("wingfoil").catch(() => null),
+  ]);
+  const summary = publishedResultClassSummaries(regattas).find(
+    (item) => item.name === "WingFoil",
+  );
+  const allCards = mergeClassHubCards(
+    canonicalClassHubCards(regattas, "wingfoil"),
+    specialistClassHubCards(boardData?.publishedRows || []),
+  );
+  return {
+    summary,
+    recentCards: allCards.slice(0, 6),
+    publishedCount: allCards.length || summary?.sheetCount || 0,
+    latestDate: allCards[0]?.sortDate || summary?.latestDate || null,
+  };
 }
 
 export default async function WingfoilClassHub() {
-  const { summary: results, recentSheets } = await wingfoilHubData();
-  const resultsNote = results
-    ? `${results.sheetCount} published ${results.sheetCount === 1 ? "sheet" : "sheets"}${
-        results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""
+  const { recentCards, publishedCount, latestDate } = await wingfoilHubData();
+  const resultsNote = publishedCount
+    ? `${publishedCount} published ${publishedCount === 1 ? "sheet" : "sheets"}${
+        latestDate ? ` · Latest ${formatShortDate(latestDate)}` : ""
       }.`
-    : null;
+    : classHubResultsNote(recentCards);
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-12">
@@ -169,10 +175,10 @@ export default async function WingfoilClassHub() {
               All classes
             </Link>
           </div>
-          {results ? (
+          {publishedCount ? (
             <p className="mt-5 text-sm font-semibold text-soft-aqua">
-              {results.sheetCount} published {results.sheetCount === 1 ? "sheet" : "sheets"}
-              {results.latestDate ? ` · Latest ${formatShortDate(results.latestDate)}` : ""}
+              {publishedCount} published {publishedCount === 1 ? "sheet" : "sheets"}
+              {latestDate ? ` · Latest ${formatShortDate(latestDate)}` : ""}
             </p>
           ) : null}
         </div>
@@ -214,25 +220,7 @@ export default async function WingfoilClassHub() {
           </Link>
         </div>
 
-        {recentSheets.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {recentSheets.map((sheet) => (
-              <li key={sheet.slug}>
-                <Link
-                  href={`/regattas/${encodeURIComponent(sheet.eventSlug || sheet.slug)}`}
-                  className="flex h-full flex-col rounded-2xl border border-cool-veil bg-warm-white p-4 transition hover:border-harbour/60"
-                >
-                  <span className="text-sm font-bold text-harbour-shadow">{sheet.name}</span>
-                  <span className="mt-1 text-xs text-slate-soft">
-                    {formatShortDate(sheet.endDate || sheet.date)}
-                    {sheet.totalFleetSize ? ` · ${sheet.totalFleetSize} sailors` : ""}
-                    {sheet.raceCount ? ` · ${sheet.raceCount} ${sheet.raceCount === 1 ? "race" : "races"}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ClassHubRecentScorecards cards={recentCards} />
       </section>
 
       <section id="divisions" aria-labelledby="wingfoil-divisions-heading" className="scroll-mt-20 space-y-5 sm:scroll-mt-24">

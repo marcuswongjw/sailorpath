@@ -11,8 +11,9 @@ describe("class directory", () => {
       id: boatClass, slug: boatClass, name: boatClass, boatClass, division: "Open", date: "2026-01-01", totalFleetSize: 10, raceCount: 3,
     })));
     const html = renderToStaticMarkup(await ClassesIndexPage());
-    expect(html).toContain("Browse Windfoil results");
+    expect(html).not.toContain("Browse Windfoil results");
     expect(html).not.toContain("Browse WingFoil results");
+    expect(html).toContain('href="/classes/windfoil-windsurfing"');
     for (const name of ["ILCA 4", "29er", "420"]) expect(html).not.toContain(`Browse ${name} results`);
     expect(html).toContain('href="/classes/wingfoil"');
     expect(html).toContain("1 published sheet");
@@ -26,6 +27,7 @@ describe("class directory", () => {
       "/classes/iqfoil",
       "/classes/techno293",
       "/classes/wingfoil",
+      "/classes/windfoil-windsurfing",
       "/classes/29er",
       "/classes/420",
     ]) {

@@ -192,7 +192,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
             enterKeyHint="search"
             aria-label="Search"
             aria-describedby={instructionsId}
-            className="w-full bg-transparent text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
             autoComplete="off"
             autoCorrect="off"
             spellCheck="false"

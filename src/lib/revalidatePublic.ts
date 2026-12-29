@@ -16,6 +16,8 @@ const PUBLIC_RANKING_PATHS = [
   "/classes",
   "/classes/x15",
   "/classes/wingfoil",
+  "/classes/windfoil-windsurfing",
+  "/classes/techno293",
   "/countries",
   "/search",
   "/calendar",

@@ -17,6 +17,7 @@ export const PUBLIC_CLASS_DIRECTORY_LINKS: Record<string, readonly PublicClassDi
     { href: "/classes/wingfoil", label: "WingFoil class guide" },
     { href: "/sg/wingfoil", label: "Singapore WingFoil series" },
   ],
+  Windfoil: [{ href: "/classes/windfoil-windsurfing", label: "Windfoil class guide" }],
   "Techno 293": [{ href: "/sg/techno293", label: "Singapore Techno 293 series" }],
   iQFOiL: [{ href: "/sg/iqfoil", label: "Singapore iQFOiL results" }],
   "X-15": [{ href: "/classes/x15#index", label: "X-15 Performance Index" }],

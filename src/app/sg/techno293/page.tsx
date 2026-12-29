@@ -19,10 +19,7 @@ export default async function Techno293Page({ searchParams }: Techno293PageProps
   const params = searchParams ? await searchParams : {};
   const data = await loadPublicBoardClassData("techno293");
   const initialTab =
-    params.tab === "results" ||
-    params.tab === "series" ||
-    params.tab === "regattas" ||
-    params.tab === "specs"
+    params.tab === "results" || params.tab === "series"
       ? params.tab
       : "scorecards";
   return (

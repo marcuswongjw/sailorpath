@@ -72,6 +72,13 @@ const hubs = [
     note: "Handheld wing, board, and hydrofoil racing, with Formula Wing and Open class rules, Singapore series links, and published WingFoil results.",
   },
   {
+    href: "/classes/windfoil-windsurfing",
+    name: "Windfoil",
+    className: "Windfoil",
+    status: "Class",
+    note: "Hydrofoil windsurfing with a mast and sail, with Formula Windsurfing Foil Division rules and published Windfoil results.",
+  },
+  {
     href: "/classes/29er",
     name: "29er",
     className: "29er",

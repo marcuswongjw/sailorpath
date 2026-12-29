@@ -411,14 +411,16 @@ export function HeroAthleteCard({
           {(() => {
             const headlineParts: ReactNode[] = [];
             const pushHeadline = (node: ReactNode, key: string) => {
-              if (headlineParts.length > 0) {
-                headlineParts.push(
-                  <span key={`hsep-${key}`} className="text-slate-soft" aria-hidden>
-                    ·
-                  </span>
-                );
-              }
-              headlineParts.push(<span key={key}>{node}</span>);
+              headlineParts.push(
+                <span key={key} className="inline-flex items-center gap-x-2">
+                  {headlineParts.length > 0 ? (
+                    <span className="text-slate-soft" aria-hidden>
+                      ·
+                    </span>
+                  ) : null}
+                  {node}
+                </span>
+              );
             };
 
             const formattedOptSail =
@@ -1007,8 +1009,8 @@ export function HeroAthleteCard({
                 <p className="mt-1.5 text-2xl font-black text-harbour-shadow tabular-nums leading-tight">
                   {classRegattaCount}
                 </p>
-                <p className="mt-1 text-[12px] font-medium text-slate-soft truncate">
-                  {activeClassLabel} {activeIsIlca ? "logged" : "regattas logged"}
+                <p className="mt-1 text-[12px] font-medium leading-4 text-slate-soft">
+                  {activeClassLabel} logged
                 </p>
               </div>
             </div>

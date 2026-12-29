@@ -4,6 +4,13 @@ import { SearchFilters } from "@/components/search/SearchFilters";
 import { unifiedSearch, type RegattaSearchResult, type SailorSearchResult } from "@/lib/search";
 import { formatSailNumber } from "@/lib/countries";
 
+function searchClubLabel(club: string | null | undefined): string | null {
+  const value = String(club || "").trim();
+  if (!value) return null;
+  if (/^(n\/?a|none|null|unknown|club not listed|—|-)$/i.test(value)) return null;
+  return value;
+}
+
 type SearchParams = {
   q?: string;
   query?: string;
@@ -98,7 +105,7 @@ export default async function SearchPage({
               <Link key={sailor.id} href={`/sailors/${encodeURIComponent(sailor.handle)}`} className="block rounded-2xl border border-cool-veil bg-warm-white p-5 transition hover:border-harbour/50">
                 <h3 className="text-lg font-bold text-harbour-shadow">{sailor.name}</h3>
                 <p className="mt-1 text-sm text-slate-soft">
-                  {[formatSailNumber(sailor.sailNumber, sailor.nationality), sailor.club, sailor.nationality, sailor.activeFleet].filter(Boolean).join(" · ")}
+                  {[formatSailNumber(sailor.sailNumber, sailor.nationality), searchClubLabel(sailor.club), sailor.nationality, sailor.activeFleet].filter(Boolean).join(" · ")}
                 </p>
               </Link>
             )) : (
