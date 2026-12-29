@@ -57,37 +57,35 @@ describe("WingfoilView", () => {
     const champTab = screen.getByRole("button", { name: /^Series standings$/i });
     fireEvent.click(champTab);
 
-    // By default, NE Monsoon is selected in series view
-    expect(screen.getByText("2026 Northeast Monsoon Grand Prix Series")).toBeInTheDocument();
+    // Latest completed series is selected by default
+    expect(screen.getByText("2026 SW Monsoon Grand Prix Series")).toBeInTheDocument();
 
-    // Click the SW Monsoon GP switcher button
-    const swButton = screen.getByRole("button", { name: /SW Monsoon GP/i });
-    fireEvent.click(swButton);
+    const neButton = screen.getByRole("button", { name: /NE Monsoon GP/i });
+    fireEvent.click(neButton);
 
-    // Expect SW Monsoon series title and live championship standings to be displayed
     expect(
-      screen.getAllByText("2026 SW Monsoon Grand Prix Series").length
+      screen.getAllByText("2026 Northeast Monsoon Grand Prix Series").length
     ).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getAllByText("Victoria Natasha Chew").length
+      screen.getAllByText("Ker Wan Chew").length
     ).toBeGreaterThanOrEqual(1);
   });
 
-  it("switches to Scorecard and renders regatta select dropdown & gender pills", () => {
+  it("switches to Scorecard and renders regatta select dropdown and division filters", () => {
     render(<WingfoilView />);
 
     const resultsTab = screen.getByRole("button", { name: /^Race scorecards$/i });
     fireEvent.click(resultsTab);
 
-    // Regatta dropdown
     expect(screen.getByRole("combobox")).toBeInTheDocument();
-    // Gender pill buttons
+    expect(screen.queryByRole("option", { name: /Overall Championship/i })).toBeNull();
     expect(screen.getByRole("button", { name: /^All$/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Men \/ Boys/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Women \/ Girls/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Women$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^U16$/i })).toBeInTheDocument();
     expect(screen.getByText("Recorded podium")).toBeInTheDocument();
     expect(screen.getAllByText("Total").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("Nett").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole("button", { name: /Show race scores/i })).toBeNull();
   });
 
   it("lists a published scorecard even when it has no event-catalog slice", () => {

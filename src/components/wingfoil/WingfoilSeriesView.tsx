@@ -3,10 +3,8 @@
 import { useState, useMemo } from "react";
 import {
   Trophy,
-  Medal,
   Calendar,
   Search,
-  ChevronDown,
   Sparkles,
   CheckCircle2,
   AlertTriangle,
@@ -22,24 +20,27 @@ import {
   calculateWingfoilSeries,
   OFFICIAL_WINGFOIL_DIVISIONS,
   isSailorInDivision,
+  latestWingfoilSeriesKey,
   type WingfoilSeriesResult,
   type SeriesDivisionId,
   type WingfoilSeriesKey,
   WINGFOIL_SERIES_OPTIONS,
 } from "@/lib/wingfoilSeries";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
+import { BoardSeriesStandings } from "@/components/board/BoardSeriesStandings";
 
 export function WingfoilSeriesView({
   regattas,
-  initialSeriesKey = "ne-monsoon",
+  initialSeriesKey,
   onSelectRound,
 }: {
   regattas: WingfoilRegatta[];
   initialSeriesKey?: WingfoilSeriesKey;
   onSelectRound?: (roundId: string) => void;
 }) {
-  const [selectedSeriesKey, setSelectedSeriesKey] =
-    useState<WingfoilSeriesKey>(initialSeriesKey);
+  const [selectedSeriesKey, setSelectedSeriesKey] = useState<WingfoilSeriesKey>(
+    initialSeriesKey ?? latestWingfoilSeriesKey(regattas)
+  );
 
   const seriesMeta = useMemo(
     () =>
@@ -55,7 +56,6 @@ export function WingfoilSeriesView({
 
   const [divisionFilter, setDivisionFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [expandedSailor, setExpandedSailor] = useState<string | null>(null);
 
   const activeDivision = useMemo(() => {
     if (divisionFilter === "all") return null;
@@ -401,7 +401,7 @@ export function WingfoilSeriesView({
                       <div className="flex items-center justify-between text-xs text-[var(--sp-charcoal-slate)] pt-3 border-t border-[var(--sp-cool-veil)] mt-2">
                         <div>
                           <span className="font-mono font-semibold text-[var(--sp-charcoal-slate)]">
-                            {sailor.sailNumber || "—"}
+                            {sailor.sailNumber ? `Sail #${sailor.sailNumber}` : "—"}
                           </span>
                           <span className="mx-1.5 text-[var(--sp-slate-soft)]">•</span>
                           <span className="rounded bg-[var(--sp-sailcloth)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--sp-charcoal-slate)] border border-[var(--sp-cool-veil)]">
@@ -413,7 +413,7 @@ export function WingfoilSeriesView({
                             {sailor.nettScore}
                           </span>
                           <span className="text-[13px] text-[var(--sp-slate-soft)] ml-1">
-                            pts nett ({sailor.grossScore} gross)
+                            pts nett ({sailor.grossScore} total)
                           </span>
                         </div>
                       </div>
@@ -423,44 +423,6 @@ export function WingfoilSeriesView({
               </div>
             </div>
           )}
-
-          {/* Division Champions Summary */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {series.divisions
-              .filter((d) => d.division.id === "open" || d.isConstituted || d.champion)
-              .map((div) => {
-                return (
-                  <div
-                    key={div.division.id}
-                    className="bg-[var(--sp-warm-white)] border border-[var(--sp-cool-veil)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs"
-                  >
-                    <div>
-                      <div className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
-                        <Medal className="h-3.5 w-3.5 text-amber-600" />
-                        <span>{div.division.shortLabel} Division</span>
-                      </div>
-                      <div className="text-sm font-black text-[var(--sp-harbour-shadow)] mt-1">
-                        {div.champion ? div.champion.name : "To be decided"}
-                      </div>
-                      <div className="text-[13px] text-[var(--sp-slate-soft)]">
-                        {div.champion
-                          ? `${div.champion.nettScore} pts (${div.competitorCount} sailors)`
-                          : `${div.competitorCount} competitors`}
-                      </div>
-                    </div>
-                    {div.isConstituted ? (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        Constituted
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                        &lt;3 entries
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-          </div>
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-3 shadow-xs">
@@ -476,20 +438,24 @@ export function WingfoilSeriesView({
           >
             All Fleet
           </button>
-          {OFFICIAL_WINGFOIL_DIVISIONS.map((div) => (
-            <button
-              key={div.id}
-              type="button"
-              onClick={() => setDivisionFilter(div.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
-                divisionFilter === div.id
-                  ? "bg-[var(--sp-harbour-teal)] text-white shadow-xs"
-                  : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)]"
-              }`}
-            >
-              {div.shortLabel}
-            </button>
-          ))}
+          {OFFICIAL_WINGFOIL_DIVISIONS.map((div) => {
+            const standing = series.divisions.find((entry) => entry.division.id === div.id);
+            return (
+              <button
+                key={div.id}
+                type="button"
+                onClick={() => setDivisionFilter(div.id)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                  divisionFilter === div.id
+                    ? "bg-[var(--sp-harbour-teal)] text-white shadow-xs"
+                    : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)]"
+                }`}
+              >
+                {div.shortLabel}
+                {standing?.champion ? ` · ${standing.champion.name}` : ""}
+              </button>
+            );
+          })}
         </div>
 
         <div className="relative shrink-0">
@@ -533,228 +499,27 @@ export function WingfoilSeriesView({
         </div>
       )}
 
-      {/* Series Master Scorecard Table (Desktop) */}
-      <div className="hidden md:block rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] overflow-hidden shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            {/* Top Tier Header: Grouped by Round */}
-            <thead className="bg-[var(--sp-sailcloth)] border-b border-[var(--sp-cool-veil)] text-[12px] uppercase tracking-wider font-bold">
-              <tr>
-                <th colSpan={5} className="px-4 py-2.5 text-[var(--sp-slate-soft)] border-r border-[var(--sp-cool-veil)]">
-                  Competitor Details
-                </th>
-                {roundsWithRaces.map((rnd) => (
-                  <th
-                    key={rnd.id}
-                    colSpan={rnd.raceCount}
-                    className="px-2 py-2.5 text-center border-r border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/50"
-                  >
-                    <span className="text-amber-800 font-black">{rnd.shortName}</span>
-                    <span className="ml-1 text-[var(--sp-slate-soft)] font-mono">
-                      ({rnd.raceCount} races)
-                    </span>
-                  </th>
-                ))}
-                <th colSpan={2} className="px-4 py-2.5 text-right text-[var(--sp-harbour-teal)]">
-                  Cumulative Points
-                </th>
-              </tr>
-
-              {/* Second Tier Header: Columns */}
-              <tr className="border-b border-[var(--sp-cool-veil)] text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30">
-                <th className="px-4 py-2.5 w-12 text-center">Rank</th>
-                <th className="px-4 py-2.5 min-w-[12rem]">Racer / Sailor</th>
-                <th className="px-2 py-2.5 text-center w-14">Sail #</th>
-                <th className="px-2 py-2.5 text-center w-12">Gender</th>
-                <th className="px-2 py-2.5 text-center w-16">Div</th>
-                <th className="px-3 py-2.5 min-w-[9rem] border-r border-[var(--sp-cool-veil)]">Club</th>
-                {roundsWithRaces.flatMap((rnd) =>
-                  Array.from({ length: rnd.raceCount }).map((_, i) => (
-                    <th
-                      key={`${rnd.id}-r${i}`}
-                      className="px-1.5 py-2.5 text-center w-8 text-[13px] font-mono text-[var(--sp-slate-soft)]"
-                    >
-                      R{i + 1}
-                    </th>
-                  ))
-                )}
-                <th className="px-3 py-2.5 text-right w-16 text-[var(--sp-slate-soft)] font-mono">Gross</th>
-                <th className="px-4 py-2.5 text-right w-20 font-black text-[var(--sp-harbour-shadow)] font-mono">
-                  Nett
-                </th>
-              </tr>
-            </thead>
-
-            <tbody className="divide-y divide-[var(--sp-cool-veil)] font-sans">
-              {filteredCompetitors.map((sailor) => (
-                <tr
-                  key={sailor.name}
-                  className="hover:bg-[var(--sp-sailcloth)]/50 transition-colors"
-                >
-                  <td className="px-4 py-3 text-center">
-                    <RankMedalBadge
-                      rank={sailor.rank}
-                      nonPodiumClassName="font-mono font-bold text-[var(--sp-harbour-teal)]"
-                    />
-                  </td>
-
-                  <td className="px-4 py-3">
-                    <p className="font-bold text-[var(--sp-harbour-shadow)]">{sailor.name}</p>
-                  </td>
-
-                  <td className="px-2 py-3 text-center font-mono text-[var(--sp-charcoal-slate)]">
-                    {sailor.sailNumber || "—"}
-                  </td>
-
-                  <td className="px-2 py-3 text-center font-semibold text-[var(--sp-slate-soft)]">
-                    {sailor.gender || "—"}
-                  </td>
-
-                  <td className="px-2 py-3 text-center">
-                    <span className="rounded bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--sp-charcoal-slate)]">
-                      {normalizeWingfoilCategory(sailor.ageCategory)}
-                    </span>
-                  </td>
-
-                  <td className="px-3 py-3 border-r border-[var(--sp-cool-veil)]">
-                    <p className="text-[var(--sp-charcoal-slate)] truncate max-w-[10rem]">
-                      {sailor.club || "—"}
-                    </p>
-                  </td>
-
-                  {/* All Race Scores across Grand Prix Rounds */}
-                  {sailor.races.map((r, i) => (
-                    <td
-                      key={i}
-                      className={`px-1.5 py-3 text-center font-mono text-xs ${
-                        r.isDiscarded
-                          ? "line-through text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30"
-                          : r.score === 1
-                          ? "font-black text-amber-900 bg-amber-100"
-                          : r.score <= 3
-                          ? "font-bold text-[var(--sp-harbour-teal)] bg-[var(--sp-harbour-teal)]/10"
-                          : r.code === "DNC"
-                          ? "text-rose-700 bg-rose-50"
-                          : "text-[var(--sp-charcoal-slate)]"
-                      }`}
-                      title={
-                        r.code
-                          ? `${r.roundShortName} Race ${r.raceInRound}: ${r.code} (${r.score} pts)`
-                          : `${r.roundShortName} Race ${r.raceInRound}: ${r.score} pts`
-                      }
-                    >
-                      {r.code && r.score !== 1 ? `${r.score}${r.code}` : r.score}
-                    </td>
-                  ))}
-
-                  <td className="px-3 py-3 text-right font-mono text-[var(--sp-slate-soft)] text-xs">
-                    {sailor.grossScore}
-                  </td>
-
-                  <td className="px-4 py-3 text-right font-mono font-black text-sm text-[var(--sp-harbour-shadow)]">
-                    {sailor.nettScore}
-                  </td>
-                </tr>
-              ))}
-
-              {filteredCompetitors.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={series.totalRacesCompleted + 7}
-                    className="px-4 py-12 text-center text-[var(--sp-slate-soft)]"
-                  >
-                    No competitors match the selected filter.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Footer Scoring Legend */}
-        <div className="border-t border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/40 px-4 py-2.5 text-[13px] text-[var(--sp-slate-soft)] flex flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong className="text-[var(--sp-harbour-shadow)]">Scoring Rules:</strong> World Sailing RRS Appendix A &amp; NoR Clause 12. Low Points win.
-            Non-attendees scored Attendee Count + 2 pts (DNC) per NoR 12.3.2.
-          </span>
-          <span className="font-mono text-[13px] text-[var(--sp-slate-soft)]">
-            Discards: {series.discardsApplied} of {series.totalRacesCompleted} races discarded per NoR 12.5.2 scale
-          </span>
-        </div>
-      </div>
-
-      {/* Mobile Competitor Cards View */}
-      <div className="md:hidden space-y-3">
-        {filteredCompetitors.map((sailor) => {
-          const isExpanded = expandedSailor === sailor.name;
-          return (
-            <div
-              key={sailor.name}
-              className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-4 space-y-3 shadow-2xs"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <RankMedalBadge rank={sailor.rank} className="h-8 w-8 text-sm" />
-                  <div>
-                    <h4 className="font-bold text-[var(--sp-harbour-shadow)] text-sm">{sailor.name}</h4>
-                    <p className="text-[13px] text-[var(--sp-slate-soft)]">
-                      #{sailor.sailNumber || "—"} · {sailor.ageCategory} · {sailor.club || "Singapore"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="text-right font-mono">
-                  <p className="text-base font-black text-[var(--sp-harbour-shadow)]">
-                    {sailor.nettScore} <span className="text-[13px] font-normal text-[var(--sp-slate-soft)]">pts</span>
-                  </p>
-                  <p className="text-[13px] text-[var(--sp-slate-soft)]">Gross: {sailor.grossScore}</p>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-[var(--sp-cool-veil)] flex items-center justify-end">
-                <button
-                  type="button"
-                  onClick={() => setExpandedSailor(isExpanded ? null : sailor.name)}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--sp-harbour-teal)] hover:underline"
-                >
-                  {isExpanded ? "Hide score breakdown" : "View all heats"}
-                  <ChevronDown
-                    className={`h-3 w-3 transition-transform ${
-                      isExpanded ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {isExpanded && (
-                <div className="pt-2 border-t border-[var(--sp-cool-veil)] space-y-2">
-                  <p className="text-[12px] uppercase font-bold text-[var(--sp-slate-soft)]">
-                    Heat Scores (Struck through = Discarded)
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {sailor.races.map((r, i) => (
-                      <span
-                        key={i}
-                        className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-                          r.isDiscarded
-                            ? "line-through text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]"
-                            : r.score === 1
-                            ? "font-bold text-amber-900 bg-amber-100 border border-amber-300"
-                            : r.code === "DNC"
-                            ? "text-rose-700 bg-rose-50"
-                            : "text-[var(--sp-charcoal-slate)] bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)]"
-                        }`}
-                      >
-                        {r.code && r.score !== 1 ? `${r.score}${r.code}` : r.score}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <BoardSeriesStandings
+        sailors={filteredCompetitors.map((sailor) => ({
+          rank: sailor.rank,
+          name: sailor.name,
+          sailNumber: sailor.sailNumber,
+          gender: sailor.gender,
+          category: normalizeWingfoilCategory(sailor.ageCategory),
+          club: sailor.club,
+          races: sailor.races,
+          grossScore: sailor.grossScore,
+          nettScore: sailor.nettScore,
+        }))}
+        rounds={roundsWithRaces.map((round) => ({
+          id: round.id,
+          shortName: round.shortName,
+          raceCount: round.raceCount,
+        }))}
+        emptyMessage="No competitors match the selected filter."
+        scoringNote="Scoring: World Sailing RRS Appendix A and NoR Clause 12. Low points win. Non-attendees scored attendee count + 2 pts (DNC) per NoR 12.3.2. Parentheses mark discarded scores."
+        discardNote={`Discards: ${series.discardsApplied} of ${series.totalRacesCompleted} races discarded per NoR 12.5.2 scale`}
+      />
         </>
       )}
     </div>

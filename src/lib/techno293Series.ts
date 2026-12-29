@@ -129,8 +129,17 @@ export function isTechno293SailorInDivision(
     return gender === "F" || rawCat.includes("women") || rawCat.includes("girl");
   }
 
-  const isU15 = rawCat.includes("u15") || rawCat.includes("under 15");
-  const isU17 = isU15 || rawCat.includes("u17") || rawCat.includes("under 17");
+  const isU15 =
+    rawCat.includes("u15") ||
+    rawCat.includes("under 15") ||
+    rawCat.includes("15&u") ||
+    rawCat.includes("15 & u");
+  const isU17 =
+    isU15 ||
+    rawCat.includes("u17") ||
+    rawCat.includes("under 17") ||
+    rawCat.includes("17&u") ||
+    rawCat.includes("17 & u");
 
   switch (divisionId) {
     case "u17":
@@ -259,6 +268,14 @@ export const TECHNO293_SERIES_OPTIONS = Object.values(TECHNO293_SERIES_DEFINITIO
   websiteUrl: def.websiteUrl,
   noticeBoardUrl: def.noticeBoardUrl,
 }));
+
+export function latestTechno293SeriesKey(
+  allRegattas: Techno293Regatta[]
+): Techno293SeriesKey {
+  const sw = calculateTechno293SeriesResults(allRegattas, "sw-monsoon");
+  if (sw.totalRacesCompleted > 0) return "sw-monsoon";
+  return "ne-monsoon";
+}
 
 export function isTechnoNEMonsoonRegatta(regatta: Techno293Regatta): boolean {
   if (!regatta) return false;

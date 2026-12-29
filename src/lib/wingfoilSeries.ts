@@ -391,15 +391,25 @@ export function isSWMonsoonSeriesRegatta(regatta: WingfoilRegatta): boolean {
 
 export type WingfoilSeriesKey = "ne-monsoon" | "sw-monsoon";
 
-export const WINGFOIL_SERIES_OPTIONS = Object.values(WINGFOIL_SERIES_DEFINITIONS).map((def) => ({
-  key: def.key,
-  name: def.name,
-  shortName: def.shortName,
-  description: def.description,
-  season: def.season,
-  websiteUrl: def.websiteUrl,
-  noticeBoardUrl: def.noticeBoardUrl,
-}));
+export const WINGFOIL_SERIES_OPTIONS = Object.values(WINGFOIL_SERIES_DEFINITIONS)
+  .map((def) => ({
+    key: def.key,
+    name: def.name,
+    shortName: def.shortName,
+    description: def.description,
+    season: def.season,
+    websiteUrl: def.websiteUrl,
+    noticeBoardUrl: def.noticeBoardUrl,
+  }))
+  .sort((a, b) => (a.key === "sw-monsoon" ? -1 : b.key === "sw-monsoon" ? 1 : 0));
+
+export function latestWingfoilSeriesKey(
+  allRegattas: WingfoilRegatta[]
+): WingfoilSeriesKey {
+  const sw = calculateWingfoilSeries(allRegattas, "sw-monsoon");
+  if (sw.totalRacesCompleted > 0) return "sw-monsoon";
+  return "ne-monsoon";
+}
 
 /**
  * Calculate overall series results across all Grand Prix rounds per official NoR 12.

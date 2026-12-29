@@ -131,6 +131,19 @@ export function sortTechno293Regattas(regattas: Techno293Regatta[]): Techno293Re
   });
 }
 
+export function normalizeTechno293Category(
+  raw: string | undefined | null
+): "Open" | "U17" | "U15" {
+  const value = (raw || "").toLowerCase().trim();
+  if (value.includes("u15") || value.includes("15&u") || value.includes("15 & u") || value.includes("under 15")) {
+    return "U15";
+  }
+  if (value.includes("u17") || value.includes("17&u") || value.includes("17 & u") || value.includes("under 17")) {
+    return "U17";
+  }
+  return "Open";
+}
+
 export function normalizeTechno293SailorName(name: string): string {
   return (name || "")
     .toLowerCase()

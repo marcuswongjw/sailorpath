@@ -1,15 +1,21 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { Trophy } from "lucide-react";
+import { List, Medal, Table2 } from "lucide-react";
 import {
   SINGAPORE_TECHNO293_REGATTAS,
   loadTechno293Regattas,
   fetchServerTechno293Regattas,
   parseTechno293RegattaDate,
   sortTechno293Regattas,
+  normalizeTechno293Category,
   type Techno293Regatta,
 } from "@/lib/techno293";
+import {
+  OFFICIAL_TECHNO293_DIVISIONS,
+  isTechno293SailorInDivision,
+  type Techno293DivisionId,
+} from "@/lib/techno293Series";
 import { EventFacts } from "@/components/EventFacts";
 import {
   getPublishedScorecardRegattas,
@@ -57,7 +63,7 @@ export function Techno293View({
         : list[0]?.id || SINGAPORE_TECHNO293_REGATTAS[0].id;
   });
 
-  const [genderFilter, setGenderFilter] = useState<"all" | "M" | "F">("all");
+  const [divisionFilter, setDivisionFilter] = useState<"all" | Techno293DivisionId>("all");
   const [activeTab, setActiveTab] = useState<"scorecards" | "series" | "results">(
     initialTab === "series" || initialTab === "results" ? initialTab : "scorecards"
   );
@@ -103,12 +109,18 @@ export function Techno293View({
 
   const displayResults = useMemo(() => {
     if (!activeRegatta.results) return [];
-    let rows = activeRegatta.results;
-    if (genderFilter !== "all") {
-      rows = rows.filter((r) => r.gender === genderFilter);
-    }
-    return rows;
-  }, [activeRegatta, genderFilter]);
+    if (divisionFilter === "all") return activeRegatta.results;
+    return activeRegatta.results.filter((racer) =>
+      isTechno293SailorInDivision(
+        {
+          gender: racer.gender,
+          ageCategory: racer.ageCategory,
+          division: racer.division,
+        },
+        divisionFilter
+      )
+    );
+  }, [activeRegatta, divisionFilter]);
 
   const publishedScorecardRows = useMemo(
     () =>
@@ -129,7 +141,7 @@ export function Techno293View({
     name: sailor.name,
     sailNumber: sailor.sailNumber,
     gender: sailor.gender,
-    category: sailor.ageCategory || sailor.division || "Open",
+    category: normalizeTechno293Category(sailor.ageCategory || sailor.division),
     club: sailor.club,
     schoolName: sailor.schoolName,
     races: sailor.races,
@@ -152,7 +164,7 @@ export function Techno293View({
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
-            <Trophy className="h-3.5 w-3.5" />
+            <List className="h-3.5 w-3.5" />
             Results
           </button>
           <button
@@ -165,19 +177,20 @@ export function Techno293View({
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
-            <Trophy className="h-3.5 w-3.5" />
+            <Medal className="h-3.5 w-3.5" />
             Series standings
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("results")}
             aria-pressed={activeTab === "results"}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 ${
               activeTab === "results"
                 ? "bg-[var(--sp-harbour-teal)] text-white shadow-xs font-black"
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
+            <Table2 className="h-3.5 w-3.5" />
             Race scorecards
           </button>
       </nav>
@@ -216,7 +229,7 @@ export function Techno293View({
                 onClick={() => setActiveTab("series")}
                 className="inline-flex items-center gap-1 font-bold text-amber-800 hover:text-amber-950 shrink-0"
               >
-                <Trophy className="h-3.5 w-3.5" /> View Overall Series Leaderboard →
+                <Medal className="h-3.5 w-3.5" /> View overall series standings →
               </button>
             </div>
           )}
@@ -239,19 +252,30 @@ export function Techno293View({
               </select>
             </div>
 
-            <div className="flex items-center gap-1 bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] rounded-xl p-1 shrink-0 self-start sm:self-auto">
-              {(["all", "M", "F"] as const).map((g) => (
+            <div className="flex flex-wrap items-center gap-1 bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] rounded-xl p-1 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setDivisionFilter("all")}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                  divisionFilter === "all"
+                    ? "bg-[var(--sp-harbour-teal)] text-white font-black shadow-xs"
+                    : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
+                }`}
+              >
+                All
+              </button>
+              {OFFICIAL_TECHNO293_DIVISIONS.filter((division) => division.id !== "u15").map((division) => (
                 <button
-                  key={g}
+                  key={division.id}
                   type="button"
-                  onClick={() => setGenderFilter(g)}
+                  onClick={() => setDivisionFilter(division.id)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                    genderFilter === g
+                    divisionFilter === division.id
                       ? "bg-[var(--sp-harbour-teal)] text-white font-black shadow-xs"
                       : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
                   }`}
                 >
-                  {g === "all" ? "All" : g === "M" ? "Men / Boys" : "Women / Girls"}
+                  {division.shortLabel}
                 </button>
               ))}
             </div>
@@ -288,7 +312,10 @@ export function Techno293View({
 
           <BoardRaceScorecard
             sailors={displayResults.map(toScorecardSailor)}
-            podiumSailors={(activeRegatta.results || []).map(toScorecardSailor)}
+            podiumSailors={displayResults.slice(0, 3).map((sailor, index) => ({
+              ...toScorecardSailor(sailor),
+              rank: index + 1,
+            }))}
             scoringSystem={activeRegatta.scoringSystem}
             emptyMessage={
               activeRegatta.status === "Upcoming"

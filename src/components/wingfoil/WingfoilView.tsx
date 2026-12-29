@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { Trophy } from "lucide-react";
+import { List, Medal, Table2 } from "lucide-react";
 import { EventFacts } from "@/components/EventFacts";
 import {
   SINGAPORE_WINGFOIL_REGATTAS,
@@ -12,6 +12,11 @@ import {
   normalizeWingfoilCategory,
   type WingfoilRegatta,
 } from "@/lib/wingfoil";
+import {
+  OFFICIAL_WINGFOIL_DIVISIONS,
+  isSailorInDivision,
+  type SeriesDivisionId,
+} from "@/lib/wingfoilSeries";
 import {
   getPublishedScorecardRegattas,
   type PublicClassRegattaRow,
@@ -56,7 +61,7 @@ export function WingfoilView({
         ? withResults.id
         : list[0]?.id || SINGAPORE_WINGFOIL_REGATTAS[0].id;
   });
-  const [genderFilter, setGenderFilter] = useState<"all" | "M" | "F">("all");
+  const [divisionFilter, setDivisionFilter] = useState<"all" | SeriesDivisionId>("all");
   const [activeTab, setActiveTab] = useState<"scorecards" | "series" | "results">(
     initialTab === "series" || initialTab === "results" ? initialTab : "scorecards"
   );
@@ -104,12 +109,14 @@ export function WingfoilView({
 
   const displayResults = useMemo(() => {
     if (!activeRegatta.results) return [];
-    let rows = activeRegatta.results;
-    if (genderFilter !== "all") {
-      rows = rows.filter((r) => r.gender === genderFilter);
-    }
-    return rows;
-  }, [activeRegatta, genderFilter]);
+    if (divisionFilter === "all") return activeRegatta.results;
+    return activeRegatta.results.filter((racer) =>
+      isSailorInDivision(
+        { gender: racer.gender, ageCategory: racer.ageCategory },
+        divisionFilter
+      )
+    );
+  }, [activeRegatta, divisionFilter]);
 
   const publishedScorecardRows = useMemo(
     () =>
@@ -139,7 +146,7 @@ export function WingfoilView({
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
-            <Trophy className="h-3.5 w-3.5" />
+            <List className="h-3.5 w-3.5" />
             Results
           </button>
           <button
@@ -152,19 +159,20 @@ export function WingfoilView({
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
-            <Trophy className="h-3.5 w-3.5" />
+            <Medal className="h-3.5 w-3.5" />
             Series standings
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("results")}
             aria-pressed={activeTab === "results"}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 ${
               activeTab === "results"
                 ? "bg-[var(--sp-harbour-teal)] text-white shadow-xs font-black"
                 : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
             }`}
           >
+            <Table2 className="h-3.5 w-3.5" />
             Race scorecards
           </button>
       </nav>
@@ -206,7 +214,7 @@ export function WingfoilView({
                 onClick={() => setActiveTab("series")}
                 className="inline-flex items-center gap-1 font-bold text-amber-800 hover:text-amber-950 shrink-0"
               >
-                <Trophy className="h-3.5 w-3.5" /> View Overall Series Leaderboard →
+                <Medal className="h-3.5 w-3.5" /> View overall series standings →
               </button>
             </div>
           )}
@@ -219,18 +227,9 @@ export function WingfoilView({
               </label>
               <select
                 value={selectedRegattaId}
-                onChange={(e) => {
-                  if (e.target.value === "overall-series") {
-                    setActiveTab("series");
-                  } else {
-                    setSelectedRegattaId(e.target.value);
-                  }
-                }}
+                onChange={(e) => setSelectedRegattaId(e.target.value)}
                 className="rounded-lg bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] px-3 py-1.5 text-xs font-bold text-[var(--sp-harbour-shadow)] focus:outline-none focus:border-[var(--sp-harbour-teal)]"
               >
-                <option value="overall-series">
-                  🏆 2026 NE Monsoon Series (Overall Championship)
-                </option>
                 {publishedRegattas.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.shortName} · {r.dates} {r.results && r.results.length > 0 ? "✓" : "(Upcoming)"}
@@ -239,20 +238,30 @@ export function WingfoilView({
               </select>
             </div>
 
-            {/* Gender Filter */}
-            <div className="flex items-center gap-1 bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] rounded-xl p-1 shrink-0 self-start sm:self-auto">
-              {(["all", "M", "F"] as const).map((g) => (
+            <div className="flex flex-wrap items-center gap-1 bg-[var(--sp-sailcloth)] border border-[var(--sp-cool-veil)] rounded-xl p-1 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setDivisionFilter("all")}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                  divisionFilter === "all"
+                    ? "bg-[var(--sp-harbour-teal)] text-white font-black shadow-xs"
+                    : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
+                }`}
+              >
+                All
+              </button>
+              {OFFICIAL_WINGFOIL_DIVISIONS.map((division) => (
                 <button
-                  key={g}
+                  key={division.id}
                   type="button"
-                  onClick={() => setGenderFilter(g)}
+                  onClick={() => setDivisionFilter(division.id)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                    genderFilter === g
+                    divisionFilter === division.id
                       ? "bg-[var(--sp-harbour-teal)] text-white font-black shadow-xs"
                       : "text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
                   }`}
                 >
-                  {g === "all" ? "All" : g === "M" ? "Men / Boys" : "Women / Girls"}
+                  {division.shortLabel}
                 </button>
               ))}
             </div>
@@ -301,8 +310,8 @@ export function WingfoilView({
               grossScore: racer.grossScore,
               nettScore: racer.nettScore,
             }))}
-            podiumSailors={(activeRegatta.results || []).map((racer) => ({
-              rank: racer.rank,
+            podiumSailors={displayResults.slice(0, 3).map((racer, index) => ({
+              rank: index + 1,
               name: racer.name,
               sailNumber: racer.sailNumber,
               gender: racer.gender,

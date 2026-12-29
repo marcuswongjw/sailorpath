@@ -45,6 +45,20 @@ describe("Techno 293 Series Scoring Engine", () => {
 
     expect(
       isTechno293SailorInDivision(
+        { name: "Youth Sailor", ageCategory: "17&U (7.8m)", gender: "M" },
+        "u17"
+      )
+    ).toBe(true);
+
+    expect(
+      isTechno293SailorInDivision(
+        { name: "Youth Sailor", ageCategory: "15&U (6.8m)", gender: "M" },
+        "u15"
+      )
+    ).toBe(true);
+
+    expect(
+      isTechno293SailorInDivision(
         { name: "Kate Teo", ageCategory: "Open", gender: "F" },
         "women"
       )

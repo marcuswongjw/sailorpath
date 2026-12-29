@@ -51,19 +51,16 @@ describe("Techno293View", () => {
     expect(screen.getAllByText(/Trevor Ng/i).length).toBeGreaterThanOrEqual(1);
   });
 
-  it("switches to Scorecard and renders regatta select dropdown & gender pills", () => {
+  it("switches to Scorecard and renders regatta select dropdown and division filters", () => {
     render(<Techno293View />);
 
     const resultsTab = screen.getByRole("button", { name: /^Race scorecards$/i });
     fireEvent.click(resultsTab);
 
-    // Regatta dropdown combobox
     expect(screen.getByRole("combobox")).toBeInTheDocument();
-
-    // Gender pill buttons
     expect(screen.getByRole("button", { name: /^All$/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Men \/ Boys/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Women \/ Girls/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Women$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^U17$/i })).toBeInTheDocument();
 
     // Should show sailor names
     expect(screen.getAllByText(/Trevor Ng/i).length).toBeGreaterThanOrEqual(1);

@@ -3,23 +3,23 @@
 import { useState, useMemo } from "react";
 import {
   Trophy,
-  Medal,
   Calendar,
   Search,
-  ChevronDown,
   Sparkles,
 } from "lucide-react";
-import { type Techno293Regatta } from "@/lib/techno293";
+import { normalizeTechno293Category, type Techno293Regatta } from "@/lib/techno293";
 import {
   calculateTechno293SeriesResults,
   OFFICIAL_TECHNO293_DIVISIONS,
   isTechno293SailorInDivision,
   TECHNO293_SERIES_OPTIONS,
+  latestTechno293SeriesKey,
   type Techno293SeriesResult,
   type Techno293DivisionId,
   type Techno293SeriesKey,
 } from "@/lib/techno293Series";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
+import { BoardSeriesStandings } from "@/components/board/BoardSeriesStandings";
 
 export function Techno293SeriesView({
   regattas,
@@ -28,8 +28,9 @@ export function Techno293SeriesView({
   regattas: Techno293Regatta[];
   onSelectRound?: (roundId: string) => void;
 }) {
-  const [selectedSeriesKey, setSelectedSeriesKey] =
-    useState<Techno293SeriesKey>("sw-monsoon");
+  const [selectedSeriesKey, setSelectedSeriesKey] = useState<Techno293SeriesKey>(
+    latestTechno293SeriesKey(regattas)
+  );
 
   const series: Techno293SeriesResult = useMemo(
     () => calculateTechno293SeriesResults(regattas, selectedSeriesKey),
@@ -38,7 +39,6 @@ export function Techno293SeriesView({
 
   const [divisionFilter, setDivisionFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [expandedSailor, setExpandedSailor] = useState<string | null>(null);
 
   const roundsWithRaces = useMemo(
     () => series.rounds.filter((rnd) => rnd.raceCount > 0),
@@ -252,11 +252,11 @@ export function Techno293SeriesView({
                   <div className="flex items-center justify-between text-xs text-[var(--sp-charcoal-slate)] pt-3 border-t border-[var(--sp-cool-veil)] mt-2">
                     <div>
                       <span className="font-mono font-semibold text-[var(--sp-charcoal-slate)]">
-                        {sailor.sailNumber || "—"}
+                        {sailor.sailNumber ? `Sail #${sailor.sailNumber}` : "—"}
                       </span>
                       <span className="mx-1.5 text-[var(--sp-slate-soft)]">•</span>
                       <span className="rounded bg-[var(--sp-sailcloth)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--sp-charcoal-slate)] border border-[var(--sp-cool-veil)]">
-                        {sailor.ageCategory}
+                        {normalizeTechno293Category(sailor.ageCategory)}
                       </span>
                     </div>
                     <div className="text-right font-mono tabular-nums">
@@ -264,7 +264,7 @@ export function Techno293SeriesView({
                         {sailor.nettScore}
                       </span>
                       <span className="text-[13px] text-[var(--sp-slate-soft)] ml-1">
-                        pts nett ({sailor.grossScore} gross)
+                        pts nett ({sailor.grossScore} total)
                       </span>
                     </div>
                   </div>
@@ -274,44 +274,6 @@ export function Techno293SeriesView({
           </div>
         </div>
       )}
-
-      {/* Division Champions Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {series.divisions
-          .filter((d) => d.division.id !== "u15")
-          .map((div) => {
-            return (
-              <div
-                key={div.division.id}
-                className="bg-[var(--sp-warm-white)] border border-[var(--sp-cool-veil)] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs"
-              >
-                <div>
-                  <div className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
-                    <Medal className="h-3.5 w-3.5 text-amber-600" />
-                    <span>{div.division.shortLabel} Division</span>
-                  </div>
-                  <div className="text-sm font-black text-[var(--sp-harbour-shadow)] mt-1">
-                    {div.champion ? div.champion.name : "To be decided"}
-                  </div>
-                  <div className="text-[13px] text-[var(--sp-slate-soft)]">
-                    {div.champion
-                      ? `${div.champion.nettScore} pts (${div.competitorCount} sailors)`
-                      : `${div.competitorCount} competitors`}
-                  </div>
-                </div>
-                {div.isConstituted ? (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    Constituted
-                  </span>
-                ) : (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                    &lt;3 entries
-                  </span>
-                )}
-              </div>
-            );
-          })}
-      </div>
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
@@ -345,6 +307,9 @@ export function Techno293SeriesView({
                 }`}
               >
                 {div.shortLabel} ({count})
+                {series.divisions.find((entry) => entry.division.id === div.id)?.champion
+                  ? ` · ${series.divisions.find((entry) => entry.division.id === div.id)?.champion?.name}`
+                  : ""}
               </button>
             );
           })}
@@ -362,229 +327,27 @@ export function Techno293SeriesView({
         </div>
       </div>
 
-      {/* Master Series Standings Table */}
-      <div className="overflow-hidden rounded-3xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              {/* Top Tier Header: Grouped by Round */}
-              <tr className="bg-[var(--sp-sailcloth)] border-b border-[var(--sp-cool-veil)] text-[12px] uppercase tracking-wider font-bold">
-                <th colSpan={4} className="px-4 py-2.5 text-[var(--sp-slate-soft)] border-r border-[var(--sp-cool-veil)]">
-                  Competitor Details
-                </th>
-                {roundsWithRaces.map((rnd) => (
-                  <th
-                    key={rnd.id}
-                    colSpan={rnd.raceCount}
-                    className="px-2 py-2.5 text-center border-r border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/50 cursor-pointer hover:bg-[var(--sp-sailcloth)] transition-colors"
-                    onClick={() => onSelectRound && onSelectRound(rnd.id)}
-                    title={`Click to view ${rnd.name} round standings`}
-                  >
-                    <span className="text-amber-800 font-black">{rnd.shortName}</span>
-                    <span className="ml-1 text-[var(--sp-slate-soft)] font-mono">
-                      ({rnd.raceCount} races)
-                    </span>
-                  </th>
-                ))}
-                <th colSpan={2} className="px-4 py-2.5 text-right text-[var(--sp-harbour-teal)]">
-                  Cumulative Points
-                </th>
-              </tr>
-
-              {/* Second Tier Header: Columns */}
-              <tr className="border-b border-[var(--sp-cool-veil)] text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30 text-[12px] uppercase tracking-wider">
-                <th className="px-4 py-2.5 w-12 text-center">Rank</th>
-                <th className="px-4 py-2.5 min-w-[12rem]">Sailor</th>
-                <th className="px-2 py-2.5 text-center w-14">Sail #</th>
-                <th className="px-2 py-2.5 text-center w-16 border-r border-[var(--sp-cool-veil)]">Category</th>
-                {roundsWithRaces.flatMap((rnd) =>
-                  Array.from({ length: rnd.raceCount }).map((_, i) => (
-                    <th
-                      key={`${rnd.id}-r${i}`}
-                      className="px-1.5 py-2.5 text-center w-8 text-[13px] font-mono text-[var(--sp-slate-soft)]"
-                    >
-                      R{i + 1}
-                    </th>
-                  ))
-                )}
-                <th className="px-3 py-2.5 text-right w-16 text-[var(--sp-slate-soft)] font-mono">Gross</th>
-                <th className="px-4 py-2.5 text-right w-20 font-black text-[var(--sp-harbour-teal)] font-mono">
-                  Nett
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--sp-cool-veil)] font-sans">
-              {filteredCompetitors.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={6 + roundsWithRaces.reduce((sum, r) => sum + r.raceCount, 0)}
-                    className="py-8 text-center text-[var(--sp-slate-soft)] text-sm"
-                  >
-                    No competitors found matching your criteria.
-                  </td>
-                </tr>
-              ) : (
-                filteredCompetitors.map((sailor) => {
-                  const isExpanded = expandedSailor === sailor.name;
-
-                  return (
-                    <tr
-                      key={sailor.name}
-                      onClick={() =>
-                        setExpandedSailor(isExpanded ? null : sailor.name)
-                      }
-                      className="group hover:bg-[var(--sp-sailcloth)]/50 transition-colors cursor-pointer"
-                    >
-                      <td className="py-3 px-3 sm:px-4 text-center">
-                        <div className="flex justify-center">
-                          <RankMedalBadge rank={sailor.rank} />
-                        </div>
-                      </td>
-
-                      <td className="py-3 px-3 sm:px-4">
-                        <div className="font-bold text-[var(--sp-harbour-shadow)] group-hover:text-[var(--sp-racing-orange)] transition-colors flex items-center gap-2">
-                          <span>{sailor.name}</span>
-                          <ChevronDown
-                            className={`h-3 w-3 text-[var(--sp-slate-soft)] transition-transform ${
-                              isExpanded ? "rotate-180 text-[var(--sp-harbour-teal)]" : ""
-                            }`}
-                          />
-                        </div>
-                        {sailor.club && (
-                          <div className="text-[13px] text-[var(--sp-slate-soft)]">
-                            {sailor.club}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-3 px-2 sm:px-3 text-center font-mono font-medium text-[var(--sp-charcoal-slate)] tabular-nums">
-                        {sailor.sailNumber || "—"}
-                      </td>
-
-                      <td className="py-3 px-2 sm:px-3 text-center border-r border-[var(--sp-cool-veil)]">
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--sp-sailcloth)] text-[var(--sp-charcoal-slate)] border border-[var(--sp-cool-veil)]">
-                          {sailor.ageCategory}
-                        </span>
-                      </td>
-
-                      {/* All Race Scores across Grand Prix Rounds */}
-                      {roundsWithRaces.flatMap((rnd) =>
-                        Array.from({ length: rnd.raceCount }).map((_, i) => {
-                          const raceNum = i + 1;
-                          const race = sailor.races.find(
-                            (r) => r.roundId === rnd.id && r.raceInRound === raceNum
-                          );
-
-                          if (!race) {
-                            return (
-                              <td
-                                key={`${rnd.id}-r${i}`}
-                                className="px-1.5 py-3 text-center font-mono text-xs text-[var(--sp-slate-soft)] italic bg-[var(--sp-sailcloth)]/20"
-                              >
-                                DNC
-                              </td>
-                            );
-                          }
-
-                          return (
-                            <td
-                              key={`${rnd.id}-r${i}`}
-                              className={`px-1.5 py-3 text-center font-mono text-xs ${
-                                race.isDiscarded
-                                  ? "line-through text-[var(--sp-slate-soft)] bg-[var(--sp-sailcloth)]/30"
-                                  : race.score === 1
-                                  ? "font-black text-amber-900 bg-amber-100"
-                                  : race.score <= 3
-                                  ? "font-bold text-[var(--sp-harbour-teal)] bg-[var(--sp-harbour-teal)]/10"
-                                  : race.code === "DNC"
-                                  ? "text-rose-700 bg-rose-50"
-                                  : "text-[var(--sp-charcoal-slate)]"
-                              }`}
-                              title={
-                                race.code
-                                  ? `${rnd.shortName} Race ${raceNum}: ${race.code} (${race.score} pts)`
-                                  : `${rnd.shortName} Race ${raceNum}: ${race.score} pts`
-                              }
-                            >
-                              {race.isDiscarded ? (
-                                <span>({race.code || race.score})</span>
-                              ) : (
-                                <span>{race.code || race.score}</span>
-                              )}
-                            </td>
-                          );
-                        })
-                      )}
-
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[var(--sp-slate-soft)]">
-                        {sailor.grossScore}
-                      </td>
-
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-sm font-black text-[var(--sp-harbour-teal)]">
-                        {sailor.nettScore}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Expanded Sailor Race Breakdown Card */}
-      {expandedSailor && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[var(--sp-warm-white)] border border-[var(--sp-cool-veil)] shadow-xs space-y-3">
-          {(() => {
-            const s = series.competitors.find((c) => c.name === expandedSailor);
-            if (!s) return null;
-            return (
-              <>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[var(--sp-harbour-shadow)]">
-                      Race-by-Race Breakdown: {s.name} ({s.sailNumber})
-                    </span>
-                    <span className="text-xs text-[var(--sp-slate-soft)]">
-                      • {s.ageCategory} • {s.nettScore} pts nett
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setExpandedSailor(null)}
-                    className="text-xs text-[var(--sp-slate-soft)] hover:text-[var(--sp-harbour-shadow)]"
-                  >
-                    Close
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {s.races.map((r) => (
-                    <div
-                      key={`${r.roundId}-${r.raceInRound}`}
-                      className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono tabular-nums flex items-center gap-1.5 ${
-                        r.isDiscarded
-                          ? "bg-red-50 border-red-200 text-[var(--sp-slate-soft)] line-through"
-                          : "bg-[var(--sp-sailcloth)] border-[var(--sp-cool-veil)] text-[var(--sp-charcoal-slate)] font-bold"
-                      }`}
-                      title={`${r.roundShortName} R${r.raceInRound}: ${r.score} pts ${
-                        r.isDiscarded ? "(Discarded)" : ""
-                      }`}
-                    >
-                      <span className="text-[13px] text-[var(--sp-slate-soft)]">
-                        {r.roundShortName} R{r.raceInRound}:
-                      </span>
-                      <span>
-                        {r.code ? `${r.score} ${r.code}` : `${r.score}`}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            );
-          })()}
-        </div>
-      )}
+      <BoardSeriesStandings
+        sailors={filteredCompetitors.map((sailor) => ({
+          rank: sailor.rank,
+          name: sailor.name,
+          sailNumber: sailor.sailNumber,
+          gender: sailor.gender,
+          category: normalizeTechno293Category(sailor.ageCategory),
+          club: sailor.club,
+          races: sailor.races,
+          grossScore: sailor.grossScore,
+          nettScore: sailor.nettScore,
+        }))}
+        rounds={roundsWithRaces.map((round) => ({
+          id: round.id,
+          shortName: round.shortName,
+          raceCount: round.raceCount,
+        }))}
+        emptyMessage="No competitors found matching your criteria."
+        scoringNote="Scoring: World Sailing RRS Appendix A. Low points win. Parentheses mark discarded scores."
+        discardNote={`Discards: ${series.discardsApplied} of ${series.totalRacesCompleted} races discarded`}
+      />
     </div>
   );
 }
