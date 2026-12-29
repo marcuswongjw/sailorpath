@@ -10,7 +10,7 @@
 export const ASIAN_INDEX_BETA_VERSION = "V3";
 export const ASIAN_INDEX_BETA_DRAFT_DATE = "21 December 2026";
 export const ASIAN_INDEX_BETA_REVISION = "V3";
-export const ASIAN_INDEX_BETA_REVISION_DATE = "30 December 2026";
+export const ASIAN_INDEX_BETA_REVISION_DATE = "29 December 2026";
 export const ASIAN_INDEX_NAME = "SailorPath Asian and Oceania Optimist Index";
 export const ASIAN_INDEX_PATH = "/optimist/asian-index";
 export const ASIAN_INDEX_METHODOLOGY_PATH = `${ASIAN_INDEX_PATH}/methodology`;

@@ -402,7 +402,7 @@ export default function AsianOptimistIndexMethodologyPage() {
               ],
               [
                 "V3",
-                "30 December 2026",
+                "29 December 2026",
                 "First stable year-end edition after V2.3. Best-3 formula unchanged. Proposed-register notes aligned with the live scored register, including the 2026 Asian & Oceanian Championship, Mussanah Race Week, and Thailand Youth Nationals. Standings remain on the 2026 age year until 1 January 2027, when sailors born in 2011 age out.",
               ],
             ]}

@@ -1,4 +1,4 @@
--- V3 year-end Optimist Index post, 30 December 2026.
+-- V3 year-end Optimist Index post, 29 December 2026.
 -- Inserts and publishes slug optimist-index-v3 only. Does not restore removed V2 posts.
 -- Formula unchanged after the 29 December review. No result rows change.
 BEGIN;
@@ -19,7 +19,7 @@ BEGIN
   'product_update',
   'The Optimist Index closes 2026 at V3',
   'The Asian and Oceania Optimist Index launches its 2026 year-end V3 edition, keeping the Best-3 formula and ranking 847 sailors across 23 events.',
-  $body$The SailorPath Asian and Oceania Optimist Index is now V3, the 2026 year-end edition dated 30 December 2026. It remains an independent analytical ranking built from published Optimist results for sailors representing Asian and Oceanian national authorities, and it is not an official IODA or national federation ranking.
+  $body$The SailorPath Asian and Oceania Optimist Index is now V3, the 2026 year-end edition dated 29 December 2026. It remains an independent analytical ranking built from published Optimist results for sailors representing Asian and Oceanian national authorities, and it is not an official IODA or national federation ranking.
 
 ## Same Best-3 formula
 
@@ -48,7 +48,7 @@ On 1 January 2027 the ranking year advances. Sailors born in 2011 then age out o
 
 The methodology page explains the scoring and recency clocks, with worked examples and the full points table.$body$,
   'SailorPath',
-  '2026-12-30T12:00:00+08:00'::timestamptz,
+  '2026-12-29T12:00:00+08:00'::timestamptz,
   CURRENT_TIMESTAMP,
   CURRENT_TIMESTAMP,
   'Optimist',
@@ -59,7 +59,7 @@ The methodology page explains the scoring and recency clocks, with worked exampl
  );
  GET DIAGNOSTICS inserted_count = ROW_COUNT;
  IF inserted_count <> 1 THEN RAISE EXCEPTION 'Expected exactly one inserted article; got %', inserted_count; END IF;
- IF (SELECT encode(sha256(convert_to(body,'UTF8')),'hex') FROM public.news_articles WHERE slug='optimist-index-v3') <> '9a6b35eaefe663a807fc137746c27c7c55eec8fa51870007d145b4d6db5ee1f5' THEN
+ IF (SELECT encode(sha256(convert_to(body,'UTF8')),'hex') FROM public.news_articles WHERE slug='optimist-index-v3') <> '968a5f0ab4d7dc842a8fca462943999e79a4c10e10ac54120679007197e9bd56' THEN
   RAISE EXCEPTION 'Published body hash mismatch';
  END IF;
 END $publication$;

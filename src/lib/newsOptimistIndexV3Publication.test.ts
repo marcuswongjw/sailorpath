@@ -6,12 +6,12 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { expect, it } from "vitest";
 
 const sql = readFileSync(
-  resolve("scripts/content/publish-optimist-index-v3-2026-12-30.sql"),
+  resolve("scripts/content/publish-optimist-index-v3-2026-12-29.sql"),
   "utf8"
 );
 const SLUG = "optimist-index-v3";
 const BODY = readFileSync(
-  resolve("scripts/content/optimist-index-v3-2026-12-30-body.txt"),
+  resolve("scripts/content/optimist-index-v3-2026-12-29-body.txt"),
   "utf8"
 ).replace(/\n$/, "");
 const BODY_HASH = createHash("sha256").update(BODY).digest("hex");
@@ -33,7 +33,7 @@ function executableSql() {
   return sql.replace(/SELECT pg_advisory_xact_lock\([^;]+;/, "SELECT 1;");
 }
 
-it("publishes the V3 year-end post with its 30 Dec date", async () => {
+it("publishes the V3 year-end post with its 29 Dec date", async () => {
   const db = await createDb();
   try {
     await db.exec(executableSql());
@@ -51,7 +51,7 @@ it("publishes the V3 year-end post with its 30 Dec date", async () => {
       BODY_HASH
     );
     expect(new Date(rows[0].published_at as string).toISOString()).toBe(
-      "2026-12-30T04:00:00.000Z"
+      "2026-12-29T04:00:00.000Z"
     );
   } finally {
     await db.close();

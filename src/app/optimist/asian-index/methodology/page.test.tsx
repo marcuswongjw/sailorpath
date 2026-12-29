@@ -24,7 +24,7 @@ describe("Asian Optimist Index methodology page", () => {
     expect(html).toContain("V2.2 (Beta)");
     expect(html).toContain("V2.3 (Beta)");
     expect(html).toContain("V3");
-    expect(html).toContain("dated 30 December 2026");
+    expect(html).toContain("dated 29 December 2026");
     expect(html).toContain("V2 launched on 21 December 2026");
     expect(html).toContain("sailors born in 2011 age out");
     expect(html).toContain("Phuket King");
