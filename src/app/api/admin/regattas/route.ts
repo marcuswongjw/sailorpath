@@ -13,6 +13,7 @@ import { linkRegattaEvents } from "@/lib/admin/linkRegattaEvents";
 import {
   isRegattaLifecycleStatus,
   REGATTA_LIFECYCLE_STATUSES,
+  type RegattaLifecycleStatus,
 } from "@/lib/regattaStatus";
 import { isKnownSelectionEventId } from "@/lib/selectionEventCatalog";
 import {
@@ -253,7 +254,8 @@ export async function POST(req: Request) {
       );
     }
     // New class sheets stay unpublished until the Publish step.
-    let status = body.status === "in_review" ? "in_review" : "draft";
+    let status: RegattaLifecycleStatus =
+      body.status === "in_review" ? "in_review" : "draft";
     if (externalPolicy.requiresOfficialResultsSource) {
       if (!officialResultsUrl || !officialResultsSourceName) {
         return NextResponse.json(
