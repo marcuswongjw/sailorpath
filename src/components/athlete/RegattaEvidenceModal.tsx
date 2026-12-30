@@ -431,6 +431,14 @@ function RegattaEvidenceForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-1 min-h-0 flex-col bg-[var(--sp-warm-white)] text-[var(--sp-charcoal)]">
       <div className="flex-1 min-h-0 space-y-6 overflow-y-auto p-4 sm:p-6">
+        {!initialResult && (
+          <div className="rounded-2xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/60 p-3.5 text-xs text-[var(--sp-charcoal)]">
+            This upload records one sailor’s finish and evidence. It does not
+            write or replace an official fleet sheet, and it stays off ranking
+            until SailorPath reviews it.
+          </div>
+        )}
+
         {/* Managed event/score facts are read-only, including non-ranking imports. */}
         {evidenceOnly && (
           <div className="rounded-2xl border border-sky-200 bg-sky-50/80 p-3.5 text-xs text-sky-950 flex items-start gap-3">
@@ -850,7 +858,7 @@ function RegattaEvidenceForm({
           ) : (
             <>
               <CheckCircle2 className="h-4 w-4" />
-              <span>{evidenceOnly ? "Save Evidence" : initialResult ? "Save Changes" : "Log Result"}</span>
+              <span>{evidenceOnly ? "Save Evidence" : initialResult ? "Save Changes" : "Upload a result"}</span>
             </>
           )}
         </button>
@@ -922,7 +930,7 @@ export function RegattaEvidenceModal({
                   ? initialResult.canEditPersonalResult === true
                     ? "Edit Regatta Score & Evidence"
                     : "Edit Regatta Evidence"
-                  : "Log Regatta Score & Evidence"}
+                  : "Upload a result"}
               </h3>
               <p className="text-xs text-[var(--sp-slate-soft)]">
                 Athlete: <span className="text-[var(--sp-charcoal)] font-bold">{sailorName}</span>

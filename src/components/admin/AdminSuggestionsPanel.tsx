@@ -69,7 +69,7 @@ export function AdminSuggestionsPanel({
 }: {
   onRegattaUpdated?: (reg: RegattaAdmin) => void;
 }) {
-  const { toast } = useFeedback();
+  const { toast, confirm } = useFeedback();
   const queryClient = useQueryClient();
   /** Keep the header notification badge in sync after queue mutations. */
   const invalidateSuggestionsBadge = useCallback(() => {
@@ -217,13 +217,13 @@ export function AdminSuggestionsPanel({
           <div>
             <h2 className="text-lg font-bold text-[var(--sp-charcoal)] flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-[var(--sp-harbour-teal)]" />
-              Non-ranking suggestions & Evidence Review
+              Family result uploads
             </h2>
             <p className="text-xs text-[var(--sp-slate-soft)] mt-1 max-w-2xl">
-              When a claimed sailor or parent logs an overseas / non-ranking event,
-              it appears here. Review attached evidence (PDF, scorecard photos, official links),
-              stamp <strong className="text-emerald-700">Verified ✓</strong>, or{" "}
-              <strong className="text-[var(--sp-charcoal)]">Promote</strong> to the national ranking series.
+              Claimed sailors and parents upload one finish plus evidence here.
+              Verify the evidence onto that sailor’s history. These uploads stay
+              off ranking sheets. Promote only after a complete official fleet
+              sheet already exists and has been reviewed.
             </p>
           </div>
           <button
@@ -254,7 +254,7 @@ export function AdminSuggestionsPanel({
         {items.length === 0 && !busy && !err ? (
           <div className="rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/50 px-4 py-8 text-center text-sm text-[var(--sp-slate-soft)] flex flex-col items-center gap-2">
             <CheckCircle className="h-6 w-6 text-emerald-600" />
-            No pending suggestions — queue is clear.
+            No family result uploads waiting for review.
           </div>
         ) : (
           <ul className="space-y-4">
@@ -462,14 +462,24 @@ export function AdminSuggestionsPanel({
                     <button
                       type="button"
                       disabled={actionId === s.id}
-                      onClick={() =>
-                        void patch(s.id, {
-                          action: "promote",
-                          division: form.division,
-                          geography: form.geography,
-                          totalFleetSize: Number(form.totalFleetSize) || 50,
-                        })
-                      }
+                      onClick={() => {
+                        void (async () => {
+                          const ok = await confirm({
+                            title: "Promote this family upload?",
+                            message:
+                              "This is one sailor’s uploaded finish, not a complete official fleet. Promote only if the official sheet already exists and has been reviewed. Ranking should normally come from the curated fleet import.",
+                            confirmLabel: "Promote anyway",
+                            tone: "danger",
+                          });
+                          if (!ok) return;
+                          await patch(s.id, {
+                            action: "promote",
+                            division: form.division,
+                            geography: form.geography,
+                            totalFleetSize: Number(form.totalFleetSize) || 50,
+                          });
+                        })();
+                      }}
                       className="rounded-full bg-[var(--sp-racing-orange)] hover:brightness-105 px-4 py-1.5 text-[15px] font-bold text-white disabled:opacity-50 shadow-sm"
                     >
                       Promote to series list

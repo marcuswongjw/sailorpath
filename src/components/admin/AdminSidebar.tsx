@@ -225,20 +225,9 @@ export function AdminSidebar({
             current: eventsView === "attention",
           },
           {
-            key: "import",
-            href: areaHref({
-              area: "events",
-              view: "import",
-              event: null,
-              sheet: null,
-            }),
-            label: "Import",
-            current: eventsView === "import",
-          },
-          {
             key: "result-imports",
             href: "/admin/result-imports",
-            label: "Source inbox",
+            label: "Source checks",
             current: eventsView === "result-imports",
           },
         ]
@@ -260,7 +249,7 @@ export function AdminSidebar({
         : activeArea === "inbox"
           ? (
               [
-                ["suggestions", "Suggestions"],
+                ["suggestions", "Family result uploads"],
                 ["claims", "Claims"],
                 ["coaches", "Coach access"],
                 ["support", "Support"],
@@ -438,12 +427,9 @@ export function AdminSidebar({
 export function adminPageTitle(area: AdminArea, view: string): string {
   if (area === "events") {
     if (view === "board") return "Board & foil classes";
-    if (view === "import") return "Import";
     if (view === "missing-results") return "Missing results";
     if (view === "ready-to-publish") return "Ready for review";
     if (view === "attention") return "Event data health";
-    if (view === "wingfoil") return "WingFoil";
-    if (view === "techno293") return "Techno 293";
     return "Events & results";
   }
   if (area === "sailors") {
@@ -454,7 +440,7 @@ export function adminPageTitle(area: AdminArea, view: string): string {
     return "Sailors";
   }
   if (area === "inbox") {
-    if (view === "suggestions") return "Suggestions";
+    if (view === "suggestions") return "Family result uploads";
     if (view === "coaches") return "Coach access";
     if (view === "support") return "Support";
     return "Claims";

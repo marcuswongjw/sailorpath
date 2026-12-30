@@ -114,6 +114,10 @@ describe("AdminResultsPanel", () => {
     expect(screen.getAllByText("1.0")).toHaveLength(2);
     expect(screen.queryByText(/official race finishes/i)).not.toBeInTheDocument();
     expect(screen.queryByTitle(/individual race finishes/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View Public Page" })).toHaveAttribute(
+      "href",
+      "/sg/ilca/regattas/raffles-ilca-4"
+    );
   });
 
   it("flags a blank nett DNS in last place for the admin", () => {
@@ -217,5 +221,56 @@ describe("useAdminRegattas save snapshot", () => {
     );
     expect(result.current.panelProps.regattaForm.selectionEventId).toBe("ilca4-pesta-2026");
     expect(result.current.panelProps.regattaForm.eventId).toBe("event-1");
+  });
+
+  it("saves class details without changing publication status", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/publish")) {
+        throw new Error("Save class must not publish");
+      }
+      return {
+        ok: true,
+        text: async () =>
+          JSON.stringify({
+            regatta: { ...saved, status: "draft", totalFleetSize: 40 },
+          }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { result } = renderHook(
+      () =>
+        useAdminRegattas({
+          isSuperadmin: true,
+          regattaList: [{ ...saved, status: "draft" }],
+          setRegattaList: vi.fn(),
+          resultsList: [],
+          setResultsList: vi.fn(),
+          selectedRegattaIdForResultEdit: "class-1",
+          setSelectedRegattaIdForResultEdit: vi.fn(),
+        }),
+      { wrapper: FeedbackProvider }
+    );
+
+    act(() => {
+      result.current.panelProps.setEditingRegattaId("class-1");
+      const opened = regattaToClassForm({ ...saved, status: "draft" });
+      result.current.panelProps.setRegattaForm({
+        ...opened,
+        totalFleetSize: "40",
+        status: "published",
+      });
+    });
+
+    await act(async () => {
+      await result.current.panelProps.handleSaveRegatta();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("/api/admin/regattas");
+    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body.status).toBeUndefined();
+    expect(body.id).toBe("class-1");
   });
 });

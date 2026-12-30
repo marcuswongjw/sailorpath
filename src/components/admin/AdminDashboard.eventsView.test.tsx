@@ -71,5 +71,17 @@ describe("board class navigation", () => {
     await screen.findByRole("heading", { name: "Event index loaded" });
     expect(state.replace).toHaveBeenCalledWith("/admin?area=events&view=card", { scroll: false });
   });
+  it("opens the Events card for a legacy import bookmark", async () => {
+    state.search = new URLSearchParams("tab=import");
+    render(dashboard());
+    expect(await screen.findByRole("heading", { name: "Event index loaded" })).toBeInTheDocument();
+    expect(state.replace).toHaveBeenCalledWith("/admin?area=events&view=card", { scroll: false });
+  });
+  it("sends leftover WingFoil and Techno bookmarks to Board & foil", async () => {
+    state.search = new URLSearchParams("tab=wingfoil");
+    render(dashboard());
+    expect(await screen.findByRole("heading", { name: "Board classes loaded" })).toBeInTheDocument();
+    expect(state.replace).toHaveBeenCalledWith("/admin?area=events&view=board", { scroll: false });
+  });
 
 });

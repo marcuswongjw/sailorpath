@@ -166,6 +166,15 @@ describe("/api/account/results POST", () => {
     expect((await PATCH(request("PATCH", { resultId: data.result.id, rank: 3 }))).status).toBe(200);
   });
 
+  it("keeps a family upload off ranking even if the client asks for ranking", async () => {
+    const response = await create({ countsForRanking: true });
+    expect(response.status).toBe(200);
+    const data = await response.json();
+    const [created] = await testDb.select().from(regattas).where(eq(regattas.id, data.regatta.id));
+    expect(created.countsForRanking).toBe(false);
+    expect(created.slug.startsWith("log-")).toBe(true);
+  });
+
   it.each(["regatta_results", "regatta_result_participants", "admin_change_log"])("rolls back the entire creation when %s fails", async (table) => {
     await failWrites(table, "insert");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
@@ -483,13 +492,20 @@ describe("manager and admin distinctions", () => {
     expect((await remove()).status).toBe(403);
   });
 
-  it.each(["parent", "superadmin"])("keeps ranking result mutations out of the account route for %s", async (role) => {
+  it.each(["parent", "superadmin"])("lets %s attach evidence to a ranking row without changing the official finish", async (role) => {
     mocks.getAuthContext.mockResolvedValue({ userId: USER, role });
     await testDb.update(regattas).set({ countsForRanking: true }).where(eq(regattas.id, REGATTA));
+    await verify();
+    await removeProvenance();
     expect((await patch({ rank: 3 })).status).toBe(403);
-    expect((await patch({ evidenceUrl: EVIDENCE })).status).toBe(403);
+    expect((await patch({ evidenceUrl: EVIDENCE })).status).toBe(200);
     expect((await remove()).status).toBe(403);
-    expect(await result()).toBeDefined();
+    expect(await result()).toMatchObject({
+      rank: 2,
+      evidenceUrl: EVIDENCE,
+      verificationStatus: "verified",
+      verifiedAt: VERIFIED_AT,
+    });
   });
 
   it("requires authentication for all methods", async () => {

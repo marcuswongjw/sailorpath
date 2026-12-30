@@ -30,6 +30,10 @@ describe("ProfileRegattaRow result removal capability", () => {
     render(<ProfileRegattaRow {...initial} res={{ ...initial.res, canEditPersonalResult: flag }} />);
     expect(screen.queryByRole("button", { name: "Remove" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View Uploaded Evidence" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Attach evidence" })).toHaveAttribute(
+      "href",
+      "/athlete?id=s1&tab=results&result=private-result"
+    );
   });
 
   it("allows a true-capability personal result to be removed", async () => {
@@ -49,6 +53,7 @@ describe("ProfileRegattaRow result removal capability", () => {
     const initial = props(access);
     render(<ProfileRegattaRow {...initial} res={{ ...initial.res, canEditPersonalResult: true }} />);
     expect(screen.queryByRole("button", { name: "Remove" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Attach evidence" })).not.toBeInTheDocument();
     if (!access.ownerView) {
       expect(screen.queryByRole("link", { name: /Logbook/ })).not.toBeInTheDocument();
     }

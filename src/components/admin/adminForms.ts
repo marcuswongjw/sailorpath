@@ -208,7 +208,7 @@ export function emptyRegattaForm(): RegattaFormState {
     minParticipants: 1,
     maxParticipants: 1,
     countsForRanking: true,
-    status: "published",
+    status: "draft",
   };
 }
 

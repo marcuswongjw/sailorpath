@@ -43,7 +43,13 @@ describe("AdminSidebar", () => {
     expect(
       screen.getByRole("link", { name: "Events & results" }),
     ).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Import" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Import" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Source checks" })).toHaveAttribute(
+      "href",
+      "/admin/result-imports",
+    );
     expect(
       screen.queryByRole("link", { name: "Directory" }),
     ).not.toBeInTheDocument();
@@ -51,6 +57,18 @@ describe("AdminSidebar", () => {
     expect(rows[0]?.className).toContain("flex-col");
     expect(rows[1]?.className).toContain("flex-col");
     expect(rows[0]?.className).not.toContain("space-y-1");
+  });
+
+  it("labels the family result upload queue in Inbox", () => {
+    render(
+      <AdminSidebar {...base} activeArea="inbox" inboxView="suggestions" />,
+    );
+    expect(
+      screen.getByRole("link", { name: "Family result uploads" }),
+    ).toHaveAttribute("href", "/admin?area=inbox&view=suggestions");
+    expect(
+      screen.getByRole("link", { name: "Family result uploads" }),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("shows the sailor sections when Sailors is open", () => {

@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-vi.mock("next/dynamic", () => ({ default: () => (props: { initialExtraction: unknown; remotePdfUrl?: string }) => <div data-testid="prepared-import">{JSON.stringify(props)}</div> }));
 import { ResultsImportInbox } from "./ResultsImportInbox";
 
 const event = {
@@ -10,7 +9,7 @@ const event = {
   report: { checkedAt: "2026-10-03", status: "needs_review", pdfCorroboration: "not_found_in_checked_pages", searchedUrls: ["https://club.example/"], errors: [], sources: [{ kind: "html", url: "https://club.example/final", title: "Final results", sha256: "hash", finalLabelSeen: true, tables: [{ title: "Gold", raceCount: 1, issues: [], rows: [{ rank: 1, name: "Alice Example", sailNumber: "123", total: 1, nett: 1, races: [{ rawValue: "1", discarded: false }] }] }] }] },
 };
 afterEach(() => { vi.unstubAllGlobals(); });
-describe("results import pilot", () => {
+describe("results source checks", () => {
   it("shows global disabled status independently of enabled event checkboxes", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ events: [event], health: {
       enabled: false, schedulerConfigured: true, schedule: "Daily at 09:00 Singapore time", batchLimit: 3, lookbackDays: 45,
@@ -21,20 +20,21 @@ describe("results import pilot", () => {
     expect(screen.getByText(/Global monitoring is switched off/)).toBeInTheDocument();
     expect(screen.getByText(/Last successful check: None recorded/)).toBeInTheDocument();
   });
-  it("requires a destination and source review before handing scores to the draft importer", async () => {
+  it("lets an administrator inspect discovered scores without handing them to an importer", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ events: [event] })));
     render(<ResultsImportInbox />);
     await screen.findByRole("option", { name: /Harbour Cup/ });
     fireEvent.change(screen.getByLabelText("Regatta"), { target: { value: "event-a" } });
-    expect(screen.getByRole("button", { name: "Prepare reviewed import" })).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("Destination class sheet"), { target: { value: "sheet-a" } });
-    expect(screen.getByRole("button", { name: "Prepare reviewed import" })).toBeDisabled();
-    fireEvent.click(screen.getByLabelText(/I verified the event/));
-    fireEvent.click(screen.getByRole("button", { name: "Prepare reviewed import" }));
-    const prepared = await screen.findByTestId("prepared-import");
-    expect(prepared.textContent).toContain('"publicationStatus":"draft"');
-    expect(prepared.textContent).toContain('"targetSheetId":"sheet-a"');
-    expect(prepared.textContent).toContain('"officialResultsUrl":"https://club.example/final"');
+    expect(screen.getByRole("heading", { name: "Source checks" })).toBeInTheDocument();
+    expect(screen.getByText(/Official fleet results are imported outside this console/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Prepare reviewed import" })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Destination class sheet")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("Inspect extracted scores"));
+    expect(screen.getByText("Alice Example")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open event review" })).toHaveAttribute(
+      "href",
+      "/admin?area=events&event=harbour-cup",
+    );
   });
   it("makes dry run explicit and sends it without saving settings", async () => {
     const fetcher = vi.fn(async (_url: string, options?: RequestInit) => options?.method === "POST" ? Response.json({ outcomes: [{ report: event.report }] }) : Response.json({ events: [event] }));

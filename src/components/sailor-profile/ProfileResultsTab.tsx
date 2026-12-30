@@ -211,22 +211,26 @@ export function ProfileResultsTab({
           />
         ) : null}
 
-        {resultsTab !== "journey" && ownerView && !demoMode && (
+        {resultsTab !== "journey" && ownerView && (
           <div className="mx-4 sm:mx-5 mb-3 rounded-xl border border-cool-veil bg-sailcloth/50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p className="text-[13px] text-slate-soft">
-              Log an overseas, club, or training regatta — attach evidence for
-              a Verified ✓ badge.
+              Upload this sailor’s finish and evidence. It stays off ranking
+              sheets until SailorPath reviews it.
             </p>
             <div className="flex items-center gap-3 shrink-0">
               {personalMsg && (
                 <p className="text-[13px] font-bold text-harbour">{personalMsg}</p>
               )}
               <Link
-                href={`/athlete?id=${sailorId}&tab=results&action=new`}
-                className="sp-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold cursor-pointer"
+                href={
+                  demoMode
+                    ? "/sample?view=sailor"
+                    : `/athlete?id=${sailorId}&tab=results&action=new`
+                }
+                className="sp-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
-                Log a regatta result
+                Upload a result
               </Link>
             </div>
           </div>

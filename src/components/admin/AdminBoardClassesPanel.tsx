@@ -80,10 +80,10 @@ export function AdminBoardClassesPanel({
             </div>
           </div>
           <Link
-            href="/admin?area=events&view=import"
+            href="/admin?area=events&view=card"
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--sp-harbour-teal)] px-4 text-sm font-bold text-white hover:bg-[var(--sp-harbour-shadow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
           >
-            Import class sheet
+            Open event list
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

@@ -26,10 +26,7 @@ import {
   type AdminEventsView,
 } from "@/components/admin/adminNav";
 import { adminLoginOrigin, adminReturnUrl } from "@/lib/adminHost";
-import {
-  groupRegattaEvents,
-  importTargetEvents,
-} from "@/lib/admin/groupRegattaEvents";
+import { groupRegattaEvents } from "@/lib/admin/groupRegattaEvents";
 import { confirmAdminLeave } from "@/components/admin/adminLeaveGuard";
 import { resolveAdminUrlChange } from "@/components/admin/adminNavigationSync";
 import { AdminSidebar, adminPageTitle } from "@/components/admin/AdminSidebar";
@@ -46,10 +43,7 @@ function eventsViewFrom(params: {
     area.view === "card" ||
     area.view === "board" ||
     area.view === "results" ||
-    area.view === "import" ||
     area.view === "readiness" ||
-    area.view === "wingfoil" ||
-    area.view === "techno293" ||
     isAdminEventsQueueView(area.view)
   ) {
     return area.view;
@@ -131,13 +125,6 @@ const AdminCompetitionsPanel = dynamic(
   { loading: () => <PanelLoading /> },
 );
 
-const AdminRegattaImport = dynamic(
-  () =>
-    import("@/components/admin/AdminRegattaImport").then(
-      (m) => m.AdminRegattaImport,
-    ),
-  { loading: () => <PanelLoading />, ssr: false },
-);
 const AdminSuggestionsPanel = dynamic(
   () =>
     import("@/components/admin/AdminSuggestionsPanel").then(
@@ -206,21 +193,6 @@ const AdminAuditLogPanel = dynamic(
     ),
   { loading: () => <PanelLoading /> },
 );
-const AdminWingfoilPanel = dynamic(
-  () =>
-    import("@/components/admin/AdminWingfoilPanel").then(
-      (m) => m.AdminWingfoilPanel,
-    ),
-  { loading: () => <PanelLoading />, ssr: false },
-);
-const AdminTechno293Panel = dynamic(
-  () =>
-    import("@/components/admin/AdminTechno293Panel").then(
-      (m) => m.AdminTechno293Panel,
-    ),
-  { loading: () => <PanelLoading />, ssr: false },
-);
-
 export function AdminDashboard({
   initialAuth,
 }: {
@@ -340,7 +312,6 @@ function AdminDashboardInner({
     invalidateResults: data.invalidateResults,
   });
 
-  const [importSheetId, setImportSheetId] = useState<string | null>(null);
   const [selectedEventSlug, setSelectedEventSlug] = useState<string | null>(
     () => parseAdminArea(searchParams).event,
   );
@@ -360,7 +331,7 @@ function AdminDashboardInner({
   const unknownSheet = useMemo(() => {
     const sheet = data.selectedRegattaIdForResultEdit;
     if (!sheet) return null;
-    if (activeTab !== "regattas" && activeTab !== "import") return null;
+    if (activeTab !== "regattas") return null;
     if (data.dataLoading || data.regattaList.length === 0) return null;
     if (data.regattaList.some((row) => row.id === sheet)) return null;
     return sheet;
@@ -409,9 +380,7 @@ function AdminDashboardInner({
     setEventsView(eventsViewFrom(searchParams));
     setSelectedEventSlug(parseAdminArea(searchParams).event);
     setSelectedRegattaIdForResultEdit(
-      parsed.tab === "regattas" || parsed.tab === "import"
-        ? parsed.regattaId || ""
-        : "",
+      parsed.tab === "regattas" ? parsed.regattaId || "" : "",
     );
   }, [
     currentSearch,
@@ -437,7 +406,7 @@ function AdminDashboardInner({
       return;
     }
     initialSheetPending.current = null;
-    const onEvents = activeTab === "regattas" || activeTab === "import";
+    const onEvents = activeTab === "regattas";
     const sheet = onEvents ? data.selectedRegattaIdForResultEdit || null : null;
     const eventSlugsById = new Map(
       data.calendarEvents.map((event) => [event.id, event.slug]),
@@ -662,9 +631,7 @@ function AdminDashboardInner({
 
         {activeTab === "regattas" ||
         (activeTab === "edit" && editSubTab === "selection") ||
-        activeTab === "ilca" ||
-        activeTab === "wingfoil" ||
-        activeTab === "techno293" ? (
+        activeTab === "ilca" ? (
           <div className="flex justify-end">
             <Link
               href={
@@ -672,11 +639,7 @@ function AdminDashboardInner({
                   ? "/sg/calendar"
                   : activeTab === "edit"
                     ? "/sg/optimist/gold"
-                    : activeTab === "ilca"
-                      ? "/sg/ilca4"
-                      : activeTab === "wingfoil"
-                        ? "/sg/wingfoil"
-                        : "/sg/techno293"
+                    : "/sg/ilca4"
               }
               target="_blank"
               rel="noreferrer"
@@ -687,11 +650,7 @@ function AdminDashboardInner({
                   ? "Public calendar"
                   : activeTab === "edit"
                     ? "Public Gold rankings"
-                    : activeTab === "ilca"
-                      ? "Public ILCA 4 standings"
-                      : activeTab === "wingfoil"
-                        ? "Public WingFoil results"
-                        : "Public Techno 293 results"}
+                    : "Public ILCA 4 standings"}
               </span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -762,7 +721,7 @@ function AdminDashboardInner({
           )}
 
           {data.dataReady && <>
-          {activeTab === "overview" && (
+          {areaState.area === "overview" && (
             <AdminOverviewPanel
               inboxQueueCounts={inboxQueueCounts}
               inboxQueueStates={inboxQueueStates}
@@ -771,7 +730,7 @@ function AdminDashboardInner({
             />
           )}
 
-          {activeTab === "regattas" && (
+          {areaState.area === "events" && (
             <div className="w-full min-w-0">
               {eventsView === "board" ? (
                 <AdminBoardClassesPanel
@@ -819,11 +778,6 @@ function AdminDashboardInner({
                       setEventsView("card");
                       setSelectedRegattaIdForResultEdit("");
                     }}
-                    onImportClass={(sheetId) => {
-                      setImportSheetId(sheetId);
-                      setSelectedRegattaIdForResultEdit(sheetId);
-                      setActiveTab("import");
-                    }}
                     resultsEditor={data.resultsEditorReady ? (
                       <AdminResultsPanel
                         embedded
@@ -857,69 +811,15 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {activeTab === "stats" && (
+          {areaState.area === "insights" && areaState.view === "metrics" && (
             <AdminStatsPanel isSuperadmin={isSuperadmin} />
           )}
 
-          {activeTab === "user-changes" && (
+          {areaState.area === "insights" && areaState.view === "user-changes" && (
             <AdminUserChangesPanel isSuperadmin={isSuperadmin} />
           )}
 
-          {activeTab === "import" && (
-            <AdminRegattaImport
-              isSuperadmin={isSuperadmin}
-              onSailorsUpdated={(sailorsList) =>
-                data.setSailorList(sailorsList)
-              }
-              onRegattaUpserted={data.patchRegattaUpsert}
-              onResultsUpdated={data.patchResultsFromImport}
-              targetSheetId={importSheetId}
-              targetEventSlug={
-                importSheetId
-                  ? (groupRegattaEvents(
-                      data.regattaList,
-                      new Map(
-                        data.calendarEvents.map((event) => [
-                          event.id,
-                          event.slug,
-                        ]),
-                      ),
-                    ).events.find(
-                      (item) =>
-                        item.sheets.some((row) => row.id === importSheetId) ||
-                        item.shells.some((row) => row.id === importSheetId),
-                    )?.slug ?? null)
-                  : activeTab === "import"
-                    ? searchParams.get("event")
-                    : null
-              }
-              targetEvents={
-                data.calendarEventsReady
-                  ? importTargetEvents(data.regattaList, data.calendarEvents)
-                  : []
-              }
-              onOpenResults={(regattaId) => {
-                setImportSheetId(null);
-                setEventsView("results");
-                setSelectedRegattaIdForResultEdit(regattaId);
-                setActiveTab("regattas");
-              }}
-              onOpenCheck={(regattaId) => {
-                setImportSheetId(null);
-                setEventsView("readiness");
-                setSelectedRegattaIdForResultEdit(regattaId);
-                setActiveTab("regattas");
-              }}
-              onImportComplete={() => {
-                data.invalidateRegattas();
-                data.invalidateResults();
-                data.invalidateSailors();
-              }}
-              onSwitchToWingfoil={() => setActiveTab("wingfoil")}
-            />
-          )}
-
-          {activeTab === "edit" && (
+          {areaState.area === "sailors" && areaState.view !== "ilca" && (
             <div className="w-full min-w-0 space-y-4 sm:space-y-6">
               <div className="w-full min-w-0 min-h-[40vh]">
                 {editSubTab === "sailors" && (
@@ -985,11 +885,6 @@ function AdminDashboardInner({
                       setEventsView("card");
                       setSelectedRegattaIdForResultEdit("");
                     }}
-                    onImportClass={(sheetId) => {
-                      setImportSheetId(sheetId);
-                      setSelectedRegattaIdForResultEdit(sheetId);
-                      setActiveTab("import");
-                    }}
                     resultsEditor={
                       <AdminResultsPanel
                         embedded
@@ -1017,7 +912,8 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {activeTab === "ops" && (
+          {(areaState.area === "inbox" ||
+            (areaState.area === "settings" && areaState.view !== "changelog")) && (
             <div className="w-full min-w-0 space-y-4 sm:space-y-6">
               <div className="w-full min-w-0 min-h-[50vh]">
                 {areaState.area === "inbox" && (
@@ -1025,7 +921,7 @@ function AdminDashboardInner({
                     {editSubTab === "suggestions" && (isSuperadmin ? (
                       <AdminSuggestionsPanel onRegattaUpdated={data.patchRegattaPartial} />
                     ) : (
-                      <p className="text-sm text-slate-500">Suggestions require superadmin.</p>
+                      <p className="text-sm text-slate-500">Family result uploads require superadmin.</p>
                     ))}
                     {editSubTab === "claims" && <ClaimsAdminPanel isSuperadmin={isSuperadmin} />}
                     {editSubTab === "coaches" && <CoachAccessAdminPanel isSuperadmin={isSuperadmin} />}
@@ -1053,7 +949,7 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {activeTab === "gold-form" && (
+          {areaState.area === "insights" && areaState.view === "gold-form" && (
             <div className="w-full min-w-0">
               <AdminGoldFormPanel
                 isSuperadmin={isSuperadmin}
@@ -1062,7 +958,7 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {activeTab === "ilca" && (
+          {areaState.area === "sailors" && areaState.view === "ilca" && (
             <div className="w-full min-w-0">
               <AdminIlcaRankingPanel
                 sailors={data.sailorList}
@@ -1074,19 +970,7 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {activeTab === "wingfoil" && (
-            <div className="w-full min-w-0">
-              <AdminWingfoilPanel isSuperadmin={isSuperadmin} />
-            </div>
-          )}
-
-          {activeTab === "techno293" && (
-            <div className="w-full min-w-0">
-              <AdminTechno293Panel isSuperadmin={isSuperadmin} />
-            </div>
-          )}
-
-          {activeTab === "changelog" && (
+          {areaState.area === "settings" && areaState.view === "changelog" && (
             <div className="w-full min-w-0">
               <AdminProductChangelogPanel auditHref="/admin?area=settings&view=audit" />
             </div>

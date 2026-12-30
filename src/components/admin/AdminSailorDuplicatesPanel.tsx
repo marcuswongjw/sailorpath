@@ -54,7 +54,7 @@ export function AdminSailorDuplicatesPanel({
               Possible duplicate sailors
             </h2>
             <p className="mt-1 text-xs text-slate-700">
-              Choose a profile to keep and review the merge plan, or choose “Confirm different sailors” to stop suggesting this pair. Saved decisions apply to all administrators.
+              Tick two rows, then review the merge plan. The first ticked row is kept. Or choose “Confirm different sailors” to stop suggesting this pair. Saved decisions apply to all administrators.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

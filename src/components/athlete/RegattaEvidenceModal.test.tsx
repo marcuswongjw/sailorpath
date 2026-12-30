@@ -142,14 +142,15 @@ describe("RegattaEvidenceModal provenance capability", () => {
   it("leaves creation fully editable and posts the new event and scores", async () => {
     const user = userEvent.setup();
     const { container } = renderModal();
-    expect(screen.getByRole("dialog", { name: "Log Regatta Score & Evidence" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Upload a result" })).toBeInTheDocument();
+    expect(screen.getByText(/does not write or replace an official fleet sheet/)).toBeInTheDocument();
     for (const field of factFields(container)) expect(field).toBeEnabled();
     await user.type(screen.getByPlaceholderText("e.g. Pattaya International Regatta 2026"), "New Personal Cup");
     fireEvent.change(container.querySelector("#regatta-field-date")!, { target: { value: "2026-01-01" } });
     await user.type(screen.getByPlaceholderText("e.g. 3"), "1");
     await user.type(screen.getByPlaceholderText("e.g. 65"), "10");
     await user.type(screen.getByPlaceholderText("e.g. 18.0"), "9");
-    await user.click(screen.getByRole("button", { name: "Log Result" }));
+    await user.click(screen.getByRole("button", { name: "Upload a result" }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
     const request = vi.mocked(fetch).mock.calls[0][1];
     expect(request?.method).toBe("POST");

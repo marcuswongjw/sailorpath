@@ -27,12 +27,16 @@ describe("parseAdminNav", () => {
   it("parses stats / import / ranking / wingfoil / techno293 / changelog tabs", () => {
     expect(parseAdminNav(new URLSearchParams("tab=stats")).tab).toBe("stats");
     expect(parseAdminNav(new URLSearchParams("tab=ilca")).tab).toBe("ilca");
-    expect(parseAdminNav(new URLSearchParams("tab=wingfoil")).tab).toBe(
-      "wingfoil"
-    );
-    expect(parseAdminNav(new URLSearchParams("tab=techno293")).tab).toBe(
-      "techno293"
-    );
+    expect(parseAdminNav(new URLSearchParams("tab=wingfoil"))).toEqual({
+      tab: "regattas",
+      sub: "sailors",
+      regattaId: null,
+    });
+    expect(parseAdminNav(new URLSearchParams("tab=techno293"))).toEqual({
+      tab: "regattas",
+      sub: "sailors",
+      regattaId: null,
+    });
     expect(parseAdminNav(new URLSearchParams("tab=changelog"))).toEqual({
       tab: "changelog",
       sub: "sailors",
@@ -150,7 +154,7 @@ describe("serializeAdminNav", () => {
       "area=insights&view=metrics"
     );
     expect(serializeAdminNav({ tab: "wingfoil", sub: "sailors" })).toBe(
-      "area=events&view=wingfoil"
+      "area=events&view=board"
     );
     expect(serializeAdminNav({ tab: "ilca", sub: "sailors" })).toBe(
       "area=sailors&view=ilca"
@@ -224,7 +228,32 @@ describe("canonical admin areas", () => {
     expect(parseAdminArea(new URLSearchParams("tab=ops&sub=promote")).view).toBe(
       "promotions"
     );
-    expect(parseAdminArea(new URLSearchParams("tab=import")).view).toBe("import");
+    expect(parseAdminArea(new URLSearchParams("tab=import"))).toMatchObject({
+      area: "events",
+      view: "card",
+    });
+    expect(
+      parseAdminArea(new URLSearchParams("tab=import&regattaId=sheet-1")),
+    ).toMatchObject({
+      area: "events",
+      view: "results",
+      sheet: "sheet-1",
+    });
+    expect(
+      parseAdminArea(new URLSearchParams("area=events&view=import")),
+    ).toMatchObject({
+      area: "events",
+      view: "card",
+    });
+    expect(
+      parseAdminArea(
+        new URLSearchParams("area=events&sheet=sheet-1&view=import"),
+      ),
+    ).toMatchObject({
+      area: "events",
+      view: "results",
+      sheet: "sheet-1",
+    });
     expect(parseAdminArea(new URLSearchParams("tab=analysis")).view).toBe("metrics");
     expect(parseAdminArea(new URLSearchParams("tab=changelog"))).toEqual({
       area: "settings",
@@ -241,11 +270,23 @@ describe("canonical admin areas", () => {
     });
     expect(parseAdminArea(new URLSearchParams("tab=wingfoil"))).toMatchObject({
       area: "events",
-      view: "wingfoil",
+      view: "board",
     });
     expect(parseAdminArea(new URLSearchParams("tab=techno293"))).toMatchObject({
       area: "events",
-      view: "techno293",
+      view: "board",
+    });
+    expect(
+      parseAdminArea(new URLSearchParams("area=events&view=wingfoil")),
+    ).toMatchObject({
+      area: "events",
+      view: "board",
+    });
+    expect(
+      parseAdminArea(new URLSearchParams("area=insights&view=techno293")),
+    ).toMatchObject({
+      area: "events",
+      view: "board",
     });
   });
 
@@ -298,7 +339,7 @@ describe("canonical admin areas", () => {
       event: null,
     }));
     expect(next.error).toMatch(/not found/);
-    expect(serializeAdminArea(next.state)).toBe("area=events&view=import");
+    expect(serializeAdminArea(next.state)).toBe("area=events&view=results");
   });
 
   it("replaces a disagreeing weekend with the class's real event", () => {

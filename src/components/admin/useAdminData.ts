@@ -90,12 +90,14 @@ export function useAdminData({
     (needsFullResults ||
       sheetOpen ||
       (activeTab === "regattas" && !isAdminEventsQueueView(eventsView)) ||
-      activeTab === "import" ||
       (activeTab === "edit" &&
         (editSubTab === "regattas" || editSubTab === "selection")) ||
       (activeTab === "ops" && editSubTab === "suggestions"));
 
-  const needCalendarEvents = isSuperadmin && activeTab === "import";
+  const needCalendarEvents =
+    isSuperadmin &&
+    activeTab === "regattas" &&
+    !isAdminEventsQueueView(eventsView);
 
   const needResultsEditor = sheetOpen;
 

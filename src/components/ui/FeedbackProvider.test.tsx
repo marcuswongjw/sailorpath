@@ -59,3 +59,54 @@ describe("FeedbackProvider choose", () => {
     expect(screen.getByText("cancelled")).toBeInTheDocument();
   });
 });
+
+function AskEvidence() {
+  const { prompt } = useFeedback();
+  const [result, setResult] = useState("waiting");
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          void prompt({
+            title: "Identity check",
+            label: "Source evidence or reason (10–2000 characters)",
+            minLength: 10,
+            maxLength: 2000,
+            confirmLabel: "Continue",
+          }).then((value) => setResult(value ?? "cancelled"));
+        }}
+      >
+        Ask evidence
+      </button>
+      <p>{result}</p>
+    </>
+  );
+}
+
+describe("FeedbackProvider prompt", () => {
+  it("returns the entered evidence, or cancel", async () => {
+    const user = userEvent.setup();
+    render(
+      <FeedbackProvider>
+        <AskEvidence />
+      </FeedbackProvider>
+    );
+
+    await user.click(screen.getByRole("button", { name: "Ask evidence" }));
+    expect(screen.getByRole("dialog", { name: "Identity check" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter 10–2000 characters.");
+
+    await user.type(
+      screen.getByLabelText("Source evidence or reason (10–2000 characters)"),
+      "Official results list both names."
+    );
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByText("Official results list both names.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Ask evidence" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByText("cancelled")).toBeInTheDocument();
+  });
+});

@@ -136,14 +136,23 @@ describe("AdminOverviewPanel", () => {
     );
 
     expect(
-      screen.getByRole("link", { name: /Missing results/ }),
-    ).toHaveAttribute("href", "/admin?area=events&view=missing-results");
+      screen
+        .getAllByRole("link", { name: /Missing results/ })
+        .every(
+          (link) =>
+            link.getAttribute("href") ===
+            "/admin?area=events&view=missing-results",
+        ),
+    ).toBe(true);
     expect(
       screen.getByRole("link", { name: /Ready for review/ }),
     ).toHaveAttribute("href", "/admin?area=events&view=ready-to-publish");
     expect(
-      screen.getByRole("link", { name: "Suggestions: 2 pending" }),
+      screen.getByRole("link", { name: "Family result uploads: 2 pending" }),
     ).toHaveAttribute("href", "/admin?area=inbox&view=suggestions");
+    expect(
+      screen.getByRole("link", { name: "Review missing results" }),
+    ).toHaveAttribute("href", "/admin?area=events&view=missing-results");
     expect(
       screen.getByText(
         /Recent profile edits are activity, not pending inbox items/,

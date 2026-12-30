@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Athlete Hub & Logbook | SailorPath",
   description:
-    "Manage your sailor profile, log overseas & non-ranking regattas, and submit official evidence for verification on SailorPath.",
+    "Upload a claimed sailor’s result and evidence for SailorPath review. Personal uploads stay off ranking sheets until reviewed.",
 };
 
 type AthletePageProps = {
@@ -19,6 +19,7 @@ type AthletePageProps = {
     id?: string;
     tab?: "results" | "profile" | "equipment" | "documents";
     action?: string;
+    result?: string;
   }>;
 };
 
@@ -42,7 +43,7 @@ export default async function AthletePage({ searchParams }: AthletePageProps) {
               Athlete Command Center
             </h1>
             <p className="text-sm leading-relaxed text-[var(--sp-slate-soft)] max-w-md mx-auto">
-              Sign in to manage your athlete profile, track your personal equipment locker, and log evidence-backed non-ranking &amp; overseas regatta scores.
+              Sign in to manage a claimed sailor profile, upload a result with evidence, and keep personal finishes off ranking sheets until review.
             </p>
           </div>
 
@@ -184,6 +185,7 @@ export default async function AthletePage({ searchParams }: AthletePageProps) {
         currentSailorId={sp.id}
         initialTab={sp.tab}
         initialAction={sp.action}
+        initialResultId={sp.result}
       />
     </div>
   );

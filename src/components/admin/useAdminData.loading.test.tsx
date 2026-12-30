@@ -39,6 +39,7 @@ describe("workspace loading boundaries", () => {
     act(() => result.current.setSelectedRegattaIdForResultEdit("sheet-1"));
     await waitFor(() => expect(result.current.dataReady).toBe(true));
     expect(reads.fetchAdminRegattas).toHaveBeenCalledTimes(1);
+    expect(reads.fetchAdminRegattaEvents).toHaveBeenCalledTimes(1);
     expect(reads.fetchAdminSailors).not.toHaveBeenCalled();
     expect(reads.fetchAdminResultsAll).not.toHaveBeenCalled();
     expect(reads.fetchAdminResultsForRegatta).not.toHaveBeenCalled();

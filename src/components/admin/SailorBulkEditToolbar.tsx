@@ -251,8 +251,8 @@ export function SailorBulkEditToolbar({
       </div>
       <p className="text-[10px] text-[var(--sp-muted)]">
         <strong className="text-[var(--sp-slate)]">Merge:</strong> tick exactly two rows →{" "}
-        <strong className="text-emerald-700">Merge 2 selected</strong>. The more
-        complete profile is kept; results/aliases move over.
+        <strong className="text-emerald-700">Merge 2 selected</strong>. The first
+        ticked row is kept; results/aliases move over from the second.
       </p>
     </div>
   );

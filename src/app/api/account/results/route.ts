@@ -220,8 +220,9 @@ export async function GET(req: Request) {
 }
 
 /**
- * Owner-added non-ranking logbook result (overseas / training / non-series).
- * Creates a personal regatta (counts_for_ranking=false) + one result row.
+ * Owner-added personal result for one claimed sailor.
+ * Always creates a non-ranking log sheet; it never writes or replaces an
+ * official fleet result.
  */
 async function handlePOST(req: Request) {
   try {
@@ -466,13 +467,6 @@ async function handlePATCH(req: Request) {
     if (!initialRow) {
       return NextResponse.json({ error: "Result not found" }, { status: 404 });
     }
-    if (initialRow.countsForRanking !== false) {
-      return NextResponse.json(
-        { error: "Official ranking series results can only be updated by admins" },
-        { status: 403 }
-      );
-    }
-
     const gate = await assertOwner(
       initialRow.sailorId,
       auth.userId,
@@ -496,10 +490,8 @@ async function handlePATCH(req: Request) {
       if (row.sailorId !== initialRow.sailorId || row.regattaId !== initialRow.regattaId) {
         return NextResponse.json({ error: "Result changed; reload before editing" }, { status: 409 });
       }
-      if (row.countsForRanking !== false) {
-        return NextResponse.json({ error: "Official ranking series results can only be updated by admins" }, { status: 403 });
-      }
       const isPersonalLog = isEditablePersonalResult(row);
+      const rankingSheet = row.countsForRanking !== false;
 
       const resultPatch: Record<string, unknown> = {};
       const regattaPatch: Record<string, unknown> = {};
@@ -611,7 +603,7 @@ async function handlePATCH(req: Request) {
       }
       const eventChanged = Object.keys(regattaPatch).length > 0;
       const scoresChanged = ["rank", "nettScore", "totalScore"].some((key) => key in resultPatch);
-      if (!isPersonalLog && (scoresChanged || eventChanged)) {
+      if ((rankingSheet || !isPersonalLog) && (scoresChanged || eventChanged)) {
         return NextResponse.json({ error: "Imported result scores and event facts can only be changed through the admin workflow" }, { status: 403 });
       }
       if (eventChanged) {
@@ -626,13 +618,17 @@ async function handlePATCH(req: Request) {
       if (Object.keys(resultPatch).length > 0 || eventChanged) {
         const nextEvidenceUrl = "evidenceUrl" in resultPatch ? resultPatch.evidenceUrl : row.evidenceUrl;
         const nextOfficialUrl = "officialUrl" in resultPatch ? resultPatch.officialUrl : row.officialUrl;
-        resultPatch.verifiedAt = null;
-        resultPatch.verifiedBy = null;
-        resultPatch.verificationStatus = nextEvidenceUrl || nextOfficialUrl ? "pending_review" : "self_reported";
         resultPatch.updatedAt = new Date();
-        // Re-open reviewed/dismissed personal suggestions for every changed fact,
-        // including evidence removed entirely, so stale review cannot survive.
-        if (isPersonalLog) regattaPatch.reviewedAt = null;
+        // Ranking sheets stay official. Family evidence is stored on the row
+        // without rewriting the published finish or its verification.
+        if (!rankingSheet) {
+          resultPatch.verifiedAt = null;
+          resultPatch.verifiedBy = null;
+          resultPatch.verificationStatus = nextEvidenceUrl || nextOfficialUrl ? "pending_review" : "self_reported";
+          // Re-open reviewed/dismissed personal suggestions for every changed fact,
+          // including evidence removed entirely, so stale review cannot survive.
+          if (isPersonalLog) regattaPatch.reviewedAt = null;
+        }
       }
 
       const [updatedResult] = Object.keys(resultPatch).length > 0
@@ -685,7 +681,7 @@ async function handlePATCH(req: Request) {
           raceCount: row.regattaRaceCount,
           geography: reg.geography,
           boatClass: reg.boatClass,
-          countsForRanking: false,
+          countsForRanking: row.countsForRanking === false ? false : true,
           canEditPersonalResult: isPersonalLog,
           evidenceUrl: evidenceDownloadUrl(updatedResult.evidenceUrl),
           evidenceName: updatedResult.evidenceName,

@@ -143,9 +143,9 @@ describe("AthleteHub logbook & reflections", () => {
     expect(new URL(window.location.href).searchParams.get("tab")).toBe("results");
     await user.click(screen.getByRole("button", { name: "Second Sailor" }));
     expect(screen.queryByRole("button", { name: "Close regatta form" })).not.toBeInTheDocument();
-    const openButton = screen.getByRole("button", { name: "Log regatta" });
+    const openButton = screen.getByRole("button", { name: "Upload a result" });
     await user.click(openButton);
-    expect(screen.getByRole("dialog", { name: "Log Regatta Score & Evidence" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Upload a result" })).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(openButton).toHaveFocus();
@@ -217,5 +217,22 @@ describe("AthleteHub logbook & reflections", () => {
     await user.click(screen.getByRole("button", { name: "Second Sailor" }));
     await act(async () => { resolveConfirmation(true); });
     expect(vi.mocked(fetch).mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
+  });
+
+  it("lets a claimed owner attach evidence to an official ranking row", async () => {
+    const user = userEvent.setup();
+    vi.mocked(fetch).mockImplementation(async (url) => String(url).startsWith("/api/account/results")
+      ? { ok: true, json: async () => ({ results: [{
+        id: "rank-result", regattaId: "rank-event", regattaName: "National Ranking Cup",
+        regattaDate: "2026-03-01", rank: 4, countsForRanking: true, canEditPersonalResult: false,
+        verificationStatus: "verified",
+      }] }) } as Response
+      : { ok: true, json: async () => ({ observations: [] }) } as Response);
+    render(<AthleteHub athletes={[{ id: "rank-sailor", name: "Ranking Sailor", handle: "rank" }]} />);
+    expect(await screen.findByText("National Ranking Cup")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Attach evidence" }));
+    expect(screen.getByRole("dialog", { name: "Edit Regatta Evidence" })).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("e.g. 3")).toBeDisabled();
   });
 });

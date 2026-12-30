@@ -219,6 +219,10 @@ describe("ParentDashboard", () => {
     expect(screen.getByText("Selected")).toBeInTheDocument();
     expect(screen.getByText(/Asian Games & Perth Camp/i)).toBeInTheDocument();
     expect(screen.getByText("SG Gold #3")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Upload a result" })).toHaveAttribute(
+      "href",
+      "/athlete?id=athlete-1&tab=results&action=new",
+    );
     expect(screen.getByText("Recent Results")).toBeInTheDocument();
     expect(screen.getByText("Singapore National Youth Sailing Championships")).toBeInTheDocument();
     expect(screen.getByText("#2")).toBeInTheDocument();

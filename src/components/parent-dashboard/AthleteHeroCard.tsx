@@ -129,7 +129,7 @@ export function AthleteHeroCard({
             className={`${SECONDARY_BTN} min-h-11 w-full sm:w-auto`}
           >
             <Trophy className="h-3.5 w-3.5 text-[var(--sp-racing-orange)]" />
-            Log Score ↗
+            Upload a result
           </Link>
           <Link href={profileHref} className={`${SECONDARY_BTN} min-h-11 w-full sm:w-auto`}>
             Public Profile

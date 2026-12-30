@@ -158,14 +158,7 @@ export type AdminRegattasPanelProps = {
   onOpenResults?: (regattaId: string) => void;
   onOpenCheck?: (regattaId: string) => void;
   onClearSheet?: () => void;
-  onImportClass?: (sheetId: string) => void;
-  eventsView?:
-    | "card"
-    | "results"
-    | "import"
-    | "readiness"
-    | "wingfoil"
-    | "techno293";
+  eventsView?: "card" | "results" | "readiness";
   /** Sheet opened from ?sheet= or the results editor. */
   activeSheetId?: string;
   activeEventSlug?: string | null;
@@ -200,7 +193,6 @@ export function AdminRegattasPanel({
   onOpenResults,
   onOpenCheck,
   onClearSheet,
-  onImportClass,
   eventsView = "results",
   activeSheetId,
   activeEventSlug,
@@ -235,9 +227,9 @@ export function AdminRegattasPanel({
   const [cardReadiness, setCardReadiness] = useState<
     Record<string, PublicationReadiness>
   >({});
-  const [sheetTab, setSheetTab] = useState<
-    "details" | "results" | "check" | "publish"
-  >("details");
+  const [sheetTab, setSheetTab] = useState<"details" | "results" | "review">(
+    "details",
+  );
   const [showCalendarForm, setShowCalendarForm] = useState(false);
   const [creatingEvent, setCreatingEvent] = useState(false);
   const [newEvent, setNewEvent] = useState(emptyEventUrlDraft);
@@ -273,6 +265,11 @@ export function AdminRegattasPanel({
     setPublishingId(sheetId);
     try {
       await setAdminRegattaStatus(sheetId, targetStatus);
+      setRegattaForm((prev) => {
+        const next = { ...prev, status: targetStatus };
+        setClassSnap(JSON.stringify(next));
+        return next;
+      });
       toast.success(
         targetStatus === "published"
           ? "Sailing class published successfully! Results are now visible publicly."
@@ -485,7 +482,7 @@ export function AdminRegattasPanel({
     if (eventsView === "readiness" || eventsView === "results") {
       // The selected tab mirrors the URL-driven view when opening a class sheet.
       // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize external route state.
-      setSheetTab(eventsView === "readiness" ? "check" : "results");
+      setSheetTab(eventsView === "readiness" ? "review" : "results");
     }
   }, [
     activeSheetId,
@@ -773,7 +770,7 @@ export function AdminRegattasPanel({
         try {
           const linked = await fetch("/api/admin/result-imports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "configure", eventId: saved.id, eventUrl: newEvent.sourceUrl, enabled: true }) });
           if (!linked.ok) throw new Error("Source link was not saved");
-        } catch { toast.info("Event saved. Add its source URL in the results import inbox before running results checks."); }
+        } catch { toast.info("Event saved. Add its source URL in Source checks before running results checks."); }
       }
       setSavedEvents((prev) => ({ ...prev, [saved.slug]: saved }));
       setCreatingEvent(false);
@@ -1033,6 +1030,35 @@ export function AdminRegattasPanel({
       ) : null}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)] lg:items-start">
+        {(selectedEventSlug || editingRegattaId) && (
+          <div className="lg:hidden">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+              Switch event
+              <select
+                value={effectiveEventSlug || ""}
+                onChange={(event) => {
+                  const slug = event.target.value;
+                  if (!slug) {
+                    selectEvent(null);
+                    return;
+                  }
+                  selectEvent(slug);
+                }}
+                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900"
+              >
+                <option value="">All events</option>
+                {grouped.events.map((event) => (
+                  <option key={event.slug} value={event.slug}>
+                    {withSavedEvent(event, savedEvents[event.slug]).name}
+                  </option>
+                ))}
+                {grouped.unassigned.length > 0 ? (
+                  <option value={UNASSIGNED_EVENT_SLUG}>Unassigned sheets</option>
+                ) : null}
+              </select>
+            </label>
+          </div>
+        )}
         <div
           className={
             selectedEventSlug || editingRegattaId ? "hidden lg:block" : "block"
@@ -1160,18 +1186,14 @@ export function AdminRegattasPanel({
               >
                 {(
                   [
-                    ["event", "Event"],
                     ["details", "Class"],
                     ["results", "Results"],
-                    ["check", "Check"],
-                    ["publish", "Publish"],
+                    ["review", "Review"],
                   ] as const
                 ).map(([id, label], index) => {
                   const locked =
-                    editingRegattaId === "new" &&
-                    id !== "event" &&
-                    id !== "details";
-                  const selected = id !== "event" && sheetTab === id;
+                    editingRegattaId === "new" && id !== "details";
+                  const selected = sheetTab === id;
                   return (
                     <button
                       key={id}
@@ -1187,12 +1209,6 @@ export function AdminRegattasPanel({
                       aria-selected={selected}
                       disabled={locked}
                       onClick={() => {
-                        if (id === "event") {
-                          if (!confirmLeave()) return;
-                          setEditingRegattaId(null);
-                          onClearSheet?.();
-                          return;
-                        }
                         if (
                           id === "results" &&
                           editingRegattaId &&
@@ -1200,7 +1216,7 @@ export function AdminRegattasPanel({
                         ) {
                           onOpenResults?.(editingRegattaId);
                         } else if (
-                          id === "check" &&
+                          id === "review" &&
                           editingRegattaId &&
                           editingRegattaId !== "new"
                         ) {
@@ -1255,24 +1271,22 @@ export function AdminRegattasPanel({
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-bold text-slate-400 uppercase">
+                        <p className="text-[11px] font-bold text-slate-400 uppercase">
                           Publication Status
-                        </label>
-                        <select
-                          value={regattaForm.status || "published"}
-                          onChange={(e) =>
-                            setRegattaForm({
-                              ...regattaForm,
-                              status: e.target.value,
-                            })
-                          }
-                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 text-xs font-semibold focus:outline-none focus:border-orange-500/50"
-                        >
-                          <option value="published">Published</option>
-                          <option value="draft">Draft</option>
-                          <option value="in_review">In Review</option>
-                          <option value="archived">Archived</option>
-                        </select>
+                        </p>
+                        <p className="mt-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900">
+                          {regattaForm.status === "published"
+                            ? "Published"
+                            : regattaForm.status === "in_review"
+                              ? "In review"
+                              : regattaForm.status === "archived"
+                                ? "Archived"
+                                : "Draft"}
+                        </p>
+                        <p className="mt-1 text-[11px] text-slate-500">
+                          Save class keeps this status. Publish or unpublish from
+                          the Publish step.
+                        </p>
                       </div>
 
                       {/* EDITABLE SLUG WITH AUTO-GENERATE & LIVE PREVIEW */}
@@ -1709,18 +1723,6 @@ export function AdminRegattasPanel({
                         <button
                           type="button"
                           onClick={() => {
-                            if (!confirmLeave()) return;
-                            onImportClass?.(editingRegattaId);
-                          }}
-                          className="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-50"
-                        >
-                          Import into this class
-                        </button>
-                      )}
-                      {editingRegattaId !== "new" && (
-                        <button
-                          type="button"
-                          onClick={() => {
                             if (classDirty && !confirmLeave()) return;
                             setSheetTab("results");
                             onOpenResults?.(editingRegattaId);
@@ -1763,7 +1765,7 @@ export function AdminRegattasPanel({
                 </div>
               )}
 
-              {(sheetTab === "check" || sheetTab === "publish") &&
+              {sheetTab === "review" &&
                 editingRegattaId !== "new" && (
                   <div
                     className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4"
@@ -1806,7 +1808,7 @@ export function AdminRegattasPanel({
                         The publication check is loading.
                       </p>
                     )}
-                    {sheetTab === "publish" && editingRegattaId ? (
+                    {editingRegattaId ? (
                       <button
                         type="button"
                         disabled={publishingId === editingRegattaId}
@@ -1822,15 +1824,7 @@ export function AdminRegattasPanel({
                           ? "Unpublish"
                           : "Publish"}
                       </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSheetTab("publish")}
-                        className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 text-sm font-bold text-slate-900"
-                      >
-                        Continue to publish
-                      </button>
-                    )}
+                    ) : null}
                   </div>
                 )}
             </div>
@@ -2056,7 +2050,7 @@ export function AdminRegattasPanel({
                               appliedSheetView.current = `${sheet.id}|readiness`;
                               setEditingRegattaId(sheet.id);
                               rememberClassForm(sheet);
-                              setSheetTab("publish");
+                              setSheetTab("review");
                               onOpenCheck?.(sheet.id);
                             }}
                           />

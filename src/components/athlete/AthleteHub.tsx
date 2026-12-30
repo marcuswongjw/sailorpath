@@ -66,6 +66,7 @@ interface AthleteWorkspaceProps {
   athlete: AthleteProfile;
   initialTab?: WorkspaceTab;
   initialAction?: string;
+  initialResultId?: string;
   onTabChange?: (tab: WorkspaceTab) => void;
   onInitialActionConsumed?: () => void;
 }
@@ -74,6 +75,7 @@ function AthleteWorkspace({
   athlete: initialAthlete,
   initialTab = "results",
   initialAction,
+  initialResultId,
   onTabChange,
   onInitialActionConsumed,
 }: AthleteWorkspaceProps) {
@@ -107,6 +109,21 @@ function AthleteWorkspace({
 
   // Results & reflections state
   const [results, setResults] = useState<RegattaResultItem[]>([]);
+  const openedResultId = useRef<string | null>(null);
+
+  const openInitialResult = useCallback((rows: RegattaResultItem[]) => {
+    if (!initialResultId || openedResultId.current === initialResultId) return;
+    const row = rows.find((result) => result.id === initialResultId);
+    if (!row) return;
+    openedResultId.current = initialResultId;
+    setEditingResult(row);
+    setEvidenceModalOpen(true);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("result") === initialResultId) {
+      url.searchParams.delete("result");
+      window.history.replaceState(null, "", url.toString());
+    }
+  }, [initialResultId]);
   const deleteResultsRef = useRef<RegattaResultItem[] | null>(null);
   useEffect(() => {
     deleteResultsRef.current = results;
@@ -128,7 +145,9 @@ function AthleteWorkspace({
       ]);
       const data = await resRes.json();
       if (!resRes.ok) throw new Error(data.error || "Failed to load results");
-      setResults(data.results || []);
+      const nextResults = data.results || [];
+      setResults(nextResults);
+      openInitialResult(nextResults);
 
       if (obsRes.ok) {
         const obsData = await obsRes.json().catch(() => ({}));
@@ -139,7 +158,7 @@ function AthleteWorkspace({
     } finally {
       setLoadingResults(false);
     }
-  }, [athlete.id, toast]);
+  }, [athlete.id, openInitialResult, toast]);
 
   useEffect(() => {
     let ignore = false;
@@ -153,7 +172,9 @@ function AthleteWorkspace({
         const data = await resRes.json();
         if (!ignore) {
           if (!resRes.ok) throw new Error(data.error || "Failed to load results");
-          setResults(data.results || []);
+          const nextResults = data.results || [];
+          setResults(nextResults);
+          openInitialResult(nextResults);
           if (obsRes.ok) {
             const obsData = await obsRes.json().catch(() => ({}));
             if (!ignore) {
@@ -177,7 +198,7 @@ function AthleteWorkspace({
     return () => {
       ignore = true;
     };
-  }, [athlete.id, toast]);
+  }, [athlete.id, openInitialResult, toast]);
 
   const handleRemovePhoto = async () => {
     const ok = await confirm({
@@ -388,7 +409,7 @@ function AthleteWorkspace({
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--sp-racing-orange)] hover:bg-[var(--sp-racing-deep)] active:scale-[0.98] text-white px-5 py-2 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Log regatta</span>
+              <span>Upload a result</span>
             </button>
           </div>
         </div>
@@ -489,10 +510,10 @@ function AthleteWorkspace({
                 </div>
                 <div className="space-y-1">
                   <h2 className="text-base font-bold text-[var(--sp-harbour-shadow)]">
-                    No regattas logged yet
+                    No results uploaded yet
                   </h2>
                   <p className="text-xs text-[var(--sp-slate-soft)] max-w-sm mx-auto leading-relaxed">
-                    Add overseas, club, or non-ranking regattas and attach official results to earn a Verified badge.
+                    Upload this sailor’s finish and attach a PDF, photo, or official link. It stays off ranking sheets until SailorPath reviews it.
                   </p>
                 </div>
                 <button
@@ -504,7 +525,7 @@ function AthleteWorkspace({
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--sp-racing-orange)] hover:bg-[var(--sp-racing-deep)] text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-xs cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
-                  <span>Log your first regatta</span>
+                  <span>Upload a result</span>
                 </button>
               </div>
             ) : (
@@ -518,7 +539,7 @@ function AthleteWorkspace({
                 const verified = isResultVerified(r);
                 const regSlug = r.regattaSlug ?? r.slug ?? "";
                 const isPersonalLog = r.canEditPersonalResult === true;
-                const canUpdateEvidence = isPersonalLog || r.countsForRanking === false;
+                const canUpdateEvidence = true;
                 const showUserEvidenceNotes = Boolean(
                   r.evidenceNotes &&
                     r.verificationStatus !== "rejected" &&
@@ -690,7 +711,13 @@ function AthleteWorkspace({
                             className="inline-flex min-h-9 items-center gap-1 font-semibold text-[var(--sp-charcoal)] hover:underline cursor-pointer"
                           >
                             <Edit2 className="h-3 w-3" aria-hidden="true" />
-                            <span>{isPersonalLog ? "Edit / Evidence" : "Edit evidence"}</span>
+                            <span>
+                              {isPersonalLog
+                                ? "Edit / Evidence"
+                                : r.countsForRanking
+                                  ? "Attach evidence"
+                                  : "Edit evidence"}
+                            </span>
                           </button>
                         )}
                         {isPersonalLog && (
@@ -847,6 +874,7 @@ interface AthleteHubProps {
   currentSailorId?: string;
   initialTab?: "results" | "profile" | "equipment" | "documents";
   initialAction?: string;
+  initialResultId?: string;
 }
 
 export function AthleteHub({
@@ -854,6 +882,7 @@ export function AthleteHub({
   currentSailorId,
   initialTab = "results",
   initialAction,
+  initialResultId,
 }: AthleteHubProps) {
   const [selectedId, setSelectedId] = useState<string>(() => {
     if (currentSailorId && athletes.some((a) => a.id === currentSailorId)) {
@@ -944,6 +973,7 @@ export function AthleteHub({
         athlete={activeAthlete}
         initialTab={activeTab}
         initialAction={pendingInitialAction}
+        initialResultId={initialResultId}
         onInitialActionConsumed={consumeInitialAction}
         onTabChange={setActiveTab}
       />

@@ -428,6 +428,18 @@ export function ProfileRegattaRow({
             Remove
           </button>
         )}
+      {ownerView &&
+        !demoMode &&
+        currentSailorId &&
+        res.resultId &&
+        res.canEditPersonalResult !== true && (
+          <Link
+            href={`/athlete?id=${encodeURIComponent(currentSailorId)}&tab=results&result=${encodeURIComponent(res.resultId)}`}
+            className="ml-14 mb-2 inline-flex text-[10px] font-medium text-harbour"
+          >
+            Attach evidence
+          </Link>
+        )}
 
       {expanded && canExpand && (
         <div className="px-4 sm:px-5 pb-4 space-y-3 border-t border-cool-veil bg-sailcloth/50">

@@ -46,6 +46,17 @@ export type ChooseOptions<T extends string = string> = {
   choices: FeedbackChoice<T>[];
 };
 
+export type PromptOptions = {
+  title: string;
+  message?: string;
+  label: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  minLength?: number;
+  maxLength?: number;
+  tone?: "danger" | "default";
+};
+
 type FeedbackApi = {
   toast: {
     success: (message: string) => void;
@@ -56,6 +67,8 @@ type FeedbackApi = {
   confirm: (opts: ConfirmOptions) => Promise<boolean>;
   /** Promise-based choice. Cancel, Escape, and the backdrop resolve to null. */
   choose: <T extends string>(opts: ChooseOptions<T>) => Promise<T | null>;
+  /** Promise-based text prompt. Cancel, Escape, and the backdrop resolve to null. */
+  prompt: (opts: PromptOptions) => Promise<string | null>;
 };
 
 const FeedbackContext = createContext<FeedbackApi | null>(null);
@@ -74,6 +87,12 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     resolve: (value: string | null) => void;
   } | null>(null);
   const [typedConfirm, setTypedConfirm] = useState("");
+  const [promptState, setPromptState] = useState<{
+    opts: PromptOptions;
+    resolve: (value: string | null) => void;
+  } | null>(null);
+  const [promptValue, setPromptValue] = useState("");
+  const [promptError, setPromptError] = useState<string | null>(null);
 
   const pushToast = useCallback((message: string, tone: ToastTone) => {
     const id = ++toastId.current;
@@ -108,6 +127,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const prompt = useCallback((opts: PromptOptions) => {
+    return new Promise<string | null>((resolve) => {
+      setPromptValue("");
+      setPromptError(null);
+      setPromptState({ opts, resolve });
+    });
+  }, []);
+
   const closeConfirm = useCallback((value: boolean) => {
     setConfirmState((current) => {
       current?.resolve(value);
@@ -123,9 +150,34 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const closePrompt = useCallback((value: string | null) => {
+    setPromptState((current) => {
+      current?.resolve(value);
+      return null;
+    });
+    setPromptValue("");
+    setPromptError(null);
+  }, []);
+
+  const submitPrompt = useCallback(() => {
+    if (!promptState) return;
+    const trimmed = promptValue.trim();
+    const minLength = promptState.opts.minLength ?? 0;
+    const maxLength = promptState.opts.maxLength ?? 2000;
+    if (trimmed.length < minLength || trimmed.length > maxLength) {
+      setPromptError(
+        minLength > 0
+          ? `Enter ${minLength}–${maxLength} characters.`
+          : `Enter at most ${maxLength} characters.`
+      );
+      return;
+    }
+    closePrompt(trimmed);
+  }, [closePrompt, promptState, promptValue]);
+
   const api = useMemo(
-    () => ({ toast, confirm, choose }),
-    [toast, confirm, choose]
+    () => ({ toast, confirm, choose, prompt }),
+    [toast, confirm, choose, prompt]
   );
 
   return (
@@ -315,6 +367,111 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {promptState && (
+        <div
+          className="fixed inset-0 z-[110] flex items-end justify-center bg-black/65 p-4 sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sp-prompt-title"
+          onClick={() => closePrompt(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") closePrompt(null);
+          }}
+        >
+          <form
+            className="w-full max-w-md rounded-2xl border border-white/10 bg-[#131520] p-5 shadow-2xl shadow-black/50"
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitPrompt();
+            }}
+          >
+            <div className="flex items-start gap-3">
+              <div
+                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
+                  promptState.opts.tone === "danger"
+                    ? "border-[var(--sp-color-error)]/30 bg-[var(--sp-racing-mist)]/40 text-[var(--sp-color-error)]"
+                    : "border-[var(--sp-racing-orange)]/30 bg-[var(--sp-racing-mist)]/40 text-[var(--sp-racing-deep)]"
+                }`}
+              >
+                <AlertTriangle className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <h3
+                  id="sp-prompt-title"
+                  className="text-sm font-bold text-white leading-snug"
+                >
+                  {promptState.opts.title}
+                </h3>
+                {promptState.opts.message && (
+                  <p className="text-[13px] text-slate-400 leading-relaxed whitespace-pre-wrap">
+                    {promptState.opts.message}
+                  </p>
+                )}
+                <div className="pt-2 space-y-1.5">
+                  <label
+                    htmlFor="sp-prompt-input"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >
+                    {promptState.opts.label}
+                  </label>
+                  <textarea
+                    id="sp-prompt-input"
+                    autoFocus
+                    rows={3}
+                    maxLength={promptState.opts.maxLength ?? 2000}
+                    value={promptValue}
+                    aria-invalid={Boolean(promptError)}
+                    aria-describedby={promptError ? "sp-prompt-error" : undefined}
+                    onChange={(e) => {
+                      setPromptValue(e.target.value);
+                      setPromptError(null);
+                    }}
+                    className="w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500/50"
+                  />
+                  {promptError && (
+                    <p
+                      id="sp-prompt-error"
+                      role="alert"
+                      className="text-xs font-semibold text-rose-300"
+                    >
+                      {promptError}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => closePrompt(null)}
+                className="rounded-full p-1 text-slate-500 hover:text-white"
+                aria-label="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => closePrompt(null)}
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[15px] font-semibold text-slate-300 hover:text-white"
+              >
+                {promptState.opts.cancelLabel || "Cancel"}
+              </button>
+              <button
+                type="submit"
+                className={`rounded-full px-4 py-2 text-[15px] font-semibold text-white ${
+                  promptState.opts.tone === "danger"
+                    ? "bg-rose-600 hover:bg-rose-500"
+                    : "bg-orange-600 hover:bg-orange-500"
+                }`}
+              >
+                {promptState.opts.confirmLabel || "Continue"}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </FeedbackContext.Provider>

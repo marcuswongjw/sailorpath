@@ -73,10 +73,7 @@ export type AdminEventsView =
   | "card"
   | "board"
   | "results"
-  | "import"
   | "readiness"
-  | "wingfoil"
-  | "techno293"
   | AdminEventsQueueView;
 export type AdminSailorsView =
   | "directory"
@@ -85,7 +82,7 @@ export type AdminSailorsView =
   | "selection"
   | "ilca";
 export type AdminInboxView = "suggestions" | "claims" | "coaches" | "support";
-export type AdminInsightsView = "gold-form" | "ilca" | "wingfoil" | "techno293" | "metrics" | "user-changes";
+export type AdminInsightsView = "gold-form" | "ilca" | "metrics" | "user-changes";
 export type AdminSettingsView = "audit" | "changelog" | "tools";
 
 export type AdminAreaState = {
@@ -108,10 +105,7 @@ const EVENTS_VIEWS: readonly AdminEventsView[] = [
   "card",
   "board",
   "results",
-  "import",
   "readiness",
-  "wingfoil",
-  "techno293",
   "missing-results",
   "ready-to-publish",
   "attention",
@@ -133,8 +127,6 @@ const INSIGHTS_VIEWS: readonly AdminInsightsView[] = [
   "gold-form",
   "user-changes",
   "ilca",
-  "wingfoil",
-  "techno293",
   "metrics",
 ];
 const SETTINGS_VIEWS: readonly AdminSettingsView[] = [
@@ -225,7 +217,12 @@ export function legacyToArea(state: AdminNavState): AdminAreaState {
         sheet,
       };
     case "import":
-      return { area: "events", view: "import", event: null, sheet };
+      return {
+        area: "events",
+        view: sheet ? "results" : "card",
+        event: null,
+        sheet,
+      };
     case "edit":
       if (state.sub === "regattas") {
         return {
@@ -254,9 +251,8 @@ export function legacyToArea(state: AdminNavState): AdminAreaState {
     case "ilca":
       return blankArea("sailors", "ilca");
     case "wingfoil":
-      return { area: "events", view: "wingfoil", event: null, sheet: null };
     case "techno293":
-      return { area: "events", view: "techno293", event: null, sheet: null };
+      return { area: "events", view: "board", event: null, sheet: null };
     case "stats":
       return blankArea("insights", "metrics");
     case "user-changes":
@@ -273,15 +269,6 @@ export function areaToLegacy(state: AdminAreaState): AdminNavState {
   const sheet = state.area === "events" ? state.sheet : null;
   switch (state.area) {
     case "events":
-      if (state.view === "import") {
-        return { tab: "import", sub: "sailors", regattaId: sheet };
-      }
-      if (state.view === "wingfoil") {
-        return { tab: "wingfoil", sub: "sailors", regattaId: null };
-      }
-      if (state.view === "techno293") {
-        return { tab: "techno293", sub: "sailors", regattaId: null };
-      }
       return { tab: "regattas", sub: "sailors", regattaId: sheet };
     case "sailors":
       if (state.view === "selection") {
@@ -310,12 +297,6 @@ export function areaToLegacy(state: AdminAreaState): AdminNavState {
         return { tab: "gold-form", sub: "sailors", regattaId: null };
       }
       if (state.view === "ilca") return { tab: "ilca", sub: "sailors", regattaId: null };
-      if (state.view === "wingfoil") {
-        return { tab: "wingfoil", sub: "sailors", regattaId: null };
-      }
-      if (state.view === "techno293") {
-        return { tab: "techno293", sub: "sailors", regattaId: null };
-      }
       if (state.view === "user-changes") {
         return { tab: "user-changes", sub: "sailors", regattaId: null };
       }
@@ -343,6 +324,12 @@ function parseCanonical(params: ParamBag, area: AdminArea): AdminAreaState {
   const event = params.get("event")?.trim() || null;
   const sheet =
     params.get("sheet")?.trim() || params.get("regattaId")?.trim() || null;
+  if (
+    (area === "events" || area === "insights") &&
+    (viewRaw === "wingfoil" || viewRaw === "techno293")
+  ) {
+    return { area: "events", view: "board", event: null, sheet: null };
+  }
   if (area !== "events") {
     const view =
       area === "sailors"
@@ -357,16 +344,11 @@ function parseCanonical(params: ParamBag, area: AdminArea): AdminAreaState {
     return { area, view, event: null, sheet: null };
   }
   const view = pickView(
-    viewRaw,
+    viewRaw === "import" ? (sheet ? "results" : "card") : viewRaw,
     EVENTS_VIEWS,
     sheet ? "results" : "card"
   );
-  if (
-    view === "board" ||
-    view === "wingfoil" ||
-    view === "techno293" ||
-    isAdminEventsQueueView(view)
-  ) {
+  if (view === "board" || isAdminEventsQueueView(view)) {
     return { area, view, event: null, sheet: null };
   }
   return { area, view, event, sheet };
@@ -480,7 +462,10 @@ function parseLegacyNav(params: ParamBag): AdminNavState {
   }
 
   const regattaId =
-    (tab === "regattas" || (tab === "edit" && sub === "regattas")) && regattaIdRaw
+    (tab === "regattas" ||
+      tab === "import" ||
+      (tab === "edit" && sub === "regattas")) &&
+    regattaIdRaw
       ? regattaIdRaw
       : null;
 
@@ -513,7 +498,7 @@ export const ADMIN_DB_SUB_TABS: { id: AdminDbSubTab; label: string }[] = [
 ];
 
 export const ADMIN_OPS_SUB_TABS: { id: AdminOpsSubTab; label: string }[] = [
-  { id: "suggestions", label: "Suggestions" },
+  { id: "suggestions", label: "Family result uploads" },
   { id: "claims", label: "Claims" },
   { id: "coaches", label: "Coach access" },
   { id: "support", label: "Support" },
@@ -545,18 +530,6 @@ export const ADMIN_TAB_GROUPS: AdminTabGroup[] = [
         shortLabel: "ILCA 4",
         label: "ILCA 4",
         sublabel: "National ranking roster",
-      },
-      {
-        key: "wingfoil",
-        shortLabel: "WingFoil",
-        label: "WingFoil",
-        sublabel: "Sprint slalom scoreboards",
-      },
-      {
-        key: "techno293",
-        shortLabel: "Techno 293",
-        label: "Techno 293",
-        sublabel: "One Design windsurfing",
       },
     ],
   },

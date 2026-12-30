@@ -35,6 +35,7 @@ import {
   type ResultFormState,
 } from "@/components/admin/adminForms";
 import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
+import { classResultsHref } from "@/lib/calendar/calendarResultLinks";
 import { setAdminLeaveGuard } from "@/components/admin/adminLeaveGuard";
 import { RankMedalBadge } from "@/components/ui/RankMedalBadge";
 import { blankNettWouldShowAsWin } from "@/lib/restoreFinisherRank";
@@ -530,11 +531,10 @@ export function AdminResultsPanel({
           <div className="flex items-center gap-2 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-white/5">
             {selectedRegatta.slug && (
               <Link
-                href={
-                  (selectedRegatta.boatClass || "").toLowerCase().includes("ilca")
-                    ? `/sg/ilca4/regattas/${selectedRegatta.slug}`
-                    : `/sg/optimist/regattas/${selectedRegatta.slug}`
-                }
+                href={classResultsHref({
+                  slug: selectedRegatta.slug,
+                  boatClass: selectedRegatta.boatClass,
+                })}
                 target="_blank"
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 px-3.5 py-1.5 text-xs font-bold text-slate-300 transition-all"
               >
@@ -856,7 +856,7 @@ export function AdminResultsPanel({
             set points to their standing before the trip (e.g. 2nd → 2 pts).
             {isSuperadmin && handleQuickUpdateResult && (
               <span className="text-orange-700 font-semibold ml-1 block sm:inline">
-                Tip: Double-click rank or nett to edit inline, or toggle Fin / DNS / OVS directly.
+                Tip: Tap rank or nett to edit inline, or toggle Fin / DNS / OVS directly.
               </span>
             )}
           </p>
@@ -1084,7 +1084,7 @@ export function AdminResultsPanel({
                           />
                         ) : (
                           <div
-                            onDoubleClick={() => {
+                            onClick={() => {
                               if (isSuperadmin && handleQuickUpdateResult) {
                                 setInlineEditing({ id: res.id, field: "rank", value: String(res.rank ?? "") });
                               }
@@ -1094,7 +1094,7 @@ export function AdminResultsPanel({
                                 ? "cursor-pointer group hover:bg-white/5 px-1.5 py-0.5 rounded transition-colors"
                                 : ""
                             }`}
-                            title={isSuperadmin && handleQuickUpdateResult ? "Double-click to edit rank inline" : undefined}
+                            title={isSuperadmin && handleQuickUpdateResult ? "Tap to edit rank" : undefined}
                           >
                             <RankMedalBadge
                               rank={res.rank}
@@ -1216,7 +1216,7 @@ export function AdminResultsPanel({
                           />
                         ) : (
                           <div
-                            onDoubleClick={() => {
+                            onClick={() => {
                               if (isSuperadmin && handleQuickUpdateResult) {
                                 setInlineEditing({
                                   id: res.id,
@@ -1230,7 +1230,7 @@ export function AdminResultsPanel({
                                 ? "cursor-pointer group hover:bg-orange-50 px-1.5 py-0.5 rounded transition-colors"
                                 : ""
                             }`}
-                            title={isSuperadmin && handleQuickUpdateResult ? "Double-click to edit nett score inline" : undefined}
+                            title={isSuperadmin && handleQuickUpdateResult ? "Tap to edit nett score" : undefined}
                           >
                             <span>{res.nettScore != null ? res.nettScore : "—"}</span>
                             {isSuperadmin && handleQuickUpdateResult && (

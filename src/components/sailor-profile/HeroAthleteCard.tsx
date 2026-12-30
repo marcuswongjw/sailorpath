@@ -21,6 +21,7 @@ import {
   Medal,
   Loader2,
   ArrowLeftRight,
+  Plus,
 } from "lucide-react";
 import {
   PROFILE_CARD_CLASS as cardClass,
@@ -693,6 +694,20 @@ export function HeroAthleteCard({
                 </>
               )}
             </button>
+
+            {ownerView && displaySailor.id && (
+              <Link
+                href={
+                  demoMode
+                    ? "/sample?view=sailor"
+                    : `/athlete?id=${encodeURIComponent(displaySailor.id)}&tab=results&action=new`
+                }
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-harbour hover:bg-harbour-shadow px-4 py-1.5 text-[13px] font-bold text-white shadow-xs transition"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Upload a result
+              </Link>
+            )}
 
             {!boardSummary &&
               !activeIsIlca &&

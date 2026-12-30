@@ -27,6 +27,21 @@ describe("HeroAthleteCard", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Pending fixture request");
   });
 
+  it("offers Upload a result only in the claimed owner view", () => {
+    const props = {
+      activeStanding: null,
+      standingIsIlca: false,
+      displaySailor: { id: "sailor-1", name: "Owner Sailor", handle: "owner-sailor" },
+    };
+    const { rerender } = render(<HeroAthleteCard {...props} />);
+    expect(screen.queryByRole("link", { name: "Upload a result" })).toBeNull();
+    rerender(<HeroAthleteCard {...props} ownerView />);
+    expect(screen.getByRole("link", { name: "Upload a result" })).toHaveAttribute(
+      "href",
+      "/athlete?id=sailor-1&tab=results&action=new",
+    );
+  });
+
   it("respects school visibility in public preview while keeping the owner view complete", () => {
     const props = { activeStanding: null, standingIsIlca: false, displaySailor: { id: "qa", handle: "qa-sailor", name: "QA Sailor", school: "Private school", showSchoolOnPublicProfile: false } };
     const { rerender } = render(<HeroAthleteCard {...props} previewPublic />);

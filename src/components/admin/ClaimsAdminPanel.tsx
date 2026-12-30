@@ -685,13 +685,25 @@ export function ClaimsAdminPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() =>
-                        void patch(c.id, {
-                          status: "approved",
-                          relation: draft,
-                          setAccountRole: true,
-                        })
-                      }
+                      onClick={() => {
+                        void (async () => {
+                          const ok = await confirm({
+                            title: `Approve ${c.sailorName} as ${relationLabel(draft)}?`,
+                            message:
+                              `Sailor: ${c.sailorName}\n` +
+                              `Sail number: ${c.sailorSailNumber || "not set"}\n` +
+                              `Requester: ${c.requesterEmail || "not set"}\n` +
+                              `Relation: ${relationLabel(draft)}`,
+                            confirmLabel: `Approve as ${relationLabel(draft)}`,
+                          });
+                          if (!ok) return;
+                          await patch(c.id, {
+                            status: "approved",
+                            relation: draft,
+                            setAccountRole: true,
+                          });
+                        })();
+                      }}
                       className="inline-flex items-center justify-center gap-1 rounded-full bg-emerald-600 px-3 py-2 text-[15px] font-bold text-white flex-1 disabled:opacity-50"
                     >
                       <CheckCircle className="h-3.5 w-3.5" />
@@ -700,9 +712,22 @@ export function ClaimsAdminPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() =>
-                        void patch(c.id, { status: "rejected" })
-                      }
+                      onClick={() => {
+                        void (async () => {
+                          const ok = await confirm({
+                            title: `Reject claim for ${c.sailorName}?`,
+                            message:
+                              `Sailor: ${c.sailorName}\n` +
+                              `Sail number: ${c.sailorSailNumber || "not set"}\n` +
+                              `Requester: ${c.requesterEmail || "not set"}\n` +
+                              `Relation: ${relationLabel(draft)}`,
+                            confirmLabel: "Reject claim",
+                            tone: "danger",
+                          });
+                          if (!ok) return;
+                          await patch(c.id, { status: "rejected" });
+                        })();
+                      }}
                       className="inline-flex items-center justify-center gap-1 rounded-full bg-white px-3 py-2 text-[15px] font-bold text-[var(--sp-charcoal)] border border-[var(--sp-cool-veil)] disabled:opacity-50"
                     >
                       <XCircle className="h-3.5 w-3.5" />

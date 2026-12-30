@@ -19,11 +19,6 @@ import { slugify } from "@/lib/slug";
 import type { RegattaAdmin } from "@/types/regatta";
 import { regattaDateLabel } from "@/types/regatta";
 import type { ResultAdmin } from "@/types/result";
-import { setAdminRegattaStatus } from "@/components/admin/adminRegattaLifecycle";
-import {
-  isRegattaLifecycleStatus,
-  type RegattaLifecycleStatus,
-} from "@/lib/regattaStatus";
 
 type UseAdminRegattasArgs = {
   isSuperadmin: boolean;
@@ -164,10 +159,8 @@ export function useAdminRegattas({
 
       const patchClass = async (
         regattaId: string,
-        body: Record<string, unknown>,
-        desiredStatus?: RegattaLifecycleStatus
+        body: Record<string, unknown>
       ) => {
-        const current = regattaList.find((row) => row.id === regattaId);
         const res = await fetch("/api/admin/regattas", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -175,11 +168,7 @@ export function useAdminRegattas({
         });
         const data = await parseApi(res);
         if (!res.ok) throw new Error(apiErr(data, "Update failed"));
-        let regatta = data.regatta as RegattaAdmin;
-        if (desiredStatus && (current?.status || "published") !== desiredStatus) {
-          await setAdminRegattaStatus(regattaId, desiredStatus);
-          regatta = { ...regatta, status: desiredStatus };
-        }
+        const regatta = data.regatta as RegattaAdmin;
         setRegattaList((prev) =>
           prev.some((row) => row.id === regattaId)
             ? prev.map((row) => (row.id === regattaId ? regatta : row))
@@ -229,7 +218,11 @@ export function useAdminRegattas({
             const res = await fetch("/api/admin/regattas", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ...regattaForm, slug }),
+              body: JSON.stringify({
+                ...regattaForm,
+                slug,
+                status: regattaForm.status === "in_review" ? "in_review" : "draft",
+              }),
             });
             const data = await parseApi(res);
             return { res, data };
@@ -268,17 +261,9 @@ export function useAdminRegattas({
         if (!editingRegattaId) {
           throw new Error("Select a sailing class before saving changes.");
         }
-        const requestedStatus = regattaForm.status || "published";
-        if (!isRegattaLifecycleStatus(requestedStatus)) {
-          throw new Error("Select a valid publication status before saving.");
-        }
         const detailsForm = { ...regattaForm };
         delete detailsForm.status;
-        const data = await patchClass(
-          editingRegattaId,
-          detailsForm,
-          requestedStatus
-        );
+        const data = await patchClass(editingRegattaId, detailsForm);
         toast.success(
           data.rankingNote
             ? `Saved. ${data.rankingNote}`
@@ -311,15 +296,15 @@ export function useAdminRegattas({
     const cascadeHint =
       resultCount > 0
         ? cascadeLine("Result rows (loaded)", resultCount)
-        : "• Result rows: all scores for this event (server cascade)";
+        : "• Result rows: all scores for this class sheet (server cascade)";
     const ok = await confirm({
-      title: `Delete ${reg?.name || "this regatta"}?`,
+      title: `Delete ${reg?.name || "this class sheet"}?`,
       message:
-        `${reg?.name || "Regatta"} · ${regattaDateLabel(reg?.date)}\n` +
+        `${reg?.name || "Class sheet"} · ${regattaDateLabel(reg?.date)}\n` +
         `${reg?.division ? `Division: ${reg.division}\n` : ""}` +
-        `${reg?.countsForRanking === false ? "Non-ranking event\n" : ""}` +
-        `\nCascade:\n${cascadeHint}\n\nThis cannot be undone.`,
-      confirmLabel: "Delete regatta",
+        `${reg?.countsForRanking === false ? "Non-ranking class sheet\n" : ""}` +
+        `\nCascade:\n${cascadeHint}\n\nThis deletes the class sheet and its results. The weekend event stays in place.\n\nThis cannot be undone.`,
+      confirmLabel: "Delete class sheet",
       tone: "danger",
     });
     if (!ok) return;
@@ -335,7 +320,7 @@ export function useAdminRegattas({
       if (selectedRegattaIdForResultEdit === id) {
         setSelectedRegattaIdForResultEdit("");
       }
-      toast.success("Regatta deleted.");
+      toast.success("Class sheet deleted.");
       invalidateRegattas?.();
       invalidateResults?.();
     } catch (e: unknown) {

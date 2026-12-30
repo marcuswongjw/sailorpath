@@ -28,16 +28,16 @@ import {
 const queues = [
   ["claims", "Claims"],
   ["coaches", "Coach access"],
-  ["suggestions", "Suggestions"],
+  ["suggestions", "Family result uploads"],
   ["support", "Support"],
 ] as const;
 const quickLinks = [
-  ["/admin/result-imports", "Results import inbox"],
+  ["/admin?area=events&view=missing-results", "Missing results"],
+  ["/admin?area=inbox&view=suggestions", "Family result uploads"],
+  ["/admin?area=sailors&view=duplicates", "Duplicate sailors"],
   ["/admin?area=events&view=card", "Find an event"],
   ["/admin?area=sailors&view=directory", "Find a sailor"],
-  ["/admin/news", "Write an update"],
-  ["/admin?area=insights&view=gold-form", "Gold form & watchlist"],
-  ["/admin?area=insights&view=metrics", "View insights"],
+  ["/admin/result-imports", "Source checks"],
 ];
 const panel = "rounded-xl border border-slate-200 bg-white p-4";
 
@@ -158,10 +158,11 @@ export function AdminOverviewPanel({
           Review waiting requests, fix event checks and continue your work.
         </p>
         <Link
-          href="/admin?area=events&view=import"
+          href="/admin?area=events&view=missing-results"
           className="sp-primary inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-bold"
         >
-          Import results <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Review missing results{" "}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

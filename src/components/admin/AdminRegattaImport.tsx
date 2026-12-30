@@ -35,6 +35,7 @@ import {
   requiresExplicitImportMetadata,
 } from "@/lib/classRegistry";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
+import { classResultsHref } from "@/lib/calendar/calendarResultLinks";
 import { errorMessage } from "@/lib/errors";
 import { MAX_IMPORT_ROWS } from "@/lib/importLimits";
 import { parseCsv } from "@/lib/excel/parseTabularFile";
@@ -1054,11 +1055,10 @@ export function AdminRegattaImport({
                 )}
                 {lastImportedRegatta.slug && (
                   <Link
-                    href={
-                      (lastImportedRegatta.boatClass || "").toLowerCase().includes("ilca")
-                        ? `/sg/ilca4/regattas/${lastImportedRegatta.slug}`
-                        : `/sg/optimist/regattas/${lastImportedRegatta.slug}`
-                    }
+                    href={classResultsHref({
+                      slug: lastImportedRegatta.slug,
+                      boatClass: lastImportedRegatta.boatClass,
+                    })}
                     target="_blank"
                     className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sp-cool-mist)] bg-white/5 hover:bg-white/10 px-3.5 py-2 text-[13px] font-semibold text-slate-300 transition-all"
                   >

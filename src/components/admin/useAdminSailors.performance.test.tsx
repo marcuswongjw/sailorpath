@@ -11,7 +11,7 @@ vi.mock("./useSailorDuplicateDecisions", () => ({
   },
 }));
 vi.mock("@/components/ui/FeedbackProvider", () => ({
-  useFeedback: () => ({ toast: {}, confirm: vi.fn() }),
+  useFeedback: () => ({ toast: {}, confirm: vi.fn(), prompt: vi.fn() }),
 }));
 vi.mock("@/lib/nameMatch", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/nameMatch")>();

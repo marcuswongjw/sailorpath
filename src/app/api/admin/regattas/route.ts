@@ -240,8 +240,11 @@ export async function POST(req: Request) {
     }
     const organizer = body.organizer ? String(body.organizer).trim() : null;
     const scheduleNotes = body.scheduleNotes ? String(body.scheduleNotes).trim() : null;
-    let status = body.status || "published";
-    if (!isRegattaLifecycleStatus(status)) {
+    if (
+      body.status != null &&
+      body.status !== "" &&
+      !isRegattaLifecycleStatus(body.status)
+    ) {
       return NextResponse.json(
         {
           error: `Invalid status. Must be one of: ${REGATTA_LIFECYCLE_STATUSES.join(", ")}`,
@@ -249,6 +252,8 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+    // New class sheets stay unpublished until the Publish step.
+    let status = body.status === "in_review" ? "in_review" : "draft";
     if (externalPolicy.requiresOfficialResultsSource) {
       if (!officialResultsUrl || !officialResultsSourceName) {
         return NextResponse.json(
@@ -259,8 +264,7 @@ export async function POST(req: Request) {
           { status: 400 }
         );
       }
-      // A new external result needs the same review step as an imported PDF.
-      if (status === "published") status = "in_review";
+      status = "in_review";
     }
 
     const [row] = await db

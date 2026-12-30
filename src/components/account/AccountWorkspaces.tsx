@@ -34,7 +34,7 @@ export function AccountWorkspaces({
           {
             href: logbookHref,
             title: "My logbook",
-            description: "Add regatta results, source documents and equipment.",
+            description: "Upload a result, attach evidence, and manage equipment.",
             icon: BookOpen,
           },
         ]

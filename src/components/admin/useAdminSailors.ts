@@ -69,7 +69,7 @@ export function useAdminSailors({
   loadRankingSummary = true,
   loadDuplicateReview = false,
 }: UseAdminSailorsArgs) {
-  const { toast, confirm } = useFeedback();
+  const { toast, confirm, prompt } = useFeedback();
   const duplicateReview = useSailorDuplicateDecisions(isSuperadmin && loadDuplicateReview);
   const ignoredDuplicateKeys = duplicateReview.keys;
 
@@ -477,11 +477,17 @@ export function useAdminSailors({
   const reviewMergePair = async (keepId: string, mergeId: string) => {
     const plan = await fetchSailorMergePlan(keepId, mergeId);
     if (!plan.canMerge) throw new Error(plan.conflicts.join("\n"));
-    const evidence = window.prompt(
-      `Identity check for ${plan.keep.name} and ${plan.source.name}:\nEnter the official source and matching name/sail or board details that establish they are the same person.`
-    );
+    const evidence = await prompt({
+      title: `Identity check for ${plan.keep.name} and ${plan.source.name}`,
+      message:
+        "Enter the official source and matching name/sail or board details that establish they are the same person.",
+      label: "Source evidence or reason (10–2000 characters)",
+      minLength: 10,
+      maxLength: 2000,
+      confirmLabel: "Continue",
+      tone: "danger",
+    });
     if (evidence === null) return null;
-    if (evidence.trim().length < 10 || evidence.length > 2000) throw new Error("Record the official source and identity details (10–2,000 characters).");
     const identity = (p: typeof plan.keep) => `${p.name} · ${p.sailNumber || p.sailNumberIlca4 || p.boardNumber || "no number"} · ${p.nationality || "country unknown"}${p.claimed ? " · claimed profile" : ""}`;
     const ok = await confirm({
       title: "Review sailor merge plan",
