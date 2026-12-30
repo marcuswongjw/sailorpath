@@ -35,6 +35,9 @@ describe("AdminSidebar", () => {
     expect(
       screen.getByRole("link", { name: "Gold form & watchlist" }),
     ).toHaveAttribute("href", "/admin?area=insights&view=gold-form");
+    expect(
+      screen.getByRole("link", { name: "Metric definitions" }),
+    ).toHaveAttribute("href", "/admin/metrics");
   });
   it("uses one vertical navigation with contextual workspace tools", () => {
     const { container } = render(

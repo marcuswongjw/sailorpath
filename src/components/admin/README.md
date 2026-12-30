@@ -34,7 +34,6 @@
 | `adminConstants.ts` | Sailor table column defs + localStorage keys |
 | `parseApi.ts` | Shared JSON response parser for admin fetch calls |
 | `../AdminDashboard.tsx` | Re-export for existing imports |
-| `../ClaimsAdminPanel.tsx` etc. | Thin re-exports for old import paths |
 
 Shared types: `src/types/{sailor,regatta,result,import}.ts`.
 
@@ -55,8 +54,8 @@ Shell keeps auth gate, area navigation, and hook wiring only.
 
 **Platform metrics** shows live COUNT/DISTINCT cards (`AdminStatsPanel` +
 `GET /api/admin/stats`, cached ~60s), including scale and demographics.
-`/admin/metrics` remains the definitions playbook. Usage events still write via
-`POST /api/usage`.
+Insights → Metric definitions (`/admin/metrics`) is the definitions playbook.
+Usage events still write via `POST /api/usage`.
 
 **Settings → Audit log** (`?area=settings&view=audit`): live `admin_change_log` via
 `GET /api/admin/change-log`.

@@ -226,7 +226,7 @@ export function AdminMetricsGuide() {
   return (
     <AdminWorkspaceLayout
       title="Metric definitions"
-      sidebar={{ activeArea: "insights", insightsView: "metrics" }}
+      sidebar={{ activeArea: "insights", insightsView: "metric-definitions" }}
     >
       <div className="min-w-0 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

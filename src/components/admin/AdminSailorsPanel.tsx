@@ -98,8 +98,6 @@ export type AdminSailorsPanelProps = {
   setSailorForm: Dispatch<SetStateAction<SailorFormState>>;
   handleSaveSailor: () => void | Promise<void>;
   handleDeleteSailor: (id: string) => void | Promise<void>;
-  showDuplicateFinder: boolean;
-  setShowDuplicateFinder: Dispatch<SetStateAction<boolean>>;
   bulkStatus: string | null;
   openSailorResults: (id: string) => void | Promise<void>;
   openSailor: (id: string) => boolean;

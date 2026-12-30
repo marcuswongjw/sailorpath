@@ -92,7 +92,6 @@ export function useAdminSailors({
   );
   const [editingSailorId, setEditingSailorId] = useState<string | null>(null);
   const [sailorForm, setSailorForm] = useState(emptySailorForm);
-  const [showDuplicateFinder, setShowDuplicateFinder] = useState(false);
   /** Double-submit guard for mutating actions (save / bulk / merge / delete). */
   const [saving, setSaving] = useState(false);
 
@@ -867,8 +866,6 @@ export function useAdminSailors({
     setSailorForm,
     handleSaveSailor,
     handleDeleteSailor,
-    showDuplicateFinder,
-    setShowDuplicateFinder,
     bulkStatus,
     openSailorResults,
     openSailor,

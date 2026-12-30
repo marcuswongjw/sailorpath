@@ -262,23 +262,47 @@ export function AdminSidebar({
               count: queueCounts[view],
             }))
           : activeArea === "insights"
-            ? (
-                [
-                  ["metrics", "Platform metrics"],
-                  ["gold-form", "Gold form & watchlist"],
-                  ["user-changes", "User changes"],
-                ] as const
-              ).map(([view, label]) => ({
-                key: view,
-                href: areaHref({
-                  area: "insights",
-                  view,
-                  event: null,
-                  sheet: null,
-                }),
-                label,
-                current: insightsView === view,
-              }))
+            ? [
+                {
+                  key: "metrics",
+                  href: areaHref({
+                    area: "insights",
+                    view: "metrics",
+                    event: null,
+                    sheet: null,
+                  }),
+                  label: "Platform metrics",
+                  current: insightsView === "metrics",
+                },
+                {
+                  key: "metric-definitions",
+                  href: "/admin/metrics",
+                  label: "Metric definitions",
+                  current: insightsView === "metric-definitions",
+                },
+                {
+                  key: "gold-form",
+                  href: areaHref({
+                    area: "insights",
+                    view: "gold-form",
+                    event: null,
+                    sheet: null,
+                  }),
+                  label: "Gold form & watchlist",
+                  current: insightsView === "gold-form",
+                },
+                {
+                  key: "user-changes",
+                  href: areaHref({
+                    area: "insights",
+                    view: "user-changes",
+                    event: null,
+                    sheet: null,
+                  }),
+                  label: "User changes",
+                  current: insightsView === "user-changes",
+                },
+              ]
             : activeArea === "settings"
               ? [
                   {
