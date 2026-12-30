@@ -224,10 +224,13 @@ describe("useAdminRegattas save snapshot", () => {
   });
 
   it("saves class details without changing publication status", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url.includes("/publish")) {
         throw new Error("Save class must not publish");
+      }
+      if (init?.body != null && typeof init.body !== "string") {
+        throw new Error("Save class must send a JSON body");
       }
       return {
         ok: true,
