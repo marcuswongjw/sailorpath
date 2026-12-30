@@ -2,10 +2,10 @@
 
 import { adminJson } from "./adminFetch";
 
-import { useCallback, useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AdminQueueStatus } from "./AdminQueueStatus";
 import {
-  AlertTriangle,
   CheckCircle,
   RefreshCw,
   Sparkles,
@@ -78,71 +78,50 @@ export function AdminSuggestionsPanel({
       queryKey: adminQueryKeys.regattaSuggestions(),
     });
   }, [queryClient]);
-  const [items, setItems] = useState<Suggestion[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
   const [actionId, setActionId] = useState<string | null>(null);
-  const [promoteForm, setPromoteForm] = useState<
+  const [formEdits, setFormEdits] = useState<
     Record<
       string,
       { division: string; geography: string; totalFleetSize: string }
     >
   >({});
-
-  const load = useCallback(async () => {
-    setBusy(true);
-    setErr(null);
-    try {
-      const data = await adminJson<{ suggestions?: Suggestion[] }>("/api/admin/regatta-suggestions");
-      setItems(data.suggestions || []);
-      const forms: typeof promoteForm = {};
-      for (const s of data.suggestions || []) {
-        forms[s.id] = {
-          division: "Gold",
-          geography: s.geography || "SGP",
-          totalFleetSize: String(s.totalFleetSize || 50),
-        };
-      }
-      setPromoteForm(forms);
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : "Failed");
-    } finally {
-      setBusy(false);
+  const suggestionsQuery = useQuery({
+    queryKey: adminQueryKeys.regattaSuggestions(),
+    queryFn: async ({ signal }) => {
+      const data = await adminJson<{ suggestions?: Suggestion[] }>(
+        "/api/admin/regatta-suggestions",
+        { signal },
+      );
+      return data.suggestions || [];
+    },
+  });
+  const items = suggestionsQuery.data ?? [];
+  const busy = suggestionsQuery.isFetching;
+  const err =
+    suggestionsQuery.error instanceof Error
+      ? suggestionsQuery.error.message
+      : null;
+  const promoteForm = useMemo(() => {
+    const forms: typeof formEdits = {};
+    for (const suggestion of suggestionsQuery.data ?? []) {
+      forms[suggestion.id] = formEdits[suggestion.id] ?? {
+        division: "Gold",
+        geography: suggestion.geography || "SGP",
+        totalFleetSize: String(suggestion.totalFleetSize || 50),
+      };
     }
-  }, []);
-
-  useEffect(() => {
-    let ignore = false;
-    const controller = new AbortController();
-    async function fetchData() {
-      setBusy(true);
-      setErr(null);
-      try {
-        const data = await adminJson<{ suggestions?: Suggestion[] }>("/api/admin/regatta-suggestions", { signal: controller.signal });
-        if (!ignore) {
-          setItems(data.suggestions || []);
-          const forms: typeof promoteForm = {};
-          for (const s of data.suggestions || []) {
-            forms[s.id] = {
-              division: "Gold",
-              geography: s.geography || "SGP",
-              totalFleetSize: String(s.totalFleetSize || 50),
-            };
-          }
-          setPromoteForm(forms);
-        }
-      } catch (e) {
-        if (!ignore) setErr(e instanceof Error ? e.message : "Failed");
-      } finally {
-        if (!ignore) setBusy(false);
-      }
-    }
-    fetchData();
-    return () => {
-      ignore = true;
-      controller.abort();
-    };
-  }, []);
+    return forms;
+  }, [formEdits, suggestionsQuery.data]);
+  const setPromoteForm = (
+    updater:
+      | typeof formEdits
+      | ((current: typeof formEdits) => typeof formEdits),
+  ) => {
+    setFormEdits((current) => {
+      const base = { ...promoteForm, ...current };
+      return typeof updater === "function" ? updater(base) : updater;
+    });
+  };
 
   const patch = async (
     id: string,
@@ -159,7 +138,10 @@ export function AdminSuggestionsPanel({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Update failed");
       onRegattaUpdated?.(data.regatta);
-      setItems((prev) => prev.filter((x) => x.id !== id));
+      queryClient.setQueryData<Suggestion[]>(
+        adminQueryKeys.regattaSuggestions(),
+        (prev) => (prev ?? []).filter((x) => x.id !== id),
+      );
       invalidateSuggestionsBadge();
       return data.regatta;
     } catch (e) {
@@ -187,19 +169,21 @@ export function AdminSuggestionsPanel({
       toast.success(
         action === "verify" ? "Result stamped verified!" : "Result rejected"
       );
-      setItems((prev) =>
-        prev.map((s) => ({
-          ...s,
-          results: s.results.map((r) =>
-            r.resultId === resultId
-              ? {
-                  ...r,
-                  verificationStatus:
-                    action === "verify" ? "verified" : "rejected",
-                }
-              : r
-          ),
-        }))
+      queryClient.setQueryData<Suggestion[]>(
+        adminQueryKeys.regattaSuggestions(),
+        (prev) =>
+          (prev ?? []).map((s) => ({
+            ...s,
+            results: s.results.map((r) =>
+              r.resultId === resultId
+                ? {
+                    ...r,
+                    verificationStatus:
+                      action === "verify" ? "verified" : "rejected",
+                  }
+                : r,
+            ),
+          })),
       );
       // Resolving the last pending result can drop the regatta from the queue
       invalidateSuggestionsBadge();
@@ -228,7 +212,7 @@ export function AdminSuggestionsPanel({
           </div>
           <button
             type="button"
-            onClick={() => void load()}
+            onClick={() => void suggestionsQuery.refetch()}
             disabled={busy}
             className="rounded-full border border-[var(--sp-cool-veil)] bg-white px-3 py-1.5 text-xs font-bold text-[var(--sp-charcoal)] hover:bg-[var(--sp-sailcloth)] disabled:opacity-50 flex items-center gap-1.5 shadow-xs"
           >
@@ -237,19 +221,17 @@ export function AdminSuggestionsPanel({
           </button>
         </div>
 
-        {err && (
-          <div className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-800 flex gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
-            <div>
-              {err}
-              {/reviewed_at|column/i.test(err) && (
-                <span className="block mt-1 text-rose-700">
-                  This feature needs platform maintenance before it can be used.
-                </span>
-              )}
-            </div>
-          </div>
-        )}
+        <AdminQueueStatus
+          loading={suggestionsQuery.isPending}
+          error={err}
+          onRetry={() => void suggestionsQuery.refetch()}
+          label="family result uploads"
+        />
+        {err && /reviewed_at|column/i.test(err) ? (
+          <p className="text-xs text-rose-700">
+            This feature needs platform maintenance before it can be used.
+          </p>
+        ) : null}
 
         {items.length === 0 && !busy && !err ? (
           <div className="rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)]/50 px-4 py-8 text-center text-sm text-[var(--sp-slate-soft)] flex flex-col items-center gap-2">

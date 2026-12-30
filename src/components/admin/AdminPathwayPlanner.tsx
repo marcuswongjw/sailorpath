@@ -18,7 +18,8 @@ import {
   Trophy,
   Unlink,
 } from "lucide-react";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceLayout } from "@/components/admin/AdminWorkspaceLayout";
+import { setAdminLeaveGuard } from "@/components/admin/adminLeaveGuard";
 import {
   PATHWAY_STAGES,
   type PathwayItemKind,
@@ -453,14 +454,32 @@ export function AdminPathwayPlanner() {
     () => new Set(items.map((i) => i.regattaEventId).filter(Boolean)),
     [items]
   );
+  const unsavedPathway =
+    editingPlan ||
+    (showAddForm &&
+      Boolean(newTitle.trim() || newNotes.trim() || newTargetDate.trim()));
+
+  useEffect(() => {
+    if (!unsavedPathway) {
+      setAdminLeaveGuard(null);
+      return;
+    }
+    setAdminLeaveGuard(() =>
+      window.confirm("Discard your unsaved pathway changes?"),
+    );
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      setAdminLeaveGuard(null);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, [unsavedPathway]);
 
   return (
-    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      <aside className="rounded-xl border border-slate-200 bg-white lg:sticky lg:top-4 lg:self-start">
-        <AdminSidebar activeArea="pathway" />
-      </aside>
-
-      <main className="min-w-0 space-y-6">
+    <AdminWorkspaceLayout title="Pathway" sidebar={{ activeArea: "pathway" }}>
+      <div className="min-w-0 space-y-6">
         <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
@@ -468,9 +487,9 @@ export function AdminPathwayPlanner() {
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                 Private Superadmin Planner · Optimist → Olympics
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                 {plan?.title ?? "Sailing Pathway"}
-              </h1>
+              </h2>
               <p className="text-sm text-slate-600">
                 Near-term: <strong className="text-slate-900">{plan?.nearTermGoal ?? "Represent Singapore in Optimist"}</strong>
                 {" · "}
@@ -1051,7 +1070,7 @@ export function AdminPathwayPlanner() {
             </div>
           </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </AdminWorkspaceLayout>
   );
 }

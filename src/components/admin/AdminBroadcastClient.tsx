@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceLayout } from "@/components/admin/AdminWorkspaceLayout";
 import { setAdminLeaveGuard } from "@/components/admin/adminLeaveGuard";
 
 type Preview = {
@@ -110,19 +110,13 @@ export function AdminBroadcastClient() {
   };
 
   return (
-    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      <nav
-        aria-label="Admin"
-        className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
-      >
-        <AdminSidebar activeArea="messages" />
-      </nav>
-      <main className="min-w-0 flex-1 space-y-4">
+    <AdminWorkspaceLayout title="Broadcast" sidebar={{ activeArea: "messages" }}>
+      <div className="min-w-0 flex-1 space-y-4">
         <div>
           <Link href="/admin/messages" className="text-xs font-bold text-[var(--sp-harbour-teal)]">
             Telegram accounts
           </Link>
-          <h1 className="mt-1 text-2xl font-black text-[var(--sp-harbour-shadow)]">Broadcast</h1>
+          <h2 className="mt-1 text-2xl font-black text-[var(--sp-harbour-shadow)]">Broadcast</h2>
           <p className="mt-1 text-sm text-slate-600">
             Sends only to people who opted in. Preview the message before it goes out.
           </p>
@@ -194,7 +188,7 @@ export function AdminBroadcastClient() {
             </button>
           </section>
         ) : null}
-      </main>
-    </div>
+      </div>
+    </AdminWorkspaceLayout>
   );
 }

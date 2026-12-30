@@ -6,8 +6,8 @@ export type SupportDelivery = {
   status: "sending" | "sent" | "failed" | "skipped"; createdAt: string;
 };
 const statusLabel = { sending: "Awaiting send confirmation", sent: "Accepted by email service", failed: "Send failed", skipped: "Email service unavailable" };
-export function SupportReplyComposer({ messageId, email, deliveries = [], onUpdate }: {
-  messageId: string; email: string; deliveries?: SupportDelivery[]; onUpdate: (sent: boolean) => void;
+export function SupportReplyComposer({ messageId, email, deliveries = [], onUpdate, onStart }: {
+  messageId: string; email: string; deliveries?: SupportDelivery[]; onUpdate: (sent: boolean) => void; onStart?: () => void;
 }) {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,7 +40,8 @@ export function SupportReplyComposer({ messageId, email, deliveries = [], onUpda
     </details>
     <label className="block text-xs font-semibold text-slate-300">Reply to {email}
       <textarea aria-label={`Reply to ${email}`} value={draft} disabled={busy} maxLength={8000} rows={4}
-        onChange={(event) => { setDraft(event.target.value); requestId.current = null; setNotice(""); }}
+        onFocus={() => onStart?.()}
+        onChange={(event) => { onStart?.(); setDraft(event.target.value); requestId.current = null; setNotice(""); }}
         className="mt-2 block w-full rounded-lg border border-slate-500 bg-transparent p-3 text-sm text-slate-200" />
     </label>
     <button type="button" disabled={busy || !draft.trim()} onClick={() => void send()}

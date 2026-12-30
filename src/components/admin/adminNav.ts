@@ -1,6 +1,6 @@
 /**
- * Admin console navigation helpers — primary tabs, Database/Ops sub-tabs,
- * and URL query sync (?tab=&sub=&regattaId=).
+ * Admin console navigation helpers. Canonical addresses use `area` and `view`.
+ * Legacy `tab`/`sub` bookmarks are accepted and rewritten.
  */
 
 export type AdminActiveTab =
@@ -83,7 +83,7 @@ export type AdminSailorsView =
   | "ilca";
 export type AdminInboxView = "suggestions" | "claims" | "coaches" | "support";
 export type AdminInsightsView = "gold-form" | "ilca" | "metrics" | "user-changes";
-export type AdminSettingsView = "audit" | "changelog" | "tools";
+export type AdminSettingsView = "audit";
 
 export type AdminAreaState = {
   area: AdminArea;
@@ -129,11 +129,7 @@ const INSIGHTS_VIEWS: readonly AdminInsightsView[] = [
   "ilca",
   "metrics",
 ];
-const SETTINGS_VIEWS: readonly AdminSettingsView[] = [
-  "audit",
-  "changelog",
-  "tools",
-];
+const SETTINGS_VIEWS: readonly AdminSettingsView[] = ["audit"];
 
 function isArea(v: string | null | undefined): v is AdminArea {
   return Boolean(v && (AREAS as readonly string[]).includes(v));
@@ -238,7 +234,7 @@ export function legacyToArea(state: AdminNavState): AdminAreaState {
       return blankArea("sailors", "directory");
     case "ops":
       if (state.sub === "promote") return blankArea("sailors", "promotions");
-      if (state.sub === "tools") return blankArea("settings", "tools");
+      if (state.sub === "tools") return blankArea("settings", "audit");
       if (state.sub === "audit") return blankArea("settings", "audit");
       if (state.sub === "suggestions") return blankArea("inbox", "suggestions");
       if (state.sub === "coaches") return blankArea("inbox", "coaches");
@@ -258,7 +254,7 @@ export function legacyToArea(state: AdminNavState): AdminAreaState {
     case "user-changes":
       return blankArea("insights", "user-changes");
     case "changelog":
-      return blankArea("settings", "changelog");
+      return blankArea("settings", "audit");
     default:
       return blankArea("overview", "home");
   }
@@ -305,12 +301,6 @@ export function areaToLegacy(state: AdminAreaState): AdminNavState {
       }
       return { tab: "stats", sub: "sailors", regattaId: null };
     case "settings":
-      if (state.view === "changelog") {
-        return { tab: "changelog", sub: "sailors", regattaId: null };
-      }
-      if (state.view === "tools") {
-        return { tab: "ops", sub: "tools", regattaId: null };
-      }
       return { tab: "ops", sub: "audit", regattaId: null };
     case "overview":
       return { tab: "overview", sub: "sailors", regattaId: null };
@@ -505,78 +495,3 @@ export const ADMIN_OPS_SUB_TABS: { id: AdminOpsSubTab; label: string }[] = [
   { id: "audit", label: "Audit" },
 ];
 
-export type AdminTabGroup = {
-  groupTitle: string;
-  tabs: {
-    key: AdminActiveTab;
-    shortLabel: string;
-    label: string;
-    sublabel: string;
-  }[];
-};
-
-export const ADMIN_TAB_GROUPS: AdminTabGroup[] = [
-  {
-    groupTitle: "Boat Classes",
-    tabs: [
-      {
-        key: "edit",
-        shortLabel: "Optimist",
-        label: "Optimist Fleet",
-        sublabel: "Sailors & selection ranking",
-      },
-      {
-        key: "ilca",
-        shortLabel: "ILCA 4",
-        label: "ILCA 4",
-        sublabel: "National ranking roster",
-      },
-    ],
-  },
-  {
-    groupTitle: "Ops",
-    tabs: [
-      {
-        key: "regattas",
-        shortLabel: "Regattas",
-        label: "Regattas & Events",
-        sublabel: "Events, schedules & results",
-      },
-      {
-        key: "import",
-        shortLabel: "Import",
-        label: "Excel Import",
-        sublabel: "Workbook upload",
-      },
-      {
-        key: "ops",
-        shortLabel: "Claims",
-        label: "Claims & Ops",
-        sublabel: "Claims, coaches & support",
-      },
-      {
-        key: "analysis",
-        shortLabel: "Analysis",
-        label: "Gold Analysis",
-        sublabel: "Fleet progression",
-      },
-    ],
-  },
-  {
-    groupTitle: "Platform",
-    tabs: [
-      {
-        key: "user-changes",
-        shortLabel: "User changes",
-        label: "User changes",
-        sublabel: "Registered user activity",
-      },
-      {
-        key: "stats",
-        shortLabel: "Stats",
-        label: "Platform Stats",
-        sublabel: "Usage & health",
-      },
-    ],
-  },
-];

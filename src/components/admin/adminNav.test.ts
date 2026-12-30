@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  ADMIN_TAB_GROUPS,
   isAdminEventsQueueView,
   parseAdminArea,
   parseAdminNav,
@@ -38,8 +37,8 @@ describe("parseAdminNav", () => {
       regattaId: null,
     });
     expect(parseAdminNav(new URLSearchParams("tab=changelog"))).toEqual({
-      tab: "changelog",
-      sub: "sailors",
+      tab: "ops",
+      sub: "audit",
       regattaId: null,
     });
   });
@@ -160,15 +159,8 @@ describe("serializeAdminNav", () => {
       "area=sailors&view=ilca"
     );
     expect(serializeAdminNav({ tab: "changelog", sub: "sailors" })).toBe(
-      "area=settings&view=changelog"
+      "area=settings&view=audit"
     );
-  });
-});
-
-describe("platform navigation", () => {
-  it("offers user changes alongside Stats", () => {
-    const platform = ADMIN_TAB_GROUPS.find((group) => group.groupTitle === "Platform");
-    expect(platform?.tabs.map((tab) => tab.shortLabel)).toEqual(["User changes", "Stats"]);
   });
 });
 
@@ -257,13 +249,16 @@ describe("canonical admin areas", () => {
     expect(parseAdminArea(new URLSearchParams("tab=analysis")).view).toBe("metrics");
     expect(parseAdminArea(new URLSearchParams("tab=changelog"))).toEqual({
       area: "settings",
-      view: "changelog",
+      view: "audit",
       event: null,
       sheet: null,
     });
     expect(
       parseAdminArea(new URLSearchParams("area=settings&view=changelog")).view
-    ).toBe("changelog");
+    ).toBe("audit");
+    expect(
+      parseAdminArea(new URLSearchParams("area=settings&view=tools")).view
+    ).toBe("audit");
     expect(parseAdminArea(new URLSearchParams("tab=ilca"))).toMatchObject({
       area: "sailors",
       view: "ilca",

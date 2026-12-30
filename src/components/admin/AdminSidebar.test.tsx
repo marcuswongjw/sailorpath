@@ -92,6 +92,16 @@ describe("AdminSidebar", () => {
       "href",
       "/admin/news",
     );
+    expect(screen.getByRole("link", { name: "Audit log" })).toHaveAttribute(
+      "href",
+      "/admin?area=settings&view=audit",
+    );
+    expect(
+      screen.queryByRole("link", { name: "Maintenance" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Release notes" }),
+    ).not.toBeInTheDocument();
   });
   it("has a labelled mobile navigation toggle", () => {
     render(<AdminSidebar {...base} activeArea="overview" />);

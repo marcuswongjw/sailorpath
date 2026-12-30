@@ -1,6 +1,6 @@
 # SailorPath
 
-Singapore Optimist rankings, logbook, and admin import — **Next.js 16 + Supabase + Drizzle**.
+Singapore Optimist rankings, logbook, and admin console — **Next.js 16 + Supabase + Drizzle**.
 
 ## Stack
 
@@ -31,8 +31,9 @@ Superadmin database diagnostics: https://sailorpath.com/api/health?diagnostics=1
 The workspace starts at **Today** with independently loaded Inbox, event checks,
 duplicate candidates and recent changes. Failed checks are unavailable, never an
 all-clear. Events & results separates recent events, upcoming planning and history;
-event selection is bookmarkable. Editorial shares the workspace navigation.
-Insights defines its metrics and keeps account diagnostics collapsed.
+event selection is bookmarkable. Editorial, Messages, Pathway, Metric definitions
+and Source checks share the same workspace navigation. Insights holds platform
+metrics, including scale and demographics. Settings keeps the audit log.
 
 “Ready for review” means metadata checks pass, not that source scores, discards
 or sailor identities have been audited. The tracked UI-import timestamp is not a

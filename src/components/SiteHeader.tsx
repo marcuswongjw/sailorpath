@@ -56,6 +56,7 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        if (adminPage) return;
         setQuickSearchOpen((open) => !open);
       }
       if (event.key === "Escape") {
@@ -77,7 +78,7 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("mousedown", onPointerDown);
     };
-  }, []);
+  }, [adminPage]);
 
   const closeMobile = () => setMobileOpen(false);
   const primaryProfile = owned.find((sailor) => sailor.ownerRelation === "sailor");
@@ -227,14 +228,16 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-1.5 lg:hidden">
-          <button
-            type="button"
-            aria-label="Search SailorPath"
-            onClick={() => setQuickSearchOpen(true)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-sailcloth hover:bg-harbour-mid"
-          >
-            <Search className="h-5 w-5" />
-          </button>
+          {!adminPage && (
+            <button
+              type="button"
+              aria-label="Search SailorPath"
+              onClick={() => setQuickSearchOpen(true)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-sailcloth hover:bg-harbour-mid"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          )}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

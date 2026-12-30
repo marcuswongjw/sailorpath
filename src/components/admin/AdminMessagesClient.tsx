@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceLayout } from "@/components/admin/AdminWorkspaceLayout";
 
 type TelegramAccount = {
   userId: string;
@@ -36,17 +36,11 @@ export function AdminMessagesClient() {
   }, []);
 
   return (
-    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      <nav
-        aria-label="Admin"
-        className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
-      >
-        <AdminSidebar activeArea="messages" />
-      </nav>
-      <main className="min-w-0 flex-1 space-y-4">
+    <AdminWorkspaceLayout title="Messages" sidebar={{ activeArea: "messages" }}>
+      <div className="min-w-0 flex-1 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-black text-[var(--sp-harbour-shadow)]">Telegram accounts</h1>
+            <h2 className="text-2xl font-black text-[var(--sp-harbour-shadow)]">Telegram accounts</h2>
             <p className="mt-1 text-sm text-slate-600">
               Linked Telegram name, username, and whether the account opted in to bot messages.
             </p>
@@ -85,7 +79,7 @@ export function AdminMessagesClient() {
             </table>
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AdminWorkspaceLayout>
   );
 }

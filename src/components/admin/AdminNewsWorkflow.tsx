@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminSidebar } from "./AdminSidebar";
+import { AdminWorkspaceLayout } from "./AdminWorkspaceLayout";
+import { confirmAdminLeave, setAdminLeaveGuard } from "./adminLeaveGuard";
 import {
   createEditorialDraft,
   updateEditorialArticle,
@@ -89,16 +93,34 @@ export function AdminNewsWorkflow({
     ? `${selected.id}:${selected.updatedAt.getTime()}`
     : "new";
   const tagsList = Array.isArray(article.tags) ? article.tags : [];
+  const [dirtyKey, setDirtyKey] = useState<string | null>(null);
+  const dirty = dirtyKey === formKey;
+
+  useEffect(() => {
+    if (!dirty) {
+      setAdminLeaveGuard(null);
+      return;
+    }
+    setAdminLeaveGuard(() =>
+      window.confirm("Discard your unsaved editorial changes?"),
+    );
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      setAdminLeaveGuard(null);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, [dirty]);
+
+  const guardLink = (event: { preventDefault: () => void }) => {
+    if (!confirmAdminLeave()) event.preventDefault();
+  };
 
   return (
-    <div className="admin-canvas mx-auto grid w-full max-w-[100rem] gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      <nav
-        aria-label="Admin"
-        className="self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
-      >
-        <AdminSidebar activeArea="editorial" />
-      </nav>
-      <main className="min-w-0 space-y-6">
+    <AdminWorkspaceLayout title="Editorial" sidebar={{ activeArea: "editorial" }}>
+      <div className="min-w-0 space-y-6">
         <nav
           aria-label="Admin editorial navigation"
           className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-harbour"
@@ -113,9 +135,9 @@ export function AdminNewsWorkflow({
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-harbour">
               Admin · editorial
             </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-harbour-shadow">
+            <h2 className="mt-2 text-3xl font-black tracking-tight text-harbour-shadow">
               Author, review and publish
-            </h1>
+            </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-soft">
               Save articles as drafts or publish directly to the public Updates
               index. Only published articles appear on /news.
@@ -123,6 +145,7 @@ export function AdminNewsWorkflow({
           </div>
           <Link
             href="/admin/news?article=new"
+            onClick={guardLink}
             className="sp-primary px-4 py-2.5 text-center text-sm font-bold"
           >
             New draft
@@ -164,6 +187,7 @@ export function AdminNewsWorkflow({
                   <Link
                     key={item.id}
                     href={`/admin/news?article=${encodeURIComponent(item.id)}`}
+                    onClick={guardLink}
                     aria-current={selected?.id === item.id ? "page" : undefined}
                     className={`block rounded-xl px-3 py-3 ${
                       selected?.id === item.id
@@ -230,6 +254,7 @@ export function AdminNewsWorkflow({
               key={formKey}
               action={isNew ? createEditorialDraft : updateEditorialArticle}
               className="space-y-4"
+              onInput={() => setDirtyKey(formKey)}
             >
               <input type="hidden" name="id" value={selected?.id ?? ""} />
 
@@ -383,8 +408,8 @@ export function AdminNewsWorkflow({
             </form>
           </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </AdminWorkspaceLayout>
   );
 }
 

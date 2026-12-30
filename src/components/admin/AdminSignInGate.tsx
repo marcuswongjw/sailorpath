@@ -72,7 +72,9 @@ export function AdminSignInGate({
           ) : (
             <>
               After login you return to{" "}
-              <code className="text-slate-800 break-all">{nextUrl}</code>.
+              <code className="mt-1 block overflow-x-auto whitespace-nowrap text-slate-800">
+                {nextUrl}
+              </code>.
             </>
           )}
         </p>

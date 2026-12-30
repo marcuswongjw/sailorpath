@@ -27,6 +27,7 @@ import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
 import { Inbox } from "lucide-react";
 import { adminQueryKeys } from "@/components/admin/adminQueryKeys";
+import { AdminQueueStatus } from "@/components/admin/AdminQueueStatus";
 
 type ClaimRow = {
   id: string;
@@ -427,8 +428,12 @@ export function ClaimsAdminPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
         )}
       </div>
 
-      {loading && <p className="text-xs text-slate-500">Loading…</p>}
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      <AdminQueueStatus
+        loading={claimsQuery.isPending}
+        error={error}
+        onRetry={() => void claimsQuery.refetch()}
+        label="claims"
+      />
 
       {filter === "updates" ? (
         <div className="w-full space-y-3">

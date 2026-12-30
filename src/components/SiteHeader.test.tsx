@@ -52,4 +52,11 @@ describe("SiteHeader", () => {
     expect(classResults).toMatch(/aria-current="page"[^>]*href="\/results"/);
     mockUsePathname.mockReturnValue("/");
   });
+
+  it("hides public search on admin pages", () => {
+    mockUsePathname.mockReturnValue("/admin");
+    const html = renderToStaticMarkup(<SiteHeader />);
+    expect(html).not.toContain("Search SailorPath");
+    mockUsePathname.mockReturnValue("/");
+  });
 });

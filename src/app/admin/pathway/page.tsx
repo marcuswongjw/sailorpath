@@ -7,6 +7,10 @@ import { AdminPathwayPlanner } from "@/components/admin/AdminPathwayPlanner";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Pathway",
+};
+
 export default async function AdminPathwayPage() {
   const host = (await headers()).get("host") || "";
   if (host.includes("sailorpath.com") && !host.includes("admin.sailorpath.com")) {

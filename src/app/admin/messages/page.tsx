@@ -7,6 +7,10 @@ import { adminLoginOrigin, adminReturnUrl, isAdminHost } from "@/lib/adminHost";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Messages",
+};
+
 export default async function AdminMessagesPage() {
   const host = (await headers()).get("host") || "";
   if (host.includes("sailorpath.com") && !host.includes("admin.sailorpath.com")) {

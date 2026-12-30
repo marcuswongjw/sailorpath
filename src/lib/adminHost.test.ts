@@ -33,6 +33,23 @@ describe("adminReturnUrl", () => {
     );
   });
 
+  it("preserves bookmarks and query strings after login", () => {
+    expect(
+      adminReturnUrl(
+        "admin.sailorpath.com",
+        "/admin?area=events&view=readiness&sheet=sheet-1",
+      ),
+    ).toBe(
+      "https://admin.sailorpath.com/?area=events&view=readiness&sheet=sheet-1",
+    );
+    expect(
+      adminReturnUrl("localhost:3000", "/admin?area=inbox&view=support"),
+    ).toBe("http://localhost:3000/admin?area=inbox&view=support");
+    expect(
+      adminReturnUrl("admin.sailorpath.com", "/admin/news?article=draft-1"),
+    ).toBe("https://admin.sailorpath.com/admin/news?article=draft-1");
+  });
+
   it("handles vercel preview hosts", () => {
     expect(adminReturnUrl("preview.vercel.app", "/admin")).toBe(
       "https://preview.vercel.app/admin"

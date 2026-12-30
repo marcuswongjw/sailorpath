@@ -9,18 +9,28 @@ import {
   adminReturnUrl,
   isAdminHost,
 } from "@/lib/adminHost";
+import { searchParamsToQuery } from "@/lib/adminReturnPath";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export const metadata = {
+  title: "Today",
+};
+
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   const host = (await headers()).get("host") || "";
+  const returnPath = `/${searchParamsToQuery(await searchParams)}`;
 
   // If accessed directly on public sailorpath.com domain, redirect to canonical admin subdomain
   if (
     host.includes("sailorpath.com") &&
     !host.includes("admin.sailorpath.com")
   ) {
-    redirect("https://admin.sailorpath.com/");
+    redirect(`https://admin.sailorpath.com${returnPath}`);
   }
 
   if (!isAdminHost(host)) notFound();
@@ -34,7 +44,7 @@ export default async function AdminPage() {
     return (
       <AdminSignInGate
         reason="unavailable"
-        nextUrl={adminReturnUrl(host, "/")}
+        nextUrl={adminReturnUrl(host, returnPath)}
         siteOrigin={adminLoginOrigin(host)}
       />
     );
@@ -43,7 +53,7 @@ export default async function AdminPage() {
     return (
       <AdminSignInGate
         reason="unsigned"
-        nextUrl={adminReturnUrl(host, "/")}
+        nextUrl={adminReturnUrl(host, returnPath)}
         siteOrigin={adminLoginOrigin(host)}
       />
     );
@@ -52,7 +62,7 @@ export default async function AdminPage() {
     return (
       <AdminSignInGate
         reason="forbidden"
-        nextUrl={adminReturnUrl(host, "/")}
+        nextUrl={adminReturnUrl(host, returnPath)}
         siteOrigin={adminLoginOrigin(host)}
       />
     );

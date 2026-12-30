@@ -22,6 +22,7 @@ import {
 import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { invalidateAdminSummaries } from "./invalidateAdminSummaries";
+import { AdminQueueStatus } from "./AdminQueueStatus";
 
 export type CoachAccessRow = {
   id: string;
@@ -344,8 +345,12 @@ export function CoachAccessAdminPanel({ isSuperadmin }: { isSuperadmin: boolean 
         </button>
       </div>
 
-      {query.isFetching && <p className="text-xs text-slate-500">Loading…</p>}
-      {query.error instanceof Error && <p className="text-xs text-rose-400">{query.error.message}</p>}
+      <AdminQueueStatus
+        loading={query.isPending}
+        error={query.error instanceof Error ? query.error.message : null}
+        onRetry={() => void query.refetch()}
+        label="coach access"
+      />
 
       {/* Active Coaches view */}
       {filter === "active_coaches" && (

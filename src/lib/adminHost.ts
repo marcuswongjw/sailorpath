@@ -57,18 +57,35 @@ export function adminLoginOrigin(host: string): string {
   return publicSiteOrigin();
 }
 
+function splitPathAndSearch(path: string): { pathname: string; search: string } {
+  const queryAt = path.indexOf("?");
+  const rawPath = queryAt === -1 ? path : path.slice(0, queryAt);
+  const search = queryAt === -1 ? "" : path.slice(queryAt);
+  const pathname = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  return { pathname, search };
+}
+
+function adminHostPath(pathname: string): string {
+  if (pathname === "/admin" || pathname === "/") return "/";
+  return pathname;
+}
+
+function localAdminPath(pathname: string): string {
+  if (pathname === "/" || pathname === "/admin") return "/admin";
+  return pathname.startsWith("/admin") ? pathname : "/admin";
+}
+
 /** Where to send the browser after login (admin portal). */
 export function adminReturnUrl(host: string, path = "/"): string {
-  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const { pathname, search } = splitPathAndSearch(path);
   if (host.includes("admin.sailorpath.com")) {
-    return `https://admin.sailorpath.com${cleanPath === "/admin" ? "/" : cleanPath}`;
+    return `https://admin.sailorpath.com${adminHostPath(pathname)}${search}`;
   }
   if (host.includes("localhost") || host.includes("127.0.0.1")) {
-    const proto = "http";
-    return `${proto}://${host}${cleanPath.startsWith("/admin") ? cleanPath : "/admin"}`;
+    return `http://${host}${localAdminPath(pathname)}${search}`;
   }
   if (host.includes("vercel.app")) {
-    return `https://${host}${cleanPath.startsWith("/admin") ? cleanPath : "/admin"}`;
+    return `https://${host}${localAdminPath(pathname)}${search}`;
   }
-  return `${publicSiteOrigin()}/admin`;
+  return `${publicSiteOrigin()}/admin${search}`;
 }

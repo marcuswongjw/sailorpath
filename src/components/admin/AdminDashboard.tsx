@@ -29,10 +29,9 @@ import { adminLoginOrigin, adminReturnUrl } from "@/lib/adminHost";
 import { groupRegattaEvents } from "@/lib/admin/groupRegattaEvents";
 import { confirmAdminLeave } from "@/components/admin/adminLeaveGuard";
 import { resolveAdminUrlChange } from "@/components/admin/adminNavigationSync";
-import { AdminSidebar, adminPageTitle } from "@/components/admin/AdminSidebar";
+import { adminPageTitle } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceLayout } from "@/components/admin/AdminWorkspaceLayout";
 import { AdminOverviewPanel } from "@/components/admin/AdminOverviewPanel";
-import { AdminMaintenancePanel } from "@/components/admin/AdminMaintenancePanel";
-import { AdminProductChangelogPanel } from "@/components/admin/AdminProductChangelogPanel";
 
 function eventsViewFrom(params: {
   get: (key: string) => string | null;
@@ -530,8 +529,12 @@ function AdminDashboardInner({
     }
 
     const host = typeof window !== "undefined" ? window.location.host : "";
+    const returnPath =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : "/";
     const loginHref = host
-      ? `${adminLoginOrigin(host)}/login?next=${encodeURIComponent(adminReturnUrl(host, "/"))}`
+      ? `${adminLoginOrigin(host)}/login?next=${encodeURIComponent(adminReturnUrl(host, returnPath))}`
       : "https://admin.sailorpath.com/login?next=%2F";
 
     return (
@@ -570,65 +573,39 @@ function AdminDashboardInner({
   };
 
   return (
-    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      {
-        <a
-          href="#admin-main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-900"
-        >
-          Skip to content
-        </a>
-      }
-      {
-        <nav
-          id="admin-nav"
-          aria-label="Admin"
-          className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
-        >
-          <AdminSidebar
-            activeArea={areaState.area}
-            sailorsView={areaState.view}
-            inboxView={areaState.view}
-            insightsView={areaState.view}
-            settingsView={areaState.view}
-            eventsView={areaState.view}
-            inboxCount={inboxNotifCount}
-            inboxIncomplete={
-              !inboxQueueStates ||
-              Object.values(inboxQueueStates).some(
-                (queue) => queue.status !== "ready",
-              )
-            }
-            queueCounts={{
-              suggestions: suggestionsCount,
-              claims: claimsPendingCount,
-              coaches: coachPendingCount,
-              support: supportNewCount,
-            }}
-            landingView={inboxLandingView}
-            onNavigate={(href) => {
-              if (!confirmAdminLeave()) return false;
-              approvedSearch.current = new URL(
-                href,
-                window.location.href,
-              ).search.slice(1);
-              focusHeading();
-              return true;
-            }}
-          />
-        </nav>
-      }
-      <main id="admin-main" className="min-w-0 flex flex-col gap-4 sm:gap-6">
-        {
-          <h1
-            id="admin-page-title"
-            tabIndex={-1}
-            className="text-2xl font-black text-slate-900 outline-none"
-          >
-            {pageTitle}
-          </h1>
-        }
-
+    <AdminWorkspaceLayout
+      title={pageTitle}
+      sidebar={{
+        activeArea: areaState.area,
+        sailorsView: areaState.view,
+        inboxView: areaState.view,
+        insightsView: areaState.view,
+        settingsView: areaState.view,
+        eventsView: areaState.view,
+        inboxCount: inboxNotifCount,
+        inboxIncomplete:
+          !inboxQueueStates ||
+          Object.values(inboxQueueStates).some(
+            (queue) => queue.status !== "ready",
+          ),
+        queueCounts: {
+          suggestions: suggestionsCount,
+          claims: claimsPendingCount,
+          coaches: coachPendingCount,
+          support: supportNewCount,
+        },
+        landingView: inboxLandingView,
+      }}
+      onNavigate={(href) => {
+        if (!confirmAdminLeave()) return false;
+        approvedSearch.current = new URL(
+          href,
+          window.location.href,
+        ).search.slice(1);
+        focusHeading();
+        return true;
+      }}
+    >
         {activeTab === "regattas" ||
         (activeTab === "edit" && editSubTab === "selection") ||
         activeTab === "ilca" ? (
@@ -912,8 +889,7 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {(areaState.area === "inbox" ||
-            (areaState.area === "settings" && areaState.view !== "changelog")) && (
+          {(areaState.area === "inbox" || areaState.area === "settings") && (
             <div className="w-full min-w-0 space-y-4 sm:space-y-6">
               <div className="w-full min-w-0 min-h-[50vh]">
                 {areaState.area === "inbox" && (
@@ -929,20 +905,9 @@ function AdminDashboardInner({
                   </div>
                 )}
 
-                {areaState.area === "settings" && editSubTab === "audit" && (
+                {areaState.area === "settings" && (
                   <div className="w-full min-w-0">
                     <AdminAuditLogPanel isSuperadmin={isSuperadmin} />
-                  </div>
-                )}
-                {areaState.area === "settings" && editSubTab === "tools" && (
-                  <div className="w-full min-w-0">
-                    <AdminMaintenancePanel
-                      isSuperadmin={isSuperadmin}
-                      onRepaired={() => {
-                        data.invalidateRegattas();
-                        data.invalidateResults();
-                      }}
-                    />
                   </div>
                 )}
               </div>
@@ -970,11 +935,6 @@ function AdminDashboardInner({
             </div>
           )}
 
-          {areaState.area === "settings" && areaState.view === "changelog" && (
-            <div className="w-full min-w-0">
-              <AdminProductChangelogPanel auditHref="/admin?area=settings&view=audit" />
-            </div>
-          )}
           </>}
         </div>
 
@@ -996,7 +956,6 @@ function AdminDashboardInner({
             handleDeleteResult={results.handleDeleteResult}
           />
         )}
-      </main>
-    </div>
+    </AdminWorkspaceLayout>
   );
 }

@@ -292,28 +292,6 @@ export function AdminSidebar({
                     label: "Audit log",
                     current: settingsView === "audit",
                   },
-                  {
-                    key: "tools",
-                    href: areaHref({
-                      area: "settings",
-                      view: "tools",
-                      event: null,
-                      sheet: null,
-                    }),
-                    label: "Maintenance",
-                    current: settingsView === "tools",
-                  },
-                  {
-                    key: "changelog",
-                    href: areaHref({
-                      area: "settings",
-                      view: "changelog",
-                      event: null,
-                      sheet: null,
-                    }),
-                    label: "Release notes",
-                    current: settingsView === "changelog",
-                  },
                 ]
               : [];
 
@@ -452,8 +430,6 @@ export function adminPageTitle(area: AdminArea, view: string): string {
     return "Optimist analysis";
   }
   if (area === "settings") {
-    if (view === "changelog") return "Changelog";
-    if (view === "tools") return "Maintenance";
     return "Audit log";
   }
   return "Today";

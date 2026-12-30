@@ -12,7 +12,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Key metrics | SailorPath Admin",
+  title: "Metric definitions",
   description:
     "Playbook of KPIs SailorPath should track — definitions and why they matter.",
 };
@@ -29,7 +29,19 @@ export default async function AdminMetricsPage() {
 
   if (!isAdminHost(host)) notFound();
 
-  const ctx = await getAuthContext();
+  let ctx: Awaited<ReturnType<typeof getAuthContext>>;
+  try {
+    ctx = await getAuthContext();
+  } catch (error) {
+    console.error("[admin/metrics] Temporary error verifying admin session", error);
+    return (
+      <AdminSignInGate
+        reason="unavailable"
+        nextUrl={adminReturnUrl(host, "/admin/metrics")}
+        siteOrigin={adminLoginOrigin(host)}
+      />
+    );
+  }
   if (!ctx) {
     return (
       <AdminSignInGate

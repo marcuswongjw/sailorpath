@@ -10,7 +10,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminWorkspaceLayout } from "@/components/admin/AdminWorkspaceLayout";
 
 type MetricRow = {
   metric: string;
@@ -224,14 +224,11 @@ const SUPPORT: MetricRow[] = [
 
 export function AdminMetricsGuide() {
   return (
-    <div className="admin-canvas mx-auto grid w-full min-w-0 max-w-[100rem] flex-1 gap-5 px-3 py-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-6">
-      <nav
-        aria-label="Admin"
-        className="z-30 self-start rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
-      >
-        <AdminSidebar activeArea="insights" insightsView="metrics" />
-      </nav>
-      <main className="min-w-0 space-y-6">
+    <AdminWorkspaceLayout
+      title="Metric definitions"
+      sidebar={{ activeArea: "insights", insightsView: "metrics" }}
+    >
+      <div className="min-w-0 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/admin?area=insights&view=metrics"
@@ -251,9 +248,9 @@ export function AdminMetricsGuide() {
               <Target className="h-5 w-5 text-orange-600" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Key metrics to track
-              </h1>
+              </h2>
               <p className="text-[13px] text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
                 A playbook for SailorPath — what to measure, how to define it, and
                 why it matters. This page is documentation only (no heavy live
@@ -335,7 +332,7 @@ export function AdminMetricsGuide() {
             cards — not another full-table dashboard.
           </p>
         </section>
-      </main>
-    </div>
+      </div>
+    </AdminWorkspaceLayout>
   );
 }

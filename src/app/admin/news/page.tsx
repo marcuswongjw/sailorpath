@@ -10,25 +10,34 @@ import { adminLoginOrigin, adminReturnUrl, isAdminHost } from "@/lib/adminHost";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Editorial",
+};
+
 export default async function AdminNewsPage({
   searchParams,
 }: {
   searchParams: Promise<{ article?: string; error?: string; saved?: string }>;
 }) {
   const host = (await headers()).get("host") || "";
-  if (host.includes("sailorpath.com") && !host.includes("admin.sailorpath.com")) redirect("https://admin.sailorpath.com/admin/news");
+  const params = await searchParams;
+  const articleQuery = params.article
+    ? `?article=${encodeURIComponent(params.article)}`
+    : "";
+  const returnPath = `/admin/news${articleQuery}`;
+  if (host.includes("sailorpath.com") && !host.includes("admin.sailorpath.com")) redirect(`https://admin.sailorpath.com${returnPath}`);
   if (!isAdminHost(host)) notFound();
   let auth: Awaited<ReturnType<typeof getAuthContext>>;
   try {
     auth = await getAuthContext();
   } catch (error) {
     console.error("[admin/news] Temporary error verifying admin session", error);
-    return <AdminSignInGate reason="unavailable" nextUrl={adminReturnUrl(host, "/admin/news")} siteOrigin={adminLoginOrigin(host)} />;
+    return <AdminSignInGate reason="unavailable" nextUrl={adminReturnUrl(host, returnPath)} siteOrigin={adminLoginOrigin(host)} />;
   }
-  if (!auth) return <AdminSignInGate reason="unsigned" nextUrl={adminReturnUrl(host, "/admin/news")} siteOrigin={adminLoginOrigin(host)} />;
-  if (auth.role !== "superadmin") return <AdminSignInGate reason="forbidden" nextUrl={adminReturnUrl(host, "/admin/news")} siteOrigin={adminLoginOrigin(host)} />;
+  if (!auth) return <AdminSignInGate reason="unsigned" nextUrl={adminReturnUrl(host, returnPath)} siteOrigin={adminLoginOrigin(host)} />;
+  if (auth.role !== "superadmin") return <AdminSignInGate reason="forbidden" nextUrl={adminReturnUrl(host, returnPath)} siteOrigin={adminLoginOrigin(host)} />;
 
-  const { article: selectedId, error: queryError, saved: querySaved } = await searchParams;
+  const { article: selectedId, error: queryError, saved: querySaved } = params;
 
   let articles: AdminNewsWorkflowArticle[] = [];
   let loadError: string | null = null;

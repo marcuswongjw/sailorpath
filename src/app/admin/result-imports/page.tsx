@@ -6,6 +6,9 @@ import { AdminSignInGate } from "@/components/admin/AdminSignInGate";
 import { ResultsImportInbox } from "@/components/admin/ResultsImportInbox";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Source checks",
+};
 export default async function ResultsImportsPage() {
   const host = (await headers()).get("host") || "";
   if (host.includes("sailorpath.com") && !host.includes("admin.sailorpath.com")) redirect("https://admin.sailorpath.com/admin/result-imports");

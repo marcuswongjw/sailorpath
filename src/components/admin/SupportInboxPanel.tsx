@@ -11,6 +11,7 @@ import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { errorMessage } from "@/lib/errors";
 import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
 import { adminQueryKeys } from "@/components/admin/adminQueryKeys";
+import { AdminQueueStatus } from "@/components/admin/AdminQueueStatus";
 
 type Msg = {
   id: string;
@@ -61,6 +62,10 @@ export function SupportInboxPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
     }
   };
 
+  const markOpened = (message: Msg) => {
+    if (message.status === "new") void setStatus(message.id, "read");
+  };
+
   return (
     <div className="w-full min-w-0 space-y-4">
       <div className="glass-panel rounded-2xl border border-white/5 p-5 w-full">
@@ -90,14 +95,19 @@ export function SupportInboxPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
         ))}
       </div>
 
-      {loading && <p className="text-xs text-slate-500">Loading…</p>}
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      <AdminQueueStatus
+        loading={messagesQuery.isPending}
+        error={error}
+        onRetry={() => void messagesQuery.refetch()}
+        label="support messages"
+      />
 
       <div className="space-y-3 w-full">
         {messages.map((m) => (
           <div
             key={m.id}
             className="glass-card rounded-xl border border-white/5 p-4 w-full space-y-2"
+            onClick={() => markOpened(m)}
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div className="min-w-0">
@@ -136,15 +146,33 @@ export function SupportInboxPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
                 From: {m.pageUrl}
               </p>
             )}
-            {isSuperadmin && <SupportReplyComposer messageId={m.id} email={m.email} deliveries={m.deliveries} onUpdate={(sent) => {
-              if (sent) toast.success("Reply accepted by the email service.");
+            {isSuperadmin && <SupportReplyComposer messageId={m.id} email={m.email} deliveries={m.deliveries} onStart={() => markOpened(m)} onUpdate={(sent) => {
+              if (sent) {
+                toast.success("Reply accepted by the email service.");
+                markOpened(m);
+              }
               void queryClient.invalidateQueries({ queryKey: ["admin", "support"] });
               invalidateAdminSummaries(queryClient);
             }} />}
+            {m.status === "new" && isSuperadmin && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void setStatus(m.id, "read");
+                }}
+                className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[15px] font-bold text-slate-800"
+              >
+                Mark read
+              </button>
+            )}
             {m.status !== "resolved" && isSuperadmin && (
               <button
                 type="button"
-                onClick={() => void setStatus(m.id, "resolved")}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void setStatus(m.id, "resolved");
+                }}
                 className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-3 py-1.5 text-[15px] font-bold text-white"
               >
                 <CheckCircle className="h-3.5 w-3.5" />
