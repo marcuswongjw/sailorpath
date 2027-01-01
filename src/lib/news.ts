@@ -46,6 +46,22 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageUncropped?: boolean;
   }
 > = {
+  "sailor-spotlight-series": {
+    imageUrl: "/news/sailor-spotlight-series-cover.webp",
+    imageAlt:
+      "SailorPath graphic reading Sailor Spotlight: sailors' seasons, told through verified results. A new series on SailorPath.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
+  "sailor-spotlight-adison-ein": {
+    imageUrl: "/news/sailor-spotlight-adison-ein-cover.webp",
+    imageAlt:
+      "SailorPath graphic with the sail number THA 223915, the ILCA 4 class, and Adison Ein, Royal Varuna Yacht Club; not event photography.",
+    imageCaption: "",
+    imageCredit: "",
+    imageCreditUrl: null,
+  },
   "singapore-podiums-december-2026-asian-championships": {
     imageUrl: "/news/asian-championships-2026-cover.webp",
     imageAlt:
