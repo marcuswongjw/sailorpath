@@ -240,8 +240,16 @@ describe("OptimistSelectionView", () => {
 
     expect(screen.queryByText("SSF Selection Trials")).not.toBeInTheDocument();
     expect(screen.getByText("2027 Selection Policy for Optimist")).toBeInTheDocument();
-    expect(screen.getByText(/Amended 23 December 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/Amended 30 December 2026/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Official SSF policy PDF" })).toHaveAttribute(
+      "href",
+      "https://www.sailing.org.sg/file/jxixdwqla2via2ez"
+    );
     expect(screen.getByText("Born in 2015 or later")).toBeInTheDocument();
+    expect(screen.getByText("European team (up to 4 sailors)")).toBeInTheDocument();
+    expect(
+      screen.getByText(/places filled from left to right; a sailor already selected is skipped/)
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: "23rd Langkawi International Regatta 2027" })
     ).toBeInTheDocument();
@@ -262,6 +270,100 @@ describe("OptimistSelectionView", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: "Perth Training Camp 2027" })
+    ).toBeInTheDocument();
+  });
+
+  it("shows projected Europeans and Kosmos teams derived from the live 2027 series", () => {
+    mockUseAccount.mockReturnValue({
+      email: "member@example.com",
+      owned: [],
+      ready: true,
+    });
+
+    const scoreRow = {
+      sailorId: "m1",
+      name: "Kenji Tan",
+      gender: "M" as const,
+      birthYear: 2014,
+      eventScores: [],
+      raceScores: [],
+      grossScore: 12,
+      combinedScore: 12,
+      discardCount: 0,
+      eventsSailed: 1,
+    };
+
+    render(
+      <OptimistSelectionView
+        initialData={{
+          ...mockPayload,
+          season2027: {
+            bodrum: {
+              matched: [],
+              selectionStatus: {
+                usableRaceCount: 0,
+                discardCount: 0,
+                complete: false,
+                warnings: [],
+              },
+              combinedScores: [],
+              selected: [],
+            },
+            majors: {
+              matched: [
+                {
+                  def: {
+                    id: "opti-csc-2027",
+                    label: "CSC Optimist Championships 2027",
+                    dateFrom: "2027-01-23",
+                    dateTo: "2027-01-24",
+                    nameIncludes: ["csc optimist"],
+                  },
+                  regatta: null,
+                  matched: false,
+                },
+              ],
+              selectionStatus: {
+                usableRaceCount: 4,
+                discardCount: 0,
+                complete: false,
+                warnings: [],
+              },
+              combinedScores: [scoreRow],
+              worldsPartA: [{ ...scoreRow, slot: "Top male (Part A)" }],
+              europeans: [
+                {
+                  ...scoreRow,
+                  sailorId: "m2",
+                  name: "Aiden Lim",
+                  birthYear: 2015,
+                  slot: "Top male (Born 2015+)",
+                },
+              ],
+              kosmos: [
+                {
+                  ...scoreRow,
+                  sailorId: "m2",
+                  name: "Aiden Lim",
+                  birthYear: 2015,
+                  slot: "European team",
+                },
+                { ...scoreRow, slot: "Top male" },
+              ],
+            },
+          },
+        }}
+      />
+    );
+
+    fireEvent.click(screen.getByRole("tab", { name: /2027 Selection/i }));
+
+    expect(screen.getByText("Projected Europeans")).toBeInTheDocument();
+    expect(screen.getByText("Projected ROC Kosmos")).toBeInTheDocument();
+    expect(screen.getAllByText("Aiden Lim").length).toBeGreaterThan(0);
+    expect(screen.getByText("European team")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Projected ROC Kosmos places use the projected Europeans team/)
     ).toBeInTheDocument();
   });
 });

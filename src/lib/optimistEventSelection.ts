@@ -460,7 +460,7 @@ export function selectPerthCamp(ranked: CombinedSelectionRow[]): { picks: PerthP
   return { picks, notes };
 }
 
-/** 2027 SSF Optimist Gold Fleet qualifying events (Policy amended 23 Dec 2026). */
+/** 2027 SSF Optimist Gold Fleet qualifying events (Policy amended 30 Dec 2026). */
 export const OPTIMIST_2027_BODRUM_EVENTS: SelectionEventDef[] = [
   {
     id: "opti-csc-2027",
@@ -530,7 +530,7 @@ export function selectWorldsPartA2027(ranked: CombinedSelectionRow[]): QuotaPick
 }
 
 /**
- * 2027 IODA Optimist European Championship (amended 23 Dec 2026):
+ * 2027 IODA Optimist European Championship (amended 23 Dec 2026, policy footer 30 Dec 2026):
  * Top male & top female + top male & top female born in 2015 or later.
  * Sailors selected for Europeans are not eligible for Worlds (and vice versa).
  */
@@ -558,6 +558,56 @@ export function selectEuropeans2027(
   take("F", "Top female (Open)");
   take("M", "Top male (Born 2015+)", (r) => r.birthYear != null && r.birthYear >= 2015);
   take("F", "Top female (Born 2015+)", (r) => r.birthYear != null && r.birthYear >= 2015);
+
+  return picks.sort(compareCombinedSelectionRows);
+}
+
+/**
+ * 2027 ROC Kosmos (amended 30 Dec 2026): places filled left to right, skipping
+ * sailors already selected.
+ * (a) European team — projected sailors selected under d), up to 4
+ * (b) Top 2 males and top 2 females
+ * (c) Top male and top female born in 2014 or later
+ *
+ * Acceptances are unknown, so the projected Europeans team is treated as the
+ * European team. A sailor selected under d) who declines that place is not
+ * eligible; replacements under note 3 are discretionary and are not projected.
+ */
+export function selectKosmos2027(
+  ranked: CombinedSelectionRow[],
+  europeansTeam: readonly Pick<QuotaPick2027, "sailorId">[]
+): QuotaPick2027[] {
+  const used = new Set<string>();
+  const picks: QuotaPick2027[] = [];
+  const europeansIds = new Set(europeansTeam.map((pick) => pick.sailorId));
+
+  for (const row of ranked) {
+    if (!europeansIds.has(row.sailorId) || used.has(row.sailorId)) continue;
+    used.add(row.sailorId);
+    picks.push({ ...row, slot: "European team" });
+    if (picks.length >= 4) break;
+  }
+
+  const take = (
+    gender: "M" | "F",
+    count: number,
+    slot: string,
+    predicate: (r: CombinedSelectionRow) => boolean = () => true
+  ) => {
+    let taken = 0;
+    for (const row of ranked) {
+      if (taken >= count) break;
+      if (row.gender !== gender || used.has(row.sailorId) || !predicate(row)) continue;
+      used.add(row.sailorId);
+      picks.push({ ...row, slot });
+      taken++;
+    }
+  };
+
+  take("M", 2, "Top male");
+  take("F", 2, "Top female");
+  take("M", 1, "Top male (Born 2014+)", (r) => r.birthYear != null && r.birthYear >= 2014);
+  take("F", 1, "Top female (Born 2014+)", (r) => r.birthYear != null && r.birthYear >= 2014);
 
   return picks.sort(compareCombinedSelectionRows);
 }

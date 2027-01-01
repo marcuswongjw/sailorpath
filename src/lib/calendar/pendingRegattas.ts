@@ -63,7 +63,7 @@ export const PENDING_REGATTAS: readonly PendingRegatta[] = [
     organizer: "The R.O.C.",
     officialUrl: "https://www.regattaofchampions.com/",
     notice:
-      "SSF 2027 Optimist Gold Fleet self-funded campaign (top 3 males and top 3 females open, plus top 2 males and top 2 females born in 2014 or later, selected via CSC Optimist Championships, Pulau Ujong Regatta, and SYSC 2027).",
+      "SSF 2027 Optimist Gold Fleet self-funded campaign. Places are filled left to right from the European team (up to 4 sailors who accepted a place under the Europeans policy), then the top 2 males and top 2 females, then the top male and top female born in 2014 or later. A sailor already selected is skipped. Ranked by lowest combined race scores at CSC Optimist Championships, Pulau Ujong Regatta, and SYSC 2027.",
   },
   {
     slug: "pesta-sukan-regatta-2027",

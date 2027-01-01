@@ -4,8 +4,12 @@ import {
   combinedRaceDiscardCount,
   matchSelectionEvents,
   selectAsianOceaniaTeam,
+  selectEuropeans2027,
+  selectKosmos2027,
   selectPerthCamp,
+  selectWorldsPartA2027,
   OPTIMIST_2026_SELECTION_EVENTS,
+  type CombinedSelectionRow,
 } from "./optimistEventSelection";
 import type { RegattaRecord, RegattaResultRecord, SailorRecord } from "./ranking";
 
@@ -309,5 +313,97 @@ describe("selectPerthCamp", () => {
     expect(picks.filter((p) => p.bucket === "by2015").length).toBeLessThanOrEqual(
       4
     );
+  });
+});
+
+function rankedRow(
+  sailorId: string,
+  gender: "M" | "F",
+  birthYear: number,
+  combinedScore: number
+): CombinedSelectionRow {
+  return {
+    sailorId,
+    name: sailorId,
+    gender,
+    birthYear,
+    eventScores: [],
+    raceScores: [],
+    grossScore: combinedScore,
+    combinedScore,
+    discardCount: 0,
+    eventsSailed: 1,
+  };
+}
+
+describe("2027 Optimist Europeans and ROC Kosmos allocation", () => {
+  const ranked: CombinedSelectionRow[] = [
+    rankedRow("m2013", "M", 2013, 10),
+    rankedRow("f2013", "F", 2013, 11),
+    rankedRow("m2014a", "M", 2014, 12),
+    rankedRow("f2014a", "F", 2014, 13),
+    rankedRow("m2015", "M", 2015, 14),
+    rankedRow("f2015", "F", 2015, 15),
+    rankedRow("m2014b", "M", 2014, 16),
+    rankedRow("f2014b", "F", 2014, 17),
+    rankedRow("m2016", "M", 2016, 18),
+    rankedRow("f2016", "F", 2016, 19),
+  ];
+
+  it("gives Europeans extra places to sailors born in 2015 or later", () => {
+    const picks = selectEuropeans2027(ranked);
+    expect(picks.map((p) => [p.sailorId, p.slot])).toEqual([
+      ["m2013", "Top male (Open)"],
+      ["f2013", "Top female (Open)"],
+      ["m2015", "Top male (Born 2015+)"],
+      ["f2015", "Top female (Born 2015+)"],
+    ]);
+    expect(picks.some((p) => p.sailorId === "m2014a" || p.sailorId === "f2014a")).toBe(
+      false
+    );
+  });
+
+  it("fills Kosmos left to right from the projected Europeans team and skips sailors already selected", () => {
+    const worlds = selectWorldsPartA2027(ranked);
+    const europeans = selectEuropeans2027(
+      ranked,
+      new Set(worlds.map((p) => p.sailorId))
+    );
+    const kosmos = selectKosmos2027(ranked, europeans);
+
+    expect(europeans.map((p) => p.sailorId)).toEqual([
+      "m2014a",
+      "f2014a",
+      "m2015",
+      "f2015",
+    ]);
+    expect(kosmos.map((p) => [p.sailorId, p.slot])).toEqual([
+      ["m2013", "Top male"],
+      ["f2013", "Top female"],
+      ["m2014a", "European team"],
+      ["f2014a", "European team"],
+      ["m2015", "European team"],
+      ["f2015", "European team"],
+      ["m2014b", "Top male"],
+      ["f2014b", "Top female"],
+      ["m2016", "Top male (Born 2014+)"],
+      ["f2016", "Top female (Born 2014+)"],
+    ]);
+  });
+
+  it("does not invent European-team replacements when fewer than four sailors are projected", () => {
+    const europeans = selectEuropeans2027(ranked).slice(0, 2);
+    const kosmos = selectKosmos2027(ranked, europeans);
+    expect(kosmos.filter((p) => p.slot === "European team")).toHaveLength(2);
+    expect(kosmos.map((p) => p.sailorId)).toEqual([
+      "m2013",
+      "f2013",
+      "m2014a",
+      "f2014a",
+      "m2015",
+      "f2015",
+      "m2014b",
+      "f2014b",
+    ]);
   });
 });

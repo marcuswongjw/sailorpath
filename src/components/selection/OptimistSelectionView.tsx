@@ -956,31 +956,83 @@ export function OptimistSelectionView({
                     </div>
 
                     {activeSeries.combinedScores.length > 0 ? (
-                      <div className="rounded-xl border border-[var(--sp-cool-veil)] overflow-hidden">
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs border-collapse">
-                            <thead className="bg-[var(--sp-sailcloth)] text-[11px] uppercase tracking-wider text-[var(--sp-slate-soft)]">
-                              <tr>
-                                <th className="px-3 py-2.5 w-10">#</th>
-                                <th className="px-3 py-2.5">Sailor</th>
-                                <th className="px-3 py-2.5 text-center">Gender</th>
-                                <th className="px-3 py-2.5 text-center">Born</th>
-                                <th className="px-3 py-2.5 text-right">Nett</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[var(--sp-cool-veil)]">
-                              {activeSeries.combinedScores.slice(0, 15).map((row, i) => (
-                                <tr key={row.sailorId}>
-                                  <td className="px-3 py-2 font-mono text-[var(--sp-slate-soft)]">#{i + 1}</td>
-                                  <td className="px-3 py-2 font-bold text-[var(--sp-harbour-shadow)]">{row.name}</td>
-                                  <td className="px-3 py-2 text-center">{row.gender || "—"}</td>
-                                  <td className="px-3 py-2 text-center font-mono">{row.birthYear || "—"}</td>
-                                  <td className="px-3 py-2 text-right font-mono font-bold text-[var(--sp-harbour-shadow)]">{row.combinedScore}</td>
+                      <div className="space-y-4">
+                        <div className="rounded-xl border border-[var(--sp-cool-veil)] overflow-hidden">
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs border-collapse">
+                              <thead className="bg-[var(--sp-sailcloth)] text-[11px] uppercase tracking-wider text-[var(--sp-slate-soft)]">
+                                <tr>
+                                  <th className="px-3 py-2.5 w-10">#</th>
+                                  <th className="px-3 py-2.5">Sailor</th>
+                                  <th className="px-3 py-2.5 text-center">Gender</th>
+                                  <th className="px-3 py-2.5 text-center">Born</th>
+                                  <th className="px-3 py-2.5 text-right">Nett</th>
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                              </thead>
+                              <tbody className="divide-y divide-[var(--sp-cool-veil)]">
+                                {activeSeries.combinedScores.slice(0, 15).map((row, i) => (
+                                  <tr key={row.sailorId}>
+                                    <td className="px-3 py-2 font-mono text-[var(--sp-slate-soft)]">#{i + 1}</td>
+                                    <td className="px-3 py-2 font-bold text-[var(--sp-harbour-shadow)]">{row.name}</td>
+                                    <td className="px-3 py-2 text-center">{row.gender || "—"}</td>
+                                    <td className="px-3 py-2 text-center font-mono">{row.birthYear || "—"}</td>
+                                    <td className="px-3 py-2 text-right font-mono font-bold text-[var(--sp-harbour-shadow)]">{row.combinedScore}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
+                        {series2027Tab === "majors" && season2027 && (
+                          <div className="space-y-3">
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                              {(
+                                [
+                                  ["Worlds Part A", season2027.majors.worldsPartA],
+                                  ["Europeans", season2027.majors.europeans],
+                                  ["ROC Kosmos", season2027.majors.kosmos],
+                                ] as const
+                              ).map(([title, picks]) => (
+                                <div
+                                  key={title}
+                                  className="rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)] p-3 space-y-2"
+                                >
+                                  <p className="text-[11px] font-black uppercase tracking-wider text-[var(--sp-harbour-shadow)]">
+                                    Projected {title}
+                                  </p>
+                                  {picks.length > 0 ? (
+                                    <ul className="space-y-1.5">
+                                      {picks.map((pick) => (
+                                        <li
+                                          key={`${title}-${pick.sailorId}`}
+                                          className="flex items-start justify-between gap-2 text-xs"
+                                        >
+                                          <span className="font-bold text-[var(--sp-harbour-shadow)]">
+                                            {pick.name}
+                                          </span>
+                                          <span className="text-[11px] text-[var(--sp-slate-soft)] text-right">
+                                            {pick.slot}
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : (
+                                    <p className="text-xs text-[var(--sp-slate-soft)]">
+                                      No projected places yet.
+                                    </p>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                            <p className="text-xs text-[var(--sp-slate-soft)] leading-relaxed">
+                              Projected ROC Kosmos places use the projected Europeans team.
+                              Acceptances are not known yet: a sailor selected for Europeans who
+                              does not accept that place is not eligible for Kosmos, and SSF may
+                              invite the next sailor of the same gender if the European team is
+                              short or a sailor declines the Kosmos invitation.
+                            </p>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <p className="text-xs text-[var(--sp-slate-soft)]">
