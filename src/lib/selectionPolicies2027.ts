@@ -62,6 +62,7 @@ export type ClassSelectionPolicy2027 = {
   authority: string;
   issuedDate: string;
   policyHref: string;
+  officialPolicyUrl?: string;
   summary: string;
   keyTrialSchedule: SelectionTrialScheduleItem2027[];
   campaigns: SelectionPolicyCampaign2027[];
@@ -710,8 +711,9 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
   classId: "optimist",
   classLabel: "Optimist",
   authority: "Singapore Sailing Federation",
-  issuedDate: "13 November 2026 (Amended 23 December 2026)",
+  issuedDate: "13 November 2026 (Amended 30 December 2026)",
   policyHref: "/sg/optimist/selection",
+  officialPolicyUrl: "https://www.sailing.org.sg/file/jxixdwqla2via2ez",
   summary:
     "Six 2027 international and training camp campaigns covering 23rd Langkawi International Regatta, 15th Bodrum International Optimist Regatta (Europe Training Camp), IODA Optimist World Championship, IODA Optimist European Championship, ROC Kosmos, and Perth Training Camp.",
   keyTrialSchedule: [
@@ -1002,14 +1004,18 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
           fleetOrClassNote: "Sailed in the Optimist Gold Fleet",
           quotas: [
             {
-              label: "Top 3 males and top 3 females",
+              label: "European team (up to 4 sailors)",
             },
             {
               label: "Top 2 males and top 2 females",
+            },
+            {
+              label: "Top male and top female",
               ageRule: "Born in 2014 or later",
             },
           ],
-          scoringRule: "Lowest combined race scores",
+          scoringRule:
+            "Lowest combined race scores (places filled from left to right; a sailor already selected is skipped)",
           events: [
             {
               selectionEventId: "opti-csc-2027",
@@ -1030,11 +1036,14 @@ export const OPTIMIST_2027_SELECTION_POLICY: ClassSelectionPolicy2027 = {
               calendarSlug: "sysc-2027",
             },
           ],
+          restrictionNote:
+            "The European team is the sailors who have accepted their place on the IODA Optimist European Championship team under d). A sailor selected under d) who does not accept that place is not eligible for ROC Kosmos.",
         },
       ],
       notes: [
         "This document shall be read together with the guidelines in the Standard Selection Policy.",
         "The intended travel period is TBC.",
+        "The European team is the sailors who have accepted their place on the IODA Optimist European Championship team under d). A sailor selected under d) who does not accept that place is not eligible for ROC Kosmos. If the European team has fewer than four sailors, or a sailor in it declines the ROC Kosmos invitation, the next highest-ranked sailor of the same gender may be invited.",
       ],
     },
     {

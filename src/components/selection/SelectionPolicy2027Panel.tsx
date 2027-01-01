@@ -275,6 +275,17 @@ export function SelectionPolicy2027Panel({
           </div>
 
           <div className="shrink-0 flex flex-wrap items-center gap-2">
+            {policy.officialPolicyUrl && (
+              <a
+                href={policy.officialPolicyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sp-harbour-teal)]/30 bg-[var(--sp-aqua-mist)] px-3.5 py-2 text-xs font-bold text-[var(--sp-harbour-shadow)] hover:border-[var(--sp-harbour-teal)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-harbour-teal)]"
+              >
+                <FileText className="h-3.5 w-3.5 text-[var(--sp-harbour-teal)]" aria-hidden="true" />
+                <span>Official SSF policy PDF</span>
+              </a>
+            )}
             <Link
               href={`/calendar?class=${policy.classId}&trials=1`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--sp-cool-veil)] bg-[var(--sp-sailcloth)] px-3.5 py-2 text-xs font-bold text-[var(--sp-harbour-shadow)] hover:border-[var(--sp-harbour-teal)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sp-harbour-teal)]"

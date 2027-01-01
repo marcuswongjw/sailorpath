@@ -15,6 +15,7 @@ import {
   selectAsianOceaniaTeam,
   selectBodrumCamp2027,
   selectEuropeans2027,
+  selectKosmos2027,
   selectPerthCamp,
   selectWorldsPartA2027,
   type CampaignDef,
@@ -45,6 +46,7 @@ export type OptimistSelection2027Payload = {
     combinedScores: CombinedSelectionRow[];
     worldsPartA: QuotaPick2027[];
     europeans: QuotaPick2027[];
+    kosmos: QuotaPick2027[];
   };
 };
 
@@ -161,6 +163,7 @@ export async function computeOptimistSelectionData(): Promise<OptimistSelectionP
       majorsScores2027,
       new Set(worldsPartA2027.map((p) => p.sailorId))
     );
+    const kosmos2027 = selectKosmos2027(majorsScores2027, europeans2027);
 
     return {
       matched,
@@ -185,6 +188,7 @@ export async function computeOptimistSelectionData(): Promise<OptimistSelectionP
           combinedScores: majorsScores2027,
           worldsPartA: worldsPartA2027,
           europeans: europeans2027,
+          kosmos: kosmos2027,
         },
       },
     };
@@ -221,7 +225,7 @@ export async function computeOptimistSelectionData(): Promise<OptimistSelectionP
 
 const cachedOptimistSelectionData = unstable_cache(
   computeOptimistSelectionData,
-  ["optimist-selection-2026"],
+  ["optimist-selection-2027-kosmos"],
   {
     tags: [CACHE_TAG_FLEET_RANKINGS, CACHE_TAG_PUBLIC_REGATTAS],
     revalidate: PUBLIC_EXPENSIVE_DATA_REVALIDATE_SECONDS,

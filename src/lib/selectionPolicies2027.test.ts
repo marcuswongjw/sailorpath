@@ -112,12 +112,26 @@ describe("2027 SSF selection policies", () => {
     expect(optiWorlds?.pathways).toHaveLength(2);
     expect(optiWorlds?.pathways[1].restrictionNote).toContain("30 March 2027");
 
-    // Optimist European Championship 2027 amended 23 Dec 2026: born in 2015 or later
-    expect(OPTIMIST_2027_SELECTION_POLICY.issuedDate).toContain("Amended 23 December 2026");
+    // Optimist policy amended 30 Dec 2026: Europeans born 2015+, Kosmos left-to-right fill
+    expect(OPTIMIST_2027_SELECTION_POLICY.issuedDate).toContain("Amended 30 December 2026");
+    expect(OPTIMIST_2027_SELECTION_POLICY.officialPolicyUrl).toBe(
+      "https://www.sailing.org.sg/file/jxixdwqla2via2ez"
+    );
     const optiEuropeans = OPTIMIST_2027_SELECTION_POLICY.campaigns.find(
       (c) => c.id === "opti-europeans-2027-campaign"
     );
     expect(optiEuropeans?.pathways[0].quotas[1].ageRule).toBe("Born in 2015 or later");
+    const optiKosmos = OPTIMIST_2027_SELECTION_POLICY.campaigns.find(
+      (c) => c.id === "opti-roc-kosmos-2027-campaign"
+    );
+    expect(optiKosmos?.pathways[0].quotas.map((q) => q.label)).toEqual([
+      "European team (up to 4 sailors)",
+      "Top 2 males and top 2 females",
+      "Top male and top female",
+    ]);
+    expect(optiKosmos?.pathways[0].quotas[2].ageRule).toBe("Born in 2014 or later");
+    expect(optiKosmos?.pathways[0].scoringRule).toContain("left to right");
+    expect(optiKosmos?.notes[2]).toContain("does not accept that place is not eligible");
 
     // Optimist Perth Camp 2027 ranking date & birth years 2014/2015/2016
     const optiPerth = OPTIMIST_2027_SELECTION_POLICY.campaigns.find(
