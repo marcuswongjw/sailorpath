@@ -37,13 +37,24 @@ export function readTelegramNewsChatId(env: Env = process.env): string | null {
   return value ? value : null;
 }
 
+function isProductionDeployment(env: Env): boolean {
+  const vercelEnv = env.VERCEL_ENV?.trim();
+  return !vercelEnv || vercelEnv === "production";
+}
+
 export function telegramNewsAutopostEnabled(env: Env = process.env): boolean {
   if (!readTelegramNewsChatId(env)) return false;
   const toggle = env[TELEGRAM_NEWS_AUTOPOST_ENV]?.trim().toLowerCase();
   if (toggle === "0" || toggle === "false" || toggle === "off") return false;
-  const vercelEnv = env.VERCEL_ENV?.trim();
-  if (vercelEnv && vercelEnv !== "production") return false;
-  return true;
+  return isProductionDeployment(env);
+}
+
+/**
+ * Admin "Send to Telegram" button: ignores TELEGRAM_NEWS_AUTOPOST (it pauses
+ * automatic posts only) but still needs a chat id and a production deploy.
+ */
+export function telegramNewsManualSendEnabled(env: Env = process.env): boolean {
+  return Boolean(readTelegramNewsChatId(env)) && isProductionDeployment(env);
 }
 
 /** Same requirement as `isTelegramBotConfigured`, but reads the given env. */
@@ -143,10 +154,13 @@ export type TelegramNewsResult =
  */
 export async function publishNewsArticleToTelegram(
   article: TelegramNewsArticle,
-  options: { env?: Env; fetchImpl?: FetchLike } = {}
+  options: { env?: Env; fetchImpl?: FetchLike; manual?: boolean } = {}
 ): Promise<TelegramNewsResult> {
   const env = options.env ?? process.env;
-  if (!telegramNewsAutopostEnabled(env)) return "skipped_disabled";
+  const enabled = options.manual
+    ? telegramNewsManualSendEnabled(env)
+    : telegramNewsAutopostEnabled(env);
+  if (!enabled) return "skipped_disabled";
   const token = telegramBotToken(env);
   if (!token) return "skipped_bot";
   const fetchImpl = options.fetchImpl ?? fetch;

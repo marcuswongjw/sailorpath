@@ -13,7 +13,12 @@ import {
   type EditorialStatus,
 } from "@/lib/editorialWorkflow";
 import { revalidatePublicNews } from "@/lib/revalidatePublic";
-import { announceNewsArticleToTelegram } from "@/lib/telegram/bot/news";
+import {
+  announceNewsArticleToTelegram,
+  publishNewsArticleToTelegram,
+  telegramNewsManualSendEnabled,
+} from "@/lib/telegram/bot/news";
+import { newsArticleCoverImageUrl } from "@/lib/news";
 
 function valuesFromForm(formData: FormData) {
   return {
@@ -218,5 +223,75 @@ export async function updateEditorialArticle(formData: FormData) {
     targetUrl = routeForArticle(id, { error: message });
   }
 
+  redirect(targetUrl);
+}
+
+/**
+ * "Send to Telegram" on a published article. Sends the saved version to the
+ * channel once; the result is reported back on the edit page.
+ */
+export async function sendArticleToTelegram(formData: FormData) {
+  const auth = await requireSuperadmin();
+  const id = String(formData.get("id") ?? "").trim();
+  if (!id || id === "new") {
+    redirect(routeForArticle("new", { error: "Publish the article before sending it to Telegram." }));
+  }
+  let targetUrl: string;
+  try {
+    const [article] = await withDatabaseRetry(
+      () =>
+        db
+          .select({
+            id: newsArticles.id,
+            slug: newsArticles.slug,
+            title: newsArticles.title,
+            summary: newsArticles.summary,
+            status: newsArticles.status,
+          })
+          .from(newsArticles)
+          .where(eq(newsArticles.id, id))
+          .limit(1),
+      { label: "admin.news.telegram.lookup" }
+    );
+    if (!article) throw new Error("editorial article not found");
+    if (article.status !== "published") {
+      throw new Error("Publish the article before sending it to Telegram.");
+    }
+    if (!telegramNewsManualSendEnabled()) {
+      throw new Error("Telegram news posting is not configured (TELEGRAM_NEWS_CHAT_ID).");
+    }
+    const result = await publishNewsArticleToTelegram(
+      {
+        slug: article.slug,
+        title: article.title,
+        summary: article.summary,
+        imageUrl: newsArticleCoverImageUrl(article.slug),
+      },
+      { manual: true }
+    );
+    if (result === "failed") {
+      throw new Error("Telegram rejected the post. Check the Vercel logs for [telegram] news post failed.");
+    }
+    if (result === "skipped_disabled" || result === "skipped_bot") {
+      throw new Error("Telegram bot is not configured for news posts.");
+    }
+    void logAdminChange({
+      actorUserId: auth.userId,
+      actorEmail: auth.email,
+      action: "editorial_telegram_send",
+      entityType: "news_article",
+      entityId: article.id,
+      entityLabel: article.slug,
+      summary: `Sent ${article.title} to Telegram`,
+      details: { result },
+      source: "/admin/news",
+    });
+    targetUrl = routeForArticle(article.id, {
+      saved: result === "sent" ? "Sent to Telegram with the cover photo." : "Sent to Telegram as a text post.",
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to send to Telegram";
+    targetUrl = routeForArticle(id, { error: message });
+  }
   redirect(targetUrl);
 }

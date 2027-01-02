@@ -33,6 +33,14 @@ outage cannot fail or slow down the publish action. Failures are logged as
 3. Redeploy (or "Redeploy" the latest deployment) so the new variable is
    picked up.
 
+## Sending existing articles
+
+Open a published article in Admin → News and press **Send to Telegram**. It
+posts the saved version (same photo/text rules) and reports the result at the
+top of the page. The button only appears for published articles and works even
+when auto-post is paused with `TELEGRAM_NEWS_AUTOPOST=0`. Each press posts
+again, so press it once per article.
+
 ## Controls
 
 | Variable | Effect |
@@ -52,6 +60,7 @@ messaged by article publishes.
 
 - `src/lib/telegram/bot/news.ts`: message building, photo/text sending,
   `announceNewsArticleToTelegram`.
-- `src/app/admin/news/actions.ts`: server-action publish paths.
+- `src/app/admin/news/actions.ts`: server-action publish paths and
+  `sendArticleToTelegram`.
 - `src/app/api/admin/news/route.ts`: JSON API publish paths.
 - `src/lib/telegram/bot/news.test.ts`: tests.

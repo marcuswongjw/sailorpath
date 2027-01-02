@@ -6,6 +6,7 @@ import { AdminNewsWorkflow, type AdminNewsWorkflowArticle } from "./AdminNewsWor
 vi.mock("@/app/admin/news/actions", () => ({
   createEditorialDraft: vi.fn(),
   updateEditorialArticle: vi.fn(),
+  sendArticleToTelegram: vi.fn(),
 }));
 
 const first: AdminNewsWorkflowArticle = {
@@ -53,6 +54,13 @@ describe("AdminNewsWorkflow", () => {
     render(<AdminNewsWorkflow articles={[selected]} selected={selected} />);
     expect(screen.getByRole("button", { name: "Save as draft" })).toHaveValue("save_draft");
     expect(screen.getByRole("button", { name: status === "published" ? "Update published" : "Publish" })).toHaveValue("publish");
+  });
+  it("offers Send to Telegram only for published articles", () => {
+    const published = { ...first, status: "published" as const };
+    const { rerender } = render(<AdminNewsWorkflow articles={[published]} selected={published} />);
+    expect(screen.getByRole("button", { name: "Send to Telegram" })).toBeInTheDocument();
+    rerender(<AdminNewsWorkflow articles={[first]} selected={first} />);
+    expect(screen.queryByRole("button", { name: "Send to Telegram" })).toBeNull();
   });
 
   it("announces save errors and successful mutations", () => {

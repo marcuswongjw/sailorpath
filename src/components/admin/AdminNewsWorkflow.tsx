@@ -6,6 +6,7 @@ import { AdminWorkspaceLayout } from "./AdminWorkspaceLayout";
 import { confirmAdminLeave, setAdminLeaveGuard } from "./adminLeaveGuard";
 import {
   createEditorialDraft,
+  sendArticleToTelegram,
   updateEditorialArticle,
 } from "@/app/admin/news/actions";
 
@@ -378,6 +379,16 @@ export function AdminNewsWorkflow({
                     ? "Update published"
                     : "Publish"}
                 </button>
+                {selected?.status === "published" ? (
+                  <button
+                    type="submit"
+                    formAction={sendArticleToTelegram}
+                    formNoValidate
+                    className="rounded-xl border border-[#229ED9] px-4 py-2.5 text-sm font-bold text-[#1b7fb0] hover:bg-sky-50"
+                  >
+                    Send to Telegram
+                  </button>
+                ) : null}
                 {selected?.status === "draft" ? (
                   <button
                     type="submit"
@@ -403,7 +414,9 @@ export function AdminNewsWorkflow({
                 Save as draft keeps the article private inside Editorial.
                 Publishing records the reviewing administrator and timestamp,
                 invalidates the public Updates cache, and makes the article live
-                on /news.
+                on /news. A newly published article is also posted to the
+                Telegram channel once. Send to Telegram re-posts the saved
+                version now.
               </p>
             </form>
           </section>

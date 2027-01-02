@@ -13,6 +13,7 @@ import {
   newsArticleUrl,
   publishNewsArticleToTelegram,
   telegramNewsAutopostEnabled,
+  telegramNewsManualSendEnabled,
 } from "./news";
 
 const BOT_ENV = {
@@ -53,6 +54,12 @@ describe("telegramNewsAutopostEnabled", () => {
     expect(
       telegramNewsAutopostEnabled({ TELEGRAM_NEWS_CHAT_ID: "@sailorpath", TELEGRAM_NEWS_AUTOPOST: "0" })
     ).toBe(false);
+  });
+  it("keeps manual send available when autopost is paused", () => {
+    const env = { TELEGRAM_NEWS_CHAT_ID: "@sailorpath", TELEGRAM_NEWS_AUTOPOST: "0" };
+    expect(telegramNewsAutopostEnabled(env)).toBe(false);
+    expect(telegramNewsManualSendEnabled(env)).toBe(true);
+    expect(telegramNewsManualSendEnabled({})).toBe(false);
   });
 });
 
@@ -126,6 +133,28 @@ describe("publishNewsArticleToTelegram", () => {
     const [url, init] = fetchImpl.mock.calls[1] as unknown as [string, RequestInit];
     expect(url).toBe("https://api.telegram.org/bot123:abc/sendMessage");
     expect(JSON.parse(String(init.body)).chat_id).toBe("-100123");
+  });
+  it("manual send ignores the autopost pause but not missing config", async () => {
+    const fetchImpl = vi.fn(async () => telegramResponse(true));
+    const paused = {
+      ...BOT_ENV,
+      TELEGRAM_NEWS_CHAT_ID: "@sailorpath",
+      TELEGRAM_NEWS_AUTOPOST: "0",
+      VERCEL_ENV: "production",
+    };
+    await expect(
+      publishNewsArticleToTelegram(article, { env: paused, fetchImpl })
+    ).resolves.toBe("skipped_disabled");
+    await expect(
+      publishNewsArticleToTelegram(article, { env: paused, fetchImpl, manual: true })
+    ).resolves.toBe("sent_text");
+    await expect(
+      publishNewsArticleToTelegram(article, {
+        env: { ...paused, VERCEL_ENV: "preview" },
+        fetchImpl,
+        manual: true,
+      })
+    ).resolves.toBe("skipped_disabled");
   });
   it("reports failure without throwing", async () => {
     const fetchImpl = vi.fn(async () => telegramResponse(false, "chat not found"));
