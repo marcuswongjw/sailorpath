@@ -1614,7 +1614,7 @@ async function queryPublishedOptimistSnapshot(): Promise<OptimistRankingSnapshot
  */
 const getCachedPublishedOptimistSnapshot = unstable_cache(
   async () => encodeServerSnapshot(await queryPublishedOptimistSnapshot()),
-  ["published-optimist-snapshot-v5-2027-1h-ssf"],
+  ["published-optimist-snapshot-v6-2027-1h-ssf-silver"],
   {
     revalidate: PUBLIC_EXPENSIVE_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_FLEET_RANKINGS],
@@ -1772,7 +1772,7 @@ const getCachedOptimistRankingBoards = unstable_cache(
       }
       return encoded;
     }),
-  ["optimist-ranking-boards-v3-2027-1h-ssf"],
+  ["optimist-ranking-boards-v4-2027-1h-ssf-silver"],
   { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [CACHE_TAG_FLEET_RANKINGS] }
 );
 
