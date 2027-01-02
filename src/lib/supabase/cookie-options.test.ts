@@ -114,7 +114,7 @@ describe("safeAuthNext", () => {
 
 describe("Telegram callback consumer normalization", () => {
   beforeEach(() => {
-    callback.complete.mockReset().mockResolvedValue({ status: "signed-in", userId: "test-user" });
+    callback.complete.mockReset().mockResolvedValue({ status: "signed-in", userId: "test-user", created: true });
     callback.transaction.mockReset();
     callback.setCookie.mockReset();
   });
@@ -131,7 +131,9 @@ describe("Telegram callback consumer normalization", () => {
     const request = new NextRequest("https://sailorpath-git-feature.vercel.app/auth/telegram/callback?code=test&state=test");
     const response = await telegramCallback(request);
     expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe(`https://sailorpath-git-feature.vercel.app${expected}`);
+    const marked = new URL(`https://sailorpath-git-feature.vercel.app${expected}`);
+    marked.searchParams.set("sp_auth", "new.telegram");
+    expect(response.headers.get("location")).toBe(marked.toString());
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(callback.complete).toHaveBeenCalledTimes(1);
   });
@@ -140,5 +142,6 @@ describe("Telegram callback consumer normalization", () => {
     callback.transaction.mockReturnValue({ mode: "login", next: "https://admin.sailorpath.com/admin#settings", state: "test", verifier: "test", nonce: "test", botAccess: false });
     const response = await telegramCallback(new NextRequest("https://sailorpath.com/auth/telegram/callback?code=test&state=test"));
     expect(response.headers.get("location")).toBe("https://admin.sailorpath.com/admin#settings");
+    expect(response.headers.get("location")).not.toContain("sp_auth");
   });
 });

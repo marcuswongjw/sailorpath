@@ -9,6 +9,8 @@
 export const AUTH_RETURN_PARAM = "sp_auth";
 
 export type AuthReturnKind = "new" | "returning";
+export type AuthProvider = "google" | "telegram";
+export type AuthReturnMarker = { kind: AuthReturnKind; provider: AuthProvider };
 
 /** A provider sign-in that created the account moments ago. */
 export const FRESH_ACCOUNT_WINDOW_MS = 5 * 60_000;
@@ -38,7 +40,8 @@ export function authReturnKindFor(
 export function withAuthReturn(
   origin: string,
   next: string,
-  kind: AuthReturnKind
+  kind: AuthReturnKind,
+  provider: AuthProvider = "google"
 ): string {
   let url: URL;
   try {
@@ -47,12 +50,24 @@ export function withAuthReturn(
     return next;
   }
   if (url.origin !== new URL(origin).origin) return next;
-  url.searchParams.set(AUTH_RETURN_PARAM, kind);
+  url.searchParams.set(
+    AUTH_RETURN_PARAM,
+    provider === "google" ? kind : `${kind}.${provider}`
+  );
   return url.toString();
 }
 
-/** Read the marker from a query string; unknown values are ignored. */
-export function readAuthReturn(search: string): AuthReturnKind | null {
+/**
+ * Read the marker from a query string; unknown values are ignored.
+ * `new` / `returning` is the Google form; Telegram appends `.telegram`.
+ */
+export function readAuthReturn(search: string): AuthReturnMarker | null {
   const value = new URLSearchParams(search).get(AUTH_RETURN_PARAM);
-  return value === "new" || value === "returning" ? value : null;
+  if (!value) return null;
+  const [kind, provider, extra] = value.split(".");
+  if (extra !== undefined) return null;
+  if (kind !== "new" && kind !== "returning") return null;
+  if (provider === undefined) return { kind, provider: "google" };
+  if (provider !== "telegram") return null;
+  return { kind, provider };
 }

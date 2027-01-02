@@ -17,7 +17,7 @@ export async function completeTelegramSignIn(input: {
   mode: "login" | "link";
   sessionUserId: string | null;
   claims: TelegramIdTokenClaims;
-}): Promise<{ status: "signed-in" | "linked"; userId: string }> {
+}): Promise<{ status: "signed-in" | "linked"; userId: string; created: boolean }> {
   const linked = await findBySub(input.claims.sub);
   const sessionLink = input.sessionUserId ? await findByUser(input.sessionUserId) : null;
   const decision = decideTelegramAccount({
@@ -34,9 +34,10 @@ export async function completeTelegramSignIn(input: {
 
   if (decision.action === "link") {
     await linkTelegram(decision.userId, input.claims);
-    return { status: "linked", userId: decision.userId };
+    return { status: "linked", userId: decision.userId, created: false };
   }
 
+  const created = decision.action !== "sign-in";
   const userId =
     decision.action === "sign-in" ? decision.userId : await createTelegramAccount(input.claims);
   if (decision.action === "sign-in") await touchTelegram(input.claims);
@@ -47,7 +48,7 @@ export async function completeTelegramSignIn(input: {
   });
   await clearPlaceholderProfileEmail(userId);
   await establishSupabaseSession(userId);
-  return { status: "signed-in", userId };
+  return { status: "signed-in", userId, created };
 }
 
 export async function unlinkTelegram(userId: string): Promise<void> {

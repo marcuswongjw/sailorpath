@@ -1,5 +1,9 @@
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
+import {
+  withAuthReturn,
+  type AuthReturnKind,
+} from "@/lib/auth/authReturn";
 import { safeAuthNext } from "@/lib/supabase/cookie-options";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { completeTelegramSignIn } from "@/lib/telegram/accounts";
@@ -78,7 +82,7 @@ export async function GET(request: NextRequest) {
       }
     }
     if (outcome.status === "linked") return redirectNext(request, tx.next, "connected");
-    return redirectNext(request, tx.next);
+    return redirectNext(request, tx.next, undefined, outcome.created ? "new" : "returning");
   } catch (error) {
     console.error("[telegram] sign-in failed", {
       code: error instanceof TelegramOidcError || error instanceof TelegramFlowError ? error.code : "unknown",
@@ -134,11 +138,22 @@ function redirectFlow(request: NextRequest, tx: TelegramOidcTransaction, code: s
   return redirectLogin(request, code);
 }
 
-function redirectNext(request: NextRequest, next: string, telegram?: string) {
+function redirectNext(
+  request: NextRequest,
+  next: string,
+  telegram?: string,
+  authReturn?: AuthReturnKind
+) {
   const safe = safeAuthNext(next, "/account", request.nextUrl.hostname);
-  const destination = telegram ? withStatus(safe, telegram) : safe;
-  const url = destination.startsWith("http") ? destination : new URL(destination, request.url);
-  return noStore(NextResponse.redirect(url));
+  const withStatusDestination = telegram ? withStatus(safe, telegram) : safe;
+  const url = withStatusDestination.startsWith("http")
+    ? withStatusDestination
+    : new URL(withStatusDestination, request.url);
+  // Same-origin only: AuthReturnBeacon records register/login for Telegram.
+  const destination = authReturn
+    ? withAuthReturn(request.nextUrl.origin, url.toString(), authReturn, "telegram")
+    : url.toString();
+  return noStore(NextResponse.redirect(destination));
 }
 
 function withStatus(next: string, status: string): string {

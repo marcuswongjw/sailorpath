@@ -37,6 +37,25 @@ describe("AuthReturnBeacon", () => {
     expect(url.searchParams.get("claim")).toBe("1");
   });
 
+  it("records a new Telegram account as register with mode telegram", async () => {
+    goTo("/account?sp_auth=new.telegram#settings");
+    render(<AuthReturnBeacon />);
+    await waitFor(() =>
+      expect(trackClientUsage).toHaveBeenCalledWith("register", "/login", { mode: "telegram" })
+    );
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
+      "/account#settings"
+    );
+  });
+
+  it("records a returning Telegram account as login with mode telegram", async () => {
+    goTo("/sailors/tan-qi?claim=1&sp_auth=returning.telegram");
+    render(<AuthReturnBeacon />);
+    await waitFor(() =>
+      expect(trackClientUsage).toHaveBeenCalledWith("login", "/login", { mode: "telegram" })
+    );
+  });
+
   it("does nothing without the marker", async () => {
     goTo("/account?welcome=1");
     render(<AuthReturnBeacon />);

@@ -33,14 +33,16 @@
 | `claim_submit` / `claim_approved` / `claim_rejected` | Claim lifecycle |
 | `import` | Regatta import |
 | `support_submit` / `waitlist_submit` | Support / waitlist |
-| `register` | Account created — email sign-up (`mode: confirm\|session`) or first Google sign-in (`mode: google`) |
+| `register` | Account created — email sign-up (`mode: confirm\|session`), or a first Google (`mode: google`) / Telegram (`mode: telegram`) sign-in |
 | `login` | Sign-in to an existing account — email, Google or Telegram (`mode`) |
 | `nav_perf` | Client navigation timing |
 
 Google sign-in completes on `/auth/callback`. The server tags the redirect with a
 one-time `sp_auth=new|returning` marker (new = `auth.users.created_at` under 5
 minutes old); `AuthReturnBeacon` turns it into `register` or `login` and strips
-it from the URL. Telegram sign-in is not yet tagged.
+it from the URL. Telegram sign-in (`/auth/telegram/callback`) tags the same
+marker as `new.telegram` / `returning.telegram`, so the beacon records
+`mode: telegram`. Linking Telegram to an existing account is not recorded.
 
 ### Privacy rules
 
@@ -96,7 +98,7 @@ Check `rateLimit` on superadmin `GET /api/health?diagnostics=1`.
 | `src/lib/rateLimit.ts` | Memory + optional Upstash limiter |
 | `src/app/api/usage/route.ts` | Public write |
 | `src/components/UsageBeacon.tsx` | Client page tracking |
-| `src/components/AuthReturnBeacon.tsx` | Google sign-in return → `register` / `login` |
+| `src/components/AuthReturnBeacon.tsx` | Google / Telegram sign-in return → `register` / `login` |
 | `src/components/admin/AdminMetricsGuide.tsx` | KPI playbook UI |
 | `logs/app.log` | Ops log |
 

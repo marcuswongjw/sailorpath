@@ -63,12 +63,31 @@ describe("withAuthReturn", () => {
   it("defaults an empty destination to the home page", () => {
     expect(withAuthReturn(origin, "", "new")).toBe("https://sailorpath.com/?sp_auth=new");
   });
+  it("tags Telegram sign-ins with the provider", () => {
+    expect(withAuthReturn(origin, "/account#settings", "new", "telegram")).toBe(
+      "https://sailorpath.com/account?sp_auth=new.telegram#settings"
+    );
+  });
 });
 
 describe("readAuthReturn", () => {
   it("reads only known marker values", () => {
-    expect(readAuthReturn("?sp_auth=new")).toBe("new");
-    expect(readAuthReturn("?sp_auth=returning")).toBe("returning");
+    expect(readAuthReturn("?sp_auth=new")).toEqual({ kind: "new", provider: "google" });
+    expect(readAuthReturn("?sp_auth=returning")).toEqual({
+      kind: "returning",
+      provider: "google",
+    });
+    expect(readAuthReturn("?sp_auth=new.telegram")).toEqual({
+      kind: "new",
+      provider: "telegram",
+    });
+    expect(readAuthReturn("?sp_auth=returning.telegram")).toEqual({
+      kind: "returning",
+      provider: "telegram",
+    });
+    expect(readAuthReturn("?sp_auth=new.google")).toBeNull();
+    expect(readAuthReturn("?sp_auth=new.telegram.x")).toBeNull();
+    expect(readAuthReturn("?sp_auth=maybe.telegram")).toBeNull();
     expect(readAuthReturn("?sp_auth=other")).toBeNull();
     expect(readAuthReturn("?claim=1")).toBeNull();
     expect(readAuthReturn("")).toBeNull();
