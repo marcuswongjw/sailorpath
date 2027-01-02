@@ -6,6 +6,7 @@ import {
   safeAuthNext,
 } from "@/lib/supabase/cookie-options";
 import { googleCallbackFailureTarget } from "@/lib/google/auth";
+import { authReturnKindFor, withAuthReturn } from "@/lib/auth/authReturn";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -71,18 +72,24 @@ export async function GET(request: Request) {
     );
   }
 
+  let createdAt: string | undefined;
   try {
     const {
       data: { user },
     } = await supabase.auth.getUser();
+    createdAt = user?.created_at;
     if (user) {
       const { ensureProfileForUser } = await import("@/lib/queries");
       await ensureProfileForUser(user);
     }
   } catch {
-    /* DB may be offline */
+    /* DB may be offline; account age is still read above when available */
   }
 
-  if (next.startsWith("http")) return NextResponse.redirect(next);
-  return NextResponse.redirect(`${origin}${next}`);
+  // Tell the browser whether this sign-in created an account so it can record
+  // `register` vs `login`; AuthReturnBeacon strips the marker on first render.
+  const destination = next.startsWith("http") ? next : `${origin}${next}`;
+  return NextResponse.redirect(
+    withAuthReturn(origin, destination, authReturnKindFor(createdAt))
+  );
 }

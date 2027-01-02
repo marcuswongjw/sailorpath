@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import "./brand-fonts.css";
 import "./globals.css";
 import { AccountProvider } from "@/components/AccountProvider";
+import { AuthReturnBeacon } from "@/components/AuthReturnBeacon";
 import { FeedbackProvider } from "@/components/ui/FeedbackProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -59,6 +60,7 @@ export default function RootLayout({
               <NavigationProgress />
             </Suspense>
             <UsageBeacon />
+            <AuthReturnBeacon />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-harbour focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-racing-orange"
