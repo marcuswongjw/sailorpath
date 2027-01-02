@@ -80,3 +80,85 @@ describe("login sign-in buttons", () => {
     expect(screen.getByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
   });
 });
+
+describe("login context", () => {
+  const tanQi = {
+    name: "Tan Qi",
+    nationality: "SGP",
+    sailNumber: "3026",
+    club: "Constant Wind SeaSports",
+    claimed: false,
+  };
+
+  it("shows the sailor card and claim heading for a profile claim", () => {
+    render(
+      <LoginForm
+        telegramEnabled
+        googleEnabled
+        context={{ kind: "claim", handle: "tan-qi" }}
+        sailor={tanQi}
+      />
+    );
+    expect(screen.getByText("Profile claim")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Claim Tan Qi's profile" })).toBeInTheDocument();
+    const card = screen.getByTestId("login-claim-card");
+    expect(card).toHaveTextContent("Tan Qi");
+    expect(card).toHaveTextContent("TQ");
+    expect(card).toHaveTextContent("SGP 3026 · Constant Wind SeaSports");
+    expect(card).toHaveTextContent("Unclaimed");
+    // Card sits above the heading.
+    expect(
+      card.compareDocumentPosition(screen.getByRole("heading")) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Browse profiles →" })).toHaveAttribute("href", "/sailors");
+    expect(screen.queryByText("Continue with Google to get started.")).not.toBeInTheDocument();
+  });
+
+  it("falls back to the generic claim heading without the card", () => {
+    render(
+      <LoginForm telegramEnabled googleEnabled context={{ kind: "claim", handle: "nobody" }} />
+    );
+    expect(screen.getByRole("heading", { name: "Claim your sailor profile" })).toBeInTheDocument();
+    expect(screen.queryByTestId("login-claim-card")).not.toBeInTheDocument();
+  });
+
+  it("hides the Unclaimed pill for an already claimed profile", () => {
+    render(
+      <LoginForm
+        telegramEnabled
+        googleEnabled
+        context={{ kind: "claim", handle: "tan-qi" }}
+        sailor={{ ...tanQi, claimed: true }}
+      />
+    );
+    expect(screen.getByTestId("login-claim-card")).not.toHaveTextContent("Unclaimed");
+  });
+
+  it("uses the selection heading with the class name", () => {
+    render(
+      <LoginForm
+        telegramEnabled
+        googleEnabled
+        context={{ kind: "selection", classLabel: "Optimist" }}
+      />
+    );
+    expect(screen.getByText("Selection trials")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "See the projected National Squad & Selection Trials" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("This Optimist leaderboard is available to signed-in accounts.")
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Browse profiles →" })).not.toBeInTheDocument();
+  });
+
+  it("uses the squad and logbook headings", () => {
+    const { rerender } = render(
+      <LoginForm telegramEnabled googleEnabled context={{ kind: "squad" }} />
+    );
+    expect(screen.getByRole("heading", { name: "Sign in to see squad status" })).toBeInTheDocument();
+    rerender(<LoginForm telegramEnabled googleEnabled context={{ kind: "logbook" }} />);
+    expect(screen.getByRole("heading", { name: "Open your private logbook" })).toBeInTheDocument();
+    expect(screen.getByText("Private logbook")).toBeInTheDocument();
+  });
+});

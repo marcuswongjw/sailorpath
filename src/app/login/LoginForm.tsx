@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { TelegramMark } from "@/components/TelegramMark";
 import { GoogleMark } from "@/components/GoogleMark";
+import { claimCardMeta, loginContextCopy, type LoginContext } from "@/lib/auth/loginContext";
+import { initials } from "@/components/sailor-profile/helpers";
 import { extractRefFromUrl, trackClientUsage } from "@/lib/clientUsage";
 import { startGoogleSignIn } from "@/lib/google/auth";
 import { GOOGLE_LOGIN_ERRORS } from "@/lib/google/messages";
@@ -42,6 +44,44 @@ function providerFootnoteLine(googleEnabled: boolean, telegramEnabled: boolean):
   return parts.join(" ");
 }
 
+export type LoginClaimCard = {
+  name: string;
+  nationality: string | null;
+  sailNumber: string | null;
+  club: string | null;
+  claimed: boolean;
+};
+
+function ClaimContextCard({ sailor }: { sailor: LoginClaimCard }) {
+  const meta = claimCardMeta({
+    nationality: sailor.nationality,
+    sailNumber: sailor.sailNumber,
+    club: sailor.club,
+  });
+  return (
+    <div
+      data-testid="login-claim-card"
+      className="flex items-center gap-3 rounded-2xl border border-[var(--sp-cool-veil)] bg-white px-4 py-3"
+    >
+      <span
+        aria-hidden
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sp-harbour-teal)] text-xs font-black text-white"
+      >
+        {initials(sailor.name)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-bold text-[var(--sp-harbour-shadow)]">{sailor.name}</p>
+        {meta ? <p className="truncate text-xs text-[var(--sp-slate-soft)]">{meta}</p> : null}
+      </div>
+      {!sailor.claimed ? (
+        <span className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+          Unclaimed
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 const secondaryButtonClass =
   "flex w-full items-center justify-center gap-2 rounded-full border border-[var(--sp-cool-veil)] bg-white py-3 text-sm font-bold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)] disabled:opacity-50";
 
@@ -49,10 +89,14 @@ export function LoginForm({
   telegramEnabled,
   googleEnabled,
   telegramBotEnabled = false,
+  context = { kind: "generic" },
+  sailor = null,
 }: {
   telegramEnabled: boolean;
   googleEnabled: boolean;
   telegramBotEnabled?: boolean;
+  context?: LoginContext;
+  sailor?: LoginClaimCard | null;
 }) {
   const searchParams = useSearchParams();
   const currentHost = useSyncExternalStore(
@@ -78,6 +122,10 @@ export function LoginForm({
     telegramUpdates ? "&updates=1" : ""
   }`;
   const hasProvider = googleEnabled || telegramEnabled;
+  const copy = loginContextCopy(context, {
+    claimName: context.kind === "claim" ? sailor?.name : null,
+    googleEnabled,
+  });
   const hereLine = newHereLine(googleEnabled, telegramEnabled);
 
   const onGoogle = async () => {
@@ -156,12 +204,16 @@ export function LoginForm({
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-3xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-8 space-y-6 shadow-xs">
+        {context.kind === "claim" && sailor ? <ClaimContextCard sailor={sailor} /> : null}
         <div className="text-center">
-          <h1 className="text-2xl font-black text-[var(--sp-harbour-shadow)]">Log in or sign up</h1>
-          {googleEnabled ? (
-            <p className="text-xs text-[var(--sp-slate-soft)] mt-2 leading-relaxed">
-              Continue with Google to get started.
+          {copy.eyebrow ? (
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--sp-harbour-teal)]">
+              {copy.eyebrow}
             </p>
+          ) : null}
+          <h1 className="text-2xl font-black text-[var(--sp-harbour-shadow)] mt-1">{copy.heading}</h1>
+          {copy.subline ? (
+            <p className="text-xs text-[var(--sp-slate-soft)] mt-2 leading-relaxed">{copy.subline}</p>
           ) : null}
         </div>
         {message && (
@@ -271,6 +323,14 @@ export function LoginForm({
           </div>
         ) : null}
 
+        {context.kind === "claim" ? (
+          <p className="text-center text-xs text-[var(--sp-slate-soft)]">
+            Not this sailor?{" "}
+            <Link href="/sailors" className="font-bold text-[var(--sp-harbour-teal)] hover:underline">
+              Browse profiles →
+            </Link>
+          </p>
+        ) : null}
         {!hasProvider ? (
           <p className="text-center text-xs text-[var(--sp-slate-soft)]">
             <Link
@@ -298,6 +358,8 @@ export default function LoginFormWithSuspense(props: {
   telegramEnabled: boolean;
   googleEnabled: boolean;
   telegramBotEnabled?: boolean;
+  context?: LoginContext;
+  sailor?: LoginClaimCard | null;
 }) {
   return (
     <Suspense fallback={<LoginFormFallback />}>
