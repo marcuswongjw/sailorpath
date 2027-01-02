@@ -25,14 +25,25 @@ function loginErrorMessage(code: string | null): string | null {
   );
 }
 
-function automaticAccountLine(googleEnabled: boolean, telegramEnabled: boolean): string | null {
+function newHereLine(googleEnabled: boolean, telegramEnabled: boolean): string | null {
   if (googleEnabled && telegramEnabled) {
-    return "New to SailorPath? Google and Telegram create your account automatically.";
+    return "New here? Google or Telegram creates your account automatically.";
   }
-  if (googleEnabled) return "New to SailorPath? Google creates your account automatically.";
-  if (telegramEnabled) return "New to SailorPath? Telegram creates your account automatically.";
+  if (googleEnabled) return "New here? Google creates your account automatically.";
+  if (telegramEnabled) return "New here? Telegram creates your account automatically.";
   return null;
 }
+
+function providerFootnoteLine(googleEnabled: boolean, telegramEnabled: boolean): string {
+  const parts: string[] = [];
+  if (googleEnabled) parts.push("Google uses the email on that account.");
+  if (telegramEnabled) parts.push("Telegram uses your public name and username.");
+  parts.push("We never ask for a phone number.");
+  return parts.join(" ");
+}
+
+const secondaryButtonClass =
+  "flex w-full items-center justify-center gap-2 rounded-full border border-[var(--sp-cool-veil)] bg-white py-3 text-sm font-bold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)] disabled:opacity-50";
 
 export function LoginForm({
   telegramEnabled,
@@ -66,7 +77,8 @@ export function LoginForm({
   const telegramHref = `/auth/telegram?next=${encodeURIComponent(nextTarget)}${
     telegramUpdates ? "&updates=1" : ""
   }`;
-  const accountLine = automaticAccountLine(googleEnabled, telegramEnabled);
+  const hasProvider = googleEnabled || telegramEnabled;
+  const hereLine = newHereLine(googleEnabled, telegramEnabled);
 
   const onGoogle = async () => {
     setBusy(true);
@@ -146,9 +158,9 @@ export function LoginForm({
       <div className="w-full max-w-md rounded-3xl border border-[var(--sp-cool-veil)] bg-[var(--sp-warm-white)] p-8 space-y-6 shadow-xs">
         <div className="text-center">
           <h1 className="text-2xl font-black text-[var(--sp-harbour-shadow)]">Log in or sign up</h1>
-          {accountLine ? (
+          {googleEnabled ? (
             <p className="text-xs text-[var(--sp-slate-soft)] mt-2 leading-relaxed">
-              {accountLine}
+              Continue with Google to get started.
             </p>
           ) : null}
         </div>
@@ -160,6 +172,55 @@ export function LoginForm({
             {error}
           </p>
         )}
+
+        {hasProvider ? (
+          <div className="space-y-3">
+            {googleEnabled ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void onGoogle()}
+                className="sp-btn-primary flex w-full items-center justify-center gap-2 py-3 text-sm font-bold disabled:opacity-50"
+              >
+                <GoogleMark className="h-5 w-5" />
+                Continue with Google
+              </button>
+            ) : null}
+            {telegramEnabled ? (
+              <a
+                href={telegramHref}
+                onClick={() =>
+                  trackClientUsage("login_start", "/login", { mode: "telegram", ref })
+                }
+                className={secondaryButtonClass}
+              >
+                <TelegramMark className="h-5 w-5" />
+                Continue with Telegram
+              </a>
+            ) : null}
+            {telegramEnabled && telegramBotEnabled ? (
+              <label className="flex items-start gap-2 text-left text-[11px] leading-relaxed text-[var(--sp-slate-soft)]">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 accent-[var(--sp-harbour-teal)]"
+                  checked={telegramUpdates}
+                  onChange={(event) => setTelegramUpdates(event.target.checked)}
+                />
+                <span>
+                  Let SailorPath message me on Telegram. This is optional, and you can still sign in without it.
+                </span>
+              </label>
+            ) : null}
+            <div className="flex items-center gap-3 pt-1">
+              <span className="h-px flex-1 bg-[var(--sp-cool-veil)]" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sp-slate-soft)]">
+                or use email
+              </span>
+              <span className="h-px flex-1 bg-[var(--sp-cool-veil)]" />
+            </div>
+          </div>
+        ) : null}
+
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block space-y-1.5 text-xs font-bold text-[var(--sp-slate-soft)]">
             Email
@@ -195,73 +256,31 @@ export function LoginForm({
           <button
             type="submit"
             disabled={busy}
-            className="w-full sp-btn-primary py-3 text-sm font-bold disabled:opacity-50"
+            className={hasProvider ? secondaryButtonClass : "w-full sp-btn-primary py-3 text-sm font-bold disabled:opacity-50"}
           >
-            {busy ? "Signing in…" : "Log in"}
+            {busy ? "Signing in…" : hasProvider ? "Log in with email" : "Log in"}
           </button>
         </form>
-        {googleEnabled || telegramEnabled ? (
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="h-px flex-1 bg-[var(--sp-cool-veil)]" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sp-slate-soft)]">
-                or
-              </span>
-              <span className="h-px flex-1 bg-[var(--sp-cool-veil)]" />
-            </div>
-            {googleEnabled ? (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void onGoogle()}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[var(--sp-cool-veil)] bg-white py-3 text-sm font-bold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)] disabled:opacity-50"
-              >
-                <GoogleMark className="h-5 w-5" />
-                Continue with Google
-              </button>
-            ) : null}
-            {telegramEnabled ? (
-              <a
-                href={telegramHref}
-                onClick={() =>
-                  trackClientUsage("login_start", "/login", { mode: "telegram", ref })
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[var(--sp-cool-veil)] bg-white py-3 text-sm font-bold text-[var(--sp-harbour-shadow)] hover:bg-[var(--sp-sailcloth)]"
-              >
-                <TelegramMark className="h-5 w-5" />
-                Log in with Telegram
-              </a>
-            ) : null}
-            {telegramEnabled && telegramBotEnabled ? (
-              <label className="flex items-start gap-2 text-left text-[11px] leading-relaxed text-[var(--sp-slate-soft)]">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 h-4 w-4 accent-[var(--sp-harbour-teal)]"
-                  checked={telegramUpdates}
-                  onChange={(event) => setTelegramUpdates(event.target.checked)}
-                />
-                <span>
-                  Let SailorPath message me on Telegram. This is optional, and you can still sign in without it.
-                </span>
-              </label>
-            ) : null}
-            <p className="text-center text-[11px] leading-relaxed text-[var(--sp-slate-soft)]">
-              {googleEnabled ? "Google uses the email on that account. " : ""}
-              {telegramEnabled
-                ? "Telegram uses your public name and username. "
-                : ""}
-              A phone number is not requested.
+
+        {hasProvider && hereLine ? (
+          <div className="text-center space-y-1">
+            <p className="text-xs font-semibold text-[var(--sp-harbour-shadow)]">{hereLine}</p>
+            <p className="text-[11px] leading-relaxed text-[var(--sp-slate-soft)]">
+              {providerFootnoteLine(googleEnabled, telegramEnabled)}
             </p>
           </div>
         ) : null}
-        <p className="text-center text-xs text-[var(--sp-slate-soft)]">
-          <Link
-            href={`/register?next=${encodeURIComponent(nextTarget)}`}
-            className="text-[var(--sp-harbour-teal)] font-bold hover:underline"
-          >
-            New here? Create an account with email
-          </Link>
-        </p>
+
+        {!hasProvider ? (
+          <p className="text-center text-xs text-[var(--sp-slate-soft)]">
+            <Link
+              href={`/register?next=${encodeURIComponent(nextTarget)}`}
+              className="text-[var(--sp-harbour-teal)] font-bold hover:underline"
+            >
+              Create an account with email
+            </Link>
+          </p>
+        ) : null}
       </div>
     </div>
   );
