@@ -153,6 +153,22 @@ export default async function NewsArticlePage({
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+            ) : block.type === "figure" ? (
+              <figure key={index} className="overflow-hidden rounded-2xl border border-cool-veil bg-sailcloth">
+                <Image
+                  src={block.src}
+                  alt={block.alt || article.title}
+                  width={1200}
+                  height={800}
+                  unoptimized
+                  className="h-auto w-full"
+                />
+                {block.caption ? (
+                  <figcaption className="border-t border-cool-veil bg-warm-white px-4 py-3 text-xs leading-5 text-slate-soft">
+                    {block.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
             ) : (
               <p key={index}>{block.text}</p>
             ),

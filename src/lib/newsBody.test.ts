@@ -22,6 +22,14 @@ describe("parseNewsBody", () => {
     expect(parseNewsBody("Intro\n• A")).toEqual([{ type: "paragraph", text: "Intro\n• A" }]);
   });
 
+  it("recognises captioned photos under /news/ only", () => {
+    expect(parseNewsBody("Intro\n\n![ /news/a.webp | Alt text | Caption. ]\n\n![https://x/a.jpg|a|b]")).toEqual([
+      { type: "paragraph", text: "Intro" },
+      { type: "figure", src: "/news/a.webp", alt: "Alt text", caption: "Caption." },
+      { type: "paragraph", text: "![https://x/a.jpg|a|b]" },
+    ]);
+  });
+
   it("ignores empty input", () => {
     expect(parseNewsBody("  \n\n ")).toEqual([]);
   });

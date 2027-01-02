@@ -62,6 +62,14 @@ const ARTICLE_MEDIA_BY_SLUG: Record<
     imageCredit: "",
     imageCreditUrl: null,
   },
+  "singapore-optimist-record": {
+    imageUrl: "/news/singapore-optimist-record-cover.webp",
+    imageAlt:
+      "Portraits of Singapore Optimist sailors Kimberly Lim, Ethan Chia, Anya Zahedi and Sean Kum, with the text SGP Optimist: 3 individual world titles, 5 team racing world titles, 8 Asian titles.",
+    imageCaption: "",
+    imageCredit: "Photos: Team Singapore / Sport Singapore",
+    imageCreditUrl: null,
+  },
   "singapore-podiums-december-2026-asian-championships": {
     imageUrl: "/news/asian-championships-2026-cover.webp",
     imageAlt:
@@ -769,7 +777,7 @@ async function readPublishedNewsArticle(
 
 const getCachedPublishedNews = unstable_cache(
   readPublishedNews,
-  ["published-news-v15-sailor-spotlight"],
+  ["published-news-v16-sailor-spotlight"],
   {
     revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
     tags: [CACHE_TAG_NEWS_ARTICLES],
@@ -779,7 +787,7 @@ const getCachedPublishedNews = unstable_cache(
 function cachedArticleLookup(slug: string) {
   return unstable_cache(
     () => readPublishedNewsArticle(slug),
-    ["published-news-article-v15-sailor-spotlight", slug],
+    ["published-news-article-v16-sailor-spotlight", slug],
     {
       revalidate: PUBLIC_DATA_REVALIDATE_SECONDS,
       tags: [CACHE_TAG_NEWS_ARTICLES],
