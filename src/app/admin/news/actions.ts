@@ -13,6 +13,7 @@ import {
   type EditorialStatus,
 } from "@/lib/editorialWorkflow";
 import { revalidatePublicNews } from "@/lib/revalidatePublic";
+import { announceNewsArticleToTelegram } from "@/lib/telegram/bot/news";
 
 function valuesFromForm(formData: FormData) {
   return {
@@ -88,6 +89,13 @@ export async function createEditorialDraft(formData: FormData) {
 
     if (status === "published") {
       revalidatePublicNews(article.slug);
+    }
+    if (status === "published") {
+      announceNewsArticleToTelegram({
+        slug: article.slug,
+        title: article.title,
+        summary: fields.summary,
+      });
     }
 
     void logAdminChange({
@@ -173,6 +181,13 @@ export async function updateEditorialArticle(formData: FormData) {
 
     revalidatePublicNews(existing.slug);
     if (article.slug !== existing.slug) revalidatePublicNews(article.slug);
+    if (action === "publish" && existing.status !== "published") {
+      announceNewsArticleToTelegram({
+        slug: article.slug,
+        title: article.title,
+        summary: fields.summary,
+      });
+    }
 
     void logAdminChange({
       actorUserId: auth.userId,

@@ -11,6 +11,7 @@ import {
   type EditorialStatus,
 } from "@/lib/editorialWorkflow";
 import { revalidatePublicNews } from "@/lib/revalidatePublic";
+import { announceNewsArticleToTelegram } from "@/lib/telegram/bot/news";
 
 export const dynamic = "force-dynamic";
 
@@ -127,6 +128,13 @@ export async function POST(request: Request) {
     if (status === "published") {
       revalidatePublicNews(article.slug);
     }
+    if (status === "published") {
+      announceNewsArticleToTelegram({
+        slug: article.slug,
+        title: article.title,
+        summary: fields.summary,
+      });
+    }
 
     void logAdminChange({
       actorUserId: auth.userId,
@@ -196,6 +204,13 @@ export async function PATCH(request: Request) {
 
     revalidatePublicNews(existing.slug);
     if (article.slug !== existing.slug) revalidatePublicNews(article.slug);
+    if (action === "publish" && existing.status !== "published") {
+      announceNewsArticleToTelegram({
+        slug: article.slug,
+        title: article.title,
+        summary: fields.summary,
+      });
+    }
 
     void logAdminChange({
       actorUserId: auth.userId,

@@ -348,6 +348,11 @@ function withArticleMedia(article: PublishedNewsArticle): PublishedNewsArticle {
   };
 }
 
+/** Cover image for a curated article slug, used for share cards and Telegram posts. */
+export function newsArticleCoverImageUrl(slug: string): string | null {
+  return ARTICLE_MEDIA_BY_SLUG[slug]?.imageUrl ?? null;
+}
+
 /**
  * Keeps the release-updates surface useful before the editorial migration has
  * been applied, or during a temporary database outage. The migration seeds the
